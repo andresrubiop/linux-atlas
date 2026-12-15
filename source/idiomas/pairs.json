@@ -1,0 +1,2202 @@
+{
+ "tech": [
+  [
+   "Escritorio y servidor con soporte prolongado. El escritorio principal requiere más memoria que las variantes ligeras.",
+   "Desktop and server with extended support. The main desktop needs more memory than lightweight flavors."
+  ],
+  [
+   "La rama estable cambia poco entre versiones. Puede ofrecer aplicaciones menos recientes.",
+   "The stable branch changes little between releases. Applications may be older."
+  ],
+  [
+   "Facilita la transición desde Windows. Su base LTS puede tardar en incorporar hardware reciente.",
+   "Eases a move from Windows. Its LTS base can take time to support new hardware."
+  ],
+  [
+   "Aplicaciones con diseño uniforme y menos opciones de personalización inicial.",
+   "Consistent app design with fewer customization options out of the box."
+  ],
+  [
+   "Permite elegir cada componente y exige atención al mantenimiento.",
+   "Gives control over every component and needs hands-on maintenance."
+  ],
+  [
+   "Adopta pronto nuevas tecnologías. Sus versiones requieren actualizaciones frecuentes.",
+   "Adopts new technology early. Its releases need frequent upgrades."
+  ],
+  [
+   "Instalador gráfico y acceso al ecosistema Arch. Los repositorios siguen un ritmo propio.",
+   "Graphical installation and access to the Arch ecosystem. Its repositories follow a separate schedule."
+  ],
+  [
+   "Control de las opciones de compilación a cambio de más tiempo de configuración.",
+   "Control over build options at the cost of more setup time."
+  ],
+  [
+   "Actualizaciones automáticas en dispositivos compatibles. Depende del modelo y de su ciclo de soporte.",
+   "Automatic updates on supported devices. Availability depends on hardware and support lifetime."
+  ],
+  [
+   "Paquetes recientes con pruebas automatizadas. Las actualizaciones pueden ser grandes.",
+   "Recent packages with automated testing. Updates can be large."
+  ],
+  [
+   "Escritorio familiar para nuevos usuarios. Algunos diseños requieren la edición Pro.",
+   "A familiar desktop for new users. Some layouts require the Pro edition."
+  ],
+  [
+   "Pensado para jugar con mando. La compatibilidad varía según el equipo y el título.",
+   "Designed for controller gaming. Support varies by device and title."
+  ],
+  [
+   "Imágenes pequeñas para servidores y contenedores. Algunos binarios requieren glibc en vez de musl.",
+   "Small server and container images. Some binaries need glibc instead of musl."
+  ],
+  [
+   "Facilita repetir configuraciones y volver a versiones previas. Requiere aprender el lenguaje Nix.",
+   "Reproduces configurations and rolls back cleanly. Requires learning the Nix language."
+  ],
+  [
+   "Ecosistema móvil amplio. Las actualizaciones dependen del fabricante y el modelo.",
+   "Broad mobile ecosystem. Updates depend on vendor and model."
+  ]
+ ],
+ "platform": [
+  [
+   "En Bell Labs nacieron ideas como las tuberías y los archivos como interfaz común. Su influencia alcanza sistemas con núcleos independientes.",
+   "Bell Labs pioneered ideas such as pipes and files as a common interface. Its influence reaches systems with independent kernels."
+  ],
+  [
+   "Una línea comercial de Unix. La cuarta edición incorporó también ideas de BSD y de SunOS.",
+   "A commercial line of Unix. Its fourth release also incorporated ideas from BSD and SunOS."
+  ],
+  [
+   "Unix comercial de IBM para sus plataformas empresariales. Combina elementos de System V y BSD.",
+   "IBM’s commercial Unix for enterprise platforms. It combines elements of System V and BSD."
+  ],
+  [
+   "Adaptación de Unix para estaciones de trabajo y servidores de Hewlett-Packard.",
+   "A Unix adaptation for Hewlett-Packard workstations and servers."
+  ],
+  [
+   "La línea Solaris 2 adoptó System V Release 4. Las versiones anteriores de SunOS tenían raíces en BSD.",
+   "The Solaris 2 line adopted System V Release 4. Earlier SunOS versions had BSD roots."
+  ],
+  [
+   "Las distribuciones de Berkeley añadieron a Unix herramientas y código de redes. Con el tiempo surgieron distintas familias BSD.",
+   "Berkeley distributions added tools and networking code to Unix. Separate BSD families emerged over time."
+  ],
+  [
+   "Sistema completo con núcleo y herramientas desarrollados juntos. Su historia arranca del trabajo sobre 386BSD.",
+   "A complete system with kernel and tools developed together. Its history grew from work on 386BSD."
+  ],
+  [
+   "El proyecto dio prioridad a la portabilidad entre arquitecturas muy distintas.",
+   "The project prioritized portability across very different architectures."
+  ],
+  [
+   "Nació como bifurcación de NetBSD. Su trabajo en software portátil incluye OpenSSH.",
+   "It began as a NetBSD fork. Its portable software work includes OpenSSH."
+  ],
+  [
+   "Proyecto de investigación sobre tareas, memoria y paso de mensajes. Sus ideas y su código llegaron a NeXT y a XNU.",
+   "A research project on tasks, memory and message passing. Its ideas and code reached NeXT and XNU."
+  ],
+  [
+   "Reunió Mach, componentes de BSD y un entorno gráfico orientado a objetos. Apple adquirió NeXT en 1997.",
+   "Combined Mach, BSD components and an object-oriented graphical environment. Apple acquired NeXT in 1997."
+  ],
+  [
+   "La línea clásica de Macintosh precedió a Mac OS X. La transición cambió por completo la arquitectura del sistema.",
+   "The classic Macintosh line preceded Mac OS X. The transition replaced its underlying system architecture."
+  ],
+  [
+   "La base abierta de los sistemas de Apple incluye el núcleo XNU, que combina Mach y componentes BSD.",
+   "The open foundation of Apple systems includes the XNU kernel, combining Mach and BSD components."
+  ],
+  [
+   "La familia moderna comenzó con Mac OS X. Darwin sustenta las capas de interfaz y aplicaciones de Apple.",
+   "The modern family started with Mac OS X. Darwin underpins Apple’s interface and application layers."
+  ],
+  [
+   "El sistema original del iPhone comparte raíces y tecnologías con macOS. Adoptó el nombre iOS en 2010.",
+   "The original iPhone system shares roots and technology with macOS. It took the name iOS in 2010."
+  ],
+  [
+   "El sistema de línea de comandos fue la base de las primeras versiones de Windows para PC.",
+   "This command-line system underpinned the early PC versions of Windows."
+  ],
+  [
+   "Era un entorno gráfico para MS-DOS. La línea de Windows NT surgió más adelante con otra arquitectura.",
+   "It was a graphical environment for MS-DOS. The Windows NT line arrived later with a different architecture."
+  ],
+  [
+   "Windows 95, 98 y Me conservaron una base compatible con DOS. XP llevó la arquitectura NT al gran público.",
+   "Windows 95, 98 and Me retained DOS compatibility. XP brought the NT architecture to the mainstream."
+  ],
+  [
+   "NT debutó con la versión 3.1. La línea fue diseñada para varias arquitecturas y separó el trabajo del núcleo del de las aplicaciones.",
+   "NT debuted with version 3.1. It was designed for multiple architectures and separated kernel work from applications."
+  ],
+  [
+   "Esta generación de Windows pertenece a la línea NT. La compatibilidad con Linux mediante WSL 2 utiliza un segundo núcleo virtualizado.",
+   "This Windows generation belongs to the NT line. Linux compatibility through WSL 2 uses a second, virtualized kernel."
+  ],
+  [
+   "El subsistema ejecuta un núcleo Linux en una máquina virtual ligera. Windows conserva su núcleo NT.",
+   "The subsystem runs a Linux kernel in a lightweight virtual machine. Windows retains its NT kernel."
+  ],
+  [
+   "El precursor FreeWin95 buscaba compatibilidad con Windows. El proyecto cambió su objetivo a NT y adoptó el nombre ReactOS.",
+   "The precursor FreeWin95 aimed for Windows compatibility. The project shifted its target to NT and adopted the ReactOS name."
+  ],
+  [
+   "El proyecto creó herramientas libres compatibles con Unix. Al combinarlas con Linux se pudieron construir sistemas GNU/Linux.",
+   "The project created free Unix-compatible tools. Combining these with Linux made GNU/Linux systems possible."
+  ],
+  [
+   "Sistema educativo de tipo Unix. Torvalds lo usó durante el desarrollo inicial de Linux. MINIX 3 ejecuta muchos servicios fuera del micronúcleo.",
+   "An educational Unix-like system. Torvalds used it in early Linux development. MINIX 3 runs many services outside the microkernel."
+  ],
+  [
+   "Un sistema pensado para trabajo multimedia. Su interfaz y sus aplicaciones sirvieron como referencia para Haiku.",
+   "A system designed for multimedia work. Its interface and applications provided a reference for Haiku."
+  ],
+  [
+   "Comenzó como OpenBeOS con el objetivo de recuperar la experiencia de BeOS en un sistema abierto e independiente.",
+   "It began as OpenBeOS, aiming to recreate the BeOS experience in an independent open system."
+  ],
+  [
+   "Herramientas y recetas de compilación para crear sistemas Linux a medida para dispositivos embebidos.",
+   "Build tools and recipes for creating custom Linux systems for embedded devices."
+  ]
+ ],
+ "arch": [
+  [
+   "Monolítico modular",
+   "Modular monolithic"
+  ],
+  [
+   "Planificación, memoria, sistemas de archivos y muchos controladores comparten el espacio del núcleo. Los módulos permiten agregar funciones sin recompilarlo entero.",
+   "Scheduling, memory, file systems and many drivers share kernel space. Modules can add features without recompiling the entire kernel."
+  ],
+  [
+   "Híbrido",
+   "Hybrid"
+  ],
+  [
+   "El núcleo de bajo nivel trabaja con el Executive de Windows, que organiza objetos, memoria y entrada y salida. Muchos controladores trabajan en modo núcleo.",
+   "The low-level kernel works with the Windows Executive, which manages objects, memory and I/O. Many drivers operate in kernel mode."
+  ],
+  [
+   "Híbrido",
+   "Hybrid"
+  ],
+  [
+   "Mach se ocupa de tareas, memoria virtual y mensajes. El componente BSD añade procesos e interfaces de archivos y redes. I/O Kit aporta infraestructura para controladores.",
+   "Mach handles tasks, virtual memory and messages. The BSD component adds processes, file and network interfaces. I/O Kit provides driver infrastructure."
+  ],
+  [
+   "Monolítico modular",
+   "Modular monolithic"
+  ],
+  [
+   "La pila de red, la memoria y los sistemas de archivos comparten núcleo. El proyecto también mantiene las herramientas básicas que acompañan al sistema.",
+   "Networking, memory and file systems share a kernel. The project also maintains the tools that ship with the base system."
+  ],
+  [
+   "Micronúcleo",
+   "Microkernel"
+  ],
+  [
+   "Un pequeño núcleo gestiona interrupciones y comunicación. Muchos controladores y servicios viven como procesos separados, que intercambian mensajes.",
+   "A small kernel handles interrupts and communication. Many drivers and services live in separate processes that exchange messages."
+  ]
+ ],
+ "flow": [
+  [
+   "Aplicación",
+   "Application"
+  ],
+  [
+   "El programa pide leer datos con read(). La llamada entra en el núcleo y el descriptor identifica un archivo ya abierto.",
+   "The program requests data with read(). The call enters the kernel and the descriptor identifies an open file."
+  ],
+  [
+   "Archivos",
+   "Files"
+  ],
+  [
+   "VFS ofrece una interfaz común a sistemas de archivos como ext4. Las operaciones concretas dependen del sistema que contiene el archivo.",
+   "VFS provides a common interface to file systems such as ext4. Specific operations depend on the file system holding the file."
+  ],
+  [
+   "Memoria",
+   "Memory"
+  ],
+  [
+   "Se consulta la caché de páginas. Si los datos están allí, el núcleo puede devolverlos sin acceder al dispositivo.",
+   "The page cache is checked. If the data is present, the kernel can return it without reading the device."
+  ],
+  [
+   "Controlador",
+   "Driver"
+  ],
+  [
+   "Si faltan datos en caché, la capa de bloques puede enviar una petición al controlador del dispositivo de almacenamiento.",
+   "On a cache miss the block layer may send a request to the storage device driver."
+  ],
+  [
+   "Procesos",
+   "Processes"
+  ],
+  [
+   "Mientras espera, el proceso puede dormir y el planificador asigna la CPU a otro. Al completarse la lectura, el proceso puede volver a ejecutarse.",
+   "While waiting, the process can sleep and the scheduler assigns the CPU to another task. Once the read completes, the process can run again."
+  ]
+ ],
+ "tours": [
+  [
+   "1991 · El comienzo",
+   "1991 · The beginning"
+  ],
+  [
+   "Linux gestiona memoria, procesos y dispositivos. Las herramientas de GNU ayudaron a construir un sistema utilizable sobre este núcleo.",
+   "Linux manages memory, processes and devices. GNU tools helped build a usable system on this kernel."
+  ],
+  [
+   "1993 · De SLS a Slackware",
+   "1993 · From SLS to Slackware"
+  ],
+  [
+   "Patrick Volkerding publicó los cambios que había hecho a SLS. La práctica de adaptar un sistema existente se repite en muchas ramas del árbol.",
+   "Patrick Volkerding published his changes to SLS. This pattern of adapting an existing system recurs across the tree."
+  ],
+  [
+   "1993 · Un proyecto comunitario",
+   "1993 · A community project"
+  ],
+  [
+   "Debian organizó un archivo común de software. En Ramas, busca las distribuciones que tomaron esa colección como punto de partida.",
+   "Debian organized a shared software archive. In Branches, look for distributions that used this collection as a starting point."
+  ],
+  [
+   "2002 · Diferentes prioridades",
+   "2002 · Different priorities"
+  ],
+  [
+   "Red Hat desarrolló una línea empresarial de mantenimiento prolongado. Fedora apareció en 2003 y adopta antes muchas tecnologías nuevas.",
+   "Red Hat developed a long-lived enterprise line. Fedora appeared in 2003 and adopts many new technologies sooner."
+  ],
+  [
+   "2004 · Del núcleo al escritorio",
+   "2004 · From kernel to desktop"
+  ],
+  [
+   "Ubuntu tomó Debian como base. Kubuntu y Xubuntu muestran cómo una misma distribución puede ofrecer escritorios diferentes.",
+   "Ubuntu started from Debian. Kubuntu and Xubuntu show how the same distribution can offer different desktops."
+  ],
+  [
+   "2008 · Linux en el bolsillo",
+   "2008 · Linux in your pocket"
+  ],
+  [
+   "Android comparte el núcleo Linux con el escritorio. Su entorno de aplicaciones y sus bibliotecas siguen otra línea.",
+   "Android shares the Linux kernel with desktops. Its application environment and libraries follow a different line."
+  ],
+  [
+   "2022 · Cambio de familia",
+   "2022 · A family change"
+  ],
+  [
+   "SteamOS usó Debian en sus primeras generaciones. Para Steam Deck, Valve eligió Arch. El nombre del sistema se mantuvo aunque cambió su linaje.",
+   "Early SteamOS generations used Debian. Valve chose Arch for Steam Deck. The system kept its name even as its lineage changed."
+  ]
+ ],
+ "quiz": [
+  [
+   "¿Qué comparten Android y Ubuntu?",
+   "What do Android and Ubuntu share?"
+  ],
+  [
+   "Ambos usan Linux, aunque gestionan las aplicaciones de forma distinta.",
+   "Both use Linux even though they manage apps differently."
+  ],
+  [
+   "¿De qué distribución procede Ubuntu?",
+   "Which distribution is Ubuntu based on?"
+  ],
+  [
+   "La primera versión de Ubuntu tomó paquetes de Debian en 2004.",
+   "The first Ubuntu release drew on Debian packages in 2004."
+  ],
+  [
+   "¿Cuál es el núcleo de macOS?",
+   "Which kernel does macOS use?"
+  ],
+  [
+   "XNU combina Mach, componentes BSD e I/O Kit.",
+   "XNU combines Mach, BSD components and I/O Kit."
+  ],
+  [
+   "¿Qué sistema usa actualización continua?",
+   "Which system follows a rolling release model?"
+  ],
+  [
+   "Arch incorpora paquetes sin exigir reinstalar una nueva edición numerada.",
+   "Arch delivers packages without requiring a reinstall for a numbered release."
+  ],
+  [
+   "¿Qué ejecuta WSL 2 en una máquina virtual?",
+   "What does WSL 2 run in a virtual machine?"
+  ],
+  [
+   "Windows mantiene NT y ejecuta un núcleo Linux adicional.",
+   "Windows keeps NT and runs an additional Linux kernel."
+  ],
+  [
+   "¿Qué familia sirve de base a SteamOS 3?",
+   "Which family underpins SteamOS 3?"
+  ],
+  [
+   "Las dos primeras generaciones se basaban en Debian.",
+   "The first two generations were based on Debian."
+  ],
+  [
+   "¿Cuál es un ejemplo de micronúcleo?",
+   "Which is a microkernel example?"
+  ],
+  [
+   "MINIX 3 ejecuta muchos controladores y servicios como procesos independientes.",
+   "MINIX 3 runs many drivers and services as independent processes."
+  ]
+ ],
+ "terms": [
+  [
+   "Núcleo",
+   "Kernel"
+  ],
+  [
+   "Parte del sistema que administra el procesador, la memoria y los dispositivos.",
+   "The part of the system that manages the processor, memory and devices."
+  ],
+  [
+   "Distribución",
+   "Distribution"
+  ],
+  [
+   "Selección de núcleo, bibliotecas, herramientas y aplicaciones que se publica y mantiene en conjunto.",
+   "A selection of kernel, libraries, tools and applications maintained and released together."
+  ],
+  [
+   "Bifurcación",
+   "Fork"
+  ],
+  [
+   "Nuevo proyecto que parte del código de otro y toma sus propias decisiones de desarrollo.",
+   "A new project that starts from another project’s code and makes its own development decisions."
+  ],
+  [
+   "Repositorio",
+   "Repository"
+  ],
+  [
+   "Colección de software que el gestor de paquetes puede consultar para instalar o actualizar programas.",
+   "A software collection a package manager can query to install or update programs."
+  ],
+  [
+   "Paquete",
+   "Package"
+  ],
+  [
+   "Archivo con programas, metadatos e información sobre el software del que dependen.",
+   "An archive of programs, metadata and information about software dependencies."
+  ],
+  [
+   "Gestor de paquetes",
+   "Package manager"
+  ],
+  [
+   "Herramienta que instala, elimina y actualiza software y resuelve dependencias. APT y Pacman son ejemplos.",
+   "A tool that installs, removes and updates software and resolves dependencies. Examples include APT and Pacman."
+  ],
+  [
+   "Actualización continua",
+   "Rolling release"
+  ],
+  [
+   "Modelo que incorpora cambios progresivamente en un único sistema mantenido.",
+   "A model that delivers changes progressively within one continuously maintained system."
+  ],
+  [
+   "Soporte prolongado",
+   "Long-term support"
+  ],
+  [
+   "LTS identifica una rama que recibe mantenimiento durante un período extendido. La duración depende del proyecto.",
+   "LTS identifies a branch maintained for an extended period. The duration depends on the project."
+  ],
+  [
+   "Espacio de usuario",
+   "User space"
+  ],
+  [
+   "Entorno separado del núcleo donde se ejecutan la mayoría de aplicaciones.",
+   "An environment separate from the kernel where most applications run."
+  ],
+  [
+   "Controlador",
+   "Driver"
+  ],
+  [
+   "Software que permite al sistema comunicarse con un dispositivo.",
+   "Software that allows the system to communicate with a device."
+  ],
+  [
+   "Llamada al sistema",
+   "System call"
+  ],
+  [
+   "Petición que hace un programa al núcleo para solicitar una operación, por ejemplo abrir un archivo.",
+   "A request from a program to the kernel for an operation such as opening a file."
+  ],
+  [
+   "Entorno de escritorio",
+   "Desktop environment"
+  ],
+  [
+   "Conjunto de herramientas gráficas como paneles, ventanas, menús y preferencias. GNOME y KDE Plasma son ejemplos.",
+   "A collection of graphical tools such as panels, windows, menus and settings. Examples include GNOME and KDE Plasma."
+  ],
+  [
+   "Máquina virtual",
+   "Virtual machine"
+  ],
+  [
+   "Un entorno que ofrece a un sistema invitado su propio hardware virtualizado.",
+   "An environment that provides a guest system with its own virtualized hardware."
+  ],
+  [
+   "Contenedor",
+   "Container"
+  ],
+  [
+   "Un grupo aislado de procesos que comparte el núcleo del sistema anfitrión.",
+   "An isolated group of processes sharing the host kernel."
+  ],
+  [
+   "Planificador",
+   "Scheduler"
+  ],
+  [
+   "Componente que decide cuándo se ejecuta cada tarea en los núcleos del procesador.",
+   "The component that decides when tasks run on processor cores."
+  ]
+ ],
+ "kernels": [
+  [
+   "El primer código",
+   "The first code"
+  ],
+  [
+   "Torvalds publica un núcleo para PC con procesador 386. Para prepararlo todavía hace falta un entorno MINIX.",
+   "Torvalds publishes a kernel for 386 PCs. Preparing it still requires a MINIX environment."
+  ],
+  [
+   "Licencia GPL",
+   "GPL licensing"
+  ],
+  [
+   "Linux adopta la licencia GNU GPL v2. El cambio permite la redistribución comercial y exige compartir el código en los términos de la licencia al distribuir versiones modificadas.",
+   "Linux adopts the GNU GPL v2 license. The change permits commercial redistribution and requires source sharing under the license when distributing modified versions."
+  ],
+  [
+   "Primera versión estable",
+   "First stable release"
+  ],
+  [
+   "La primera serie estable integra redes TCP/IP y el sistema de archivos ext2. Linux empieza a consolidarse como servidor.",
+   "The first stable series integrates TCP/IP networking and the ext2 file system. Linux starts gaining ground on servers."
+  ],
+  [
+   "Varios procesadores",
+   "Multiple processors"
+  ],
+  [
+   "El núcleo puede distribuir trabajo entre varios procesadores de una misma máquina gracias al soporte SMP.",
+   "The kernel can spread work across multiple processors in one machine through SMP support."
+  ],
+  [
+   "Más arquitecturas",
+   "More architectures"
+  ],
+  [
+   "Mejora la ejecución en varios procesadores y amplía el soporte para equipos con chips ARM y otras arquitecturas.",
+   "It improves multiprocessing and expands support for machines using ARM chips and other architectures."
+  ],
+  [
+   "USB y redes",
+   "USB and networking"
+  ],
+  [
+   "Se amplía el soporte de dispositivos USB y se incorpora Netfilter para procesar el tráfico de red.",
+   "USB device support expands and Netfilter joins the kernel to process network traffic."
+  ],
+  [
+   "Del escritorio al servidor",
+   "From desktop to server"
+  ],
+  [
+   "La serie 2.6 mejora la planificación de tareas y la respuesta del escritorio. También amplía las posibilidades de uso en grandes servidores.",
+   "The 2.6 series improves task scheduling and desktop responsiveness. It also expands options for use on large servers."
+  ],
+  [
+   "Reparto del tiempo de CPU",
+   "Sharing CPU time"
+  ],
+  [
+   "El planificador CFS empieza a repartir el tiempo del procesador de forma más equitativa entre las tareas que quieren ejecutarse.",
+   "The CFS scheduler starts dividing processor time more fairly among tasks ready to run."
+  ],
+  [
+   "Veinte años de Linux",
+   "Twenty years of Linux"
+  ],
+  [
+   "Tras la larga serie 2.6, Torvalds simplifica la numeración. Entre los cambios aparece soporte básico de virtualización Xen como anfitrión.",
+   "After the long 2.6 series, Torvalds simplifies version numbers. Changes include basic support for running as a Xen host."
+  ],
+  [
+   "Parches en caliente",
+   "Live patching"
+  ],
+  [
+   "El núcleo incorpora infraestructura para aplicar ciertos parches mientras el sistema sigue funcionando. Esto reduce interrupciones en servidores.",
+   "The kernel gains infrastructure for applying certain patches while the system stays online. This reduces server downtime."
+  ],
+  [
+   "Energía y procesadores",
+   "Energy and processors"
+  ],
+  [
+   "El planificador puede considerar el consumo de energía en equipos con núcleos de CPU de distinta capacidad, como muchos teléfonos.",
+   "The scheduler can consider energy use on devices with CPU cores of different capacities, such as many phones."
+  ],
+  [
+   "WireGuard",
+   "WireGuard"
+  ],
+  [
+   "Se integra WireGuard en el núcleo. Las distribuciones pueden ofrecer redes privadas virtuales con esta tecnología sin añadir un módulo externo.",
+   "WireGuard joins the kernel. Distributions can offer virtual private networks using this technology without adding an external module."
+  ],
+  [
+   "Nuevas plataformas",
+   "New platforms"
+  ],
+  [
+   "La nueva serie incorpora mejoras para procesadores recientes de Intel y AMD y amplía el soporte de hardware en ARM y RISC-V.",
+   "The new series brings improvements for recent Intel and AMD processors and expands hardware support on ARM and RISC-V."
+  ],
+  [
+   "Rust llega al núcleo",
+   "Rust reaches the kernel"
+  ],
+  [
+   "Aparece la infraestructura inicial para escribir partes del núcleo en Rust. C sigue siendo el lenguaje principal del proyecto.",
+   "Initial infrastructure arrives for writing parts of the kernel in Rust. C remains the project’s main language."
+  ],
+  [
+   "Tiempo real",
+   "Real time"
+  ],
+  [
+   "PREEMPT_RT se integra en la rama principal. Ayuda a reducir los retrasos en tareas sensibles al tiempo, como el procesamiento de audio.",
+   "PREEMPT_RT joins the mainline kernel. It helps reduce delays in time-sensitive tasks such as audio processing."
+  ],
+  [
+   "Soporte prolongado",
+   "Long-term support"
+  ],
+  [
+   "Esta serie se convierte en una rama de mantenimiento prolongado. Recibe correcciones seleccionadas sin exigir el salto a cada versión nueva.",
+   "This series becomes a long-term maintenance branch. It receives selected fixes without requiring an upgrade to each new version."
+  ],
+  [
+   "Detección de errores",
+   "Error reporting"
+  ],
+  [
+   "Linux 7.0 llega en abril con una interfaz para informar de errores de entrada y salida y nuevas funciones para vigilar el estado de XFS.",
+   "Linux 7.0 arrives in April with an interface for reporting input and output errors and new features for monitoring XFS health."
+  ],
+  [
+   "Memoria gráfica",
+   "Graphics memory"
+  ],
+  [
+   "Las mejoras en la gestión de memoria de vídeo favorecen a equipos con recursos gráficos limitados. También hay cambios en los sistemas de archivos Btrfs y ext4.",
+   "Improvements in video memory management benefit devices with limited graphics resources. Btrfs and ext4 file systems also receive changes."
+  ]
+ ],
+ "events": [
+  [
+   "Unix en Bell Labs",
+   "Unix at Bell Labs"
+  ],
+  [
+   "Ken Thompson y Dennis Ritchie participan en el nacimiento de Unix. Su diseño influye en BSD, GNU y, más adelante, Linux.",
+   "Ken Thompson and Dennis Ritchie help create Unix. Its design influences BSD, GNU and later Linux."
+  ],
+  [
+   "La rama de Berkeley",
+   "The Berkeley branch"
+  ],
+  [
+   "En la Universidad de California en Berkeley comienzan los trabajos que dan origen a BSD. Parte de su legado llegará a Darwin.",
+   "Work leading to BSD begins at the University of California, Berkeley. Part of its heritage will reach Darwin."
+  ],
+  [
+   "El anuncio de GNU",
+   "GNU is announced"
+  ],
+  [
+   "Richard Stallman anuncia un sistema libre compatible con Unix. Sus compiladores y herramientas acompañarán al núcleo Linux.",
+   "Richard Stallman announces a free Unix-compatible system. Its compilers and tools will accompany the Linux kernel."
+  ],
+  [
+   "El Macintosh original",
+   "The original Macintosh"
+  ],
+  [
+   "Apple presenta el Macintosh con una interfaz gráfica. El sistema clásico anterior a Mac OS X pertenece a otra línea tecnológica.",
+   "Apple introduces the Macintosh with a graphical interface. The classic system before Mac OS X belongs to a different technical line."
+  ],
+  [
+   "Windows 1.0",
+   "Windows 1.0"
+  ],
+  [
+   "Microsoft lanza su entorno gráfico para MS-DOS. Windows NT llegará ocho años después con un núcleo independiente.",
+   "Microsoft releases its graphical environment for MS-DOS. Windows NT will arrive eight years later with an independent kernel."
+  ],
+  [
+   "MINIX y la enseñanza de Unix",
+   "MINIX and teaching Unix"
+  ],
+  [
+   "Andrew Tanenbaum publica MINIX para enseñar el funcionamiento de un sistema tipo Unix. Torvalds lo usa en sus primeros trabajos.",
+   "Andrew Tanenbaum publishes MINIX to teach how a Unix-like system works. Torvalds uses it in his early work."
+  ],
+  [
+   "Linus Torvalds anuncia Linux",
+   "Linus Torvalds announces Linux"
+  ],
+  [
+   "El 25 de agosto, un estudiante de Helsinki anuncia en el grupo de MINIX un núcleo para su PC 386. En septiembre comparte el primer código. El trabajo de miles de personas convertirá el proyecto en una base común para sistemas muy distintos.",
+   "On August 25, a student in Helsinki announces a kernel for his 386 PC in the MINIX newsgroup. In September he shares the first code. Thousands of contributors will turn the project into a common foundation for very different systems."
+  ],
+  [
+   "Windows NT 3.1",
+   "Windows NT 3.1"
+  ],
+  [
+   "Microsoft estrena una arquitectura que se convertirá en la base de las generaciones modernas de Windows.",
+   "Microsoft introduces the architecture that will underpin modern generations of Windows."
+  ],
+  [
+   "Tux se convierte en mascota",
+   "Tux becomes the mascot"
+  ],
+  [
+   "El pingüino dibujado por Larry Ewing se convierte en el símbolo de Linux.",
+   "The penguin drawn by Larry Ewing becomes the symbol of Linux."
+  ],
+  [
+   "Darwin",
+   "Darwin"
+  ],
+  [
+   "Apple publica la base abierta que reúne el núcleo XNU y componentes procedentes de BSD. Se apoya en el trabajo previo de NeXT.",
+   "Apple releases the open foundation that brings the XNU kernel and BSD components together. It builds on earlier work at NeXT."
+  ],
+  [
+   "Mac OS X 10.0",
+   "Mac OS X 10.0"
+  ],
+  [
+   "Apple lanza su nuevo sistema para Mac con una base Unix y la interfaz Aqua. En 2016 la familia adopta el nombre macOS.",
+   "Apple releases its new Mac system with Unix foundations and the Aqua interface. In 2016 the family takes the name macOS."
+  ],
+  [
+   "Git para el desarrollo de Linux",
+   "Git for Linux development"
+  ],
+  [
+   "Linus Torvalds crea Git para coordinar los cambios del núcleo entre miles de colaboradores.",
+   "Linus Torvalds creates Git to coordinate kernel changes among thousands of contributors."
+  ],
+  [
+   "Linux en Windows",
+   "Linux on Windows"
+  ],
+  [
+   "La primera versión de WSL traduce llamadas al sistema para ejecutar programas de Linux en Windows.",
+   "The first version of WSL translates system calls to run Linux programs on Windows."
+  ],
+  [
+   "WSL 2",
+   "WSL 2"
+  ],
+  [
+   "Windows 10 incorpora WSL 2, que ejecuta un núcleo Linux en una máquina virtual ligera.",
+   "Windows 10 ships WSL 2, running a Linux kernel in a lightweight virtual machine."
+  ]
+ ],
+ "profiles": [
+  [
+   "El núcleo que comparten estos sistemas. Gestiona la memoria, reparte el tiempo de procesador y comunica los programas con el hardware.",
+   "The kernel these systems share. It manages memory, schedules processor time and connects programs to hardware."
+  ],
+  [
+   "Torvalds anunció el proyecto el 25 de agosto de 1991 y publicó el código de la versión 0.01 en septiembre. Una distribución reúne este núcleo con herramientas, bibliotecas, aplicaciones y un mecanismo de actualización.",
+   "Torvalds announced the project on August 25, 1991 and published the source for version 0.01 in September. A distribution combines this kernel with tools, libraries, applications and a way to deliver updates."
+  ],
+  [
+   "Una comunidad internacional mantiene este sistema y su amplio archivo de programas libres. Su rama estable sirve de base a numerosas distribuciones.",
+   "An international community maintains this system and its large archive of free software. Its stable branch underpins many distributions."
+  ],
+  [
+   "Ian Murdock anunció Debian el 16 de agosto de 1993. El proyecto organiza sus paquetes en ramas como Stable, Testing y Unstable. Ubuntu importa muchos paquetes de esta última.",
+   "Ian Murdock announced Debian on August 16, 1993. The project organizes packages in branches including Stable, Testing and Unstable. Ubuntu imports many packages from the latter."
+  ],
+  [
+   "Distribución basada en Debian que popularizó Linux en el escritorio y extendió su alcance a servidores y la nube.",
+   "A Debian-based distribution that popularized desktop Linux and extended its reach to servers and the cloud."
+  ],
+  [
+   "El 20 de octubre de 2004 apareció Ubuntu 4.10, conocida como Warty Warthog. El proyecto adoptó un ciclo de seis meses y publica una edición de soporte prolongado (LTS) cada dos años. Sus variantes permiten elegir distintos escritorios sobre una base común.",
+   "Ubuntu 4.10, known as Warty Warthog, arrived on October 20, 2004. The project adopted a six-month release cycle and ships a long-term support (LTS) edition every two years. Its flavors offer different desktops on a common base."
+  ],
+  [
+   "Un escritorio familiar con menú de aplicaciones, panel y herramientas gráficas de actualización.",
+   "A familiar desktop with an application menu, panel and graphical update tools."
+  ],
+  [
+   "La edición principal se apoya en Ubuntu LTS. Mint desarrolla el escritorio Cinnamon y mantiene una edición paralela, LMDE, basada directamente en Debian.",
+   "The flagship edition builds on Ubuntu LTS. Mint develops the Cinnamon desktop and maintains a parallel edition, LMDE, built directly on Debian."
+  ],
+  [
+   "System76 creó esta distribución para sus equipos, con especial atención a los atajos y la organización de ventanas.",
+   "System76 created this distribution for its computers, with an emphasis on shortcuts and window management."
+  ],
+  [
+   "La primera versión fue la 17.10. El trabajo en la disposición automática de ventanas llevó a System76 a desarrollar COSMIC, un escritorio escrito en Rust.",
+   "The first release was 17.10. Work on automatic window tiling led System76 to develop COSMIC, a desktop written in Rust."
+  ],
+  [
+   "Ofrece diseños de escritorio familiares para quienes llegan desde Windows o macOS.",
+   "It offers familiar desktop layouts for people coming from Windows or macOS."
+  ],
+  [
+   "Los hermanos Zorin publicaron la versión 1.0 el 1 de julio de 2009. Zorin Appearance permite reorganizar los paneles y el menú sin cambiar de distribución.",
+   "The Zorin brothers published version 1.0 on July 1, 2009. Zorin Appearance can rearrange panels and menus without switching distributions."
+  ],
+  [
+   "El escritorio Pantheon y las aplicaciones propias siguen una guía de diseño común.",
+   "The Pantheon desktop and its native applications follow common design guidelines."
+  ],
+  [
+   "El proyecto comenzó con temas e iconos y publicó su primera distribución, Jupiter, en 2011. AppCenter reúne aplicaciones diseñadas para su escritorio.",
+   "The project began with themes and icons and released its first distribution, Jupiter, in 2011. AppCenter brings together applications designed for its desktop."
+  ],
+  [
+   "Variante oficial de Ubuntu con el escritorio KDE Plasma y las aplicaciones de KDE.",
+   "An official Ubuntu flavor featuring KDE Plasma and applications from KDE."
+  ],
+  [
+   "La primera versión acompañó a Ubuntu 5.04. Comparte los repositorios de Ubuntu y cambia el entorno gráfico y la selección inicial de programas.",
+   "The first release shipped alongside Ubuntu 5.04. It shares Ubuntu repositories and changes the graphical environment and default software selection."
+  ],
+  [
+   "Combina los repositorios de Ubuntu con el escritorio ligero Xfce.",
+   "It pairs Ubuntu repositories with the lightweight Xfce desktop."
+  ],
+  [
+   "Su primera edición oficial siguió el ciclo de Ubuntu 6.06. El equipo selecciona herramientas como el gestor de archivos Thunar para mantener un entorno sencillo.",
+   "Its first official edition followed the Ubuntu 6.06 cycle. The team chooses tools such as the Thunar file manager to keep the environment simple."
+  ],
+  [
+   "Variante de Ubuntu orientada a un consumo moderado de recursos y un escritorio sencillo.",
+   "An Ubuntu flavor designed for modest resource use and a simple desktop."
+  ],
+  [
+   "La edición 10.04 usaba LXDE. En 2018 la versión 18.10 adoptó LXQt, que utiliza la biblioteca gráfica Qt.",
+   "The 10.04 edition used LXDE. In 2018, version 18.10 switched to LXQt, which uses the Qt graphical toolkit."
+  ],
+  [
+   "Entrega las novedades de Plasma y las aplicaciones de KDE sobre Ubuntu LTS.",
+   "It delivers recent Plasma and KDE applications on top of Ubuntu LTS."
+  ],
+  [
+   "El equipo de KDE empaqueta su software con un ritmo propio. Así puede actualizar el escritorio con más frecuencia que la base del sistema.",
+   "KDE packages its software on its own schedule. This lets the desktop update more often than the underlying system."
+  ],
+  [
+   "Distribución especializada en formación de seguridad, auditorías autorizadas y análisis forense digital.",
+   "A distribution for security education, authorized audits and digital forensics."
+  ],
+  [
+   "Sucedió a BackTrack con una reconstrucción sobre Debian. El proyecto pasó a un modelo de actualización continua en 2016.",
+   "It succeeded BackTrack with a rebuild on Debian. The project adopted a rolling release model in 2016."
+  ],
+  [
+   "Sistema portátil que arranca desde una memoria USB y dirige sus conexiones a través de Tor.",
+   "A portable system that boots from a USB drive and routes its connections through Tor."
+  ],
+  [
+   "Se diseñó para que cada sesión empiece desde un entorno limpio. Quien lo usa puede conservar ciertos archivos en un almacenamiento persistente cifrado.",
+   "It was designed to start each session in a clean environment. Users can keep selected files in encrypted persistent storage."
+  ],
+  [
+   "Linux Mint Debian Edition ofrece la experiencia de Mint directamente sobre Debian.",
+   "Linux Mint Debian Edition delivers the Mint experience directly on Debian."
+  ],
+  [
+   "LMDE permite al equipo de Mint comprobar qué partes de su escritorio y sus herramientas dependen de Ubuntu. Comparte Cinnamon con la edición principal.",
+   "LMDE lets the Mint team check which parts of its desktop and tools depend on Ubuntu. It shares Cinnamon with the flagship edition."
+  ],
+  [
+   "Combina Debian estable con utilidades gráficas de administración y creación de imágenes portátiles.",
+   "It pairs Debian stable with graphical administration tools and utilities for creating live images."
+  ],
+  [
+   "Las comunidades de antiX y MEPIS colaboraron en MX-14. MX Snapshot permite crear una imagen instalable a partir de un sistema personalizado.",
+   "The antiX and MEPIS communities collaborated on MX-14. MX Snapshot can create an installable image from a customized system."
+  ],
+  [
+   "Sistema adaptado a las placas Raspberry Pi, con utilidades para programación y educación.",
+   "A system tailored to Raspberry Pi boards, with tools for programming and education."
+  ],
+  [
+   "En 2012 apareció Raspbian, una adaptación de Debian para ARM. En 2020 la distribución oficial pasó a llamarse Raspberry Pi OS. Su edición de 64 bits parte de Debian para arm64.",
+   "Raspbian, a Debian port for ARM, appeared in 2012. The official distribution became Raspberry Pi OS in 2020. Its 64-bit edition builds on Debian for arm64."
+  ],
+  [
+   "Una bifurcación que conserva la posibilidad de instalar un sistema Debian sin systemd.",
+   "A fork that preserves the option of installing a Debian-based system without systemd."
+  ],
+  [
+   "El proyecto se anunció en 2014 a raíz del debate sobre el proceso de inicio de Debian. Publicó su primera versión estable, Jessie, en 2017.",
+   "The project was announced in 2014 following the debate over Debian’s init system. It released its first stable version, Jessie, in 2017."
+  ],
+  [
+   "Ayudó a popularizar los discos que arrancaban un escritorio Linux sin instalarlo en el disco duro.",
+   "It helped popularize discs that booted into a Linux desktop without installing to the hard drive."
+  ],
+  [
+   "Combinó detección automática del hardware y un sistema de archivos comprimido. Fue una forma accesible de probar Linux o recuperar archivos desde otro sistema.",
+   "It combined automatic hardware detection with a compressed file system. It provided an accessible way to try Linux or recover files from another system."
+  ],
+  [
+   "Las dos primeras generaciones de SteamOS llevaron la interfaz de Steam al televisor sobre una base Debian.",
+   "The first two SteamOS generations brought the Steam interface to TVs on a Debian base."
+  ],
+  [
+   "Alchemist partió de Debian 7 y Brewmaster de Debian 8. Valve cambió a Arch Linux para la generación de Steam Deck, representada en otra rama.",
+   "Alchemist started from Debian 7 and Brewmaster from Debian 8. Valve switched to Arch Linux for the Steam Deck generation, shown on another branch."
+  ],
+  [
+   "Una de las primeras distribuciones comerciales. Su formato de paquetes RPM se extendió a muchos otros proyectos.",
+   "One of the earliest commercial distributions. Its RPM package format spread to many other projects."
+  ],
+  [
+   "La primera edición pública se llamó Halloween. La línea original terminó con Red Hat Linux 9 en 2003. Fedora y Red Hat Enterprise Linux continuaron su historia con objetivos diferentes.",
+   "The first public edition was called Halloween. The original line ended with Red Hat Linux 9 in 2003. Fedora and Red Hat Enterprise Linux carried its history forward with different goals."
+  ],
+  [
+   "Proyecto comunitario que integra pronto nuevas tecnologías y aporta cambios al ecosistema de Red Hat.",
+   "A community project that adopts new technology early and contributes changes to the Red Hat ecosystem."
+  ],
+  [
+   "La primera versión se llamó Fedora Core 1. Hoy, parte del software probado en Fedora pasa a CentOS Stream y de ahí a futuras versiones de RHEL.",
+   "Its first release was Fedora Core 1. Today, some software tested in Fedora moves to CentOS Stream and from there into future RHEL releases."
+  ],
+  [
+   "Red Hat Enterprise Linux ofrece una plataforma para empresas con ciclos largos y certificación de aplicaciones y equipos.",
+   "Red Hat Enterprise Linux provides a platform for businesses with long life cycles and software and hardware certification."
+  ],
+  [
+   "La primera versión apareció como Red Hat Linux Advanced Server 2.1. Su entorno de ejecución se convirtió en referencia de compatibilidad para varias distribuciones empresariales.",
+   "The first version appeared as Red Hat Linux Advanced Server 2.1. Its runtime environment became a compatibility target for several enterprise distributions."
+  ],
+  [
+   "Durante dos décadas ofreció reconstrucciones comunitarias de las versiones publicadas de RHEL.",
+   "For two decades it provided community rebuilds of released RHEL versions."
+  ],
+  [
+   "La última rama, CentOS Linux 7, llegó al fin de su ciclo en junio de 2024. El proyecto CentOS continúa con Stream, donde se preparan cambios para RHEL.",
+   "The final branch, CentOS Linux 7, reached end of life in June 2024. The CentOS project continues with Stream, where changes for RHEL are prepared."
+  ],
+  [
+   "Proyecto comunitario que busca mantener la compatibilidad con Red Hat Enterprise Linux.",
+   "A community project that aims to maintain compatibility with Red Hat Enterprise Linux."
+  ],
+  [
+   "Gregory Kurtzer anunció el proyecto en 2020 tras el cambio de rumbo de CentOS. Rocky Linux 8.4, su primera versión estable, llegó en junio de 2021.",
+   "Gregory Kurtzer announced the project in 2020 after CentOS changed direction. Rocky Linux 8.4, its first stable release, arrived in June 2021."
+  ],
+  [
+   "Sistema empresarial comunitario que busca ejecutar las mismas aplicaciones binarias que RHEL.",
+   "A community enterprise system that aims to run the same binary applications as RHEL."
+  ],
+  [
+   "Su primera versión estable fue la 8.3. En 2023 el proyecto centró su objetivo en la compatibilidad binaria y dejó margen para incluir correcciones propias.",
+   "Its first stable release was 8.3. In 2023 the project focused its goal on binary compatibility, leaving room for its own fixes."
+  ],
+  [
+   "Rama pública de desarrollo que se sitúa entre Fedora y las versiones de RHEL.",
+   "A public development branch that sits between Fedora and released versions of RHEL."
+  ],
+  [
+   "Permite probar cambios antes de que aparezcan en RHEL. En la rama clásica de CentOS, la reconstrucción llegaba después de publicarse RHEL.",
+   "It lets people test changes before they arrive in RHEL. In classic CentOS, rebuilds followed a RHEL release."
+  ],
+  [
+   "Adapta Fedora para videojuegos y producción multimedia con ajustes y aplicaciones preconfiguradas.",
+   "It adapts Fedora for gaming and media production with preconfigured settings and applications."
+  ],
+  [
+   "Es un proyecto independiente de Fedora. Mantiene sus propios cambios al núcleo, los controladores y las herramientas de instalación.",
+   "It is independent of the Fedora project. It maintains its own changes to the kernel, drivers and installation tools."
+  ],
+  [
+   "Una edición de Fedora para equipos Mac con procesadores Apple Silicon compatibles.",
+   "A Fedora edition for supported Mac computers with Apple silicon."
+  ],
+  [
+   "Asahi Linux desarrolla controladores para el hardware de Apple. La primera versión estable de esta colaboración se basó en Fedora 39 y se publicó en diciembre de 2023.",
+   "Asahi Linux develops drivers for Apple hardware. The first stable version of this collaboration was based on Fedora 39 and shipped in December 2023."
+  ],
+  [
+   "Combinó Red Hat Linux y KDE para facilitar la instalación y el uso de Linux en equipos personales.",
+   "It combined Red Hat Linux and KDE to make Linux easier to install and use on personal computers."
+  ],
+  [
+   "En 2005 adoptó el nombre Mandriva Linux tras la adquisición de Conectiva. Parte de su comunidad creó Mageia en 2010.",
+   "In 2005 it took the name Mandriva Linux after the acquisition of Conectiva. Part of its community created Mageia in 2010."
+  ],
+  [
+   "Una comunidad de antiguos colaboradores de Mandriva tomó el relevo con una asociación sin fines de lucro.",
+   "A community of former Mandriva contributors continued the work through a nonprofit association."
+  ],
+  [
+   "La bifurcación se anunció en 2010 y Mageia 1 apareció en 2011. Conservó herramientas gráficas de Mandriva para configurar el sistema.",
+   "The fork was announced in 2010 and Mageia 1 appeared in 2011. It retained graphical tools from Mandriva for system configuration."
+  ],
+  [
+   "Softlanding Linux System reunió en disquetes el núcleo, herramientas de GNU y un entorno gráfico.",
+   "Softlanding Linux System brought the kernel, GNU tools and a graphical environment together on floppy disks."
+  ],
+  [
+   "Instalar Linux solía requerir buscar varias piezas por separado. SLS facilitó esa tarea y sus problemas de instalación motivaron las modificaciones que dieron origen a Slackware.",
+   "Installing Linux used to involve finding several pieces separately. SLS simplified that task and its installation issues prompted the changes that gave rise to Slackware."
+  ],
+  [
+   "Una de las distribuciones más antiguas. Conserva una administración cercana a Unix mediante archivos de texto.",
+   "One of the oldest distributions. It retains a Unix-like approach to administration through text files."
+  ],
+  [
+   "Patrick Volkerding modificó SLS y publicó Slackware 1.0 el 16 de julio de 1993. Las primeras ediciones de S.u.S.E. adaptaron Slackware para el público alemán.",
+   "Patrick Volkerding modified SLS and released Slackware 1.0 on July 16, 1993. Early S.u.S.E. editions adapted Slackware for German users."
+  ],
+  [
+   "Distribución portátil y modular que puede ejecutarse desde una memoria USB.",
+   "A modular, portable distribution that can run from a USB drive."
+  ],
+  [
+   "El proyecto nació sobre Slackware y cambió a Debian. En 2022 volvió a publicar una edición basada en Slackware junto a la variante de Debian.",
+   "The project began on Slackware and switched to Debian. In 2022 it again published a Slackware edition alongside the Debian variant."
+  ],
+  [
+   "Un sistema portátil organizado en módulos que pueden activarse durante la sesión.",
+   "A portable system organized into modules that can be activated during a session."
+  ],
+  [
+   "Empezó como una continuación comunitaria de Slax. Su edición de escritorio aprovecha paquetes de Slackware y puede cargar el sistema en memoria.",
+   "It began as a community continuation of Slax. Its desktop edition draws on Slackware packages and can load the system into memory."
+  ],
+  [
+   "Sus primeras ediciones adaptaron Slackware al alemán. Después desarrolló una línea propia y herramientas como YaST.",
+   "Its first editions adapted Slackware for German speakers. It later developed its own line and tools such as YaST."
+  ],
+  [
+   "La empresa se fundó en 1992. La fecha del árbol marca la adaptación de 1994. En 1996, SUSE Linux 4.2 adoptó una base procedente de Jurix. El vínculo con Slackware representa esa primera etapa.",
+   "The company was founded in 1992. The tree marks the 1994 adaptation. In 1996, SUSE Linux 4.2 adopted a base from Jurix. The Slackware link refers to the earlier period."
+  ],
+  [
+   "Edición para servidores con mantenimiento prolongado y soporte de SUSE.",
+   "A server edition with extended maintenance and support from SUSE."
+  ],
+  [
+   "La primera edición se dirigió a los grandes sistemas IBM S/390. La línea se amplió a otras arquitecturas y comparte componentes con openSUSE Leap.",
+   "The first edition targeted IBM S/390 mainframes. The line expanded to other architectures and shares components with openSUSE Leap."
+  ],
+  [
+   "Proyecto comunitario que abrió el desarrollo de SUSE Linux y dio origen a distintas ediciones.",
+   "A community project that opened up SUSE Linux development and gave rise to several editions."
+  ],
+  [
+   "El proyecto se lanzó en 2005 con SUSE Linux 10.0. Herramientas como Open Build Service y openQA permiten construir y probar paquetes e imágenes de forma pública.",
+   "The project launched in 2005 with SUSE Linux 10.0. Tools such as Open Build Service and openQA allow public building and testing of packages and images."
+  ],
+  [
+   "La edición de actualización continua de openSUSE publica conjuntos de paquetes probados como una unidad.",
+   "The rolling edition of openSUSE releases sets of packages tested as a unit."
+  ],
+  [
+   "Greg Kroah-Hartman anunció Tumbleweed en 2010. El proyecto se fusionó con la línea Factory en 2014 y adoptó las pruebas automatizadas de openQA.",
+   "Greg Kroah-Hartman announced Tumbleweed in 2010. The project merged with the Factory line in 2014 and adopted automated testing with openQA."
+  ],
+  [
+   "Edición de openSUSE con versiones numeradas que comparte componentes con SUSE Linux Enterprise.",
+   "A versioned edition of openSUSE sharing components with SUSE Linux Enterprise."
+  ],
+  [
+   "Leap 42.1 apareció el 4 de noviembre de 2015. Su combinación de una base empresarial y paquetes comunitarios ofrece una cadencia de cambios predecible.",
+   "Leap 42.1 appeared on November 4, 2015. Its combination of an enterprise base with community packages offers a predictable pace of change."
+  ],
+  [
+   "Una base mínima de actualización continua. Cada persona elige los componentes que forman su instalación.",
+   "A minimal rolling base. Each user selects the components that make up their installation."
+  ],
+  [
+   "La versión 0.1 apareció en marzo de 2002. Pacman administra paquetes binarios y el repositorio comunitario AUR comparte recetas para construir otros paquetes.",
+   "Version 0.1 appeared in March 2002. Pacman manages binary packages and the community AUR shares recipes for building additional packages."
+  ],
+  [
+   "Acerca el ecosistema de Arch a nuevos usuarios mediante un instalador gráfico y escritorios preconfigurados.",
+   "It brings the Arch ecosystem to new users through a graphical installer and preconfigured desktops."
+  ],
+  [
+   "El proyecto mantiene repositorios propios y organiza los paquetes en ramas de prueba y estable. Una utilidad gráfica ayuda a elegir entre varias series del núcleo.",
+   "The project maintains its own repositories and organizes packages into testing and stable branches. A graphical tool helps users choose between kernel series."
+  ],
+  [
+   "Ofrece un instalador gráfico y un entorno cercano a Arch con énfasis en la terminal.",
+   "It offers a graphical installer and a close-to-Arch environment with a focus on terminal use."
+  ],
+  [
+   "Nació tras el cierre de Antergos. Combina los repositorios oficiales de Arch con un pequeño repositorio de utilidades del proyecto.",
+   "It started after Antergos shut down. It combines official Arch repositories with a small repository of project utilities."
+  ],
+  [
+   "Sistema de Steam Deck. Incluye una interfaz para mandos y un modo de escritorio con KDE Plasma.",
+   "The operating system of Steam Deck. It includes a controller interface and a KDE Plasma desktop mode."
+  ],
+  [
+   "En la tercera generación, Valve sustituyó Debian por Arch. La capa Proton traduce interfaces de Windows para que muchos juegos funcionen sobre Linux.",
+   "In the third generation, Valve replaced Debian with Arch. The Proton layer translates Windows interfaces so that many games can run on Linux."
+  ],
+  [
+   "Variante de Arch que permite elegir otros sistemas de inicio en lugar de systemd.",
+   "An Arch derivative that provides a choice of alternative init systems to systemd."
+  ],
+  [
+   "Reunió esfuerzos de Arch OpenRC y Manjaro OpenRC. Se puede elegir entre opciones como OpenRC, runit, s6 y dinit.",
+   "It brought together work from Arch OpenRC and Manjaro OpenRC. Options include OpenRC, runit, s6 and dinit."
+  ],
+  [
+   "Distribución de escritorio con entornos personalizados y herramientas para recuperar el sistema.",
+   "A desktop distribution with customized environments and system recovery tools."
+  ],
+  [
+   "Su configuración habitual utiliza Btrfs y crea instantáneas antes de actualizar paquetes. Esto permite volver a un estado anterior desde el arranque.",
+   "Its usual configuration uses Btrfs and creates snapshots before package upgrades. This allows a return to an earlier state at boot."
+  ],
+  [
+   "Permite decidir qué funciones incluye cada programa al compilarlo con el gestor Portage.",
+   "It lets users decide which features each program includes when building it with Portage."
+  ],
+  [
+   "El proyecto comenzó como Enoch en 1999 y publicó Gentoo 1.0 en 2002. Las opciones USE personalizan las compilaciones. También hay paquetes binarios.",
+   "The project began as Enoch in 1999 and released Gentoo 1.0 in 2002. USE flags customize builds. Binary packages are also available."
+  ],
+  [
+   "Proyecto abierto que sirve de base a ChromeOS y organiza el sistema alrededor del navegador.",
+   "The open project behind ChromeOS, built around a web browser."
+  ],
+  [
+   "Google abrió el código en 2009. El árbol muestra la adopción posterior del sistema de construcción y los paquetes de Gentoo mediante Portage.",
+   "Google opened the code in 2009. The tree shows the later adoption of Gentoo build tools and packages through Portage."
+  ],
+  [
+   "Sistema de los Chromebook que combina ChromiumOS con servicios de Google y actualizaciones automáticas.",
+   "The Chromebook operating system combines ChromiumOS with Google services and automatic updates."
+  ],
+  [
+   "En 2011 salieron a la venta los primeros Chromebook. En equipos compatibles, el entorno de desarrollo Linux ejecuta un contenedor dentro de una máquina virtual.",
+   "The first Chromebooks went on sale in 2011. On supported devices, the Linux development environment runs a container inside a virtual machine."
+  ],
+  [
+   "Una base mínima para operar contenedores y actualizar grupos de servidores.",
+   "A minimal base for running containers and updating groups of servers."
+  ],
+  [
+   "Partió de herramientas de ChromiumOS. Red Hat adquirió CoreOS en 2018 y terminó el soporte de Container Linux en 2020. Fedora CoreOS continuó varias de sus ideas.",
+   "It started from ChromiumOS tooling. Red Hat acquired CoreOS in 2018 and ended Container Linux support in 2020. Fedora CoreOS continued several of its ideas."
+  ],
+  [
+   "El fundador de Gentoo creó una rama para explorar otras formas de construir y distribuir paquetes.",
+   "Gentoo’s founder created a branch to explore other ways of building and distributing packages."
+  ],
+  [
+   "Entre sus aportes estuvieron los perfiles combinables y la distribución de recetas mediante Git. Robbins anunció el cierre del proyecto original en 2024.",
+   "Its contributions included mix-and-match profiles and recipe distribution through Git. Robbins announced the end of the original project in 2024."
+  ],
+  [
+   "Sistema compacto que combina la biblioteca musl con las utilidades de BusyBox.",
+   "A compact system that pairs the musl library with BusyBox utilities."
+  ],
+  [
+   "Nació en el entorno de los equipos de red y ganó popularidad como base de imágenes de contenedores. Su gestor apk instala paquetes binarios.",
+   "It came from the world of network appliances and gained popularity as a base for container images. Its apk manager installs binary packages."
+  ],
+  [
+   "Distribución independiente de actualización continua con el sistema de inicio runit.",
+   "An independent rolling distribution with the runit init system."
+  ],
+  [
+   "Comenzó como un entorno para probar el gestor XBPS. Sus imágenes permiten elegir entre las bibliotecas de C glibc y musl.",
+   "It began as an environment for testing the XBPS package manager. Its images offer a choice of glibc and musl C libraries."
+  ],
+  [
+   "Describe el estado del sistema mediante archivos de configuración reproducibles.",
+   "It describes system state through reproducible configuration files."
+  ],
+  [
+   "Nix nació como investigación en 2003. La fecha del árbol corresponde a la primera versión estable de NixOS, 13.10. Sus generaciones permiten regresar a una configuración anterior.",
+   "Nix began as research in 2003. The tree marks the first stable release of NixOS, 13.10. Its generations allow a return to a previous configuration."
+  ],
+  [
+   "Plataforma móvil que combina el núcleo Linux con su propio entorno de aplicaciones y bibliotecas.",
+   "A mobile platform that pairs the Linux kernel with its own libraries and application environment."
+  ],
+  [
+   "La Open Handset Alliance anunció Android en 2007 y el primer teléfono comercial llegó en 2008. El código de AOSP incluye Bionic y un entorno de ejecución propio. Su pila difiere de la de un escritorio GNU/Linux.",
+   "The Open Handset Alliance announced Android in 2007 and the first commercial phone arrived in 2008. AOSP code includes Bionic and a dedicated runtime. Its stack differs from that of a GNU/Linux desktop."
+  ],
+  [
+   "Una versión comunitaria de Android para una selección de teléfonos y tabletas.",
+   "A community version of Android for selected phones and tablets."
+  ],
+  [
+   "Surgió a finales de 2016 tras el cierre de CyanogenMod. El proyecto combina el código abierto de Android con adaptaciones mantenidas para cada dispositivo.",
+   "It emerged in late 2016 after CyanogenMod closed. The project combines open Android code with adaptations maintained for each device."
+  ]
+ ],
+ "countries": [
+  [
+   "Estados Unidos",
+   "United States of America"
+  ],
+  [
+   "Alemania",
+   "Germany"
+  ],
+  [
+   "Canadá",
+   "Canada"
+  ],
+  [
+   "Reino Unido",
+   "United Kingdom"
+  ],
+  [
+   "Irlanda",
+   "Ireland"
+  ],
+  [
+   "Finlandia",
+   "Finland"
+  ],
+  [
+   "Noruega",
+   "Norway"
+  ],
+  [
+   "Francia",
+   "France"
+  ],
+  [
+   "España",
+   "Spain"
+  ],
+  [
+   "Países Bajos",
+   "Netherlands"
+  ],
+  [
+   "Austria",
+   "Austria"
+  ],
+  [
+   "Eslovenia",
+   "Slovenia"
+  ],
+  [
+   "Suiza",
+   "Switzerland"
+  ],
+  [
+   "Polonia",
+   "Poland"
+  ],
+  [
+   "Hungría",
+   "Hungary"
+  ],
+  [
+   "Italia",
+   "Italy"
+  ],
+  [
+   "Letonia",
+   "Latvia"
+  ],
+  [
+   "Rumania",
+   "Romania"
+  ],
+  [
+   "Turquía",
+   "Turkey"
+  ],
+  [
+   "Rusia",
+   "Russia"
+  ],
+  [
+   "China",
+   "People's Republic of China"
+  ],
+  [
+   "Japón",
+   "Japan"
+  ],
+  [
+   "India",
+   "India"
+  ],
+  [
+   "Nepal",
+   "Nepal"
+  ],
+  [
+   "Filipinas",
+   "Philippines"
+  ],
+  [
+   "Brasil",
+   "Brazil"
+  ],
+  [
+   "Argentina",
+   "Argentina"
+  ],
+  [
+   "Venezuela",
+   "Venezuela"
+  ],
+  [
+   "Cuba",
+   "Cuba"
+  ],
+  [
+   "Australia",
+   "Australia"
+  ],
+  [
+   "Nueva Zelanda",
+   "New Zealand"
+  ],
+  [
+   "República Checa",
+   "Czech Republic"
+  ]
+ ],
+ "ui": [
+  [
+   "Otras ramas",
+   "Other branches"
+  ],
+  [
+   "Núcleo",
+   "Kernel"
+  ],
+  [
+   "Genealogía",
+   "Genealogy"
+  ],
+  [
+   "Cronología",
+   "Timeline"
+  ],
+  [
+   "Comparativa",
+   "Comparison"
+  ],
+  [
+   "Mapa",
+   "Map"
+  ],
+  [
+   "Aprender",
+   "Learn"
+  ],
+  [
+   "Buscar sistema…",
+   "Search systems…"
+  ],
+  [
+   "Buscar sistema",
+   "Search systems"
+  ],
+  [
+   "Idioma",
+   "Language"
+  ],
+  [
+   "Cambiar tema",
+   "Change theme"
+  ],
+  [
+   "Arrastra para mover el árbol",
+   "Drag to pan"
+  ],
+  [
+   "Usa la rueda para hacer zoom",
+   "Scroll to zoom"
+  ],
+  [
+   "Fuentes y metodología",
+   "Sources and methodology"
+  ],
+  [
+   "Todas las familias",
+   "All families"
+  ],
+  [
+   "Alejar",
+   "Zoom out"
+  ],
+  [
+   "Centrar y restablecer",
+   "Recenter and reset"
+  ],
+  [
+   "Acercar",
+   "Zoom in"
+  ],
+  [
+   "Ajustar al área",
+   "Fit to view"
+  ],
+  [
+   "Salir",
+   "Exit"
+  ],
+  [
+   "Ampliar árbol",
+   "Expand tree"
+  ],
+  [
+   "Todas",
+   "All"
+  ],
+  [
+   "Lanzamiento",
+   "Released"
+  ],
+  [
+   "Año de origen",
+   "Year of origin"
+  ],
+  [
+   "20 oct 2004",
+   "Oct 20, 2004"
+  ],
+  [
+   "Familia",
+   "Family"
+  ],
+  [
+   "Desarrollo",
+   "Development"
+  ],
+  [
+   "Paquetes",
+   "Packages"
+  ],
+  [
+   "Lenguajes",
+   "Languages"
+  ],
+  [
+   "Licencia",
+   "License"
+  ],
+  [
+   "Histórica",
+   "Historical"
+  ],
+  [
+   "Activa",
+   "Active"
+  ],
+  [
+   "Ramas principales",
+   "Main branches"
+  ],
+  [
+   "Derivadas",
+   "Derivatives"
+  ],
+  [
+   "Ver todas",
+   "View all"
+  ],
+  [
+   "Rama de origen",
+   "Parent branch"
+  ],
+  [
+   "Aislar linaje",
+   "Trace lineage"
+  ],
+  [
+   "Ver ficha",
+   "View profile"
+  ],
+  [
+   "Historia",
+   "History"
+  ],
+  [
+   "Linaje en el atlas",
+   "Lineage in the atlas"
+  ],
+  [
+   "Ramas y derivadas",
+   "Branches and derivatives"
+  ],
+  [
+   "Ver también",
+   "See also"
+  ],
+  [
+   "Referencia",
+   "Reference"
+  ],
+  [
+   "Ver en el árbol",
+   "Show in tree"
+  ],
+  [
+   "Catálogo de sistemas",
+   "System catalog"
+  ],
+  [
+   "Nombre, año, familia o paquetes…",
+   "Name, year, family or packages…"
+  ],
+  [
+   "No hay coincidencias. Prueba con otro nombre.",
+   "No results. Try another name."
+  ],
+  [
+   "Cerrar",
+   "Close"
+  ],
+  [
+   "Lee el árbol de izquierda a derecha. Las líneas desde Linux indican el núcleo compartido. Las demás señalan una base, una derivación o una continuidad histórica. La posición horizontal no mide el tiempo. Las fichas explican los cambios de base y los años de referencia, que pueden señalar el inicio del proyecto o una primera edición.",
+   "Read the tree from left to right. Lines from Linux indicate a shared kernel. Other lines represent a base, a derivative or historical continuity. Horizontal position does not measure time. Profiles explain changes of base and reference years, which can mark the start of a project or a first release."
+  ],
+  [
+   "«Otras ramas» agrupa sistemas de orígenes diferentes. Las etiquetas de actividad se refieren al proyecto o a la edición, no al soporte de versiones individuales. La selección llega hasta diciembre de 2026. Cada ficha incluye una referencia.",
+   "“Other branches” groups systems of different origins. Activity labels refer to the project or edition, not support for individual releases. The selection runs through December 2026. Each profile includes a reference."
+  ],
+  [
+   "Bibliografía y documentación",
+   "References and documentation"
+  ],
+  [
+   "Créditos visuales",
+   "Visual credits"
+  ],
+  [
+   "Los logotipos pertenecen a sus titulares. Algunas fichas se identifican con iniciales.",
+   "Logos belong to their owners. Some profiles are identified by initials."
+  ],
+  [
+   "Fuente",
+   "Source"
+  ],
+  [
+   "Todo",
+   "All"
+  ],
+  [
+   "De Unix a Linux, con los hitos de Windows y macOS.",
+   "From Unix to Linux, with milestones from Windows and macOS."
+  ],
+  [
+   "Sistemas",
+   "Systems"
+  ],
+  [
+   "No hay hitos de esta categoría en el período.",
+   "No events in this category during this period."
+  ],
+  [
+   "Ver todos los años",
+   "Show all years"
+  ],
+  [
+   "Evolución del kernel",
+   "Kernel evolution"
+  ],
+  [
+   "18 hitos del núcleo Linux, desde el primer código hasta la serie 7.x.",
+   "18 Linux kernel milestones, from the first code to the 7.x series."
+  ],
+  [
+   "Documentación",
+   "Documentation"
+  ],
+  [
+   "Anterior",
+   "Previous"
+  ],
+  [
+   "Siguiente",
+   "Next"
+  ],
+  [
+   "¿Qué hace el núcleo?",
+   "What does the kernel do?"
+  ],
+  [
+   "Un programa que abre un archivo le pide al núcleo que acceda al disco. El núcleo comprueba permisos y usa un controlador para obtener los datos. También gestiona la memoria y el tiempo de CPU.",
+   "A program opening a file asks the kernel to access the disk. The kernel checks permissions and uses a driver to retrieve the data. It also manages memory and CPU time."
+  ],
+  [
+   "¿Qué versión usa cada sistema?",
+   "Which version does each system use?"
+  ],
+  [
+   "Cada distribución elige una serie y puede añadir parches. Ubuntu LTS puede ofrecer varias, mientras Arch publica cambios de forma continua. Ejecuta",
+   "Each distribution chooses a series and can add patches. Ubuntu LTS may offer several, while Arch ships continuous updates. Run"
+  ],
+  [
+   "para ver la versión en uso en Linux.",
+   "to see the running version on Linux."
+  ],
+  [
+   "La rama principal recibe las novedades. Las ramas estables incorporan correcciones. Algunas reciben mantenimiento prolongado (LTS). Los números de versión no indican el tamaño del cambio.",
+   "The mainline branch receives new work. Stable branches get fixes. Some receive long-term support (LTS). Version numbers do not measure the size of a change."
+  ],
+  [
+   "Ramas del kernel",
+   "Kernel branches"
+  ],
+  [
+   "Tipo Unix",
+   "Unix-like"
+  ],
+  [
+   "Torvalds escribió un núcleo inspirado en Unix. Muchas distribuciones lo combinan con las herramientas del proyecto GNU.",
+   "Torvalds wrote a Unix-inspired kernel. Many distributions combine it with tools from the GNU project."
+  ],
+  [
+   "Código abierto, GPL v2",
+   "Open source, GPL v2"
+  ],
+  [
+   "Línea propia",
+   "Independent lineage"
+  ],
+  [
+   "Windows 1.0 se ejecutaba sobre MS-DOS. La línea NT, iniciada en 1993, es la base del Windows moderno.",
+   "Windows 1.0 ran on MS-DOS. The NT line, started in 1993, underpins modern Windows."
+  ],
+  [
+   "Propietario",
+   "Proprietary"
+  ],
+  [
+   "Herencia Unix",
+   "Unix heritage"
+  ],
+  [
+   "Mac OS X sucedió al sistema clásico de Macintosh. Su base Darwin hereda tecnología de NeXT y combina Mach con componentes de BSD.",
+   "Mac OS X succeeded the classic Macintosh system. Its Darwin base inherits technology from NeXT and combines Mach with BSD components."
+  ],
+  [
+   "XNU abierto, sistema mixto",
+   "Open XNU, mixed system"
+  ],
+  [
+   "Linux, Windows y macOS",
+   "Linux, Windows and macOS"
+  ],
+  [
+   "Tres núcleos distintos y varias formas de compartir herramientas y aplicaciones.",
+   "Three distinct kernels and several ways to share tools and applications."
+  ],
+  [
+   "Intérpretes",
+   "Shells"
+  ],
+  [
+   "Archivos",
+   "File systems"
+  ],
+  [
+   "¿Cómo se relacionan?",
+   "How are they connected?"
+  ],
+  [
+   "WSL 1 traduce llamadas al sistema. WSL 2 ejecuta un núcleo Linux en una máquina virtual ligera, junto a Windows NT. Permite usar distribuciones como Ubuntu.",
+   "WSL 1 translates system calls. WSL 2 runs a Linux kernel in a lightweight virtual machine alongside Windows NT. It supports distributions such as Ubuntu."
+  ],
+  [
+   "Wine permite ejecutar aplicaciones de Windows en Linux al implementar interfaces de Windows. Proton, basado en Wine, adapta esa idea a los juegos de SteamOS. La compatibilidad varía según el programa.",
+   "Wine runs Windows applications on Linux by implementing Windows interfaces. Proton builds on Wine to adapt this approach to SteamOS games. Compatibility varies by program."
+  ],
+  [
+   "Comparten convenciones de Unix y muchas herramientas de terminal. Sus programas compilados usan formatos distintos. Asahi permite iniciar Linux directamente en algunos Mac con Apple Silicon.",
+   "They share Unix conventions and many command-line tools. Compiled programs use different formats. Asahi allows Linux to boot directly on some Apple silicon Macs."
+  ],
+  [
+   "Integración",
+   "Integration"
+  ],
+  [
+   "Cambio de base",
+   "Base change"
+  ],
+  [
+   "Vínculo adicional",
+   "Additional link"
+  ],
+  [
+   "Integrada",
+   "Merged"
+  ],
+  [
+   "Archivo",
+   "Archive"
+  ],
+  [
+   "Registro",
+   "Record"
+  ],
+  [
+   "Origen",
+   "Origin"
+  ],
+  [
+   "Consultar índice complementario",
+   "Open supplementary index"
+  ],
+  [
+   "Exportar",
+   "Export"
+  ],
+  [
+   "Comparar",
+   "Compare"
+  ],
+  [
+   "Cobertura del archivo",
+   "Archive coverage"
+  ],
+  [
+   "Se conservan las 54 fichas originales y la del núcleo. Los otros registros son fichas de archivo. Sus años y vínculos se extrajeron de Linux Distributions Timeline. Se cotejaron nombres y alias con Distro API y las tablas de Wikipedia. Las coincidencias de nombre no validan cada fecha. El gráfico general resume una selección. En Ramas puedes recorrer el índice completo.",
+   "The 54 original profiles and the kernel profile are retained. Other records are archive cards. Dates and links were drawn from Linux Distributions Timeline. Names and aliases were cross-checked against Distro API and Wikipedia tables. Name matches do not verify every date. The overview is a selection. Browse the full index in Branches."
+  ],
+  [
+   "Los años representan etapas de proyectos y pueden incluir reediciones. Los años de cierre son inclusivos. Los registros sin fecha final se conservan en el recuento temporal. Las conexiones adicionales se detallan en las fichas.",
+   "Years refer to project periods and can include new editions. End years are inclusive. Entries with no recorded end remain in the time counts. Additional relationships are described in profiles."
+  ],
+  [
+   "Resumen",
+   "Overview"
+  ],
+  [
+   "Ramas",
+   "Branches"
+  ],
+  [
+   "Radial",
+   "Radial"
+  ],
+  [
+   "Universal",
+   "Universal"
+  ],
+  [
+   "Plegar",
+   "Fold"
+  ],
+  [
+   "Linaje",
+   "Lineage"
+  ],
+  [
+   "Resaltar antepasados y descendientes",
+   "Highlight ancestors and descendants"
+  ],
+  [
+   "Exportar árbol",
+   "Export tree"
+  ],
+  [
+   "Ampliar",
+   "Expand"
+  ],
+  [
+   "Genealogía de Linux",
+   "Linux genealogy"
+  ],
+  [
+   "Linaje de",
+   "Lineage of"
+  ],
+  [
+   "Elige una familia o abre «Ramas» para recorrer el catálogo completo.",
+   "Explore the main lines or open Branches to browse the full catalog."
+  ],
+  [
+   "Catálogo",
+   "Catalog"
+  ],
+  [
+   "Pausa",
+   "Pause"
+  ],
+  [
+   "Reproducir historia",
+   "Play history"
+  ],
+  [
+   "Año",
+   "Year"
+  ],
+  [
+   "registros",
+   "records"
+  ],
+  [
+   "en",
+   "in"
+  ],
+  [
+   "Incluir históricas",
+   "Include past projects"
+  ],
+  [
+   "Nuevas ramas",
+   "New branches"
+  ],
+  [
+   "Último año registrado",
+   "Final year recorded"
+  ],
+  [
+   "Hitos",
+   "Milestones"
+  ],
+  [
+   "Alternar rama de",
+   "Toggle branch of"
+  ],
+  [
+   "Ramas directas",
+   "Direct branches"
+  ],
+  [
+   "Antecesora",
+   "Ancestor"
+  ],
+  [
+   "Ficha",
+   "Profile"
+  ],
+  [
+   "Desplegar todo",
+   "Expand all"
+  ],
+  [
+   "Cifras junto al nombre = ramas directas",
+   "Numbers beside names = direct branches"
+  ],
+  [
+   "Sin derivadas registradas para este año",
+   "No derivatives recorded for this year"
+  ],
+  [
+   "Resumen con historia, origen y referencia.",
+   "Summary with history, origin and reference."
+  ],
+  [
+   "Se guardará el diagrama del año elegido. Las ramas plegadas se omiten.",
+   "Saves the diagram for the selected year. Folded branches are omitted."
+  ],
+  [
+   "Para PDF elige Guardar como PDF en el cuadro de impresión.",
+   "For PDF choose Save as PDF in the print dialog."
+  ],
+  [
+   "No se pudo guardar. Prueba SVG.",
+   "Could not save. Try SVG."
+  ],
+  [
+   "Continua",
+   "Rolling"
+  ],
+  [
+   "Por versiones",
+   "Versioned"
+  ],
+  [
+   "Automática",
+   "Automatic"
+  ],
+  [
+   "RAM y disco de referencia",
+   "Reference RAM and disk"
+  ],
+  [
+   "Ediciones de referencia",
+   "Selected releases"
+  ],
+  [
+   "Origen documentado",
+   "Documented origin"
+  ],
+  [
+   "Perfil técnico",
+   "Technical profile"
+  ],
+  [
+   "Ediciones y requisitos",
+   "Releases and requirements"
+  ],
+  [
+   "Otras",
+   "Other"
+  ],
+  [
+   "Herencia de código",
+   "Code lineage"
+  ],
+  [
+   "Influencia",
+   "Influence"
+  ],
+  [
+   "Sucesión",
+   "Succession"
+  ],
+  [
+   "Compatibilidad",
+   "Compatibility"
+  ],
+  [
+   "Árbol universal",
+   "Universal tree"
+  ],
+  [
+   "Cada fila muestra una ruta histórica. Selecciona un sistema para seguir sus conexiones.",
+   "Each row shows a historical path. Select a system to trace its connections."
+  ],
+  [
+   "Volver a Linux",
+   "Back to Linux"
+  ],
+  [
+   "Vínculos directos",
+   "Direct links"
+  ],
+  [
+   "Monolítico modular",
+   "Modular monolithic"
+  ],
+  [
+   "GPL v2 (núcleo)",
+   "GPL v2 (kernel)"
+  ],
+  [
+   "Híbrido",
+   "Hybrid"
+  ],
+  [
+   "Apple Silicon · Intel según versión",
+   "Apple silicon · Intel by release"
+  ],
+  [
+   "XNU abierto · sistema mixto",
+   "Open XNU · mixed system"
+  ],
+  [
+   "Micronúcleo",
+   "Microkernel"
+  ],
+  [
+   "Comparador de sistemas",
+   "System comparison"
+  ],
+  [
+   "Elige de dos a cuatro sistemas. Un guion indica que falta un dato comparable.",
+   "Select two to four systems. A dash indicates unavailable comparable data."
+  ],
+  [
+   "Conexiones",
+   "Connections"
+  ],
+  [
+   "Desde",
+   "Since"
+  ],
+  [
+   "Diseño del núcleo",
+   "Kernel design"
+  ],
+  [
+   "Actualizaciones",
+   "Updates"
+  ],
+  [
+   "Arquitecturas¹",
+   "Architectures¹"
+  ],
+  [
+   "Interfaz",
+   "Interface"
+  ],
+  [
+   "RAM · disco¹",
+   "RAM · disk¹"
+  ],
+  [
+   "En la práctica",
+   "In practice"
+  ],
+  [
+   "Añadir sistema",
+   "Add system"
+  ],
+  [
+   "Restablecer",
+   "Reset"
+  ],
+  [
+   "Quitar",
+   "Remove"
+  ],
+  [
+   "Sistema",
+   "System"
+  ],
+  [
+   "años hasta 2026",
+   "years to 2026"
+  ],
+  [
+   "Las barras muestran los años transcurridos hasta 2026. ¹ Arquitecturas de ejemplo y cifras orientativas de instalación. Los requisitos dependen de la edición. Consulta la ficha antes de elegir.",
+   "Bars show years elapsed to 2026. ¹ Example architectures and indicative installation figures. Requirements depend on the edition. Check the profile before choosing."
+  ],
+  [
+   "Arquitectura del núcleo",
+   "Kernel architecture"
+  ],
+  [
+   "Qué ocurre al leer un archivo en Linux",
+   "What happens when Linux reads a file"
+  ],
+  [
+   "Geografía de Linux",
+   "Linux geography"
+  ],
+  [
+   "Explora dónde comenzaron los proyectos y cuándo aparecieron sus ramas.",
+   "Explore where projects began and when their branches appeared."
+  ],
+  [
+   "Estadísticas",
+   "Statistics"
+  ],
+  [
+   "registros situados",
+   "mapped entries"
+  ],
+  [
+   "países",
+   "countries"
+  ],
+  [
+   "Origen de los sistemas",
+   "Origin of systems"
+  ],
+  [
+   "El mapa incluye una selección con vínculos documentados al equipo fundador o a la institución promotora. Los puntos identifican países, sin indicar ciudades. Muchos proyectos son internacionales.",
+   "The map shows a selection linked to founding teams or sponsoring institutions. Markers identify countries, not cities. Many projects are international."
+  ],
+  [
+   "País",
+   "Country"
+  ],
+  [
+   "Registros totales",
+   "Total entries"
+  ],
+  [
+   "Con año de cierre",
+   "With a closing year"
+  ],
+  [
+   "Máximo de inicios en un año",
+   "Most starts in one year"
+  ],
+  [
+   "Inicios",
+   "Starts"
+  ],
+  [
+   "Finales registrados",
+   "Recorded ends"
+  ],
+  [
+   "Cierres",
+   "Ends"
+  ],
+  [
+   "El gráfico cuenta las entradas del catálogo, incluidas ediciones y etapas de un proyecto. Mide la cobertura de este atlas. No representa cuotas de mercado ni todos los lanzamientos de Linux.",
+   "This counts catalog entries, including different editions and periods of a project. It measures atlas coverage. It does not represent market share or all Linux releases."
+  ],
+  [
+   "Resultado",
+   "Result"
+  ],
+  [
+   "Repasa las explicaciones o vuelve a intentarlo.",
+   "Review the explanations or try again."
+  ],
+  [
+   "Repetir",
+   "Try again"
+  ],
+  [
+   "¡Correcto!",
+   "Correct!"
+  ],
+  [
+   "Revisa la respuesta",
+   "Review the answer"
+  ],
+  [
+   "Continuar",
+   "Continue"
+  ],
+  [
+   "Ver linaje",
+   "See lineage"
+  ],
+  [
+   "Cuestionario",
+   "Quiz"
+  ],
+  [
+   "Uso diario",
+   "Everyday use"
+  ],
+  [
+   "Equipo modesto",
+   "Older hardware"
+  ],
+  [
+   "Servidor",
+   "Server"
+  ],
+  [
+   "Juegos",
+   "Gaming"
+  ],
+  [
+   "Personalización",
+   "Customization"
+  ],
+  [
+   "¿Para qué usarás el equipo?",
+   "How will you use the computer?"
+  ],
+  [
+   "¿Cuánto quieres configurar?",
+   "How much setup do you want?"
+  ],
+  [
+   "Lo mínimo",
+   "As little as possible"
+  ],
+  [
+   "Algunos ajustes",
+   "Some tweaks"
+  ],
+  [
+   "Configuración manual",
+   "Hands-on setup"
+  ],
+  [
+   "Punto de partida",
+   "Starting point"
+  ],
+  [
+   "Orientación según el uso y la configuración que elegiste. Revisa la compatibilidad de tu equipo y tus aplicaciones en el sitio oficial.",
+   "Guidance based on your use and setup preferences. Check hardware and application compatibility on the official website."
+  ],
+  [
+   "Sin coincidencias",
+   "No results"
+  ],
+  [
+   "Aprender Linux",
+   "Learn Linux"
+  ],
+  [
+   "Sigue una ruta histórica, prueba tus conocimientos o elige una distribución.",
+   "Follow history, test your knowledge or choose a distribution."
+  ],
+  [
+   "Recorrido",
+   "Tour"
+  ],
+  [
+   "Glosario",
+   "Glossary"
+  ],
+  [
+   "Recomendador",
+   "Distro finder"
+  ],
+  [
+   "Buscar en los seis idiomas",
+   "Search all six languages"
+  ],
+  [
+   "Primera versión del núcleo",
+   "First kernel release"
+  ]
+ ]
+}

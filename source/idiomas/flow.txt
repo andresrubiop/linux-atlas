@@ -1,0 +1,10 @@
+Application|Aplicació|アプリ|Programa
+Le programme appelle read(). Le descripteur indique au noyau le fichier déjà ouvert à lire.|El programa crida read(). El descriptor indica al nucli quin fitxer obert cal llegir.|アプリが read() を呼び出します。カーネルは記述子から開いているファイルを識別します。|Programa read()wan mañan. Riksichik shunkuman maykan paskashka killkata killkakatina kashkata rikuchin.
+Fichiers|Fitxers|ファイル|Killkakuna
+VFS fournit une interface commune à ext4 et aux autres systèmes de fichiers. Chacun réalise les opérations à sa façon.|VFS ofereix una interfície comuna a ext4 i altres sistemes de fitxers. Cadascun executa les operacions a la seva manera.|VFS が ext4 などに共通の操作窓口を提供します。具体的な処理はファイルシステムごとに異なります。|VFS ext4 shina killka llikakunaman shuk tinkichikta kun. Sapan llikaka kikin ñanpi ruran.
+Mémoire|Memòria|メモリ|Yuyay
+Si les données se trouvent dans le cache de pages, le noyau peut les renvoyer sans lire le périphérique.|Si les dades són a la memòria cau de pàgines, el nucli les pot retornar sense accedir al dispositiu.|ページキャッシュにデータがあれば、機器にアクセスせずに返せます。|Willaykuna caché ukupi kakpika, shunku hillayta mana killkakatishpa kutichin.
+Pilote|Controlador|ドライバー|Pushak
+En cas d’absence dans le cache, la couche bloc peut transmettre une requête au pilote du stockage.|Si manquen dades a la memòria cau, la capa de blocs pot fer una petició al controlador d’emmagatzematge.|キャッシュにない場合、ブロック層は記憶装置のドライバーに要求を送ります。|Cachépi willay illakpika, bloque rakika wakichik hillaypa pushakman mañayta kachan.
+Processus|Processos|プロセス|Ruraykuna
+Le processus peut dormir pendant la lecture. L’ordonnanceur confie le processeur à un autre. Une fois la lecture finie, le premier peut reprendre.|El procés pot dormir mentre espera i el planificador dona la CPU a un altre. Quan acaba la lectura, el primer pot continuar.|読み込みを待つ間はプロセスを休ませ、別の処理に CPU を割り当てられます。完了すると元の処理が再開できます。|Shuyakuk rurayka samayta ushan. Rakikka shukman CPUta kun. Killkakatiy tukurikpi ñawpa ruray kutin llamkan.

@@ -1,0 +1,218 @@
+Autres branches|Altres branques|その他の系統|Shuk mallkikuna
+Noyau|Nucli|カーネル|Shunku
+Généalogie|Genealogia|系統図|Aylluyura
+Chronologie|Cronologia|年表|Pachakuna
+Comparer|Compara|比較|Chimpapuray
+Carte|Mapa|地図|Allpashuyu
+Apprendre|Aprèn|学習|Yachakuy
+Rechercher un système…|Cerca un sistema…|システムを検索…|Llikata mashkay…
+Rechercher un système|Cerca un sistema|システムを検索|Llikata mashkay
+Langue|Idioma|言語|Shimi
+Changer de thème|Canvia el tema|テーマを変更|Rikurita shukmanyachiy
+Faites glisser pour déplacer l’arbre|Arrossega per moure l’arbre|ドラッグで系統図を移動|Yurata kuyuchinkapak aysay
+Zoomez avec la molette|Fes zoom amb la roda del ratolí|ホイールで拡大・縮小|Ruedawan hatunyachiy
+Sources et méthode|Fonts i metodologia|出典と調査方法|Willay pukyukuna, rurayñan
+Toutes les familles|Totes les famílies|すべての系統|Tukuy ayllukuna
+Réduire|Allunya|縮小|Uchillayachiy
+Recentrer et réinitialiser|Centra i restableix|中央に戻してリセット|Kallariman kutichiy
+Agrandir|Apropa|拡大|Hatunyachiy
+Ajuster à la fenêtre|Ajusta a la finestra|画面に合わせる|Tukuyta rikuchiy
+Quitter|Surt|終了|Llukshiy
+Agrandir l’arbre|Amplia l’arbre|系統図を拡大|Yurata hatunyachiy
+Toutes|Totes|すべて|Tukuy
+Sortie|Llançament|公開日|Llukshishka puncha
+Année d’origine|Any d’origen|誕生年|Kallarishka wata
+20 oct. 2004|20 oct. 2004|2004年10月20日|20 yaku 2004
+Famille|Família|系統|Ayllu
+Développement|Desenvolupament|開発元|Rurakkuna
+Paquets|Paquets|パッケージ|Kipikuna
+Langages|Llenguatges|開発言語|Shimikuna
+Licence|Llicència|ライセンス|Kishpiy
+Historique|Històrica|活動終了|Ñawpa
+Active|Activa|活動中|Rurakuk
+Branches principales|Branques principals|主な分岐|Hatun mallkikuna
+Dérivées|Derivades|派生版|Mirarishkakuna
+Tout voir|Mostra-les totes|すべて表示|Tukuyta rikuy
+Branche d’origine|Branca d’origen|派生元|Ñawpa mallki
+Isoler la lignée|Aïlla el llinatge|この系統だけを表示|Kay ayllullata rikuy
+Voir la fiche|Mostra la fitxa|詳細を見る|Willayta rikuy
+Histoire|Història|歴史|Wiñaykawsay
+Lignée dans l’atlas|Llinatge a l’atles|アトラス内の系譜|Atlaspi ayllu
+Branches et dérivées|Branques i derivades|分岐と派生版|Mallkikuna, mirarishkakuna
+Voir aussi|Vegeu també|関連項目|Shuktapash rikuy
+Référence|Referència|参考資料|Willay pukyu
+Voir dans l’arbre|Mostra a l’arbre|系統図で表示|Yurapi rikuy
+Catalogue des systèmes|Catàleg de sistemes|システム一覧|Llikakunapa shutikuna
+Nom, année, famille ou paquets…|Nom, any, família o paquets…|名前、年、系統、パッケージ…|Shuti, wata, ayllu, kipikuna…
+Aucun résultat. Essayez un autre nom.|Cap coincidència. Prova un altre nom.|見つかりません。別の名前をお試しください。|Mana taririshkachu. Shuk shutiwan mashkay.
+Fermer|Tanca|閉じる|Wichkay
+Lisez l’arbre de gauche à droite. Les traits partant de Linux indiquent un noyau commun. Les autres marquent une base, une dérivation ou une continuité historique. L’axe horizontal ne mesure pas le temps. Les fiches précisent les changements de base et les années de création ou de première publication.|Llegeix l’arbre d’esquerra a dreta. Les línies que surten de Linux indiquen un nucli compartit. La resta assenyala una base, una derivació o una continuïtat històrica. La posició horitzontal no mesura el temps. Les fitxes expliquen els canvis de base i els anys d’inici o de primera publicació.|左から右に読みます。Linux から伸びる線は共通のカーネルを、他の線は基盤、派生、歴史的な継承を示します。横の位置は時間を表しません。詳細には基盤の変更と、開発開始年または初公開年を記載しています。|Yurata llukimanta alliman killkakatiy. Linuxmanta llukshik siwikuna kikin shunkuta charik llikakunata rikuchin. Shuk siwikunaka sapita, mirayta, katishkata rikuchin. Kinraypi kuskaka pachata mana rikuchinchu. Willaypika sapi shukmanyashkata, kallarishka watata uta kallaripika llukshishka watata rikuy.
+« Autres branches » réunit des systèmes d’origines diverses. Le statut concerne le projet ou l’édition, sans garantir le suivi de chaque version. La sélection va jusqu’en décembre 2026. Chaque fiche cite une source.|«Altres branques» agrupa sistemes d’orígens diversos. L’activitat es refereix al projecte o l’edició, sense garantir el suport de cada versió. La selecció arriba fins al desembre de 2026. Cada fitxa cita una font.|「その他の系統」は起源の異なるシステムをまとめています。活動状況はプロジェクトやエディションのもので、個々の版のサポート状況とは異なります。収録範囲は2026年12月までです。各項目に出典があります。|«Shuk mallkikuna» ukupi imaymana sapimanta shamushka llikakuna tiyan. Rurakuk unanchaka llamkayta uta rikchayta rikuchin. Sapan rikchaypa yanapay pachata mana rikuchinchu. 2026 watapa kapak killakama akllashkami. Sapan willaymi pukyuta charin.
+Bibliographie et documentation|Bibliografia i documentació|参考文献と資料|Kamukuna, killkakuna
+Crédits des illustrations|Crèdits visuals|画像のクレジット|Shuyukunata rurakkuna
+Les logos appartiennent à leurs propriétaires respectifs. Certaines fiches portent des initiales.|Els logotips pertanyen als seus titulars. Algunes fitxes s’identifiquen amb inicials.|ロゴの権利は各所有者に帰属します。一部の項目には頭文字を使用しています。|Unanchakuna kikinkunapa kashkami. Wakin willaykunapi shutipa kallari killkakuna tiyan.
+Source|Font|出典|Pukyu
+Tout|Tot|すべて|Tukuy
+D’Unix à Linux, avec les grandes dates de Windows et de macOS.|D’Unix a Linux, amb les fites de Windows i macOS.|Unix から Linux まで、Windows と macOS の節目もたどります。|Unixmanta Linuxkama, Windowspa macOSpapash hatun ruraykunawan.
+Systèmes|Sistemes|システム|Llikakuna
+Aucun événement de cette catégorie sur la période.|No hi ha fites d’aquesta categoria en aquest període.|この期間に該当する出来事はありません。|Kay pachapi kay laya ruraykuna mana tiyanchu.
+Voir toutes les années|Mostra tots els anys|すべての年を表示|Tukuy watakunata rikuy
+Évolution du noyau|Evolució del nucli|カーネルの進化|Shunkupa wiñay
+18 étapes du noyau Linux, du premier code à la série 7.x.|18 fites del nucli Linux, del primer codi a la sèrie 7.x.|最初のコードから 7.x 系まで、Linux カーネルの18の節目をたどります。|Kallari códigomanta 7.xkama Linux shunkupa 18 hatun ruraykuna.
+Documentation|Documentació|ドキュメント|Killkakuna
+Précédent|Anterior|前へ|Washaman
+Suivant|Següent|次へ|Ñawpakman
+Que fait le noyau ?|Què fa el nucli?|カーネルの役割は？|Imatatak shunkuka ruran?
+Pour ouvrir un fichier, un programme demande au noyau de lire le disque. Le noyau vérifie les droits et utilise un pilote pour obtenir les données. Il gère aussi la mémoire et le temps processeur.|Per obrir un fitxer, un programa demana al nucli que accedeixi al disc. El nucli comprova els permisos i obté les dades amb un controlador. També gestiona la memòria i el temps de CPU.|ファイルを開く際、プログラムはカーネルにディスクへのアクセスを求めます。カーネルは権限を確認し、ドライバーを介してデータを取得します。メモリと CPU 時間も管理します。|Programa killkata paskankapakka shunkuman discota killkakatinata mañan. Shunkuka ushayta rikushpa, pushakwan willaykunata hapin. Yuyaytapash CPU pachatapash kamachin.
+Quelle version utilise chaque système ?|Quina versió fa servir cada sistema?|各システムはどの版を使う？|Sapan llikaka maykan rikchaytatak mutsun?
+Chaque distribution choisit une série et peut y appliquer des correctifs. Ubuntu LTS en propose parfois plusieurs. Arch évolue en continu. Lancez|Cada distribució tria una sèrie i hi pot afegir pedaços. Ubuntu LTS en pot oferir diverses. Arch s’actualitza contínuament. Executa|各ディストリビューションが系列を選び、修正を加えます。Ubuntu LTS では複数の系列を選べる場合があり、Arch は随時更新されます。Linux で|Sapan rakiy shuk tantata akllan, allichiykunata yapaytukupash. Ubuntu LTS achkata kuna ushan. Archka katinlla mushukyachin. Linuxpi
+pour afficher la version de Linux en cours.|per veure la versió de Linux en ús.|を実行すると使用中の版が分かります。|nishkata rurashpa kunan rikchayta rikuy.
+Les nouveautés arrivent sur la branche principale. Les branches stables reçoivent des correctifs, parfois pendant plusieurs années (LTS). Le numéro de version ne mesure pas l’ampleur du changement.|La branca principal rep les novetats. Les branques estables reben correccions, algunes durant períodes llargs (LTS). La numeració no indica la magnitud del canvi.|新機能はメインラインに入り、安定版には修正が届きます。一部は長期サポート（LTS）の対象です。版番号は変更の規模を表しません。|Hatun mallkiman mushuk ruraykuna chayan. Takyashka mallkikunaman allichiykuna chayan. Wakin mallkikunaka achka watakunata yanapayta chaskin (LTS). Rikchaypa yupayka mashna shukmanyashkata mana rikuchinchu.
+Branches du noyau|Branques del nucli|カーネルの系統|Shunkupa mallkikuna
+De type Unix|Tipus Unix|Unix 系|Unix shina
+Torvalds a conçu un noyau inspiré d’Unix. De nombreuses distributions l’associent aux outils de GNU.|Torvalds va escriure un nucli inspirat en Unix. Moltes distribucions el combinen amb les eines de GNU.|Torvalds は Unix を参考にカーネルを開発しました。多くの配布版で GNU のツールと組み合わせています。|Torvaldska Unixta rikushpa shunkuta rurarka. Achka rakiykuna GNU hillaykunawan tantachin.
+Code ouvert, GPL v2|Codi obert, GPL v2|オープンソース、GPL v2|Paskashka código, GPL v2
+Lignée distincte|Línia pròpia|独自の系統|Kikin ayllu
+Windows 1.0 tournait sur MS-DOS. Windows moderne repose sur la lignée NT lancée en 1993.|Windows 1.0 funcionava sobre MS-DOS. La línia NT, iniciada el 1993, és la base del Windows modern.|Windows 1.0 は MS-DOS 上で動作しました。現在の Windows の基盤は1993年に始まった NT 系です。|Windows 1.0 MS-DOSpi llamkarka. 1993 watapi kallarishka NTmi kunan Windowspa sapi kan.
+Propriétaire|Privatiu|プロプライエタリ|Wichkashka
+Héritage Unix|Herència Unix|Unix の継承|Unixmanta shamushka
+Mac OS X a succédé au Macintosh classique. Sa base Darwin hérite de NeXT et associe Mach à des composants BSD.|Mac OS X va succeir el Macintosh clàssic. La base Darwin hereta tecnologia de NeXT i combina Mach amb components BSD.|Mac OS X は従来の Macintosh OS を引き継ぎました。基盤の Darwin は NeXT の技術を継承し、Mach と BSD を組み合わせています。|Ñawpa Macintoshpa washaka Mac OS X shamurka. Darwin sapika NeXTmanta shamushpa, Machta BSD rakikunawan tantachin.
+XNU ouvert, système mixte|XNU obert, sistema mixt|XNU は公開、全体は混合型|XNU paskashka, chapushka llika
+Linux, Windows et macOS|Linux, Windows i macOS|Linux、Windows、macOS|Linux, Windows, macOS
+Trois noyaux et plusieurs façons de partager des outils et des applications.|Tres nuclis i diverses maneres de compartir eines i aplicacions.|3つのカーネルと、ツールやアプリを共有する方法。|Kimsa shunkukuna, hillaykunata programakunata rakinkapak imaymana ñankuna.
+Interpréteurs|Intèrprets|シェル|Tikrachikkuna
+Fichiers|Fitxers|ファイル|Killkakuna
+Quels liens les unissent ?|Com es relacionen?|どのようにつながる？|Imashinatak tinkirin?
+WSL 1 traduit les appels système. WSL 2 exécute un noyau Linux dans une machine virtuelle légère aux côtés de Windows NT pour utiliser des distributions comme Ubuntu.|WSL 1 tradueix crides al sistema. WSL 2 executa un nucli Linux en una màquina virtual lleugera al costat de Windows NT i permet fer servir distribucions com Ubuntu.|WSL 1 はシステムコールを変換します。WSL 2 は Windows NT と並行して軽量な仮想マシンで Linux カーネルを動かし、Ubuntu などを利用できます。|WSL 1 llikaman kayaykunata tikrachin. WSL 2 uchilla virtual antanikichikpi Linux shunkuta Windows NTwan llamkachin. Ubuntu shina rakiykunata mutsayta ushanchik.
+Wine reproduit des interfaces Windows sous Linux. Proton adapte Wine aux jeux de SteamOS. La compatibilité varie selon le programme.|Wine implementa interfícies de Windows a Linux. Proton adapta Wine als jocs de SteamOS. La compatibilitat depèn del programa.|Wine は Windows のインターフェースを Linux 上に実装します。Proton は Wine を SteamOS のゲーム向けに調整しています。互換性はアプリによって異なります。|Wine Linuxpi Windowspa tinkichikkunata ruran. Proton SteamOS pukllaykunapak Wineta allichin. Sapan programaman shinami llamkan.
+Ils partagent des conventions Unix et des outils de terminal. Les formats binaires diffèrent. Asahi démarre Linux sur certains Mac à puce Apple Silicon.|Comparteixen convencions Unix i eines de terminal. Els formats binaris són diferents. Asahi engega Linux en alguns Mac amb Apple Silicon.|Unix の慣習や端末ツールを共有しますが、実行形式は異なります。Asahi は一部の Apple Silicon 搭載 Mac で Linux を直接起動できます。|Unix ruraykunata, terminal hillaykunata charinkuna. Programakunapa rikchayka shuk shukmi. Asahiwan wakin Apple Silicon Macpi Linux kikinta kallarichiyta ushanchik.
+Intégration|Integració|統合|Tantachiy
+Changement de base|Canvi de base|基盤変更|Sapita shukmanyachiy
+Autre lien|Vincle addicional|その他の関係|Shuk tinkiy
+Fusionnée|Integrada|統合済み|Tantachishka
+Archives|Arxiu|アーカイブ|Wakichishka
+Période|Registre|記録期間|Killkashka
+Origine|Origen|起源|Sapi
+Consulter l’index complémentaire|Consulta l’índex complementari|補足索引を開く|Yapashka shutikunata rikuy
+Exporter|Exporta|書き出す|Kachay
+Comparer|Compara|比較|Chimpapuray
+Contenu des archives|Cobertura de l’arxiu|収録範囲|Wakichishka willaykuna
+Les 54 fiches initiales et celle du noyau sont conservées. Les autres entrées reprennent les dates et les liens de Linux Distributions Timeline. Les noms et alias ont été recoupés avec Distro API et Wikipédia. Une concordance de nom ne confirme pas les dates. La vue d’ensemble présente une sélection. Ouvrez « Branches » pour l’index complet.|Es mantenen les 54 fitxes originals i la del nucli. La resta recull dates i vincles de Linux Distributions Timeline. Els noms i àlies s’han contrastat amb Distro API i la Viquipèdia. La coincidència de noms no confirma les dates. El resum mostra una selecció. A «Branques» hi ha l’índex complet.|元の54件とカーネルの詳細を残し、他の項目の年代と関係は Linux Distributions Timeline から収録しました。名称と別名は Distro API と Wikipedia で照合しました。名称の一致だけでは年代を確認できません。概要は抜粋です。全項目は「分岐」で参照できます。|54 kallari willaykunata, shunkupa willaytapash wakichishkanchik. Shukkunapa watakunata tinkiykunatapash Linux Distributions Timelinemanta hapishkanchik. Shutikunata Distro APIwan Wikipediawan chimpapurashkanchik. Shuti pakta kakpipash wata mana yacharinchu. Uchilla rikuchiyka akllashkallami. «Mallkikuna» ukupi tukuyta rikuy.
+Les années indiquent des étapes, parfois des rééditions. L’année de fin est incluse. Les projets sans date de fin restent comptés. Chaque fiche détaille les liens supplémentaires.|Els anys indiquen etapes i poden incloure reedicions. Es compta l’any de tancament. Els registres sense data final es continuen comptant. Les fitxes detallen els altres vincles.|年は再版を含む各段階を示します。終了年も集計し、終了年が不明な項目も引き続き数えます。その他の関係は詳細に記載しています。|Watakunaka llamkaypa pachakunata, kutin llukshishkatapash rikuchin. Tukurishka watatapash yupanchik. Mana tukurishka watata yachashpapash yupanchik. Shuk tinkiykuna willaypi tiyan.
+Aperçu|Resum|概要|Uchillay
+Branches|Branques|分岐|Mallkikuna
+Radial|Radial|放射状|Muyuntin
+Universel|Universal|全体図|Tukuy
+Replier|Plega|折りたたむ|Patarichiy
+Lignée|Llinatge|系譜|Ayllu
+Surligner les origines et les dérivées|Ressalta avantpassats i descendents|祖先と子孫を強調|Ñawpakunata mirarishkakunata rikuchiy
+Exporter l’arbre|Exporta l’arbre|系統図を書き出す|Yurata kachay
+Agrandir|Amplia|拡大|Hatunyachiy
+Généalogie de Linux|Genealogia de Linux|Linux の系統図|Linuxpa aylluyura
+Lignée de|Llinatge de|系譜 ·|Ayllu ·
+Choisissez une famille ou ouvrez « Branches » pour voir tout le catalogue.|Tria una família o obre «Branques» per explorar tot el catàleg.|系統を選ぶか、「分岐」で全項目をご覧ください。|Shuk aylluta akllay. Tukuyta rikunkapakka «Mallkikuna» nishkata paskay.
+Catalogue|Catàleg|一覧|Shutikuna
+Pause|Pausa|一時停止|Shuyachiy
+Lire l’histoire|Reprodueix la història|歴史を再生|Wiñaykawsayta rikuchiy
+Année|Any|年|Wata
+entrées|registres|件|willaykuna
+en|el|/|/
+Inclure les anciennes|Inclou les històriques|終了済みを含める|Ñawpakunapash
+Nouvelles branches|Branques noves|新しい分岐|Mushuk mallkikuna
+Dernière année connue|Darrer any registrat|最終記録年|Puchukay wata
+Dates clés|Fites|主な出来事|Hatun ruraykuna
+Ouvrir ou replier la branche|Obre o plega la branca|分岐の開閉 ·|Mallkita paskay uta patarichiy ·
+Branches directes|Branques directes|直接の派生|Kaymanta mallkikuna
+Ancêtre|Predecessora|前身|Ñawpa
+Fiche|Fitxa|詳細|Willay
+Tout déplier|Desplega-ho tot|すべて展開|Tukuyta paskay
+Nombre près du nom = branches directes|Xifra al costat del nom = branques directes|名前の横の数字は直接の派生数|Shuti mayapi yupayka mirashka mallkikunamanta
+Aucune dérivée enregistrée cette année|Cap derivada registrada aquest any|この年の派生記録はありません|Kay watapi mana mirarishka killkay tiyanchu
+Résumé avec histoire, origine et source.|Resum amb història, origen i referència.|歴史、起源、出典の要約です。|Wiñaykawsay, sapi, pukyu.
+Enregistrement du diagramme de l’année choisie, sans les branches repliées.|Es desarà el diagrama de l’any triat sense les branques plegades.|選択した年の図を保存します。折りたたんだ分岐は除きます。|Akllashka watapa shuyuta wakichinka. Patarishka mallkikunaka mana rikurinkachu.
+Pour un PDF, choisissez « Enregistrer au format PDF » dans la fenêtre d’impression.|Per al PDF, tria «Desa com a PDF» al diàleg d’impressió.|印刷画面で「PDF に保存」を選択してください。|PDFpakka imprinkapak punkupi «PDF shina wakichiy» nishkata akllay.
+Échec de l’enregistrement. Essayez le SVG.|No s’ha pogut desar. Prova SVG.|保存できませんでした。SVG をお試しください。|Mana wakichiy usharkachu. SVGwan ruray.
+En continu|Contínua|ローリング|Katinlla
+Par versions|Per versions|固定リリース|Rikchaykunaman
+Automatique|Automàtica|自動|Kikinmanta
+RAM et disque indicatifs|RAM i disc de referència|RAM とディスクの目安|RAM, disco tupukuna
+Éditions repères|Edicions de referència|主な版|Akllashka rikchaykuna
+Origine documentée|Origen documentat|記録上の発祥地|Killkashka sapi
+Fiche technique|Perfil tècnic|技術情報|Hillaypa willay
+Éditions et prérequis|Edicions i requisits|版と動作要件|Rikchaykuna, mutsurishkakuna
+Autres|Altres|その他|Shukkuna
+Héritage du code|Herència de codi|コードの継承|Código miray
+Influence|Influència|影響|Yachachiy
+Succession|Successió|後継|Katina
+Compatibilité|Compatibilitat|互換性|Pakta llamkay
+Arbre universel|Arbre universal|OS 全体系統図|Tukuy llikakunapa yura
+Chaque ligne suit un parcours historique. Sélectionnez un système pour voir ses liens.|Cada fila mostra un camí històric. Tria un sistema per seguir els vincles.|各行は歴史の流れを示します。システムを選ぶとつながりを確認できます。|Sapan wachu shuk ñawpa ñanta rikuchin. Tinkiykunata rikunkapak shuk llikata akllay.
+Retour à Linux|Torna a Linux|Linux に戻る|Linuxman kutiy
+Liens directs|Vincles directes|直接の関係|Kaywan tinkishka
+Monolithique modulaire|Monolític modular|モジュール式モノリシック|Shukllashka, rakiyuk
+GPL v2 (noyau)|GPL v2 (nucli)|GPL v2（カーネル）|GPL v2 (shunku)
+Hybride|Híbrid|ハイブリッド|Chapushka
+Apple Silicon · Intel selon la version|Apple Silicon · Intel segons la versió|Apple Silicon・版により Intel|Apple Silicon · rikchayman shina Intel
+XNU ouvert · système mixte|XNU obert · sistema mixt|XNU は公開・全体は混合型|XNU paskashka · chapushka llika
+Micro-noyau|Micronucli|マイクロカーネル|Uchilla shunku
+Comparateur de systèmes|Comparador de sistemes|システムの比較|Llikakunata chimpapuray
+Choisissez deux à quatre systèmes. Un tiret signale une donnée indisponible.|Tria entre dos i quatre sistemes. Un guió indica que manca una dada comparable.|2〜4個を選択します。横線は比較できるデータがない項目です。|Ishkaymanta chuskukama llikakunata akllay. Siwika willay illashkata rikuchin.
+Connexions|Connexions|つながり|Tinkiykuna
+Depuis|Des de|開始年|Kallari
+Conception du noyau|Disseny del nucli|カーネル設計|Shunkupa ruray
+Mises à jour|Actualitzacions|更新方式|Mushukyachiy
+Architectures¹|Arquitectures¹|アーキテクチャ¹|Rikchaykuna¹
+Interface|Interfície|インターフェース|Tinkichik
+RAM · disque¹|RAM · disc¹|RAM・ディスク¹|RAM · disco¹
+En pratique|A la pràctica|利用上の特徴|Mutsaypi
+Ajouter un système|Afegeix un sistema|システムを追加|Llikata yapay
+Réinitialiser|Restableix|リセット|Kutichiy
+Retirer|Treu|削除|Kichuy
+Système|Sistema|システム|Llika
+ans jusqu’en 2026|anys fins al 2026|年（2026年まで）|wata 2026kama
+Les barres indiquent les années écoulées jusqu’en 2026. ¹ Architectures et ressources d’installation données à titre indicatif. Les besoins varient selon l’édition. Consultez la fiche avant de choisir.|Les barres mostren els anys transcorreguts fins al 2026. ¹ Arquitectures d’exemple i xifres d’instal·lació orientatives. Els requisits varien segons l’edició. Consulta la fitxa abans de triar.|棒は2026年までの経過年数です。¹ 構成例とインストールの目安です。要件は版ごとに異なるため、選択前に詳細をご確認ください。|Siwikuna 2026kama yalishka watakunata rikuchin. ¹ Rikchaykuna, churankapak tupukuna rikuchinkapallami. Sapan rikchayka shuktami mutsun. Akllanapak ñawpa willayta rikuy.
+Architecture du noyau|Arquitectura del nucli|カーネルの構造|Shunkupa ukupi
+Comment Linux lit un fichier|Com llegeix Linux un fitxer|Linux がファイルを読み込む仕組み|Linux imashina killkata killkakatin
+Géographie de Linux|Geografia de Linux|Linux の地理|Linuxpa allpashuyu
+Découvrez où les projets ont débuté et quand leurs branches sont apparues.|Descobreix on van començar els projectes i quan en van sorgir les branques.|プロジェクトが始まった場所と分岐の時期を調べます。|Maypi llamkaykuna kallarishkata, ima pacha mallkikuna wiñashkata rikuy.
+Statistiques|Estadístiques|統計|Yupaykuna
+entrées situées|registres situats|件を表示|kuskayuk willaykuna
+pays|països|か国|mamallaktakuna
+Origine des systèmes|Origen dels sistemes|システムの発祥地|Llikakunapa sapi
+Cette sélection repose sur les liens documentés avec l’équipe fondatrice ou l’institution d’origine. Les points désignent des pays. De nombreux projets sont internationaux.|La selecció es basa en vincles documentats amb l’equip fundador o la institució promotora. Els punts indiquen països. Molts projectes són internacionals.|創設チームや母体組織との関係が確認できる例を収録しました。点は国を示します。多くのプロジェクトは国際的です。|Kallarichikkunawan tinkiyta killkashka llamkaykunata akllashkanchik. Iñukuna mamallaktakunata rikuchin. Achka llamkaykunaka tawka mamallaktakunapimi rurarin.
+Pays|País|国|Mamallakta
+Total des entrées|Total de registres|総件数|Tukuy willaykuna
+Avec année de fin|Amb any de tancament|終了年あり|Tukuri watayuk
+Maximum de débuts par an|Màxim d’inicis en un any|年間開始数の最多記録|Shuk watapi ashtawan kallarishka
+Débuts|Inicis|開始|Kallarishka
+Fins recensées|Finals registrats|記録された終了|Tukuri killkashka
+Fins|Tancaments|終了|Tukurishka
+Le graphique compte les entrées du catalogue, éditions et étapes comprises. Il mesure la couverture de cet atlas, sans indiquer les parts de marché ni recenser toutes les sorties Linux.|El gràfic compta les entrades del catàleg, incloses edicions i etapes. Mesura la cobertura de l’atles. No representa quotes de mercat ni tots els llançaments de Linux.|図は版や開発段階を含む本アトラスの収録数です。市場シェアや Linux の全リリース数を示すものではありません。|Shuyuka kay atlaspi killkashka willaykunata yupan, rikchaykunata pachakunatapash. Mashna runakuna mutsushkata, tukuy Linux llukshishkakunatapash mana rikuchinchu.
+Résultat|Resultat|結果|Tukuri
+Relisez les explications ou réessayez.|Repassa les explicacions o torna-ho a provar.|解説を見直すか、もう一度挑戦しましょう。|Yachachiykunata kutin killkakatiy uta kutin ruray.
+Recommencer|Repeteix|再挑戦|Kutin ruray
+Bonne réponse !|Correcte!|正解です！|Allimi!
+Vérifiez votre réponse|Revisa la resposta|答えを確認しましょう|Kutichiyta rikuy
+Continuer|Continua|続ける|Katiy
+Voir la lignée|Mostra el llinatge|系譜を見る|Aylluta rikuy
+Quiz|Qüestionari|クイズ|Tapuykuna
+Usage quotidien|Ús diari|日常利用|Tukuy puncha
+PC modeste|Equip modest|低スペック PC|Uchilla antanikichik
+Serveur|Servidor|サーバー|Karak
+Jeux|Jocs|ゲーム|Pukllay
+Personnalisation|Personalització|カスタマイズ|Kikinman allichiy
+À quoi servira votre ordinateur ?|Per a què faràs servir l’ordinador?|コンピューターの用途は？|Imapaktak antanikichikta mutsunki?
+Que souhaitez-vous configurer ?|Quant vols configurar?|どの程度設定したいですか？|Mashnatatak allichina munanki?
+Le minimum|El mínim|最小限|Ashalla
+Quelques réglages|Alguns ajustos|少し調整|Wakinkunalla
+Configuration manuelle|Configuració manual|手動で設定|Ñukalla allichina
+Point de départ|Punt de partida|おすすめの出発点|Kallari
+Cette suggestion tient compte de vos choix. Vérifiez la compatibilité du matériel et des applications sur le site officiel.|Suggeriment segons l’ús i la configuració triats. Comprova la compatibilitat de l’equip i les aplicacions al web oficial.|用途と設定の希望に基づく提案です。機器とアプリの対応状況は公式サイトをご確認ください。|Kam akllashkaman shina rikuchinchik. Antanikichikwan programakunawan pakta llamkashkata kikin webpi rikuy.
+Aucun résultat|Cap coincidència|一致する項目はありません|Mana taririshkachu
+Apprendre Linux|Aprèn Linux|Linux を学ぶ|Linuxta yachakuy
+Suivez le parcours, testez vos connaissances ou choisissez une distribution.|Segueix el recorregut, posa’t a prova o tria una distribució.|歴史をたどり、クイズに挑戦したり、配布版を選んだりできます。|Ñawpa ñanta katiy, tapuykunata kutichiy uta shuk rakiyta akllay.
+Parcours|Recorregut|ガイド|Ñan
+Glossaire|Glossari|用語集|Shimikuna
+Guide de choix|Recomanador|選び方|Akllay
+Chercher dans les six langues|Cerca en les sis llengües|6言語で検索|Sukta shimipi mashkay
+Première version du noyau|Primera versió del nucli|カーネルの初版|Shunkupa kallari rikchay

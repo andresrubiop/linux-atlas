@@ -1,0 +1,36 @@
+Le premier code|El primer codi|最初のコード|Kallari código
+Torvalds publie un noyau pour PC 386. Il faut encore MINIX pour le préparer.|Torvalds publica un nucli per a PC 386. Encara cal MINIX per preparar-lo.|Torvalds が 386 PC 向けカーネルを公開。準備にはまだ MINIX が必要でした。|Torvalds 386 PCpak shunkuta rikuchin. Chayta rurankapak MINIXta mutsun.
+Licence GPL|Llicència GPL|GPL ライセンス|GPL kishpiy
+Linux passe à la GNU GPL v2. Elle autorise la redistribution commerciale et impose de fournir le code des versions modifiées distribuées selon ses conditions.|Linux adopta la GNU GPL v2. Permet redistribuir comercialment i exigeix facilitar el codi de les versions modificades distribuïdes segons les seves condicions.|GNU GPL v2 に移行。商用再配布が可能になり、改変版の配布時には規定に従いソースの提供が必要になります。|Linux GNU GPL v2ta chaskin. Kaywan katuyta ushan. Shukmanyachishkata rakikpika GPL nishkaman shina códigotapash kuna kan.
+Première version stable|Primera versió estable|初の安定版|Kallari takya rikchay
+TCP/IP et ext2 équipent la première série stable. Linux s’impose peu à peu sur les serveurs.|La primera sèrie estable integra TCP/IP i ext2. Linux guanya terreny als servidors.|安定版に TCP/IP と ext2 が入り、サーバーでの利用が広がります。|Kallari takya rikchay TCP/IPta ext2tapash charin. Linuxka karakkunapi miran.
+Plusieurs processeurs|Diversos processadors|複数プロセッサー|Tawka procesadorkuna
+Le SMP permet au noyau de répartir le travail entre les processeurs d’une même machine.|L’SMP permet repartir la feina entre diversos processadors d’un equip.|SMP 対応で1台の複数のプロセッサーに処理を割り振れます。|SMPwan shunku shuk antanikichikpa tawka procesadorkunaman llamkayta rakin.
+Nouvelles architectures|Més arquitectures|対応アーキテクチャの拡大|Ashtawan rikchaykuna
+Meilleure exécution multiprocesseur et prise en charge élargie des puces ARM et d’autres architectures.|Millora l’execució multiprocessador i s’amplia el suport per a ARM i altres arquitectures.|マルチプロセッサー対応を改善し、ARM などの対応機種を拡大。|Tawka procesadorwan ashtawan alli llamkan. ARMwan shuk rikchaykunawanpash llamkan.
+USB et réseaux|USB i xarxes|USB とネットワーク|USB, llikakuna
+Davantage de périphériques USB et intégration de Netfilter pour traiter le trafic réseau.|Més dispositius USB compatibles i integració de Netfilter per tractar el trànsit de xarxa.|USB 機器の対応を拡大し、ネットワーク通信処理に Netfilter を導入。|Ashtawan USB hillaykunata chaskin. Llikapi willaykunata rikunkapak Netfilterta yapankuna.
+Du bureau au serveur|De l’escriptori al servidor|デスクトップからサーバーへ|Hampatamanta karakkama
+La série 2.6 améliore l’ordonnancement, la réactivité du bureau et l’usage sur les grands serveurs.|La sèrie 2.6 millora la planificació, la resposta de l’escriptori i l’ús en grans servidors.|2.6 系でタスクの割り当てとデスクトップの応答性が向上し、大規模サーバーでの利用も拡大。|2.6ka llamkaykunata ashtawan alli rakin. Hampata utka kutichin. Hatun karakkunapipash llamkan.
+Partage du temps processeur|Repartiment del temps de CPU|CPU 時間の分配|CPU pachata rakiy
+L’ordonnanceur CFS répartit plus équitablement le temps processeur entre les tâches prêtes.|El planificador CFS reparteix més equitativament el temps de CPU entre les tasques a punt.|CFS が実行を待つタスクに CPU 時間をより公平に分配します。|CFSka shuyakuk llamkaykunaman CPU pachata ashtawan paktalla rakin.
+Vingt ans de Linux|Vint anys de Linux|Linux 20周年|Linuxpa ishkay chunka wata
+Après la longue série 2.6, Torvalds simplifie la numérotation. Linux peut servir d’hôte Xen avec des fonctions de base.|Després de la llarga sèrie 2.6, Torvalds simplifica la numeració. Linux ja pot fer d’amfitrió Xen amb funcions bàsiques.|長い 2.6 系の後に版番号を簡略化。Xen ホストの基本機能も加わります。|2.6pa kipaka Torvalds yupaykunata yankayachin. Linux Xenpa chaskik shina llamkayta ushan.
+Correctifs à chaud|Pedaços en calent|稼働中の修正|Llamkakukpi allichiy
+Certains correctifs s’appliquent en fonctionnement, ce qui réduit les interruptions sur les serveurs.|Alguns pedaços s’apliquen en funcionament i redueixen les interrupcions als servidors.|稼働中に一部の修正を適用でき、サーバーの停止時間を短縮します。|Shunku llamkakukpi wakin allichiykunata churaytukunchik. Karak asha pachallata shayan.
+Énergie et processeurs|Energia i processadors|電力とプロセッサー|Kallpa, procesadorkuna
+Sur des cœurs de puissances différentes, notamment sur téléphone, l’ordonnanceur peut tenir compte de la consommation.|En nuclis de capacitats diferents, com en molts mòbils, el planificador pot considerar el consum energètic.|携帯電話など性能が異なるコアを備えた機器で消費電力を考慮して割り当てられます。|Teléfonopi shina chikan chikan ushayyuk shunkukunapi, rakikka mashna kallpata mutsushkata rikuyta ushan.
+=
+WireGuard entre dans le noyau. Les distributions peuvent proposer ce VPN sans module externe.|WireGuard entra al nucli. Les distribucions poden oferir aquesta VPN sense mòduls externs.|WireGuard がカーネルに入り、外部モジュールなしで VPN を提供できます。|WireGuard shunkuman yaykun. Rakiykuna kancha rakita mana mutsushpa VPNta kuyta ushan.
+Nouvelles plateformes|Plataformes noves|新しいプラットフォーム|Mushuk hillaykuna
+Meilleur support des processeurs Intel et AMD récents et de nouveaux matériels ARM et RISC-V.|Millores per als processadors nous d’Intel i AMD i per a més equips ARM i RISC-V.|最新の Intel と AMD プロセッサーへの対応を強化し、ARM と RISC-V の対応機器も拡大。|Mushuk Intel, AMD procesadorkunawan ashtawan alli llamkan. ARM, RISC-V hillaykunatapash yapankuna.
+Rust dans le noyau|Rust arriba al nucli|Rust の導入|Rust shunkuman chayan
+Les premières bases permettent d’écrire des parties du noyau en Rust. Le C reste le langage principal.|Arriben les primeres eines per escriure parts del nucli en Rust. C continua com a llenguatge principal.|カーネルの一部を Rust で書くための基盤を導入。主言語は引き続き C です。|Rustpi shunkupa rakikunata killkankapak kallari hillaykuna chayan. C hatun shimi kashpalla katin.
+Temps réel|Temps real|リアルタイム処理|Chay pachallapi
+PREEMPT_RT rejoint la branche principale et réduit les délais de tâches sensibles comme le traitement audio.|PREEMPT_RT s’integra a la branca principal i redueix els retards en tasques sensibles com el procés d’àudio.|PREEMPT_RT が本流に統合され、音声処理など時間に敏感な処理の遅延を抑えます。|PREEMPT_RT hatun mallkiman yaykun. Uyayta allichina shina utka ruraykunapi shuyana pachata pisiyachin.
+Support à long terme|Suport prolongat|長期サポート|Unay yanapay
+Cette branche reçoit des correctifs sélectionnés sur une longue période, sans passer à chaque nouvelle version.|Aquesta branca rep correccions seleccionades durant molt de temps sense haver de saltar a cada versió nova.|長期保守の対象となり、毎回新版に移らずに選ばれた修正を受け取れます。|Kay mallkika unay pachata akllashka allichiykunata chaskin. Sapan mushuk rikchayman mana yalina kanchu.
+Détection d’erreurs|Detecció d’errors|エラーの検出|Pandakunata tarina
+En avril, Linux 7.0 ajoute une interface de signalement des erreurs d’entrée-sortie et des outils de suivi de XFS.|A l’abril, Linux 7.0 afegeix una interfície per comunicar errors d’entrada i sortida i eines per supervisar XFS.|4月の Linux 7.0 で入出力エラー報告用のインターフェースと XFS の状態監視機能を追加。|Ayriwa killapi Linux 7.0 yaykuna llukshina pandakunata willankapak, XFSta rikunkapakpash hillaykunata yapan.
+Mémoire graphique|Memòria gràfica|グラフィックメモリ|Shuyupa yuyay
+La gestion de la mémoire vidéo s’améliore sur les machines aux ressources graphiques limitées. Btrfs et ext4 évoluent aussi.|Millora la gestió de memòria de vídeo en equips amb pocs recursos gràfics. També canvien Btrfs i ext4.|ビデオメモリ管理を改善し、描画資源の限られた機器に対応。Btrfs と ext4 にも変更があります。|Asha shuyu yuyayyuk antanikichikkunapi yuyayta ashtawan alli kamachin. Btrfs, ext4pash shukmanyan.

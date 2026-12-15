@@ -1,0 +1,185 @@
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const { pathToFileURL } = require('node:url');
+const { chromium } = require('playwright-core');
+
+const target = process.argv[2] || path.join(__dirname, 'index.html');
+const remote = /^https?:\/\//.test(target);
+const url = remote ? target : pathToFileURL(path.resolve(target)).href;
+const locales = {
+  es: ['Genealogía', 'Núcleo'],
+  en: ['Genealogy', 'Kernel'],
+  fr: ['Généalogie', 'Noyau'],
+  ca: ['Genealogia', 'Nucli'],
+  ja: ['系統図', 'カーネル'],
+  'qu-EC': ['Aylluyura', 'Shunku'],
+};
+
+async function verify() {
+  const browser = await chromium.launch({
+    channel: process.env.ATLAS_BROWSER_CHANNEL || 'chrome',
+  });
+  try {
+    const context = await browser.newContext({ offline: !remote, viewport: { width: 1440, height: 900 } });
+    const page = await context.newPage();
+    page.setDefaultTimeout(5000);
+    const errors = [];
+    const requests = [];
+    page.on('pageerror', error => errors.push(error.message));
+    page.on('console', message => {
+      if (message.text().startsWith('Missing translation')) errors.push(message.text());
+    });
+    page.on('request', request => {
+      if (/^https?:/.test(request.url())) requests.push(request.url());
+    });
+    const response = await page.goto(url);
+    if (remote) assert.equal(response.status(), 200);
+    assert.equal(await page.title(), 'Linux Atlas');
+    const control = key => page.locator(`[data-a="${key}"]:visible`).first();
+    const click = key => control(key).click();
+    await click('families');
+    await click('family:deb');
+    await click('year:2020');
+
+    const profiles = new Set();
+    for (const [locale, [treeLabel, glossaryQuery]] of Object.entries(locales)) {
+      await click('language');
+      assert.equal(await page.locator('.toptools .menu button:visible').count(), 6);
+      await click('lang:' + locale);
+      assert.equal(await page.locator('html').getAttribute('lang'), locale);
+      assert.equal((await control('tab:tree').textContent()).trim(), treeLabel);
+      assert.equal(await page.locator('output').textContent(), '2020');
+      assert.match(await control('families').textContent(), /Debian/);
+
+      await click('catalog');
+      assert.equal(await page.locator('dialog .result').count(), 456);
+      await click('close');
+      await click('search');
+      await page.fill('#query', 'Ubuntu');
+      assert.ok(await page.locator('dialog .result').count() > 0);
+      await click('close');
+      await click('catalog');
+      await page.fill('#query', 'Ubuntu');
+      await page.locator('dialog [data-a="profile:ubuntu"]').click();
+      profiles.add(await page.locator('dialog .desc > p').textContent());
+      await click('close');
+      await click('tab:kernel');
+      await click('version:6.12');
+      await click('core:nt');
+      await click('process:3');
+      await click('tab:compare');
+      await click('compView:story');
+      await click('compView:table');
+      await click('tab:world');
+      await page.selectOption('#location', 'AR');
+      await click('profile:a501');
+      await click('close');
+      await click('worldView:stats');
+      await click('worldView:map');
+      await click('tab:study');
+      await click('learn:quiz');
+      if (await control('restart').isVisible()) await click('restart');
+      await click('answer:0');
+      await click('nextQuestion');
+      await click('learn:gloss');
+      await page.fill('#gloss', glossaryQuery);
+      assert.ok(await page.locator('#definitions h3').count() > 0);
+      await click('tab:time');
+      await click('tab:tree');
+    }
+    assert.equal(profiles.size, 6);
+    await page.reload();
+    assert.equal(await page.locator('html').getAttribute('lang'), 'qu-EC');
+    await click('language');
+    await click('lang:ja');
+    const fonts = await page.evaluate(async () => {
+      const loaded = await document.fonts.load('16px AtlasJapanese', '系統図');
+      return loaded.map(font => font.status);
+    });
+    assert.deepEqual(fonts, ['loaded']);
+
+    await click('profile:ubuntu');
+    await click('save:ubuntu');
+    for (const format of ['SVG', 'PNG']) {
+      const [file] = await Promise.all([
+        page.waitForEvent('download'),
+        click('format:' + format),
+      ]);
+      assert.equal(file.suggestedFilename(), 'Linux-Atlas-ubuntu.' + format.toLowerCase());
+      assert.equal(await file.failure(), null);
+    }
+    await click('close');
+
+    for (const width of [320, 390, 768, 1024, 1280, 1440]) {
+      await page.setViewportSize({ width, height: 850 });
+      const layoutProblems = await page.evaluate(() => {
+        const problems = [];
+        const views = {
+          tree: ['overview', 'branches', 'radial', 'universal'],
+          time: [''],
+          kernel: [''],
+          compare: ['table', 'story'],
+          world: ['map', 'stats'],
+          study: ['tour', 'quiz', 'gloss', 'finder'],
+        };
+        for (const [locale] of languages) {
+          lang = locale;
+          for (const [pane, variants] of Object.entries(views)) {
+            page = pane;
+            for (const variant of variants) {
+              if (pane === 'tree') mode = variant;
+              if (pane === 'compare') compView = variant;
+              if (pane === 'world') worldView = variant;
+              if (pane === 'study') learning = variant;
+              render();
+              if (document.documentElement.scrollWidth > innerWidth + 1) {
+                problems.push([locale, pane, variant, document.documentElement.scrollWidth]);
+              }
+              if ($('main').innerHTML.includes('undefined')) problems.push([locale, pane, variant, 'undefined']);
+            }
+          }
+        }
+        return problems;
+      });
+      assert.deepEqual(layoutProblems, [], `Layout at ${width}px`);
+    }
+
+    const badProfiles = await page.evaluate(() => {
+      const problems = [];
+      for (const [locale] of languages) {
+        lang = locale;
+        for (const record of all) {
+          if (detail(record.id).includes('undefined')) problems.push([locale, record.id]);
+        }
+        for (const id of Object.keys(platforms)) platformDetails(id);
+        for (const item of KERNELS) {
+          version = item[1];
+          kernels();
+        }
+        for (let question = 0; question < questions.length; question++) {
+          qIdx = question;
+          responses[question] = 0;
+          quiz();
+        }
+        for (let step = 0; step < tours.length; step++) {
+          chapter = step;
+          tour();
+        }
+        sources();
+        yearBook();
+      }
+      return problems;
+    });
+    assert.deepEqual(badProfiles, []);
+    assert.deepEqual([...new Set(errors)], []);
+    if (!remote) assert.deepEqual(requests, []);
+    console.log('Verified six languages, 456 catalog entries, six widths and Japanese SVG/PNG exports.');
+  } finally {
+    await browser.close();
+  }
+}
+
+verify().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});

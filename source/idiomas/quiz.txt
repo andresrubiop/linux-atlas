@@ -1,0 +1,14 @@
+Qu’ont en commun Android et Ubuntu ?|Què comparteixen Android i Ubuntu?|Android と Ubuntu の共通点は？|Androidwan Ubuntuwan imatatak ishkantin charin?
+Tous deux utilisent Linux, mais gèrent les applications différemment.|Tots dos usen Linux, tot i gestionar les aplicacions de manera diferent.|どちらも Linux を使い、アプリの管理方法は異なります。|Ishkantin Linuxta mutsun. Programakunata chikanta kamachin.
+De quelle distribution vient Ubuntu ?|De quina distribució prové Ubuntu?|Ubuntu の派生元は？|Maykan rakiymantatak Ubuntu shamun?
+Ubuntu a repris des paquets de Debian dès 2004.|El primer Ubuntu va prendre paquets de Debian el 2004.|2004年の初版は Debian のパッケージを利用しました。|2004pi kallari Ubuntu Debianpa kipikunata hapirka.
+Quel noyau utilise macOS ?|Quin nucli fa servir macOS?|macOS のカーネルは？|Maykan shunkutatak macOS mutsun?
+XNU associe Mach, des composants BSD et I/O Kit.|XNU combina Mach, components BSD i I/O Kit.|XNU は Mach、BSD の構成要素、I/O Kit を組み合わせます。|XNU Machta, BSD rakikunata, I/O Kitta tantachin.
+Quel système évolue en continu ?|Quin sistema s’actualitza contínuament?|随時更新方式を採用するのは？|Maykan llikatak katinlla mushukyan?
+Arch propose de nouveaux paquets sans imposer la réinstallation d’une édition numérotée.|Arch incorpora paquets sense haver de reinstal·lar cap edició numerada.|Arch は新しい版を再インストールせずにパッケージを更新できます。|Arch mushuk kipikunata yapan, mushuk rikchayta mana kutin churashpa.
+Que lance WSL 2 dans une machine virtuelle ?|Què executa WSL 2 en una màquina virtual?|WSL 2 が仮想マシンで動かすのは？|WSL 2 virtual antanikichikpi imatatak llamkachin?
+Windows conserve NT et exécute aussi un noyau Linux.|Windows manté NT i executa un nucli Linux addicional.|Windows は NT を保ち、Linux カーネルも動かします。|Windows NTta charin, Linux shunkutapash llamkachin.
+Quelle famille sert de base à SteamOS 3 ?|Quina família és la base de SteamOS 3?|SteamOS 3 の基盤はどの系統？|Maykan ayllutak SteamOS 3pa sapi kan?
+Les deux premières générations reposaient sur Debian.|Les dues primeres generacions es basaven en Debian.|最初の2世代は Debian が基盤でした。|Ñawpa ishkay rikchaykunaka Debianmantami karka.
+Quel système utilise un micro-noyau ?|Quin és un exemple de micronucli?|マイクロカーネルの例は？|Maykantak uchilla shunkuta mutsun?
+MINIX 3 exécute de nombreux pilotes et services dans des processus indépendants.|MINIX 3 executa molts controladors i serveis com a processos independents.|MINIX 3 では多くのドライバーやサービスが独立したプロセスで動きます。|MINIX 3pi achka pushakkuna yanapakkunapash sapalla llamkan.

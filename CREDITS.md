@@ -6,7 +6,7 @@ The atlas includes references in profiles and under **Sources and methodology**.
 
 ## Datos · Data
 
-- [Linux Distributions Timeline](https://github.com/FabioLolix/LinuxTimeline/blob/d6c319ac9602fc0bbe8396ba97fdcce4403c8f0e/ldt.csv) · Linux distribution timeline data sheet © 2010–2012 Donjan Rodic, Andreas Lundqvist, Mohammed A. Mustafa, 2016 Muhammad Herdiansyah, 2016 onwards Fabio Loli. Linux Atlas 4.0, 2026, selects, normalizes and annotates historical records. The adapted timeline data are available under the [GNU Free Documentation License 1.3](https://www.gnu.org/licenses/fdl-1.3.html) or later, with no invariant sections, no front-cover texts and no back-cover texts. The license text and editable data are included in the HTML.
+- [Linux Distributions Timeline](https://github.com/FabioLolix/LinuxTimeline/blob/d6c319ac9602fc0bbe8396ba97fdcce4403c8f0e/ldt.csv) · Linux distribution timeline data sheet © 2010–2012 Donjan Rodic, Andreas Lundqvist, Mohammed A. Mustafa, 2016 Muhammad Herdiansyah, 2016 onwards Fabio Loli. Linux Atlas, 2026, selects, normalizes and annotates historical records. The adapted timeline data are available under the [GNU Free Documentation License 1.3](https://www.gnu.org/licenses/fdl-1.3.html) or later, with no invariant sections, no front-cover texts and no back-cover texts. The license text and editable data are included in the HTML.
 - [Distro API](https://github.com/devnyxie/distro-api) · [List of Linux distributions](https://en.wikipedia.org/wiki/List_of_Linux_distributions) · [Comparison of Linux distributions](https://en.wikipedia.org/wiki/Comparison_of_Linux_distributions)
 - [Natural Earth](https://www.naturalearthdata.com/) · Admin 0 countries, 1:110m · [Debian Derivatives Census](https://wiki.debian.org/Derivatives/CensusFull)
 - [Linux Kernel Archives](https://www.kernel.org/) · [KernelNewbies](https://kernelnewbies.org/LinuxVersions)
@@ -14,7 +14,11 @@ The atlas includes references in profiles and under **Sources and methodology**.
 ## Diseño · Design
 
 - [Tux](https://isc.tamu.edu/~lewing/linux/) © Larry Ewing, created with GIMP. [SVG Logos](https://github.com/gilbarbara/logos) · [Simple Icons](https://simpleicons.org/)
-- [Inter](https://rsms.me/inter/) · [Lucide](https://lucide.dev/). License notices are embedded in the HTML.
+- [Inter](https://rsms.me/inter/) · [Lucide](https://lucide.dev/) · [Noto Sans CJK JP](https://github.com/notofonts/noto-cjk), embedded Japanese glyph subset under the [SIL Open Font License 1.1](source/idiomas/assets/noto-ofl.txt). License notices are embedded in the HTML.
+
+## Kichwa unificado del Ecuador
+
+- Ministerio de Educación del Ecuador. [Kichwa Yachakukkunapa Shimiyuk Kamu](https://www.educacion.gob.ec/wp-content/uploads/downloads/2013/03/RK_diccionario_kichwa_castellano.pdf) y [Gramática pedagógica kichwa](https://educacion.gob.ec/wp-content/uploads/downloads/2013/03/RK_gramatica_kichwa.pdf).
 
 ## Capturas · Screenshots
 

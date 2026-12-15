@@ -1,0 +1,32 @@
+États-Unis|Estats Units|アメリカ合衆国|Estados Unidos
+Allemagne|Alemanya|ドイツ|Alemania
+Canada|Canadà|カナダ|Canadá
+Royaume-Uni|Regne Unit|イギリス|Reino Unido
+Irlande|Irlanda|アイルランド|Irlanda
+Finlande|Finlàndia|フィンランド|Finlandia
+Norvège|Noruega|ノルウェー|Noruega
+France|França|フランス|Francia
+Espagne|Espanya|スペイン|España
+Pays-Bas|Països Baixos|オランダ|Países Bajos
+Autriche|Àustria|オーストリア|Austria
+Slovénie|Eslovènia|スロベニア|Eslovenia
+Suisse|Suïssa|スイス|Suiza
+Pologne|Polònia|ポーランド|Polonia
+Hongrie|Hongria|ハンガリー|Hungría
+Italie|Itàlia|イタリア|Italia
+Lettonie|Letònia|ラトビア|Letonia
+Roumanie|Romania|ルーマニア|Rumania
+Turquie|Turquia|トルコ|Turquía
+Russie|Rússia|ロシア|Rusia
+Chine|Xina|中国|China
+Japon|Japó|日本|Japón
+Inde|Índia|インド|India
+Népal|Nepal|ネパール|Nepal
+Philippines|Filipines|フィリピン|Filipinas
+Brésil|Brasil|ブラジル|Brasil
+Argentine|Argentina|アルゼンチン|Argentina
+Venezuela|Veneçuela|ベネズエラ|Venezuela
+Cuba|Cuba|キューバ|Cuba
+Australie|Austràlia|オーストラリア|Australia
+Nouvelle-Zélande|Nova Zelanda|ニュージーランド|Nueva Zelanda
+Tchéquie|Txèquia|チェコ|República Checa
