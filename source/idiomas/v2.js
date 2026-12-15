@@ -235,7 +235,7 @@ function makeSVG(id){
  const ink='#14213b',muted='#51617b';
  let w=1260,h=900,body='';
  const japanese = lang === 'ja';
- const font = japanese ? 'Arial,AtlasJapanese,sans-serif' : 'Arial,sans-serif';
+ const font = getComputedStyle(document.documentElement).getPropertyValue('--atlas-font').trim();
  const txt=(x,y,s,n=18,c=ink,center=false,bold=false)=>`<text x="${x}" y="${y}" font-family="${font}" font-size="${n}" font-weight="${bold?700:400}" fill="${c}" text-anchor="${center?'middle':'start'}">${esc(s)}</text>`;
  const icon=(id,x,y,n)=>`<image x="${x}" y="${y}" width="${n}" height="${n}" href="${LOGOS[id]}"/>`;
  if(id){
@@ -259,7 +259,7 @@ function makeSVG(id){
  }
  }
  }
- const embeddedFont = japanese ? `<style>${$('#japanese-font').textContent}</style>` : '';
+ const embeddedFont = `<style>${$('#mono-font').textContent}${japanese ? $('#japanese-font').textContent : ''}</style>`;
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" fill="none">${embeddedFont}<rect width="100%" height="100%" fill="#ffffff"/>${body}</svg>`;
 }
 async function exportFile(fmt){

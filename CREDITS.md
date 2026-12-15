@@ -14,7 +14,7 @@ The atlas includes references in profiles and under **Sources and methodology**.
 ## Diseño · Design
 
 - [Tux](https://isc.tamu.edu/~lewing/linux/) © Larry Ewing, created with GIMP. [SVG Logos](https://github.com/gilbarbara/logos) · [Simple Icons](https://simpleicons.org/)
-- [Inter](https://rsms.me/inter/) · [Lucide](https://lucide.dev/) · [Noto Sans CJK JP](https://github.com/notofonts/noto-cjk), embedded Japanese glyph subset under the [SIL Open Font License 1.1](source/idiomas/assets/noto-ofl.txt). License notices are embedded in the HTML.
+- [Cascadia Mono](https://github.com/microsoft/cascadia-code), embedded monospaced web font · [Lucide](https://lucide.dev/) · [Noto Sans CJK JP](https://github.com/notofonts/noto-cjk), embedded Japanese glyph subset under the [SIL Open Font License 1.1](source/idiomas/assets/noto-ofl.txt). License notices are embedded in the HTML.
 
 ## Kichwa unificado del Ecuador
 

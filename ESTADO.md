@@ -9,6 +9,7 @@ El atlas ofrece seis idiomas y conserva la genealogía, la cronología, el explo
 - Los datos en español e inglés están en `source/src/` y en los módulos JavaScript de `source/idiomas/`. Los registros históricos, la geografía y las imágenes se cargan desde `source/idiomas/data/`.
 - `source/idiomas/pairs.json` enumera los textos base de cada grupo. En el archivo `.txt` correspondiente, cada línea tiene las traducciones de la entrada en el mismo orden, con las columnas francés, catalán, japonés y kichwa separadas por `|`. Usa `=` para conservar un texto común y `@` para reutilizar una traducción ya definida. Los párrafos de las fichas históricas se generan a partir de plantillas en `base.js`.
 - Si una traducción japonesa añade caracteres, amplía el subconjunto WOFF2 de `source/idiomas/assets/`. Se generó a partir de Noto Sans CJK JP 2.004 regular con FontTools, seleccionando el índice 0 del TTC y el repertorio japonés de los archivos `.txt` y `.js`.
+- La pila tipográfica se define como `--atlas-font` en `source/idiomas/base.css`. El navegador usa Consolas cuando está instalada y recurre a Cascadia Mono y a los glifos japoneses integrados en el HTML.
 
 ## Compilación y prueba
 
@@ -20,7 +21,7 @@ npm --prefix source run build
 npm --prefix source test
 ```
 
-La prueba automatizada abre el HTML sin conexión, cambia entre los seis idiomas, recorre las vistas en seis anchos y exporta una ficha japonesa en SVG y PNG. Para verificar la publicación, espera a que termine el flujo de GitHub Pages y abre el atlas o ejecuta la misma prueba contra la URL.
+La prueba automatizada abre el HTML sin conexión, cambia entre los seis idiomas, revisa las fuentes y las vistas en siete anchos y exporta una ficha japonesa en SVG y PNG. Para verificar la publicación, espera a que termine el flujo de GitHub Pages y abre el atlas o ejecuta la misma prueba contra la URL.
 
 ```sh
 node source/idiomas/verify.cjs https://andresrubiop.github.io/linux-atlas/

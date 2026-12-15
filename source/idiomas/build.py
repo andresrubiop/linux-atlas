@@ -50,7 +50,7 @@ for key in "pause play skip-forward skip-back circle-arrow-right arrow-down-to-l
     p=N/'lucide-static/icons'/(key+'.svg')
     if p.exists(): ico[key]=re.sub(r'\s+',' ',p.read_text().split('<svg')[1].split('>',1)[1].split('</svg>')[0])
 dumps=lambda x:json.dumps(x,ensure_ascii=False,separators=(',',':'))
-font=N/'@fontsource-variable/inter'
+mono_font = N/'@fontsource-variable/cascadia-mono'
 i18n={}
 for key,pairs in json.loads(extra('pairs.json')).items():
     trans=extra(key+'.txt').splitlines()
@@ -66,15 +66,18 @@ for key,pairs in json.loads(extra('pairs.json')).items():
         i18n[es]=values
 styles+='\n'+extra('locale.css')
 japanese_font = data(root/'assets/atlas-japanese.woff2', 'font/woff2')
-font_style = '@font-face{font-family:AtlasJapanese;src:url('+japanese_font+') format("woff2");font-display:swap}'
+japanese_style = '@font-face{font-family:AtlasJapanese;src:url('+japanese_font+') format("woff2");font-display:swap}'
+mono_data = data(mono_font/'files/cascadia-mono-latin-wght-normal.woff2', 'font/woff2')
+mono_style = '@font-face{font-family:AtlasMono;src:url('+mono_data+') format("woff2");font-weight:200 700;font-display:swap}'
 print('Translated keys',len(i18n))
 html="""<!DOCTYPE html>
 <html lang="es"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Linux Atlas</title>
 <link rel="icon" href=\""""+logos['linux']+"""">
-<style id="japanese-font">"""+font_style+"""</style>
-<style>"""+styles.replace('INTER_FONT',data(font/'files/inter-latin-wght-normal.woff2','font/woff2'))+"""</style></head>
+<style id="mono-font">"""+mono_style+"""</style>
+<style id="japanese-font">"""+japanese_style+"""</style>
+<style>"""+styles+"""</style></head>
 <body>
 <header></header>
 <main></main>
@@ -86,7 +89,7 @@ html="""<!DOCTYPE html>
 </script>
 <!--
 """+'\n'.join([read_license.replace('--','—') for read_license in (
-    (font/'LICENSE').read_text(), (N/'lucide-static/LICENSE').read_text(),
+    (mono_font/'LICENSE').read_text(), (N/'lucide-static/LICENSE').read_text(),
     extra('assets/noto-ofl.txt'),
 )])+"""
 -->

@@ -1,4 +1,5 @@
 const assert = require('node:assert/strict');
+const { readFile } = require('node:fs/promises');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright-core');
@@ -35,6 +36,14 @@ async function verify() {
     const response = await page.goto(url);
     if (remote) assert.equal(response.status(), 200);
     assert.equal(await page.title(), 'Linux Atlas');
+    const typography = await page.evaluate(async () => {
+      const mono = await document.fonts.load('16px AtlasMono', 'Généalogie · Peça · Ñukanchik');
+      return {
+        preferred: getComputedStyle(document.body).fontFamily.split(',')[0].trim(),
+        fallback: mono.map(face => face.status),
+      };
+    });
+    assert.deepEqual(typography, { preferred: 'Consolas', fallback: ['loaded'] });
     const control = key => page.locator(`[data-a="${key}"]:visible`).first();
     const click = key => control(key).click();
     await click('families');
@@ -107,10 +116,16 @@ async function verify() {
       ]);
       assert.equal(file.suggestedFilename(), 'Linux-Atlas-ubuntu.' + format.toLowerCase());
       assert.equal(await file.failure(), null);
+      if (format === 'SVG') {
+        const svg = await readFile(await file.path(), 'utf8');
+        assert.match(svg, /font-family="Consolas,AtlasMono,AtlasJapanese,monospace"/);
+        assert.match(svg, /@font-face\{font-family:AtlasMono;/);
+        assert.match(svg, /@font-face\{font-family:AtlasJapanese;/);
+      }
     }
     await click('close');
 
-    for (const width of [320, 390, 768, 1024, 1280, 1440]) {
+    for (const width of [320, 390, 768, 1024, 1191, 1280, 1440]) {
       await page.setViewportSize({ width, height: 850 });
       const layoutProblems = await page.evaluate(() => {
         const problems = [];
@@ -135,6 +150,8 @@ async function verify() {
               if (document.documentElement.scrollWidth > innerWidth + 1) {
                 problems.push([locale, pane, variant, document.documentElement.scrollWidth]);
               }
+              const header = $('.topbar');
+              if (header.scrollWidth > header.clientWidth + 1) problems.push([locale, pane, variant, 'header overflow']);
               if ($('main').innerHTML.includes('undefined')) problems.push([locale, pane, variant, 'undefined']);
             }
           }
@@ -173,7 +190,7 @@ async function verify() {
     assert.deepEqual(badProfiles, []);
     assert.deepEqual([...new Set(errors)], []);
     if (!remote) assert.deepEqual(requests, []);
-    console.log('Verified six languages, 456 catalog entries, six widths and Japanese SVG/PNG exports.');
+    console.log('Verified six languages, 456 catalog entries, seven widths and Japanese SVG/PNG exports.');
   } finally {
     await browser.close();
   }

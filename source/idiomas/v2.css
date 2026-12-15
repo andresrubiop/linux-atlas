@@ -2,7 +2,7 @@
 :root{--blue:#2459dc;--btn:#275cdf}
 :root[data-theme=dark]{--blue:#92b7ff}
 body{background:linear-gradient(180deg,var(--bg),color-mix(in srgb,var(--pale) 40%,var(--bg))) fixed}
-.brand sup{font:650 10px Inter;background:var(--pale);color:var(--blue);border-radius:5px;letter-spacing:0;padding:4px 5px}
+.brand sup{font:650 10px var(--atlas-font);background:var(--pale);color:var(--blue);border-radius:5px;letter-spacing:0;padding:4px 5px}
 .intro{margin:19px 0}.intro h1{font-size:clamp(25px,2.15vw,34px)}.intro p{font-size:14px}
 .topbar{gap:3vw;height:66px}nav{gap:1.65vw}.board{min-height:clamp(640px,calc(100svh - 235px),900px)}
 #viewport{min-height:535px}
