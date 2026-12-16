@@ -16,7 +16,7 @@ Abre **Explorar** con el botón de nueve puntos en la barra superior. Desde ahí
 - En **Globo 3D**, arrastra la esfera o usa las flechas. Filtra por continente, país y año de origen. Los arcos enlazan cada proyecto con su antepasado más cercano que tiene país documentado.
 - En **Terminal**, prueba `neofetch`, `atlas ubuntu`, `history debian`, `tree linux` o `compare arch fedora`. El simulador consulta solo el catálogo. Usa las flechas arriba y abajo para recuperar comandos y `clear` para limpiar la pantalla.
 - En **Linajes**, elige dos entradas para descubrir su último antepasado común. Al ampliar el árbol de **Genealogía**, pulsa en el minimapa para desplazarte.
-- En **Escritorios**, recorre nueve recreaciones de GNOME, KDE y Xfce. En GNOME de los años 2000 puedes alternar entre la recreación y tres capturas históricas. **Anatomía de Linux** sigue un clic por seis capas.
+- En **Escritorios → Ediciones y requisitos**, combina el tipo de edición, la distribución, la versión y el entorno. La máquina del tiempo reúne 154 fichas de 58 sistemas con capturas o ilustraciones, enlaces a documentación y cifras de hardware cuando están publicadas. **Historia de los escritorios** conserva el recorrido por décadas de GNOME, KDE y Xfce. **Anatomía de Linux** sigue un clic por seis capas.
 - En **Estadísticas**, abre una barra para consultar las fichas correspondientes. El **Recomendador** explica las coincidencias según equipo, experiencia, uso y preferencias. Verifica la compatibilidad de tu hardware en la web del proyecto.
 
 Hay 54 fichas detalladas y 402 registros históricos breves, además de una ficha del núcleo Linux. El mapa localiza 77 registros en 32 países. Las gráficas cuentan entradas del catálogo. Las cifras incluyen etapas y ediciones de algunos proyectos. La ausencia de fecha de cierre no confirma que un proyecto siga activo.
@@ -37,7 +37,7 @@ Open **Explore** using the nine-dot button in the header. You can switch themes 
 - Drag the **3D globe** or rotate it with the arrow keys. Filter by continent, country and starting year. Arcs connect projects to their nearest ancestor with a documented country of origin.
 - In **Terminal**, try `neofetch`, `atlas ubuntu`, `history debian`, `tree linux` or `compare arch fedora`. The simulator only queries the catalog. Use the up and down arrows for previous commands and `clear` to clear the screen.
 - In **Lineages**, select two entries to find their last common ancestor. Zoom in on the **Genealogy** tree and click its minimap to move around.
-- In **Desktops**, explore nine reconstructions of GNOME, KDE and Xfce. The 2000s GNOME exhibit also offers three archival screenshots. **Linux anatomy** follows a click across six layers.
+- In **Desktops → Editions and requirements**, choose an edition type, distribution, release and environment. Browse 154 entries across 58 systems, with screenshots or illustrations, documentation and hardware figures where available. **Desktop history** covers GNOME, KDE and Xfce across three decades. **Linux anatomy** follows a click across six layers.
 - In **Statistics**, expand a bar to browse matching profiles. **Distro finder** explains matches based on hardware, experience, use and preferences. Check hardware compatibility on the project website.
 
 The atlas includes 54 detailed profiles, 402 short historical records and a Linux kernel profile. The map locates 77 entries in 32 countries. Charts count catalog records, including distinct periods and editions of some projects. A missing end date does not confirm current activity.
@@ -47,3 +47,5 @@ For offline use, save `index.html` and open it in a browser. No installation or 
 [Fuentes y créditos · Sources and credits](CREDITS.md)
 
 [Cómo editar, verificar y publicar el atlas](ESTADO.md)
+
+[Continuidad técnica · Maintenance guide](ESTADO.md)

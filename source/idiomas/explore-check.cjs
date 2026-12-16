@@ -80,6 +80,42 @@ module.exports = async function checkExperiences(page) {
   assert.equal(await page.locator('.ix-results').textContent(), first);
 
   await open('museum');
+  const edPick = (key, value) => page.locator(`button[data-ed-control="${key}"][data-ed-value="${value}"]`);
+  const edSelect = (key, value) => page.selectOption(`select[data-ed-control="${key}"]`, value);
+  const requirements = () => page.locator('.ed-req').textContent();
+  await edSelect('release', '26.04 LTS');
+  assert.match(await requirements(), /6 GB/);
+  await page.waitForFunction(() => document.querySelector('.ed-stage img')?.naturalWidth > 0);
+  await edSelect('release', '24.04 LTS');
+  assert.match(await requirements(), /25 GB/);
+  assert.doesNotMatch(await requirements(), /6 GB/);
+  await edPick('type', 'server').click();
+  assert.match(await requirements(), /1\.5 GB/);
+  assert.equal(await page.locator('.ed-console').count(), 1);
+  await edPick('type', 'other').click();
+  await edSelect('edition', { label: 'Ubuntu Core 24' });
+  assert.match(await requirements(), /512 MB/);
+  await edPick('type', 'desktop').click();
+  await edSelect('system', 'mint');
+  await edSelect('edition', { label: 'MATE' });
+  await page.waitForFunction(() => document.querySelector('.ed-stage img')?.naturalWidth > 0);
+  const mintImage = await page.locator('.ed-stage img').getAttribute('alt');
+  await action('language');
+  await action('lang:ja');
+  assert.equal(await page.locator('.ed-stage img').getAttribute('alt'), mintImage);
+  assert.match(await requirements(), /動作要件/);
+  await action('language');
+  await action('lang:es');
+  await action('profile:mint');
+  await action('editions:mint');
+  assert.equal(await page.locator('select[data-ed-control="system"]').inputValue(),'mint');
+  await action('home');
+  await action('catalog');
+  await page.fill('#query','Yggdrasil');
+  await action('profile:a578');
+  await action('editions:a578');
+  assert.match(await page.locator('.ed-empty').textContent(), /Aún no hay ediciones documentadas/);
+  await edPick('mode', 'history').click();
   await page.locator('[data-mu-group="archive"] button').nth(1).click();
   await page.waitForFunction(() => document.querySelector('.mu-original')?.naturalWidth > 0);
   for (const desk of [0, 1, 2]) {
@@ -89,6 +125,8 @@ module.exports = async function checkExperiences(page) {
       assert.ok(await page.locator('.mu-drawing').isVisible());
     }
   }
+  await edPick('mode', 'editions').click();
+  await edSelect('system', 'ubuntu');
   await open('anatomy');
   const layers = new Set();
   for (let i = 0; i < 6; i++) {

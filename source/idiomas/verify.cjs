@@ -186,6 +186,34 @@ async function verify() {
       assert.deepEqual(layoutProblems, [], `Layout at ${width}px`);
     }
 
+    const editionProblems = await page.evaluate(() => {
+      const problems = [];
+      const select = (key, value) => {
+        const control = $(`select[data-ed-control="${key}"]`);
+        control.value = value;
+        control.dispatchEvent(new Event('change', { bubbles: true }));
+      };
+      lang = 'es';
+      for (const [i,row] of EDITIONS.editions.entries()) {
+        editionAtlas.launch(row.system);
+        $(`[data-ed-control="type"][data-ed-value="${row.type}"]`).click();
+        select('release', row.release);
+        select('edition', String(i));
+        const result = $('.ed-result');
+        const source = $('.ed-source a');
+        if (result?.dataset.edCurrent !== String(i) || result.innerHTML.includes('undefined') ||
+            source?.getAttribute('href') !== 'https://' + row.source) {
+          problems.push([row.system,row.release,row.edition]);
+        }
+        const requirements = EDITIONS.requirements[row.requirements];
+        if (requirements && $('.ed-req a')?.getAttribute('href') !== 'https://' + requirements.source) {
+          problems.push([row.system,row.release,row.edition,'requirements source']);
+        }
+      }
+      return problems;
+    });
+    assert.deepEqual(editionProblems, []);
+
     const badProfiles = await page.evaluate(() => {
       const problems = [];
       for (const [locale] of languages) {
@@ -215,7 +243,7 @@ async function verify() {
     assert.deepEqual(badProfiles, []);
     assert.deepEqual([...new Set(errors)], []);
     if (!remote) assert.deepEqual(requests, []);
-    console.log('Verified interactive views, six languages, 456 catalog entries, seven widths and Japanese SVG/PNG exports.');
+    console.log('Verified interactive views, six languages, 456 catalog entries, editions and their sources, seven widths and Japanese SVG/PNG exports.');
   } finally {
     await browser.close();
   }

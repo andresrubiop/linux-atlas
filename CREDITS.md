@@ -36,3 +36,24 @@ The HTML and CSS reconstructions are Linux Atlas illustrations. The archival scr
 
 - [GNOME](https://release.gnome.org/) · [KDE](https://kde.org/announcements/) · [Xfce](https://www.xfce.org/about)
 - [Ubuntu Desktop, requisitos históricos · Historical requirements](https://www.omgubuntu.co.uk/2026/04/ubuntu-2604-system-requriments) · [Ubuntu 26.04 LTS](https://documentation.ubuntu.com/release-notes/26.04/)
+
+## Capturas por edición · Edition screenshots
+
+Las imágenes se ajustaron de tamaño y se guardaron en WebP. Cada captura enlaza al original.
+
+The screenshots were resized and encoded as WebP. Each links to its original.
+
+- [Ubuntu 24.04 LTS default desktop - English](https://commons.wikimedia.org/wiki/File:Ubuntu_24.04_LTS_default_desktop_-_English.png) · Canonical Inc · [GPL](https://www.gnu.org/licenses/gpl.html)
+- [Kubuntu 24.04 Screenshot](https://commons.wikimedia.org/wiki/File:Kubuntu_24.04_Screenshot.png) · Kubuntu Team · [GPL](https://www.gnu.org/licenses/gpl.html)
+- [Xubuntu 24.04 Noble Numbat Desktop English](https://commons.wikimedia.org/wiki/File:Xubuntu_24.04_Noble_Numbat_Desktop_English.png) · Xubuntu Community · [GPL](https://www.gnu.org/licenses/gpl.html)
+- [Edubuntu 24.04 LTS default desktop - English](https://commons.wikimedia.org/wiki/File:Edubuntu_24.04_LTS_default_desktop_-_English.png) · Canonical Ltd. and community contributors · [GPL](https://www.gnu.org/licenses/gpl.html)
+- [Debian 13 (Trixie) screenshot - using GNOME desktop](https://commons.wikimedia.org/wiki/File:Debian_13_(Trixie)_screenshot_-_using_GNOME_desktop.png) · The Debian Project · [GPL](https://www.gnu.org/licenses/gpl.html)
+- [Fedora Linux 42 (Workstation Edition)](https://commons.wikimedia.org/wiki/File:Fedora_Linux_42_(Workstation_Edition).png) · NawanP · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)
+- [Fedora 42 KDE Plasma Desktop English](https://commons.wikimedia.org/wiki/File:Fedora_42_KDE_Plasma_Desktop_English.png) · The Fedora Project · [GPL](https://www.gnu.org/licenses/gpl.html)
+- [Linux Mint 22.2 Cinnamon eng](https://commons.wikimedia.org/wiki/File:Linux_Mint_22.2_Cinnamon_eng.webp) · Clement Lefebvre · [GPL](https://www.gnu.org/licenses/gpl.html)
+- [Linux Mint 22.2 MATE eng](https://commons.wikimedia.org/wiki/File:Linux_Mint_22.2_MATE_eng.webp) · Clement Lefebvre · [GPL](https://www.gnu.org/licenses/gpl.html)
+- [Linux Mint 22.2 XFCE eng](https://commons.wikimedia.org/wiki/File:Linux_Mint_22.2_XFCE_eng.webp) · Clement Lefebvre · [GPL](https://www.gnu.org/licenses/gpl.html)
+- [Ubuntu 26.04 LTS default desktop - English](https://commons.wikimedia.org/wiki/File:Ubuntu_26.04_LTS_default_desktop_-_English.png) · Canonical Limited · [GPL](https://www.gnu.org/licenses/gpl.html)
+- [Debian 13 KDE - FOSS software showcase](https://commons.wikimedia.org/wiki/File:Debian_13_KDE_-_FOSS_software_showcase.png) · Paowee · [GPL](https://www.gnu.org/licenses/gpl.html)
+- [Debian 13.0.0 LXDE default desktop - English](https://commons.wikimedia.org/wiki/File:Debian_13.0.0_LXDE_default_desktop_-_English.png) · The Debian Project · [GPL](https://www.gnu.org/licenses/gpl.html)
+- [Ubuntu Unity 24.04 LTS screenshot](https://commons.wikimedia.org/wiki/File:Ubuntu_Unity_24.04_LTS_screenshot.png) · Rudra Saraswat and the Ubuntu Unity community · [GPL](https://www.gnu.org/licenses/gpl.html)

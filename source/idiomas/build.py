@@ -46,7 +46,7 @@ for id in [r[0] for r in systems]+['windows','mac']:
             svg=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="{c}"/><text x="24" y="{30 if len(txt)>1 else 34}" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="{18 if len(txt)>1 else 28}" fill="white">{txt}</text></svg>'
     logos[id]=data(svg,'image/svg+xml')
 ico={}
-for key in "palette grid-3x3 git-compare square-terminal terminal pause play skip-forward skip-back circle-arrow-right arrow-down-to-line download chevron-left chevron-right chevrons-right list-tree chart-column chart-bar-big earth map-pin graduation-cap route sparkles network printer book flag merge unplug calendar-range git-merge git-fork git-branch history cpu columns-3 panels-top-left network clock-3 search globe globe-2 chevron-down moon sun book-open info layers-3 layout-grid list-filter arrow-up-right arrow-right arrow-left x calendar calendar-days code-xml package boxes circle-check building-2 user-round users round display circle-dot circle-help minus plus maximize minimize scan focus mouse-pointer-2 hand move check link-2 external-link binary workflow calendar-range panel-right-open panel-right-close list chevron-right tablet-smartphone server monitor book-open-text puzzle command share-2 refresh-ccw icons chart-no-axes-gantt file-text waypoints scale".split():
+for key in "activity palette grid-3x3 git-compare square-terminal terminal pause play skip-forward skip-back circle-arrow-right arrow-down-to-line download chevron-left chevron-right chevrons-right list-tree chart-column chart-bar-big earth map-pin graduation-cap route sparkles network printer book flag merge unplug calendar-range git-merge git-fork git-branch history cpu columns-3 panels-top-left network clock-3 search globe globe-2 chevron-down moon sun book-open info layers-3 layout-grid list-filter arrow-up-right arrow-right arrow-left x calendar calendar-days code-xml package boxes circle-check building-2 user-round users round display circle-dot circle-help minus plus maximize minimize scan focus mouse-pointer-2 hand move check link-2 external-link binary workflow calendar-range panel-right-open panel-right-close list chevron-right tablet-smartphone server monitor book-open-text puzzle command share-2 refresh-ccw icons chart-no-axes-gantt file-text waypoints scale".split():
     p=N/'lucide-static/icons'/(key+'.svg')
     if p.exists(): ico[key]=re.sub(r'\s+',' ',p.read_text().split('<svg')[1].split('>',1)[1].split('</svg>')[0])
 dumps=lambda x:json.dumps(x,ensure_ascii=False,separators=(',',':'))
@@ -65,8 +65,26 @@ for key,pairs in json.loads(extra('pairs.json')).items():
         if es in i18n:assert values==i18n[es],es
         i18n[es]=values
 styles += '\n' + extra('locale.css') + '\n' + extra('atlas.css')
+edition_script = ''
 if stage >= 4:
-    for module in ('explore', 'globe', 'museum', 'insights'):
+    edition_data = json.loads(extra('data/editions.json'))
+    photos = json.loads(extra('data/edition-images.json'))
+    known_ids = {row[0] for row in systems} | set(json.loads(extra('data/archive.json')))
+    keys = set()
+    gallery = json.loads(extra('data/gallery.json'))
+    for row in edition_data['editions']:
+        key = (row['system'], row['release'], row['edition'])
+        assert key not in keys, key
+        keys.add(key)
+        assert row['system'] in known_ids, row
+        assert row['type'] in ('desktop', 'server', 'other'), row
+        assert not row.get('requirements') or row['requirements'] in edition_data['requirements'], row
+        photo = row.get('image')
+        assert not photo or photo in photos or (photo.startswith('gallery:') and photo[8:] in gallery), row
+    for photo in photos.values():
+        photo['src'] = data(root/photo.pop('file'), 'image/webp')
+    edition_script = 'const EDITIONS='+dumps(edition_data)+', EDITION_IMAGES='+dumps(photos)+';\n'
+    for module in ('explore', 'globe', 'museum', 'insights', 'editions'):
         scripts += '\n' + extra(module + '.js')
         styles += '\n' + extra(module + '.css')
 styles = styles.replace('ORBIT_IMAGE', data(root/'assets/orbit.webp', 'image/webp'))
@@ -89,7 +107,7 @@ html="""<!DOCTYPE html>
 <footer></footer>
 <dialog id="modal"></dialog>
 <script>
-"""+'const PHASE='+str(stage)+', ARCHIVE='+dumps(json.loads(extra('data/archive.json')))+', IDS='+dumps(names)+', FDL='+dumps(extra('data/fdl.txt'))+', WORLD='+(extra('data/world.json') if stage>=4 else '{}')+', GALLERY='+(extra('data/gallery.json') if (root/'data/gallery.json').exists() else '{}')+', RECORDS='+dumps(systems)+', LOGOS='+dumps(logos)+', ICONS='+dumps(ico)+', KERNELS='+dumps(rows('kernel.txt'))+', EVENTS='+dumps(rows('events.txt'))+';\n'+ 'const I18N='+dumps(i18n)+';\n'+extra('base.js')+'\n'+scripts+'\nrender();'+\
+"""+'const PHASE='+str(stage)+', ARCHIVE='+dumps(json.loads(extra('data/archive.json')))+', IDS='+dumps(names)+', FDL='+dumps(extra('data/fdl.txt'))+', WORLD='+(extra('data/world.json') if stage>=4 else '{}')+', GALLERY='+(extra('data/gallery.json') if (root/'data/gallery.json').exists() else '{}')+', RECORDS='+dumps(systems)+', LOGOS='+dumps(logos)+', ICONS='+dumps(ico)+', KERNELS='+dumps(rows('kernel.txt'))+', EVENTS='+dumps(rows('events.txt'))+';\n'+ 'const I18N='+dumps(i18n)+';\n'+edition_script+extra('base.js')+'\n'+scripts+'\nrender();'+\
 """
 </script>
 <!--

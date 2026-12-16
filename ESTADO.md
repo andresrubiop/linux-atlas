@@ -27,6 +27,16 @@ La compilación de la fase 4 añade cuatro pares de archivos JS y CSS a partir d
 uv run --with fonttools --with brotli python source/idiomas/japanese.py /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc
 ```
 
+## Desktop Time Machine
+
+Desde **Explorar → Escritorios** se accede a **Ediciones y requisitos**. La vista reúne 154 registros con filtros de escritorio (94), servidor (22) y otras ediciones (38). Cubre las 54 distribuciones con ficha detallada, incluidas las ramas de openSUSE, y cinco entradas del archivo. La cobertura se amplía por edición y versión a medida que se verifican sus fuentes. Se puede abrir una distribución directamente desde su ficha. **Historia de los escritorios** contiene el museo por décadas y el gráfico histórico de Ubuntu.
+
+- `source/idiomas/editions.js` conserva la selección, traduce la interfaz y genera la vista de cada edición. `editions.css` define el diseño. Las recreaciones de GNOME, KDE y Xfce se reutilizan desde `museum.js`. Las demás ilustraciones incluyen consolas, paneles de administración web, dispositivos móviles y modos de juego.
+- `source/idiomas/data/editions.json` contiene el catálogo. `system` referencia un identificador válido del atlas. `release`, `edition` y `type` describen la versión, variante y uso. `kind` distingue una edición del proyecto, una variante oficial, una opción del instalador, una configuración documentada o un modo. `year` es optativo para opciones continuas. `collections` permite consultar variantes de Ubuntu o ramas de openSUSE desde su ficha principal.
+- `requirements` asocia cada ficha con cifras y una fuente. `scope` indica si corresponden a la versión, la configuración, la documentación general del proyecto o un dispositivo. `minRam`, `minDisk`, `recRam` y `recDisk` son independientes. Conserva ausentes los datos sin cifra documentada. `deviceRam` representa una especificación de dispositivo como Steam Deck.
+- `source/idiomas/data/edition-images.json` conserva las atribuciones y licencias. Guarda las capturas verificadas para una edición en `source/idiomas/assets/editions/` y enlaza su clave en `image`. Para una captura del archivo anterior, usa `gallery:<id>`. El compilador integra las imágenes en el HTML.
+- Para ampliar la cobertura, documenta primero las ediciones de sistemas que aún muestran la ficha vacía. Consulta las notas de versión y la guía de instalación. Añade las cifras con su arquitectura y contexto. Conserva las versiones históricas junto a las vigentes.
+
 ## Compilación y prueba
 
 Con Python 3, Node.js con npm y Chrome instalados, ejecuta estos comandos desde la raíz del repositorio.
@@ -37,7 +47,7 @@ npm --prefix source run build
 npm --prefix source test
 ```
 
-La prueba automatizada abre el HTML sin conexión, cambia entre los seis idiomas, revisa las fuentes y las vistas en siete anchos y exporta una ficha japonesa en SVG y PNG. Para verificar la publicación, espera a que termine el flujo de GitHub Pages y abre el atlas o ejecuta la misma prueba contra la URL.
+La prueba automatizada abre el HTML sin conexión, cambia entre los seis idiomas, revisa las vistas en siete anchos, recorre las fichas de ediciones y exporta una ficha japonesa en SVG y PNG. Para verificar la publicación, espera a que termine el flujo de GitHub Pages y abre el atlas o ejecuta la misma prueba contra la URL.
 
 ```sh
 node source/idiomas/verify.cjs https://andresrubiop.github.io/linux-atlas/

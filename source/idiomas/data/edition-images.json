@@ -1,0 +1,100 @@
+{
+  "ubuntu2404": {
+    "url": "commons.wikimedia.org/wiki/File:Ubuntu_24.04_LTS_default_desktop_-_English.png",
+    "file": "assets/editions/ubuntu2404.webp",
+    "caption": "Ubuntu 24.04 LTS default desktop - English",
+    "credit": "Canonical Inc · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "kubuntu2404": {
+    "url": "commons.wikimedia.org/wiki/File:Kubuntu_24.04_Screenshot.png",
+    "file": "assets/editions/kubuntu2404.webp",
+    "caption": "Kubuntu 24.04 Screenshot",
+    "credit": "Kubuntu Team · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "xubuntu2404": {
+    "url": "commons.wikimedia.org/wiki/File:Xubuntu_24.04_Noble_Numbat_Desktop_English.png",
+    "file": "assets/editions/xubuntu2404.webp",
+    "caption": "Xubuntu 24.04 Noble Numbat Desktop English",
+    "credit": "Xubuntu Community · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "edubuntu2404": {
+    "url": "commons.wikimedia.org/wiki/File:Edubuntu_24.04_LTS_default_desktop_-_English.png",
+    "file": "assets/editions/edubuntu2404.webp",
+    "caption": "Edubuntu 24.04 LTS default desktop - English",
+    "credit": "Canonical Ltd. and community contributors · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "deb13gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_13_(Trixie)_screenshot_-_using_GNOME_desktop.png",
+    "file": "assets/editions/deb13gnome.webp",
+    "caption": "Debian 13 (Trixie) screenshot - using GNOME desktop",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "fedora42gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_Linux_42_(Workstation_Edition).png",
+    "file": "assets/editions/fedora42gnome.webp",
+    "caption": "Fedora Linux 42 (Workstation Edition)",
+    "credit": "NawanP · CC BY 4.0",
+    "license": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "fedora42kde": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_42_KDE_Plasma_Desktop_English.png",
+    "file": "assets/editions/fedora42kde.webp",
+    "caption": "Fedora 42 KDE Plasma Desktop English",
+    "credit": "The Fedora Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mintCinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_22.2_Cinnamon_eng.webp",
+    "file": "assets/editions/mintCinnamon.webp",
+    "caption": "Linux Mint 22.2 Cinnamon eng",
+    "credit": "Clement Lefebvre · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mintMate": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_22.2_MATE_eng.webp",
+    "file": "assets/editions/mintMate.webp",
+    "caption": "Linux Mint 22.2 MATE eng",
+    "credit": "Clement Lefebvre · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mintXfce": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_22.2_XFCE_eng.webp",
+    "file": "assets/editions/mintXfce.webp",
+    "caption": "Linux Mint 22.2 XFCE eng",
+    "credit": "Clement Lefebvre · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "ubuntu2604": {
+    "url": "commons.wikimedia.org/wiki/File:Ubuntu_26.04_LTS_default_desktop_-_English.png",
+    "file": "assets/editions/ubuntu2604.webp",
+    "caption": "Ubuntu 26.04 LTS default desktop - English",
+    "credit": "Canonical Limited · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "deb13kde": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_13_KDE_-_FOSS_software_showcase.png",
+    "file": "assets/editions/deb13kde.webp",
+    "caption": "Debian 13 KDE - FOSS software showcase",
+    "credit": "Paowee · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "deb13lxde": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_13.0.0_LXDE_default_desktop_-_English.png",
+    "file": "assets/editions/deb13lxde.webp",
+    "caption": "Debian 13.0.0 LXDE default desktop - English",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "ubuntuUnity2404": {
+    "url": "commons.wikimedia.org/wiki/File:Ubuntu_Unity_24.04_LTS_screenshot.png",
+    "file": "assets/editions/ubuntuUnity2404.webp",
+    "caption": "Ubuntu Unity 24.04 LTS screenshot",
+    "credit": "Rudra Saraswat and the Ubuntu Unity community · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  }
+}

@@ -320,7 +320,7 @@ function traceBranch(viewport, target){
 function render(){
  nav();document.body.classList.toggle('fullscreen',full);
  $('main').className='shell '+page;
- $('main').innerHTML=({tree,time:timeline,kernel:kernels,compare:comparison,...(PHASE>=4?{world,study,museum:()=>desktopMuseum()+hardwareHistory(),anatomy:anatomyLab,terminal:terminalPage}:{})})[page]();
+ $('main').innerHTML=({tree,time:timeline,kernel:kernels,compare:comparison,...(PHASE>=4?{world,study,museum:desktopMuseum,anatomy:anatomyLab,terminal:terminalPage}:{})})[page]();
  position();afterPaint();
  if(PHASE>=4 && page==='world' && worldView==='globe')mountGlobe();
  if(page==='terminal'){
@@ -371,6 +371,7 @@ document.addEventListener('click',e=>{
  case 'lang':if(!slots.has(id))break;lang=id;setPref('lang',lang);render();break;
  case 'language':case 'families': b.nextElementSibling.hidden=!b.nextElementSibling.hidden;break;
  case 'tab':navigate(id);break;
+ case 'editions':if(PHASE>=4 && S[id])editionAtlas.launch(id);break;
  case 'expand':full=!full;reset();render();break;
  case 'plus':zoom(1.22);break;
  case 'minus':zoom(1/1.22);break;

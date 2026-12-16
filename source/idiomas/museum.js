@@ -1,5 +1,5 @@
 // These views keep the selection in their own controls, including across theme/language renders.
-function desktopMuseum(){ return atlasExhibits.museum() }
+function desktopMuseum(){ return editionAtlas.render() }
 function anatomyLab(){ return atlasExhibits.anatomy() }
 
 const atlasExhibits = (() => {
@@ -186,14 +186,7 @@ const atlasExhibits = (() => {
 
  function museum(){
   const d=selectedIndex('desktop'), e=selectedIndex('era'), slide=selectedIndex('archive');
-  const title=L('Máquina del tiempo de escritorios','Desktop time machine','Voyage dans le temps des bureaux','Màquina del temps dels escriptoris','デスクトップのタイムマシン','Hampatakunapa pacha purina');
-  const intro=L('Elige un escritorio y cambia de década. ¿Dónde abrirías una aplicación?',
-   'Pick a desktop and switch decades. Where would you launch an app?',
-   'Choisissez un bureau et changez de décennie. Où ouvririez-vous une application ?',
-   'Tria un escriptori i canvia de dècada. On obriries una aplicació?',
-   'デスクトップと年代を選びましょう。どこからアプリを開きますか？',
-   'Hampatata akllashpa chunka watakunata tikray. Maypita programata paskanki?');
-  return heading(title,intro)+`<section class="panel mu-museum">
+  return `<section class="panel mu-museum">
    <div class="mu-controls">
    ${group('desktop',desktopLabel(),['GNOME','KDE','Xfce'].map((n,i)=>I(['layout-grid','panels-top-left','layers-3'][i],16)+n),d)}
    ${group('era',L('Década','Decade','Décennie','Dècada','年代','Chunka wata'),['2000–09','2010–19','2020–29'],e)}
@@ -299,5 +292,5 @@ const atlasExhibits = (() => {
   next.focus();
   next.click();
  });
- return {museum,anatomy};
+ return {museum,anatomy,scene};
 })();

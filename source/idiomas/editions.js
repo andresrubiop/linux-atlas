@@ -1,0 +1,234 @@
+// Edition facts are independent of the upstream desktop exhibits in museum.js.
+const editionAtlas = (() => {
+ const data = EDITIONS.editions;
+ const roles = ['desktop', 'server', 'other'];
+ const state = {mode:'editions', system:'ubuntu', type:'desktop', release:'', edition:''};
+ const systems = [...new Set([...data.map(row => row.system), ...Object.keys(EDITIONS.collections)])];
+ const title = () => L('Ediciones y requisitos','Editions and requirements','Éditions et prérequis','Edicions i requisits','エディションと動作要件','Rikchaykuna, mutsushkakuna');
+ const roleNames = () => ({
+  desktop:L('Escritorio','Desktop','Bureau','Escriptori','デスクトップ','Hampata'),
+  server:L('Servidor','Server','Serveur','Servidor','サーバー','Karak'),
+  other:L('Otras ediciones','Other editions','Autres éditions','Altres edicions','その他の版','Shuk rikchaykuna')
+ });
+ const roleIcons = {desktop:'monitor', server:'server', other:'boxes'};
+ const kinds = () => ({
+  release:L('Edición del proyecto','Project edition','Édition du projet','Edició del projecte','公式エディション','Llamkaypa rikchay'),
+  flavor:L('Variante oficial','Official variant','Variante officielle','Variant oficial','公式派生版','Kikin rakiy'),
+  task:L('Opción del instalador','Installer option','Option d’installation','Opció de l’instal·lador','インストーラーの選択肢','Churana akllay'),
+  setup:L('Configuración documentada','Documented setup','Configuration documentée','Configuració documentada','文書化された構成','Killkashka allichiy'),
+  mode:L('Modo del mismo sistema','Mode of the same system','Mode du même système','Mode del mateix sistema','同じシステムのモード','Kikin llikapa rikuy')
+ });
+ const ri = row => String(data.indexOf(row));
+ const from = id => data.filter(row => row.system === id || EDITIONS.collections[id]?.includes(row.system));
+ function setSystem(id) {
+  state.system = id;
+  const rows = from(id);
+  if (rows.length && !rows.some(row => row.type === state.type)) state.type = rows[0].type;
+  state.release = '';
+  state.edition = '';
+ }
+ function launch(id) {
+  state.mode = 'editions';
+  setSystem(id);
+  navigate('museum');
+ }
+ function panelLink(id) {
+  if (id === 'linux') return '';
+  return action('editions:'+id,I('monitor',16)+title(),'btn');
+ }
+ function envName(row) {
+  if(row.environment) return row.environment;
+  return L('Consola','Console','Console','Consola','コンソール','Kamachina');
+ }
+ function notes() {
+  return {
+   iso:L('Instalación desde imagen ISO.','Installation from an ISO image.','Installation depuis une image ISO.','Instal·lació des d’una imatge ISO.','ISO イメージからの導入。','ISO shuyumanta churana.'),
+   cloud:L('Imagen de nube. El proveedor puede exigir más recursos.','Cloud image. Providers may require more resources.','Image cloud. Le fournisseur peut exiger plus de ressources.','Imatge de núvol. El proveïdor pot exigir més recursos.','クラウド用イメージ。提供元の要件も確認してください。','Puyu shuyu. Karakka ashtawan hillayta mañanman.'),
+   core:L('Comprueba si hay una imagen para tu equipo.','Check for an image for your device.','Vérifiez la disponibilité d’une image pour votre appareil.','Comprova si hi ha una imatge per al teu equip.','機器に対応するイメージを確認してください。','Kamka hillaypak shuyu tiyashkata rikuy.'),
+   debian:L('Instalador amd64 con intercambio (swap). Valores generales para la configuración elegida.','amd64 installer with swap. General figures for the selected setup.','Installateur amd64 avec swap. Valeurs générales pour la configuration choisie.','Instal·lador amd64 amb swap. Valors generals per a la configuració triada.','amd64 インストーラーとスワップを使用する構成の一般的な目安。','Swapwan amd64 churana. Akllashka churaypak tupukuna.'),
+   screen1024:L('Pantalla de al menos 1024 × 768.','Display of at least 1024 × 768.','Écran d’au moins 1024 × 768.','Pantalla d’almenys 1024 × 768.','画面は 1024 × 768 以上。','1024 × 768 uta ashtawan rikuchik.'),
+   workload:L('Dimensiona el servidor según los servicios y la carga esperada.','Size the server for the intended services and workload.','Dimensionnez le serveur selon les services et la charge prévue.','Dimensiona el servidor segons els serveis i la càrrega prevista.','用途と想定負荷に合わせてサーバーを構成してください。','Karakta mutsushka llamkayman shina allichiy.'),
+   leap:L('Los repositorios en línea requieren al menos 1.5 GB de RAM. Para instantáneas Btrfs se recomiendan 40 GB en la partición raíz.','Online repositories require at least 1.5 GB of RAM. Btrfs snapshots call for 40 GB on the root partition.','Les dépôts en ligne demandent au moins 1,5 Go de RAM. Il est conseillé de prévoir 40 Go sur la partition racine pour les instantanés Btrfs.','Els repositoris en línia requereixen almenys 1,5 GB de RAM. Per a instantànies Btrfs es recomanen 40 GB a la partició arrel.','オンラインリポジトリには RAM が 1.5 GB 以上必要です。Btrfs スナップショットにはルート領域 40 GB が推奨されます。','Llikapi wakaychikkunapak 1,5 GB RAM mutsurin. Btrfs shuyukunapak sapi rakipi 40 GBta charina alli kan.'),
+   sles:L('Valores de instalación sin instantáneas. Con instantáneas Btrfs, el mínimo es de 16 GB y se recomiendan 32 GB.','Installation figures without snapshots. Btrfs snapshots require at least 16 GB, with 32 GB recommended.','Valeurs d’installation sans instantanés. Avec les instantanés Btrfs, prévoyez 16 Go au minimum et 32 Go de préférence.','Valors d’instal·lació sense instantànies. Amb instantànies Btrfs calen 16 GB com a mínim i se’n recomanen 32.','スナップショットを使わない導入時の値。Btrfs スナップショットを使うには 16 GB 以上、推奨は 32 GB です。','Shuyukuna illak churana tupu. Btrfs shuyukunawan 16 GB mutsurin, 32 GBta charina alli kan.'),
+   base:L('Valores para el sistema base x86-64 con glibc.','Figures for the x86-64 base system with glibc.','Valeurs pour le système de base x86-64 avec glibc.','Valors per al sistema base x86-64 amb glibc.','glibc を使う x86-64 基本システムの値。','glibcwan x86-64 sapi llikapak tupukuna.'),
+   redhat:L('Requisitos históricos del instalador de Red Hat Linux 9.','Historic Red Hat Linux 9 installer requirements.','Prérequis historiques de l’installateur de Red Hat Linux 9.','Requisits històrics de l’instal·lador de Red Hat Linux 9.','当時の Red Hat Linux 9 インストーラーの必要条件。','Ñawpa Red Hat Linux 9 churana mutsushkakuna.'),
+   local:L('Instalación local en x86-64. La instalación por red puede requerir más RAM.','Local x86-64 installation. A network install can require more RAM.','Installation locale x86-64. Une installation réseau peut demander plus de RAM.','Instal·lació local x86-64. Per xarxa es pot requerir més RAM.','x86-64 のローカル導入。ネットワーク導入ではメモリが増える場合があります。','X86-64 kikinpi churana. Llikamanta churayka ashtawan RAMta mutsunman.'),
+   arch:L('Sistema base. Arrancar la ISO y añadir un escritorio puede exigir más memoria.','Base system. Booting the ISO and adding a desktop can require more memory.','Système de base. Démarrer l’ISO et ajouter un bureau peut demander plus de mémoire.','Sistema base. Arrencar la ISO i afegir un escriptori pot requerir més memòria.','基本システム。ISO の起動やデスクトップの導入ではさらにメモリが必要な場合があります。','Sapi llika. ISO kallarichiyka hampata churayka ashtawan yuyayta mutsunman.'),
+   board:L('La imagen y la arquitectura dependen del modelo de Raspberry Pi.','Image and architecture depend on the Raspberry Pi model.','L’image et l’architecture dépendent du modèle Raspberry Pi.','La imatge i l’arquitectura depenen del model de Raspberry Pi.','対応するイメージとアーキテクチャは Raspberry Pi の機種によります。','Shuyuka Raspberry Pi rikchayman shina kan.'),
+   usb:L('La capacidad indicada es la de la memoria USB de arranque.','Storage refers to the bootable USB drive.','Le stockage indiqué correspond à la clé USB de démarrage.','L’emmagatzematge indicat és el de la memòria USB d’arrencada.','容量は起動用 USB メモリを示します。','Tupuka kallarina USBpa kashkami.'),
+   qubes:L('Consulta también la lista de hardware compatible del proyecto.','Check the project’s hardware compatibility list as well.','Consultez aussi la liste du matériel compatible du projet.','Consulta també la llista de maquinari compatible del projecte.','プロジェクトの対応機器一覧も確認してください。','Llamkaypa pakta llamkak hillay shutikunatapash rikuy.'),
+   guests:L('Reserva RAM para cada máquina virtual. Algunas configuraciones de almacenamiento necesitan memoria adicional.','Reserve memory for each virtual machine. Some storage setups need additional RAM.','Réservez de la mémoire pour chaque machine virtuelle. Certains stockages demandent plus de RAM.','Reserva memòria per a cada màquina virtual. Alguns emmagatzematges demanen més RAM.','仮想マシンごとにメモリを確保します。一部のストレージ構成では追加のメモリが必要です。','Sapan virtual antanikichikpak RAMta wakichiy. Wakin wakichikkuna ashtawan RAMta mutsun.'),
+   asahi:L('Consulta el modelo exacto y el espacio para conservar macOS junto a Asahi.','Check the exact model and the space needed to keep macOS alongside Asahi.','Vérifiez le modèle et l’espace nécessaire pour conserver macOS avec Asahi.','Comprova el model i l’espai per conservar macOS amb Asahi.','正確な機種と、macOS を Asahi と併存させる容量を確認してください。','Hillaypa rikchayta, macOSwan Asahiwan pakta wakichina kuskata rikuy.'),
+   steam:L('Configuración de fábrica de Steam Deck. Consulta los dispositivos admitidos para instalar SteamOS.','Steam Deck factory configuration. Check supported devices before installing SteamOS.','Configuration du Steam Deck à sa sortie. Vérifiez les appareils compatibles avec SteamOS.','Configuració de fàbrica de Steam Deck. Consulta els dispositius compatibles amb SteamOS.','Steam Deck の製品仕様です。SteamOS のインストール前に対応機種を確認してください。','Steam Deckpa kikin hillay. SteamOS churankapak pakta llamkak hillaykunata rikuy.'),
+   model:L('La compatibilidad depende del modelo exacto. Consulta el listado del proyecto.','Compatibility depends on the exact device. Check the project’s device list.','La compatibilité dépend du modèle exact. Consultez la liste du projet.','La compatibilitat depèn del model exacte. Consulta la llista del projecte.','対応状況は機種によります。プロジェクトの対応一覧を確認してください。','Sapan hillaypa rikchayman shina llamkan. Llamkaypa shutikunata rikuy.')
+  };
+ }
+ const scopeNames = () => ({
+  release:L('Para esta versión','Release-specific','Pour cette version','Per a aquesta versió','このリリースの要件','Kay rikchaypak'),
+  setup:L('Para esta configuración','Setup-specific','Pour cette configuration','Per a aquesta configuració','この構成の要件','Kay churaypak'),
+  product:L('Referencia general del proyecto','Project-wide guidance','Indications générales du projet','Referència general del projecte','プロジェクト共通の目安','Llamkaypa tupukuna'),
+  device:L('Según el dispositivo','Device-specific','Selon l’appareil','Segons el dispositiu','機器に依存','Hillayman shina')
+ });
+ function requirements(row) {
+  const spec = EDITIONS.requirements[row.requirements];
+  const label = L('Requisitos','Requirements','Prérequis','Requisits','動作要件','Mutsushkakuna');
+  const known = spec && [spec.minRam,spec.minDisk,spec.recRam,spec.recDisk].some(Boolean);
+  const min = L('Mínimo','Minimum','Minimum','Mínim','最小','Ashalla');
+  const recommended = L('Recomendado','Recommended','Recommandé','Recomanat','推奨','Akllashka');
+  const unknown = L('Sin cifras verificadas para esta edición.','No verified figures for this edition.','Chiffres non vérifiés pour cette édition.','Sense xifres verificades per a aquesta edició.','この版で確認済みの数値はありません。','Kay rikchaypak tupukuna mana yacharishkachu.');
+  const memory = 'RAM';
+  const storage = L('Almacenamiento','Storage','Stockage','Emmagatzematge','ストレージ','Wakichina');
+  const cell = value => value ?? '—';
+  const tier = (heading,ram,disk) => ram || disk ? `<tr><th scope="row">${heading}</th><td>${cell(ram)}</td><td>${cell(disk)}</td></tr>` : '';
+  const deviceRam = spec?.deviceRam;
+  const hardwareHeading = L('Equipo','Hardware','Matériel','Maquinari','機器','Hillay');
+  const ref = L('Fuente de requisitos','Requirements source','Source des prérequis','Font dels requisits','要件の出典','Mutsushkakunapa pukyu');
+  return `<section class="ed-req"><h3>${I('cpu',18)}${label}</h3>
+   ${spec?`<div class="ed-scope">${scopeNames()[spec.scope]}</div>
+    ${spec.cpu?`<p class="ed-cpu">${spec.cpu}</p>`:''}
+    ${deviceRam?`<p><strong>RAM · ${deviceRam}</strong></p>`:known?
+     `<table aria-label="${label}"><thead><tr><th scope="col">${hardwareHeading}</th><th scope="col">${memory}</th><th scope="col">${storage}</th></tr></thead>
+      <tbody>${tier(min,spec.minRam,spec.minDisk)}${tier(recommended,spec.recRam,spec.recDisk)}</tbody></table>`:`<p>${unknown}</p>`}
+    ${spec.note?`<p>${notes()[spec.note]??''}</p>`:''}
+    ${link(spec.source,ref)}`:`<p>${unknown}</p>`}
+   </section>`;
+ }
+ const desktopNames = {x11:'xterm',gnome:'Nautilus',kde:'Dolphin',xfce:'Thunar',cinnamon:'Nemo',mate:'Caja',lxqt:'PCManFM-Qt',lxde:'PCManFM',fluxbox:'Fluxbox',chromeos:'Files',cosmic:'COSMIC Files',pantheon:'Files',unity:'Nautilus',pi:'PCManFM'};
+ const samples = {gnome:0,kde:1,xfce:2};
+ const profileTone = {ubuntu:'#dc6227',kubuntu:'#2178b8',xubuntu:'#437db1',debian:'#db4669',fedora:'#567fca',mint:'#74b849',lmde:'#74b849',pi:'#d13468',pop:'#46b7bd',arch:'#2da8e7',zorin:'#43a0e9',elementary:'#62b8e2',steam:'#577abe'};
+ const releaseName = name => name==='Rolling'
+  ? L('Actualización continua','Rolling release','Publication continue','Actualització contínua','ローリングリリース','Katinlla mushukyachiy') : name;
+ const schematic = () => L('Vista ilustrada','Illustrated view','Vue illustrée','Vista il·lustrada','構成イメージ','Shuyushka rikuy');
+ function scene(row) {
+  const app = desktopNames[row.view];
+  const group = samples[row.view];
+  const year = row.year ?? 2026;
+  const env = envName(row);
+  const term = `<div class="ed-console"><div class="ed-window-head">${I('terminal',19)} ${env} <span>×</span></div>
+    <div class="ed-console-body"><span>atlas@linux</span> ~<br>${esc(S[row.system].name)} ${esc(releaseName(row.release))}<br><br>atlas@linux:~$ <i></i></div></div>`;
+  if (group !== undefined) {
+   let era = year < 2010 ? 0 : year < 2020 ? 1 : 2;
+   if (row.view === 'kde' && row.environment.startsWith('KDE Plasma 5')) era = 1;
+   return atlasExhibits.scene(group,era);
+  }
+  if (row.view === 'terminal') return term;
+  if (row.view === 'web') {
+   const items = ['CPU','RAM',L('Red','Network','Réseau','Xarxa','ネットワーク','Llika')];
+   return `<div class="ed-web"><div class="ed-window-head">${I('globe',18)} ${env}</div>
+    <div class="ed-web-body"><aside>${['server','activity','network','terminal'].map(i=>I(i,16)).join('')}</aside>
+    <div><strong>${S[row.system].name}</strong>
+    <div class="ed-meters">${items.map((key,i)=>`<div>${key}<b style="--level:${[48,67,29][i]}%"></b></div>`).join('')}</div>
+    <div class="ed-web-log">${I('server',18)} ${row.edition} ${I('circle-check',16)}</div></div></div></div>`;
+  }
+  if (row.view === 'mobile' || row.view === 'game') {
+   const mobile = row.view === 'mobile';
+   return `<div class="ed-device ${mobile?'ed-phone':'ed-game'}"><div class="ed-device-status">10:24 ${I('network',15)}</div>
+    <strong>${env}</strong><div class="ed-apps">${(mobile?['calendar','globe','file-text','search','layout-grid','command']:['play','globe','layout-grid']).map(i=>I(i,25)).join('')}</div>
+    <span></span></div>`;
+  }
+  const launcher = `<div class="ed-shelf">${['layout-grid','file-text','globe','terminal','calendar'].map(i=>I(i,20)).join('')}</div>`;
+  return `<div class="ed-desktop ed-${row.view}"><div class="ed-panel">${I('layout-grid',17)} <strong>${env}</strong><span>10:24</span></div>
+    <div class="ed-files"><div class="ed-window-head">${I('file-text',16)}${app}<span>− □ ×</span></div>
+     <div class="ed-file-body"><span>/home/atlas</span><div>${['file-text','boxes','calendar'].map(i=>I(i,25)).join('')}</div></div></div>${launcher}</div>`;
+ }
+ function photoFor(row) {
+  if(row.image?.startsWith('gallery:')) {
+   const [url,caption,credit,src] = GALLERY[row.image.slice(8)][0];
+   return {url,caption,credit,src};
+  }
+  return EDITION_IMAGES[row.image];
+ }
+ function preview(row) {
+  const photo = photoFor(row);
+  const title = photo ? L('Captura de la edición','Edition screenshot','Capture de l’édition','Captura de l’edició','この版のスクリーンショット','Rikchaypa shuyu') : schematic();
+  const caption = photo ? `${title} · ${link(photo.url,esc(photo.credit))}` :
+   `${title} · ${envName(row)} · Linux Atlas`;
+  return `<figure class="ed-preview">
+    <div class="ed-stage" style="--edition-accent:${profileTone[row.system]||'#507c9f'}">
+     ${photo?`<img src="${photo.src}" alt="${esc(photo.caption)}">`:
+      `<div class="ed-illustration" role="img" aria-label="${title} · ${esc(envName(row))}">${scene(row)}</div>`}
+    </div><figcaption>${caption}</figcaption>
+   </figure>`;
+ }
+ function details(row) {
+  return `<article class="ed-result" data-ed-current="${ri(row)}">${preview(row)}
+   <div class="ed-details"><div class="ed-meta">${logo(row.system,30)}<span>${esc(releaseName(row.release))}${row.year?' · '+row.year:''}</span></div>
+    <h2>${esc(S[row.system].name)} <span>${esc(row.edition)}</span></h2>
+    <p class="ed-kind">${kinds()[row.kind]} · ${envName(row)}</p>
+    <div class="ed-source">${link(row.source,L('Documentación de la edición','Edition documentation','Documentation de l’édition','Documentació de l’edició','エディションの資料','Rikchaypa killkakuna'))}</div>
+    ${requirements(row)}
+    <div class="ed-links">${action('profile:'+row.system,I('file-text',15)+T('Ver ficha','View profile'),'btn')}</div>
+   </div></article>`;
+ }
+ function button(key,value,body,isActive) {
+  return `<button type="button" data-ed-control="${key}" data-ed-value="${esc(value)}" aria-pressed="${isActive}">${body}</button>`;
+ }
+ function selector(key,label,rows,choice) {
+  return `<label class="ed-field"><span>${label}</span><select data-ed-control="${key}">
+   ${rows.map(([value,name])=>`<option value="${esc(value)}"${value===choice?' selected':''}>${esc(name)}</option>`).join('')}
+   </select></label>`;
+ }
+ function noEditions(rows) {
+  const message = rows.length ? L('Esta distribución tiene fichas en otra categoría.','This distribution has entries in another category.','Cette distribution a des fiches dans une autre catégorie.','Aquesta distribució té fitxes en una altra categoria.','このディストリビューションの項目は別のカテゴリにあります。','Kay rakiyka shuk rakipi willayta charin.') :
+   L('Aún no hay ediciones documentadas en el atlas para este sistema.','This system has no documented editions in the atlas yet.','Aucune édition de ce système n’est encore documentée dans l’atlas.','Encara no hi ha edicions documentades per a aquest sistema.','このシステムのエディション情報はまだ収録されていません。','Kay llikapa rikchaykuna kay atlaspi chayrak mana tiyan.');
+  return `<div class="ed-empty">${logo(state.system,42)}<h2>${esc(S[state.system].name)}</h2><p>${message}</p>
+    ${link(S[state.system].url,T('Referencia','Reference'))}</div>`;
+ }
+ function editionPanel(){
+  const rows = from(state.system);
+  const typed = rows.filter(row=>row.type===state.type);
+  const versions = [...new Set(typed.map(row=>row.release))];
+  if(!versions.includes(state.release)) state.release = versions[0] ?? '';
+  const versionRows = typed.filter(row=>row.release===state.release);
+  const row = versionRows.find(row=>ri(row)===state.edition) || versionRows[0];
+  state.edition = row ? ri(row) : '';
+  const available = [...new Set([...systems,state.system])].sort((a,b)=>S[a].name.localeCompare(S[b].name,lang));
+  const selectSystem = selector('system',T('Sistema','System'),available.map(id=>[id,S[id].name]),state.system);
+  const selectRelease = selector('release',L('Versión','Release','Version','Versió','リリース','Rikchay'),versions.map(v=>{
+   const y = typed.find(row=>row.release===v).year;
+   return [v,y?`${releaseName(v)} · ${y}`:releaseName(v)];
+  }),state.release);
+  const selectEdition = selector('edition',L('Edición o entorno','Edition or desktop','Édition ou bureau','Edició o escriptori','エディション・環境','Rikchay uta hampata'),
+    versionRows.map(row=>[ri(row),row.edition+(row.environment&&row.environment!==row.edition?' · '+row.environment:'')]),state.edition);
+  const cats = roleNames();
+  const label = L('Tipo de edición','Edition type','Type d’édition','Tipus d’edició','エディションの種類','Rikchaypa laya');
+  return `<section class="panel ed-panel-wrap">
+    <div class="ed-roles" role="group" aria-label="${label}">
+     ${roles.map(role=>button('type',role,I(roleIcons[role],17)+`<span>${cats[role]}</span>`,state.type===role)).join('')}
+    </div>
+    <div class="ed-filters">${selectSystem}${row?selectRelease+selectEdition:''}</div>
+    ${row?details(row):noEditions(rows)}
+   </section>`;
+ }
+ function content() {
+  const desktopHistory = L('Historia de los escritorios','Desktop history','Histoire des bureaux','Història dels escriptoris','デスクトップの歴史','Hampatakunapa wiñaykawsay');
+  return `<div class="ed-mode" role="group" aria-label="${title()}">
+   ${button('mode','editions',I('layers-3',17)+title(),state.mode==='editions')}
+   ${button('mode','history',I('history',17)+desktopHistory,state.mode==='history')}
+   </div>
+   ${state.mode==='editions'?editionPanel():atlasExhibits.museum()+hardwareHistory()}`;
+ }
+ function render() {
+  const title = L('Máquina del tiempo de escritorios','Desktop Time Machine','Voyage dans le temps des bureaux','Màquina del temps dels escriptoris','デスクトップのタイムマシン','Hampatakunapa pacha purina');
+  const intro = L('Explora cómo se veía cada edición y qué equipo necesitaba.','See what each edition looked like and what hardware it required.','Découvrez l’interface de chaque édition et ses besoins matériels.','Explora l’aspecte de cada edició i quin maquinari necessitava.','各エディションの画面と必要な機器を調べましょう。','Sapan rikchaypa shuyuta, mutsushka hillayta rikuy.');
+  return heading(title,intro)+`<div id="editionMuseum">${content()}</div>`;
+ }
+ function update(control,value){
+  const key = control.dataset.edControl;
+  if(key==='system') setSystem(value);
+  else state[key]=value;
+  const root = control.closest('#editionMuseum');
+  root.innerHTML = content();
+  const focus = Array.from(root.querySelectorAll('[data-ed-control]')).find(el=>el.dataset.edControl===key && (el.tagName==='SELECT' || el.dataset.edValue===value));
+  focus?.focus({preventScroll:true});
+ }
+ document.addEventListener('change',event=>{
+  const control = event.target.closest('select[data-ed-control]');
+  if(control) update(control,control.value);
+ });
+ document.addEventListener('click',event=>{
+  const control = event.target.closest('button[data-ed-control]');
+  if(control && control.getAttribute('aria-pressed')==='false') update(control,control.dataset.edValue);
+ });
+ return {render, launch, panelLink};
+})();

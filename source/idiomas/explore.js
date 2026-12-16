@@ -8,7 +8,7 @@ const experiences=()=>({
  globe:['earth',globeLabel(),Object.keys(regions).length+' '+T('países','countries')],
  terminal:['square-terminal','Terminal','~/atlas'],
  lineage:['git-compare',lineageLabel(),T('Comparar','Compare')],
- museum:['monitor',L('Escritorios','Desktops','Bureaux','Escriptoris','デスクトップ','Llamkana pampakuna'),'GNOME · KDE · Xfce'],
+ museum:['monitor',L('Escritorios','Desktops','Bureaux','Escriptoris','デスクトップ','Llamkana pampakuna'),L('Escritorio · servidor','Desktop · server','Bureau · serveur','Escriptori · servidor','デスクトップ・サーバー','Hampata · karak')],
  anatomy:['cpu',L('Anatomía de Linux','Linux anatomy','Anatomie de Linux','Anatomia de Linux','Linuxの構造','Linuxpa ukupi'),'Linux · GNU'],
  finder:['sparkles',T('Recomendador','Distro finder'),T('Sistemas','Systems')],
  stats:['chart-column',T('Estadísticas','Statistics'),'1991 – 2026'],
