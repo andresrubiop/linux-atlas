@@ -62,6 +62,7 @@ async function verify() {
     await click('year:2004');
     assert.equal(await page.locator('output').textContent(), '2004');
     await click('year:2026');
+    await require('./explore-check.cjs')(page);
     await click('families');
     await click('family:deb');
     await click('year:2020');
@@ -96,6 +97,7 @@ async function verify() {
       await click('compView:story');
       await click('compView:table');
       await click('tab:world');
+      await click('worldView:map');
       await page.selectOption('#location', 'AR');
       await click('profile:a501');
       await click('close');
@@ -149,8 +151,9 @@ async function verify() {
           tree: ['overview', 'branches', 'radial', 'universal'],
           time: [''],
           kernel: [''],
-          compare: ['table', 'story'],
-          world: ['map', 'stats'],
+          compare: ['table', 'story', 'lineage'],
+          world: ['map', 'stats', 'globe'],
+          terminal: [''], museum: [''], anatomy: [''],
           study: ['tour', 'quiz', 'gloss', 'finder'],
         };
         for (const [locale] of languages) {
@@ -206,7 +209,7 @@ async function verify() {
     assert.deepEqual(badProfiles, []);
     assert.deepEqual([...new Set(errors)], []);
     if (!remote) assert.deepEqual(requests, []);
-    console.log('Verified six languages, 456 catalog entries, seven widths and Japanese SVG/PNG exports.');
+    console.log('Verified interactive views, six languages, 456 catalog entries, seven widths and Japanese SVG/PNG exports.');
   } finally {
     await browser.close();
   }

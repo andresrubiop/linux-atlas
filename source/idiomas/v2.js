@@ -53,7 +53,7 @@ const ended=o=>o.end&&o.end<year;
 const alive=o=>o.year<=year&&!ended(o);
 const kin=id=>lineage(id).includes(selected)||lineage(selected).includes(id);
 const visible=o=>o.year<=year&&(!hideEnded||!ended(o))&&(!isolated||kin(o.id));
-const nodeStyle=id=>(ended(S[id])?(hideEnded?'past ghost ':'past '):'' )+(isolated&&kin(id)?'kin':'');
+const nodeStyle=id=>(S[id].year===year?'newborn ':'')+(ended(S[id])?(hideEnded?'past ghost ':'past '):'' )+(isolated&&kin(id)?'kin':'');
 const available=f=>scoped(f).filter(o=>visible(o));
 function pause(){clearInterval(timer);timer=0}
 function treeControls(){
@@ -71,7 +71,7 @@ function tree(){
  const total=available(fam).length;
  return heading(fam?famName(fam):T('Genealogía de Linux','Linux genealogy'),
  isolated?T('Linaje de','Lineage of')+' '+S[selected].name:mode==='overview'?T('Elige una familia o abre «Ramas» para recorrer el catálogo completo.','Explore the main lines or open Branches to browse the full catalog.'):(many(`${total} entrées dans la sélection.`,`${total} registres en aquesta selecció.`,`選択範囲には${total}件あります。`,`Kaypi ${total} willaykuna tiyan.`)||T(`${total} registros en esta selección.`,`${total} records in this selection.`)),
- familyMenu()+action('catalog',I('layout-grid',17)+T('Catálogo','Catalog')+`<small>${all.length-1}</small>`,'btn'))+oldTree();
+ familyMenu()+action('catalog',I('layout-grid',17)+T('Catálogo','Catalog')+`<small>${all.length-1}</small>`,'btn'))+oldTree()+(PHASE>=4&&!full?shortcuts():'');
 }
 function launchHistory(){
  const counts = Array(36).fill(0);
@@ -135,7 +135,7 @@ function branchTree(){
  function row(o){
   const children=kids(o.id).filter(k=>set.has(k.id)).sort((a,b)=>a.year-b.year||a.name.localeCompare(b.name)),has=children.length>0,isOpen=expanded.has(o.id);
   const ghost=hideEnded&&ended(o);
-  return `<li style="--branch:${families[o.f]?.[1]||'#5276c7'}"><div class="brow ${o.id===selected?'picked':''} ${ghost?'ghost':''}" data-key="${o.id}">
+  return `<li style="--branch:${families[o.f]?.[1]||'#5276c7'}"><div class="brow ${o.year===year?'newborn':''} ${o.id===selected?'picked':''} ${ghost?'ghost':''}" data-key="${o.id}">
    ${has?action('toggle:'+o.id,I(isOpen?'chevron-down':'chevron-right',16),'fold',T('Alternar rama de','Toggle branch of')+' '+o.name):'<span class="tip"></span>'}
    ${action(ghost?'profile:'+o.id:'node:'+o.id,logo(o.id,25)+`<strong>${o.name}</strong><small>${o.year}${o.end&&year>=o.end?' – '+o.end:''}</small>`, 'rowPick')}
    ${has?action('toggle:'+o.id,String(children.length),'cnt',T('Ramas directas','Direct branches')):''}
@@ -180,6 +180,7 @@ function afterPaint(){
 }
 function extendedActions(a,id,b){
  if(a!=='play'&&timer){pause();if($('.playtime')){$('.playtime').innerHTML=I('play',18);$('.playtime').title=T('Reproducir historia','Play history')}}
+ if(PHASE>=4&&exploreAction(a,id))return true;
  if(PHASE>=3&&phaseThree(a,id,b))return true;
  if(PHASE>=4&&phaseFour(a,id,b))return true;
  switch(a){
@@ -234,7 +235,7 @@ function timeline(){
  const a=({1969:'Unix',1977:'BSD',1983:'GNU',1991:'Linux',1993:'Debian',2001:'Mac OS X',2004:'Ubuntu',2008:'Android',2011:'Linux 3.0',2016:'WSL',2020:'WSL 2',2026:'Linux 7.x'})[y];
  return action('milestone:'+y,`<strong>${y}</strong><i></i><small>${a}</small>`)
  }).join('')}</div>`;
- return oldTimeline().replace('<div class="historywrap">',periods+'<div class="historywrap">');
+ return oldTimeline().replace('<div class="historywrap">',(PHASE>=4?experienceLink('museum'):'')+periods+'<div class="historywrap">');
 }
 function comparison(){return PHASE>=3?comparePage():classicCompare()}
 function kernels(){return oldKernels()+(PHASE>=3?kernelLab():'')}

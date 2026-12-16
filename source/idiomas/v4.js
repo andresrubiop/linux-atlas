@@ -5,7 +5,7 @@ const regions={
 };
 const origins=Object.fromEntries(Object.entries(regions).flatMap(([c,ids])=>ids.split(' ').map(i=>[i,c])));
 const countryName=c=>val(WORLD[c],0);
-let country='US',worldView='map',statFamily='',statYear=2004,learning='tour',chapter=0,qIdx=0,responses=[],glossFilter='',priority='general',maintenance='easy';
+let country='US',worldView='map',statFamily='',statYear=2004,learning='tour',chapter=0,qIdx=0,responses=[],glossFilter='';
 const localRefs=[
  ['wiki.debian.org/Derivatives/CensusFull','Debian · Census'],
  ['www.opensourcefeed.org/government-linux-distributions/','OpenSourceFeed'],
@@ -13,8 +13,9 @@ const localRefs=[
  ['wiki.archlinux.org/title/Arch_Linux','ArchWiki']
 ];
 function world(){
- const h=heading(T('Geografía de Linux','Linux geography'),T('Explora dónde comenzaron los proyectos y cuándo aparecieron sus ramas.','Explore where projects began and when their branches appeared.'),picks([['map',I('earth',16)+T('Mapa','Map')],['stats',I('chart-column',16)+T('Estadísticas','Statistics')]],'worldView',worldView));
- if(worldView==='stats')return h+stats();
+ const h=heading(T('Geografía de Linux','Linux geography'),T('Explora dónde comenzaron los proyectos y cuándo aparecieron sus ramas.','Explore where projects began and when their branches appeared.'),picks([['map',I('earth',16)+T('Mapa','Map')],['globe',I('globe',16)+globeLabel()],['stats',I('chart-column',16)+T('Estadísticas','Statistics')]],'worldView',worldView));
+ if(worldView==='globe')return h+globeView();
+ if(worldView==='stats')return h+stats()+extraStats();
  const countries=Object.keys(regions).sort((a,b)=>countryName(a).localeCompare(countryName(b),lang));
  const mapPaths=Object.entries(WORLD).map(([c,[es,en,x,y,path]])=>{
   const shape=`<path d="${path}" fill-rule="evenodd"/>`;
@@ -91,19 +92,11 @@ function tour(){
  return `<div class="tour"><section>${tours.map((q,i)=>action('chapter:'+i,logo(q[0],24)+val(q,1),active(i===chapter))).join('')}</section><div class="tourContent">${panorama(S[id])}<div class="padded"><h2>${val(s,1)}</h2><p>${val(s,3)}</p><div class="chips">${lineage(id).map(chip).join(I('chevron-right',15))}</div>
  <div class="bottom">${action('focus:'+id,I('git-fork',16)+T('Ver linaje','See lineage'),'btn')}${action(chapter===tours.length-1?'learn:quiz':'chapter:'+(chapter+1),(chapter===tours.length-1?T('Cuestionario','Quiz'):T('Siguiente','Next'))+I('arrow-right',15),'btn')}</div></div></div></div>`;
 }
-function recommend(){
- const options=[['general',T('Uso diario','Everyday use')],['light',T('Equipo modesto','Older hardware')],['dev',many('Développement','Desenvolupament','開発','Ruray')||T('Desarrollo','Development')],['server',T('Servidor','Server')],['games',T('Juegos','Gaming')],['custom',T('Personalización','Customization')]];
- const item=({general:['mint','ubuntu','fedora'],light:['xubuntu','lubuntu','alpine'],dev:['ubuntu','fedora','nix'],server:['debian','ubuntu','alpine'],games:['steam','pop','arch'],custom:['kubuntu','manjaro','gentoo']})[priority][['easy','middle','hands'].indexOf(maintenance)],o=S[item];
- return `<div class="padded"><h3>${T('¿Para qué usarás el equipo?','How will you use the computer?')}</h3>${picks(options,'priority',priority)}
- <h3>${T('¿Cuánto quieres configurar?','How much setup do you want?')}</h3>${picks([['easy',T('Lo mínimo','As little as possible')],['middle',T('Algunos ajustes','Some tweaks')],['hands',T('Configuración manual','Hands-on setup')]],'maintenance',maintenance)}
- <div class="recommendation">${logo(item,55)}<div><small>${T('Punto de partida','Starting point')}</small><h2>${o.name}</h2><p>${profileText(o)} ${tech[item]?val(tech[item],6):''}</p><div class="chips">${chip(item)}${action('addCompare:'+item,T('Comparar','Compare'),'btn')}</div></div></div>
- <p>${T('Orientación según el uso y la configuración que elegiste. Revisa la compatibilidad de tu equipo y tus aplicaciones en el sitio oficial.','Guidance based on your use and setup preferences. Check hardware and application compatibility on the official website.')}</p></div>`;
-}
 function definitions(){return terms.filter(t=>norm([...t,...I18N[t[0]],...I18N[t[2]]].join(' ')).includes(norm(glossFilter))).sort((a,b)=>val(a,0).localeCompare(val(b,0),lang)).map(t=>`<div><h3>${val(t,0)}</h3><small>${lang==='en'?t[0]:t[1]}</small><p>${val(t,2)}</p></div>`).join('')||T('Sin coincidencias','No results')}
 function study(){
  return heading(T('Aprender Linux','Learn Linux'),T('Sigue una ruta histórica, prueba tus conocimientos o elige una distribución.','Follow history, test your knowledge or choose a distribution.'))+
  `<div class="panel classroom">${picks([['tour',T('Recorrido','Tour')],['quiz',T('Cuestionario','Quiz')],['gloss',T('Glosario','Glossary')],['finder',T('Recomendador','Distro finder')]],'learn',learning)}
- ${learning==='quiz'?quiz():learning==='finder'?recommend():learning==='tour'?tour():`<div class="padded"><label class="input">${I('search')}<input id="gloss" type="search" placeholder="${T('Buscar en los seis idiomas','Search all six languages')}" value="${esc(glossFilter)}"></label><div id="definitions">${definitions()}</div></div>`}</div>`;
+ ${learning==='quiz'?quiz():learning==='finder'?distroFinder():learning==='tour'?tour():`<div class="padded"><label class="input">${I('search')}<input id="gloss" type="search" placeholder="${T('Buscar en los seis idiomas','Search all six languages')}" value="${esc(glossFilter)}"></label><div id="definitions">${definitions()}</div></div>`}</div>`;
 }
 document.addEventListener('input',e=>{if(e.target.id==='gloss'){glossFilter=e.target.value;$('#definitions').innerHTML=definitions()}});
 document.addEventListener('change',e=>{if(e.target.id==='location'){country=e.target.value;render()}});
@@ -119,8 +112,6 @@ function phaseFour(a,id){
  case 'answer':if(responses[qIdx]===undefined)responses[qIdx]=+id;break;
  case 'nextQuestion':if(responses[qIdx]!==undefined)qIdx++;break;
  case 'restart':qIdx=0;responses=[];window.scrollTo(0,0);break;
- case 'priority':priority=id;break;
- case 'maintenance':maintenance=id;break;
  default:return false;
  }
  render();return true;

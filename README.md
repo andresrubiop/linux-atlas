@@ -11,6 +11,14 @@ Explora la historia de Linux desde sus raíces en Unix y GNU hasta sus ramas par
 - En **Comparativa**, elige entre dos y cuatro sistemas. En **Kernels**, sigue paso a paso la lectura de un archivo en Linux.
 - En **Mapa** y **Aprender**, consulta estadísticas, sigue el recorrido guiado o prueba el cuestionario.
 
+Abre **Explorar** con el botón de nueve puntos en la barra superior. Desde ahí puedes cambiar el tema y activar una secuencia de arranque opcional. El atlas incluye los temas Atlas, claro, Cyberpunk, Matrix, ámbar, Nord y Dracula.
+
+- En **Globo 3D**, arrastra la esfera o usa las flechas. Filtra por continente, país y año de origen. Los arcos enlazan cada proyecto con su antepasado más cercano que tiene país documentado.
+- En **Terminal**, prueba `neofetch`, `atlas ubuntu`, `history debian`, `tree linux` o `compare arch fedora`. El simulador consulta solo el catálogo. Usa las flechas arriba y abajo para recuperar comandos y `clear` para limpiar la pantalla.
+- En **Linajes**, elige dos entradas para descubrir su último antepasado común. Al ampliar el árbol de **Genealogía**, pulsa en el minimapa para desplazarte.
+- En **Escritorios**, recorre nueve recreaciones de GNOME, KDE y Xfce. En GNOME de los años 2000 puedes alternar entre la recreación y tres capturas históricas. **Anatomía de Linux** sigue un clic por seis capas.
+- En **Estadísticas**, abre una barra para consultar las fichas correspondientes. El **Recomendador** explica las coincidencias según equipo, experiencia, uso y preferencias. Verifica la compatibilidad de tu hardware en la web del proyecto.
+
 Hay 54 fichas detalladas y 402 registros históricos breves, además de una ficha del núcleo Linux. El mapa localiza 77 registros en 32 países. Las gráficas cuentan entradas del catálogo. Las cifras incluyen etapas y ediciones de algunos proyectos. La ausencia de fecha de cierre no confirma que un proyecto siga activo.
 
 Para usarlo sin conexión, guarda `index.html` y ábrelo en un navegador. No requiere instalación ni servidor. Los enlaces a fuentes externas requieren internet.
@@ -23,6 +31,14 @@ Explore Linux history from its Unix and GNU roots to desktop, server and mobile 
 - In **Universal**, follow connections across Unix, BSD, GNU, Linux, Windows and Apple systems. The legend distinguishes code lineage, influence, integration, succession and compatibility.
 - In **Comparison**, choose two to four systems. In **Kernels**, follow a Linux file read step by step.
 - In **Map** and **Learn**, explore statistics, take the guided tour or test yourself with the quiz.
+
+Open **Explore** using the nine-dot button in the header. You can switch themes there and enable a skippable startup sequence. Themes include Atlas, light, Cyberpunk, Matrix, amber, Nord and Dracula.
+
+- Drag the **3D globe** or rotate it with the arrow keys. Filter by continent, country and starting year. Arcs connect projects to their nearest ancestor with a documented country of origin.
+- In **Terminal**, try `neofetch`, `atlas ubuntu`, `history debian`, `tree linux` or `compare arch fedora`. The simulator only queries the catalog. Use the up and down arrows for previous commands and `clear` to clear the screen.
+- In **Lineages**, select two entries to find their last common ancestor. Zoom in on the **Genealogy** tree and click its minimap to move around.
+- In **Desktops**, explore nine reconstructions of GNOME, KDE and Xfce. The 2000s GNOME exhibit also offers three archival screenshots. **Linux anatomy** follows a click across six layers.
+- In **Statistics**, expand a bar to browse matching profiles. **Distro finder** explains matches based on hardware, experience, use and preferences. Check hardware compatibility on the project website.
 
 The atlas includes 54 detailed profiles, 402 short historical records and a Linux kernel profile. The map locates 77 entries in 32 countries. Charts count catalog records, including distinct periods and editions of some projects. A missing end date does not confirm current activity.
 

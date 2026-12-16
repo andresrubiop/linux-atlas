@@ -55,10 +55,12 @@ function nav(){
  document.documentElement.lang=lang;document.documentElement.dataset.theme=dark?'dark':'light';
  const titles={tree:T('Genealogía','Genealogy'),time:T('Cronología','Timeline'),kernel:coreMenu(),compare:T('Comparativa','Comparison'),...(PHASE>=4?{world:T('Mapa','Map'),study:T('Aprender','Learn')}:{})};
  document.title='Linux Atlas';
+ if(PHASE>=4)document.documentElement.dataset.palette=palette;
  $('header').innerHTML=`<div class="shell topbar">
  ${action('home',logo('linux',38)+'<span>Linux <b>Atlas</b></span>','brand')}
  <nav>${Object.entries(titles).map(([key,title],i)=>action('tab:'+key,I(['git-fork','history','cpu','columns-3','earth','graduation-cap'][i],18)+title,active(page===key))).join('')}</nav>
  <div class="toptools">
+ ${PHASE>=4?exploreButton():''}
  ${action('search',I('search')+`<span>${T('Buscar sistema…','Search systems…')}</span><kbd>/</kbd>`,'search',T('Buscar sistema','Search systems'))}
  <div class="dropdown">${action('language',I('globe',17)+lang.split('-')[0].toUpperCase()+I('chevron-down',14),'language',T('Idioma','Language'))}
  <div class="menu" hidden>${languages.map(([k,v])=>action('lang:'+k,'<span lang="'+k+'">'+v+'</span>'+(lang===k?I('check',15):''),active(k===lang))).join('')}</div></div>
@@ -225,7 +227,7 @@ function results(){
 function openLayer(kind,id){
  layer=kind;profile=id||'';
  modal.className=kind;
- modal.innerHTML=action('close',I('x',18),'close',T('Cerrar','Close'))+(kind==='profile'?detail(id):kind==='sources'?sources():kind==='yearbook'?yearBook():kind==='save'?exportsPanel(id):kind==='platform'?platformDetails(id):catalog());
+ modal.innerHTML=action('close',I('x',18),'close',T('Cerrar','Close'))+(kind==='explore'?exploreMenu():kind==='appearance'?appearanceMenu():kind==='profile'?detail(id):kind==='sources'?sources():kind==='yearbook'?yearBook():kind==='save'?exportsPanel(id):kind==='platform'?platformDetails(id):catalog());
  if(!modal.open)modal.showModal();
  modal.scrollTop=0;
  if($('#query')){$('#query').value=filter;results();$('#query').focus()}
@@ -270,7 +272,7 @@ function oldTimeline(){
 function oldKernels(){
  let i=KERNELS.findIndex(k=>k[1]===version),k=KERNELS[i];
  let url=+k[0]>=2011?'kernelnewbies.org/Linux_'+version:'kernelnewbies.org/LinuxVersions';
- return heading(T('Evolución del kernel','Kernel evolution'),T('18 hitos del núcleo Linux, desde el primer código hasta la serie 7.x.','18 Linux kernel milestones, from the first code to the 7.x series.'))+
+ return heading(T('Evolución del kernel','Kernel evolution'),T('18 hitos del núcleo Linux, desde el primer código hasta la serie 7.x.','18 Linux kernel milestones, from the first code to the 7.x series.'),PHASE>=4?experienceLink('anatomy'):'')+
  `<section class="panel kernelGrid"><div class="klist">${KERNELS.map(k=>action('version:'+k[1],`<span>${k[0]}</span><b>${k[1]}</b>`,active(k[1]===version))).join('')}</div>
  <div class="kCard"><div class="kNum">${I('cpu',32)}Linux ${version} <small>${k[0]}</small></div><h2>${val(k,2)}</h2><p>${val(k,4)}</p><div class="bottom">${link(url,T('Documentación','Documentation'))}<div class="arrows">${action('version:'+KERNELS[(i+17)%18][1],I('arrow-left'),'btn',T('Anterior','Previous'))}${action('version:'+KERNELS[(i+1)%18][1],I('arrow-right'),'btn',T('Siguiente','Next'))}</div></div></div></section>
  <div class="reading"><section><h3>${T('¿Qué hace el núcleo?','What does the kernel do?')}</h3><p>${T('Un programa que abre un archivo le pide al núcleo que acceda al disco. El núcleo comprueba permisos y usa un controlador para obtener los datos. También gestiona la memoria y el tiempo de CPU.','A program opening a file asks the kernel to access the disk. The kernel checks permissions and uses a driver to retrieve the data. It also manages memory and CPU time.')}</p></section>
@@ -297,6 +299,7 @@ function position(){
  let pl=$('#plane');if(!pl)return;
  pl.style.transform=`translate(${view.x}px,${view.y}px) scale(${view.z})`;
  $('.zoomLabel').textContent=Math.round(view.z*100)+'%';
+ if(PHASE>=4)updateMiniMap(pl);
 }
 function zoom(f,e){
  if(!$('#viewport'))return;const r=$('#viewport').getBoundingClientRect();
@@ -317,8 +320,12 @@ function traceBranch(viewport, target){
 function render(){
  nav();document.body.classList.toggle('fullscreen',full);
  $('main').className='shell '+page;
- $('main').innerHTML=({tree,time:timeline,kernel:kernels,compare:comparison,...(PHASE>=4?{world,study}:{})})[page]();
+ $('main').innerHTML=({tree,time:timeline,kernel:kernels,compare:comparison,...(PHASE>=4?{world,study,museum:()=>desktopMuseum()+hardwareHistory(),anatomy:anatomyLab,terminal:terminalPage}:{})})[page]();
  position();afterPaint();
+ if(PHASE>=4 && page==='world' && worldView==='globe')mountGlobe();
+ if(page==='terminal'){
+  const out=$('#cmdOutput');out.scrollTop=out.scrollHeight;
+ }
  const vp=$('#viewport');
  if(!vp)return;
  window.onresize=()=>{if(!document.body.contains(vp))return;sizeNodes()}; const sizeNodes=()=>{
@@ -337,7 +344,7 @@ function render(){
  vp.addEventListener('focusout', clearHighlight);
  vp.onwheel=e=>{if(e.target.closest('.zoom'))return;e.preventDefault();zoom(Math.exp(-Math.max(-130,Math.min(130,e.deltaY))*.0016),e)};
  vp.onpointerdown=e=>{
-   if(e.button!==0||e.target.closest('button:not(.node)'))return;
+   if(e.button!==0||e.target.closest('button:not(.node),.miniMap'))return;
    drag={id:e.pointerId,x:e.clientX,y:e.clientY,a:view.x,b:view.y,moved:false};
  };
  vp.onpointermove=e=>{
@@ -387,6 +394,7 @@ document.addEventListener('keydown',e=>{
  }
  if(e.key==='Escape'){hideMenus();if(full){full=false;reset();render()}}
  if(e.target.matches('input,select'))return;
+ if(PHASE>=4 && e.key==='`'&&!e.ctrlKey&&!e.metaKey){e.preventDefault();navigate('terminal');$('#cmdLine').focus()}
  if(e.key==='/'&&!e.ctrlKey&&!e.metaKey){e.preventDefault();$('.search').click()}
  if(e.target.matches('select,input'))return; if(page==='tree'&&!e.ctrlKey&&!e.metaKey){if(e.key==='+')zoom(1.22);if(e.key==='-')zoom(1/1.22);if(e.key==='0'){reset();position()}}
 });

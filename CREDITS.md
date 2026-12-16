@@ -27,3 +27,12 @@ The atlas includes references in profiles and under **Sources and methodology**.
 - [Ubuntu 8.04](https://commons.wikimedia.org/wiki/File:Ubuntu_8.04.png) · Various · GPL / [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/)
 - [Debian Etch](https://commons.wikimedia.org/wiki/File:DebianEtch.png) · Debian Project · GPL
 - [Fedora Core 1](https://commons.wikimedia.org/wiki/File:Fedora_Core_1.png) · Chris G · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+
+## Escritorios y hardware · Desktops and hardware
+
+Las recreaciones en HTML y CSS son ilustraciones de Linux Atlas. Las capturas originales se identifican por separado. Las fichas enlazan a las notas de versión y fuentes de cada equipo.
+
+The HTML and CSS reconstructions are Linux Atlas illustrations. The archival screenshots are labeled separately. Exhibits link to release notes and hardware sources.
+
+- [GNOME](https://release.gnome.org/) · [KDE](https://kde.org/announcements/) · [Xfce](https://www.xfce.org/about)
+- [Ubuntu Desktop, requisitos históricos · Historical requirements](https://www.omgubuntu.co.uk/2026/04/ubuntu-2604-system-requriments) · [Ubuntu 26.04 LTS](https://documentation.ubuntu.com/release-notes/26.04/)

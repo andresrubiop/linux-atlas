@@ -14,6 +14,19 @@ El atlas ofrece seis idiomas y conserva la genealogía, la cronología, el explo
 - El tema oscuro inicial y el tema claro están en `source/idiomas/atlas.css`. El navegador conserva la elección del usuario. El compilador integra la portada `source/idiomas/assets/orbit.webp`.
 - La genealogía de `base.js` reutiliza los contornos del mapa como fondo. La posición de cada logo muestra parentesco. La pestaña Mapa muestra el origen geográfico. Las barras de `v2.js` cuentan los inicios por año para la familia o el linaje seleccionado.
 
+## Experiencias interactivas
+
+La compilación de la fase 4 añade cuatro pares de archivos JS y CSS a partir de `source/idiomas/`.
+
+- `explore` define el menú, los temas, el arranque opcional, el minimapa, el comparador de linajes, la terminal simulada y el gráfico de requisitos de Ubuntu Desktop. La función `L` recibe textos en el orden español, inglés, francés, catalán, japonés y kichwa.
+- `globe` convierte las costas de `WORLD` en una proyección ortográfica interactiva sobre canvas. Usa los países de `regions` en `v4.js`. Al añadir un país, revisa la lista de continentes.
+- `museum` genera los escritorios y la anatomía. `insights` calcula las estadísticas y clasifica las recomendaciones. Las reglas del asistente se encuentran en `options` y `suggestions`.
+- `explore-check.cjs` prueba las interacciones durante la verificación general. Para ampliar el repertorio japonés, usa FontTools y Brotli con la colección regular de Noto Sans CJK antes de compilar.
+
+```sh
+uv run --with fonttools --with brotli python source/idiomas/japanese.py /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc
+```
+
 ## Compilación y prueba
 
 Con Python 3, Node.js con npm y Chrome instalados, ejecuta estos comandos desde la raíz del repositorio.

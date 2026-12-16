@@ -1,0 +1,223 @@
+/* Museum and anatomy share the Atlas palette. Pigments inside the drawings stay fixed. */
+.mu-museum,.mu-lab{--gap:clamp(14px,1.6vw,28px);overflow-wrap:anywhere}
+.mu-controls,.mu-steps,.mu-eyebrow,.mu-links,.mu-hardware h3,.mu-hardware>div{display:flex;align-items:center;gap:10px}
+.mu-controls{padding:12px var(--gap);justify-content:space-between;border-bottom:1px solid var(--line)}
+.mu-controls [role=group]{display:flex;gap:4px}
+.mu-controls button,.mu-steps button,[data-mu-group=archive] button{min-height:40px;border-radius:7px;padding:6px 15px;color:var(--muted);font-size:14px}
+.mu-controls [data-mu-group=desktop]{background:var(--soft);padding:4px;border-radius:9px}
+[data-mu-group=desktop] button[aria-pressed=true],.mu-steps button:last-child{background:var(--btn);color:var(--on-btn)}
+[data-mu-group=era] button{position:relative;padding:2px 17px 14px;letter-spacing:-.04em}
+[data-mu-group=era] button:before,[data-mu-group=era] button:after{content:"";position:absolute;bottom:7px;background:var(--line);height:2px;inset-inline:-2px}
+[data-mu-group=era] button:after{width:8px;height:8px;border-radius:50%;bottom:4px;margin:auto;background:var(--muted)}
+[data-mu-group=era] [aria-pressed=true]{color:var(--blue);font-weight:bold}
+[data-mu-group=era] [aria-pressed=true]:after{background:var(--blue);box-shadow:0 0 0 4px var(--pale)}
+.mu-controls button:hover,.mu-steps button:hover,[data-mu-group=archive] button:is(:hover,[aria-pressed=true]){color:var(--blue);background:var(--pale)}
+[data-mu-group=desktop] [aria-pressed=true]:hover{background:var(--btn);color:var(--on-btn)}
+.mu-showcase,.mu-lab{display:grid;grid-template-columns:minmax(0,1fr) clamp(330px,29vw,460px)}
+.mu-viewer,[data-mu-group=layers]{background-color:var(--chart);background-image:radial-gradient(var(--dot) .8px,transparent 1px);background-size:18px 18px;padding:var(--gap);border-right:1px solid var(--line);min-width:0}
+.mu-viewer{display:flex;flex-direction:column;justify-content:center}
+.mu-screen{width:100%;aspect-ratio:16/9;background:#080e18;position:relative;container-type:inline-size;overflow:hidden;border-radius:7px;box-shadow:0 6px 18px #0002}
+.mu-original,.mu-drawing{height:100%;width:100%}
+.mu-viewer [hidden]{display:none}
+[data-mu-group=archive]{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:16px}
+[data-mu-group=archive] button{font-size:12px;line-height:1.3;min-width:0;border:1px solid var(--line);padding:6px;background:var(--paper)}
+[data-mu-group=archive] [aria-pressed=true]{border-color:var(--blue)}
+[data-mu-group=archive] img{width:36px;height:28px;border-radius:2px}
+.mu-credit{text-align:center;margin-top:12px;color:var(--muted);font-size:12px}
+.mu-credit a{vertical-align:middle}
+.mu-notes,.mu-detail{min-width:0;padding:var(--gap)}
+.mu-notes{display:flex;flex-direction:column;justify-content:space-between;gap:var(--gap)}
+.mu-eyebrow,.mu-hardware h3{color:var(--blue);font-weight:700;letter-spacing:.04em;font-size:14px}
+.mu-notes h2,.mu-lesson h2{font-size:clamp(23px,2.15vw,35px);margin:8px 0 12px}
+.mu-links{margin-top:13px;flex-wrap:wrap;gap:8px 18px;font-size:13px}
+.mu-hardware{border-top:1px solid var(--line);padding-top:var(--gap)}
+.mu-hardware>div{flex-wrap:wrap;justify-content:space-between;margin:14px 0 8px;gap:6px;font-size:13px}
+.mu-hardware strong{font-size:12px;padding:3px 6px;background:var(--soft);border-radius:4px}
+.mu-hardware p{font-size:13px;color:var(--ink)}
+.mu-hardware small{display:block;margin-top:10px}
+
+/* The six clickable plates share one perspective and signal path. */
+.mu-lab{grid-template-columns:minmax(0,1.28fr) minmax(340px,1fr)}
+[data-mu-group=layers]{display:grid;position:relative;align-content:center;padding:32px 5%;background-image:radial-gradient(ellipse at 27% 50%,var(--pale),transparent 60%),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:auto,26px 26px,26px 26px}
+[data-mu-group=layers] button{--tone:color-mix(in srgb,var(--muted) 80%,var(--blue));position:relative;display:grid;grid-template-columns:46% 1fr 43%;gap:0;min-height:clamp(67px,5.8vw,95px);text-align:left;border-radius:8px}
+.mu-plate{position:relative;width:100%;height:100%;display:grid;place-items:center;color:var(--tone);transition:transform .18s}
+.mu-plate:before{content:"";position:absolute;inset:0 14%;border-inline:1px dashed var(--line)}
+.mu-plate svg:first-child{position:absolute;width:100%;height:130%;pointer-events:none;filter:drop-shadow(0 4px 4px #0002)}
+.mu-plate svg:last-child{position:relative;transform:translateY(-23%)}
+.mu-face{fill:color-mix(in srgb,var(--tone) 10%,var(--paper))}
+.mu-edge{fill:color-mix(in srgb,var(--tone) 42%,var(--chart))}
+.mu-line{height:1px;background:var(--tone);position:relative}
+.mu-line:before{content:"";width:7px;height:7px;border-radius:50%;background:inherit;position:absolute;left:-3px;top:-3px}
+.mu-label{padding:12px;display:flex;align-items:center;gap:12px;font-weight:650;font-size:clamp(13px,1.25vw,19px);border:1px solid var(--line);border-radius:7px;background:var(--paper)}
+.mu-label small{font-weight:500}
+[data-mu-group=layers] button:is(:hover,[aria-pressed=true]){--tone:var(--blue);color:var(--blue)}
+[data-mu-group=layers] [aria-pressed=true] .mu-plate{transform:translate(-3%,-4%);color:var(--on-btn)}
+[data-mu-group=layers] [aria-pressed=true] .mu-face{fill:var(--btn)}
+[data-mu-group=layers] [aria-pressed=true] .mu-label{border-color:currentColor;background:var(--pale)}
+[data-mu-group=layers] [aria-pressed=true] small{color:inherit}
+.mu-detail{padding:clamp(18px,3vw,52px)}
+.mu-steps{padding-bottom:var(--gap);margin-bottom:var(--gap);border-bottom:1px solid var(--line)}
+.mu-steps strong{display:flex;align-items:center;gap:8px;margin-right:auto;font-size:18px}
+.mu-steps button{padding:0;width:40px;background:var(--soft)}
+.mu-steps span{white-space:nowrap;font-size:13px}
+.mu-demo{padding:var(--gap);border-left:3px solid var(--blue);background:var(--soft);margin:22px 0 16px;border-radius:0 8px 8px 0}
+.mu-demo code{display:block;color:var(--blue);font-weight:bold;font-size:clamp(16px,1.5vw,24px);margin-bottom:8px}
+.mu-demo p{color:var(--ink)}
+
+/* Illustrated desktops. One em is a fixed proportion of the whole screen. */
+.mu-desk{position:absolute;inset:0;overflow:hidden;isolation:isolate;font:500 1.58cqw/1.3 var(--atlas-font);color:#252633;--bar:linear-gradient(#fff,#e5e2db);--title:linear-gradient(#ffd18c,#d87322);--folder:#e99744;--sky:linear-gradient(#74304a,#f5823a 46%,#ffdc79 72%);--peak:#b64d36;--near:#531f32}
+.mu-desk svg{width:1.3em;height:1.3em}
+.mu-art{position:absolute;inset:0;overflow:hidden;background:var(--sky)}
+.mu-art b{position:absolute;inset:0;display:block}
+.mu-art b:first-child{background:radial-gradient(circle at 76% 31%,#fffbd7 0 8%,#ffbd5b77 8.2%,transparent 24%)}
+.mu-art b:nth-child(2){background:var(--peak);clip-path:polygon(0 53%,13% 36%,17% 38%,26% 31%,51% 66%,63% 54%,71% 57%,88% 35%,91% 36%,100% 26%,100% 100%,0 100%)}
+.mu-art b:nth-child(3){background:linear-gradient(140deg,var(--near),var(--peak));clip-path:polygon(0 60%,9% 48%,14% 50%,28% 32%,45% 57%,55% 61%,73% 76%,96% 47%,100% 48%,100% 100%,0 100%)}
+.mu-art b:last-child{background:linear-gradient(165deg,var(--peak),var(--near) 76%);clip-path:polygon(0 57%,8% 62%,14% 61%,23% 75%,34% 79%,44% 78%,55% 85%,72% 72%,78% 71%,94% 57%,100% 53%,100% 100%,0 100%)}
+.mu-icon{display:inline-grid;place-items:center;flex:none;width:1.55em;height:1.55em;color:white;border-radius:20%;background:linear-gradient(145deg,#8ec9ff,#2468b4);box-shadow:0 .07em .16em #0004,inset 0 .06em .06em #fff9}
+.mu-icon svg{width:75%;height:75%}
+.mu-icon1{border-radius:50%;background:linear-gradient(35deg,#164ed1,#36e7c7)}
+.mu-icon2{background:linear-gradient(135deg,#fff,#dde7eb);color:#2172ab}
+.mu-icon3{background:linear-gradient(#516173,#151a25)}
+.mu-icon4{background:linear-gradient(#ff6359,#ab1637)}
+.mu-icon5{background:linear-gradient(#ab81e8,#6336a1)}
+.mu-bar,.mu-dock,.mu-task,.mu-tray,.mu-shortcuts,.mu-path,.mu-title,.mu-switch,.mu-switch span,.mu-search,.mu-launch>*{display:flex;gap:.6em;align-items:center}
+.mu-bar,.mu-dock{position:absolute;bottom:0;left:0;right:0;height:6.3%;padding:0 .7em;background:var(--bar);box-shadow:0 0 .4em #0004}
+.mu-top{top:0;bottom:auto}
+.mu-tray,.mu-pager{margin-left:auto}
+.mu-task{font-size:.92em;background:#77839b28;padding:.15em 2em .15em .4em;border:1px solid #182d4822;border-radius:.25em}
+.mu-pager{display:flex;gap:.15em}
+.mu-pager b{width:2em;height:1.5em;background:#1112;border:1px solid #1113}
+.mu-pager b:first-child{background:var(--folder)}
+.mu-shortcuts{position:absolute;flex-direction:column;top:12%;left:3%;color:white;text-shadow:0 1px 3px #10233b}
+.mu-shortcuts .mu-icon{font-size:1.85em}
+.mu-shortcuts .mu-folder{margin-top:1.2em}
+.mu-window{position:absolute;border-radius:.55em;background:#f8f8fa;overflow:hidden;box-shadow:0 .7em 2em #00112d57,0 0 0 1px #1422394d}
+.mu-files{top:16%;left:12%;width:55%}
+.mu-title{height:2.15em;justify-content:space-between;font-weight:bold;background:var(--title);padding:0 .8em}
+.mu-title span{letter-spacing:-.15em}
+.mu-path{padding:.45em .7em;background:var(--bar)}
+.mu-path span{flex:1;border-radius:.25em;padding:.2em .5em;background:#ffffffbf;color:#21344b;border:1px solid #15294925}
+.mu-body{display:flex;font-size:.88em}
+.mu-rail{display:grid;grid-template-columns:auto 1fr;align-content:start;align-items:center;gap:1.1em .45em;padding:1.4em .8em;background:#8390a425;border-right:1px solid #7e92a64d}
+.mu-items{display:grid;grid-template-columns:repeat(3,1fr);flex:1;gap:1.5em .25em;padding:1.6em .4em}
+.mu-items span{display:grid;justify-items:center;align-content:center;gap:.45em;font-size:.93em}
+.mu-folder,.mu-photo{display:block;width:3.9em;height:2.95em;border-radius:.24em;background:linear-gradient(#0002 25%,#fff5 26%,transparent 70%),var(--folder);clip-path:polygon(0 0,40% 0,53% 15%,100% 15%,100% 100%,0 100%);box-shadow:inset 0 0 0 1px #0002}
+.mu-photo{clip-path:none;background:radial-gradient(circle at 65% 23%,#fff1bd 10%,transparent 11%),linear-gradient(143deg,transparent 53%,#235f76 54%),linear-gradient(42deg,#15396b 46%,#78cfef 47%);border:.15em solid white;box-shadow:0 .08em .28em #0006}
+.mu-items span:nth-child(3n+2) .mu-photo{filter:hue-rotate(120deg)}
+.mu-items span:nth-child(3n) .mu-photo{filter:hue-rotate(210deg)}
+.mu-term{right:7%;bottom:14%;width:40%;background:#181523f5;color:white}
+.mu-term>div+div{padding:1em 1.25em;height:8.2em;line-height:1.65}
+.mu-term b{color:#8de7b0}
+.mu-term em{width:.58em;height:1.1em;display:inline-block;background:#eee;vertical-align:middle}
+.mu-e0 .mu-window{border:.18em solid #dad7cf;border-radius:.4em .4em .13em .13em}
+.mu-e0 .mu-title{color:white;text-shadow:0 1px 2px #40221b}
+.mu-gn.mu-e0 .mu-term{background:#300f25;bottom:12%}
+.mu-gn.mu-e0 .mu-icon5{background:linear-gradient(#f69c44,#ab3125);border-radius:50%}
+
+/* GNOME's two generations of the Activities overview */
+.mu-gn:not(.mu-e0){--bar:#e8e8eb;--folder:#5e99d3;--title:linear-gradient(#fafafa,#d7d8dc);--sky:linear-gradient(125deg,#153864,#4a809e 54%,#0b2461);--peak:#577ab2;--near:#042054;background:#242329}
+.mu-gn:not(.mu-e0) .mu-top{background:#111115;color:#fff}
+.mu-gn:not(.mu-e0) .mu-term .mu-title{color:#252531}
+.mu-gn.mu-e1>.mu-art{filter:brightness(.54)}
+.mu-overview{position:absolute;inset:22% 13% 10% 10%}
+.mu-overview .mu-files{left:1%;top:13%;font-size:.8em}
+.mu-overview .mu-term{right:1%;bottom:33%;font-size:.85em}
+.mu-search{position:absolute;top:11%;left:34%;width:32%;height:7%;border-radius:3em;background:#ffffffef;padding:0 1em;color:#4b4b58}
+.mu-gn.mu-e1 .mu-search{left:auto;right:11%}
+.mu-dock{left:50%;right:auto;transform:translateX(-50%);font-size:1.54em;height:auto;padding:.35em .5em;border-radius:.65em .65em 0 0}
+.mu-gn .mu-dock{background:#17171edb;border:1px solid #fff3}
+.mu-gn.mu-e1 .mu-dock{left:0;top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column;border-radius:0 .6em .6em 0}
+.mu-spaces{position:absolute;right:-3%;width:13%;top:26%;display:grid;gap:.7em}
+.mu-spaces .mu-art{position:relative;aspect-ratio:1.65;border-radius:.3em;opacity:.65}
+.mu-spaces .mu-art:first-child{box-shadow:0 0 0 .18em white;opacity:1}
+.mu-gn.mu-e2{--sky:linear-gradient(45deg,#2835b6,#a555ec 47%,#ee6e81);--peak:#7439c1;--near:#1a2f88}
+.mu-gn.mu-e2>.mu-art{display:none}
+.mu-gn.mu-e2 .mu-overview{inset:22% 12% 19%;overflow:hidden;border-radius:1.1em}
+.mu-gn.mu-e2 .mu-spaces{inset:22% -19% 19%;width:auto;display:flex;justify-content:space-between}
+.mu-gn.mu-e2 .mu-spaces .mu-art{width:21%;box-shadow:none;border-radius:1em}
+.mu-gn.mu-e2 .mu-dock{bottom:3.5%;border-radius:1.5em;background:#47474e}
+.mu-gn.mu-e2 .mu-overview .mu-files{top:11%;left:2%}
+
+/* Konqueror, Kickoff and the floating Plasma panel */
+.mu-kd{--sky:linear-gradient(115deg,#093390,#58cdff 56%,#0362be);--folder:#388fe4;--title:linear-gradient(#4285df,#1c54bb);--bar:linear-gradient(#fcffff,#c3d2e5)}
+.mu-kd .mu-files{top:15%;left:24%;width:58%}
+.mu-kd .mu-bar{height:8%}
+.mu-kd .mu-bar strong{display:grid;place-items:center;background:#176acd;color:white;font-size:1.65em;font-style:italic;width:1.42em;border-radius:.25em}
+.mu-kd.mu-e0 .mu-art b,.mu-xf.mu-e0 .mu-art b{clip-path:none;background:none;border-radius:50%;inset:-65% -15% 23% -23%;transform:rotate(-15deg);border-bottom:1em solid #fff4;box-shadow:0 2em 0 #eef9ff32,0 4em 0 #023f9517}
+.mu-kd.mu-e0 .mu-art b:nth-child(2),.mu-xf.mu-e0 .mu-art b:nth-child(2){transform:rotate(21deg);bottom:30%}
+.mu-kd.mu-e0 .mu-art b:nth-child(n+3),.mu-xf.mu-e0 .mu-art b:nth-child(n+3){transform:rotate(-34deg);left:24%;bottom:12%}
+.mu-kd.mu-e0 .mu-files{border-color:#2462b6}
+.mu-kd.mu-e0 .mu-bar strong{border-radius:50%;background:linear-gradient(#72cfff,#054899);box-shadow:0 .07em .2em #0028578a}
+.mu-kd.mu-e1{--sky:linear-gradient(120deg,#1ad3d2,#268ccc);--peak:#2996d1;--near:#083393;--title:#e4e9ef;--bar:#f4f6f8}
+.mu-kd.mu-e1 .mu-art b:first-child{background:conic-gradient(from 90deg at 73% 38%,#0060b5,#25a1d4 14%,#c6fff5 14%,#34d9da 32%,#475bea 32%,#21e8cf 61%,#1294b3 61%,#c3fae8 80%,#229ced 80%)}
+.mu-kd.mu-e1 .mu-files{left:38%;top:9%}
+.mu-kd.mu-e1 .mu-term{bottom:15%;right:12%}
+.mu-kd.mu-e1 .mu-term .mu-title{color:#324659}
+.mu-launch{position:absolute;bottom:8%;left:0;background:#fafbfffa;width:31%;box-shadow:.2em -.1em 1em #1427563b}
+.mu-launch>*{padding:.8em 1em}
+.mu-launch strong{background:#2d4155;color:white}
+.mu-launch div{color:#677481;background:#e8edf3}
+.mu-launch span:first-of-type{background:#c3e8ff}
+.mu-kd.mu-e2{--sky:linear-gradient(165deg,#2d2666,#a55af0 25%,#ff8299 51%,#ffb956 60%);--peak:#6430ae;--near:#161448;--title:#263442;--bar:#293545;color:white}
+.mu-kd.mu-e2 .mu-files{background:#1b232d;left:18%;top:13%}
+.mu-kd.mu-e2 .mu-bar{inset:auto 1.5% 2.5%;border:1px solid #ffffff32;border-radius:.75em;gap:1em;background:#1c2432eb}
+.mu-kd.mu-e2 .mu-bar .mu-icon{font-size:1.2em}
+
+/* Xfce's compact panels, window list and split file view */
+.mu-xf{--sky:linear-gradient(125deg,#054a5c,#5cc4c1);--title:linear-gradient(#8bb1c1,#36517a);--folder:#649cc7}
+.mu-xf .mu-files{left:22%;width:56%}
+.mu-xf .mu-dock{border-radius:.25em;bottom:1.5%;font-size:1.35em}
+.mu-xf .mu-bar{height:6%;font-size:.94em}
+.mu-xf.mu-e1{--sky:linear-gradient(#027ba3,#e7d894);--peak:#22758c;--near:#072e49;--title:#355372;--bar:#e5e9ef}
+.mu-xf.mu-e1 .mu-title{color:white}
+.mu-xf.mu-e1 .mu-files{left:15%;top:10%}
+.mu-xf.mu-e1 .mu-term{bottom:19%}
+.mu-switch{position:absolute;top:29%;left:35%;width:30%;padding:.6em;flex-direction:column;gap:.25em;background:#1d2a3ef5;color:white;border-radius:.4em;box-shadow:0 1em 2em #0006}
+.mu-switch span{width:100%;padding:.6em}
+.mu-switch span:first-child{background:#2175c7}
+.mu-xf.mu-e2{--sky:linear-gradient(#34537c,#40b5a3 53%,#bdefdb);--peak:#198989;--near:#092942;--title:#e5eaef;--bar:#f6f8fa}
+.mu-xf.mu-e2 .mu-files{left:16%;top:17%;width:70%}
+.mu-xf.mu-e2 .mu-items{grid-template-columns:1fr 1fr}
+.mu-xf.mu-e2 .mu-items+.mu-items{border-left:.24em solid #b7c4ce;background:#e3ebf1}
+.mu-xf.mu-e2 :is(.mu-dock,.mu-bar){background:#15202cde;color:white}
+
+@media(max-width:1100px){
+ [data-mu-group=archive] button{flex-direction:column;gap:3px;font-size:11px}
+ .mu-label{gap:6px;padding:10px 8px}
+ .mu-notes p{font-size:13px}
+}
+@media(max-width:880px){
+ .mu-showcase,.mu-lab{display:block}
+ .mu-viewer,[data-mu-group=layers]{border-right:0;border-bottom:1px solid var(--line)}
+ .mu-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mu-hardware{border:0;padding-top:0}
+ [data-mu-group=layers]{padding:19px 6%}
+ [data-mu-group=layers] button{min-height:52px}
+ .mu-plate svg:last-child{width:19px;height:19px}
+ .mu-label{padding:8px;font-size:14px}
+ .mu-controls button{padding-inline:10px}
+ .mu-detail{padding:18px}
+}
+@media(max-width:710px){
+ .intro:has(+ :is(.mu-lab,.mu-museum)) p{display:block;font-size:12px}
+ .mu-controls{display:grid;grid-template-columns:minmax(0,1fr);padding:10px;gap:8px}
+ .mu-controls [role=group]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .mu-controls [data-mu-pick]{font-size:13px;gap:4px;padding-inline:2px}
+ .mu-notes{display:flex}
+ .mu-hardware{border-top:1px solid var(--line);padding-top:14px}
+ .mu-viewer{padding:10px}
+ [data-mu-group=archive]{grid-template-columns:1fr 1fr;gap:5px;margin-top:10px}
+ [data-mu-group=archive] button{flex-direction:row;gap:5px}
+ .mu-steps{gap:7px}
+ .mu-steps strong{font-size:15px;gap:4px}
+}
+@media(max-width:480px){
+ [data-mu-group=layers]{padding:14px 4%}
+ [data-mu-group=layers] button{grid-template-columns:40% 1fr 53%;min-height:46px}
+ .mu-label{font-size:12px;padding:7px 5px}
+ .mu-label small{font-size:10px}
+ .mu-plate svg:last-child{width:15px;height:15px}
+ .mu-detail{padding:14px}
+ .mu-lesson p{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.mu-plate{transition:none}}
