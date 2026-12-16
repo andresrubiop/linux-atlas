@@ -92,6 +92,20 @@ if stage >= 4:
             assert release['kind'] in ('release', 'series', 'snapshot'), release
             assert set(release.get('types', [])) <= {'desktop', 'server', 'other'}, release
     edition_script += 'const RELEASE_INDEX=' + dumps(releases).replace('<', r'\u003c') + ';\n'
+    for filename, constant in (('release-notes.json', 'RELEASE_NOTES'), ('release-facts.json', 'RELEASE_FACTS')):
+        details = json.loads(extra('data/' + filename))
+        for system, versions in details.items():
+            assert system in known_ids, system
+            for version, entry in versions.items():
+                # A curated note may refer to an edition already published in the museum.
+                assert version in releases['systems'].get(system, {}) or any(
+                    edition['system']==system and edition['release'].removesuffix(' LTS')==version
+                    for edition in edition_data['editions']
+                ), (system, version)
+                assert entry['source'].startswith('https://'), entry
+                if 'summary' in entry:
+                    assert len(entry['summary']) == 6 and all(entry['summary']), entry
+        edition_script += 'const ' + constant + '=' + dumps(details).replace('<', r'\u003c') + ';\n'
     for module in ('explore', 'globe', 'museum', 'insights', 'editions', 'releases'):
         scripts += '\n' + extra(module + '.js')
         styles += '\n' + extra(module + '.css')

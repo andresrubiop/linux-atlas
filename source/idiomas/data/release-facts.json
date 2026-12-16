@@ -1,0 +1,1054 @@
+{
+  "alma": {
+    "10.0": {
+      "source": "https://wiki.almalinux.org/release-notes/",
+      "values": {
+        "kernel": "6.12.0-55.9.1"
+      }
+    },
+    "10.1": {
+      "source": "https://wiki.almalinux.org/release-notes/",
+      "values": {
+        "kernel": "6.12.0-124.8.1"
+      }
+    },
+    "10.2": {
+      "source": "https://wiki.almalinux.org/release-notes/",
+      "values": {
+        "kernel": "6.12.0-211.7.3"
+      }
+    },
+    "10.3": {
+      "source": "https://wiki.almalinux.org/release-notes/",
+      "values": {
+        "kernel": "6.12.0-264.16.1"
+      }
+    },
+    "8.10": {
+      "source": "https://wiki.almalinux.org/release-notes/",
+      "values": {
+        "kernel": "4.18.0-553"
+      }
+    },
+    "8.3": {
+      "source": "https://wiki.almalinux.org/release-notes/",
+      "values": {
+        "kernel": "4.18.0-240"
+      }
+    },
+    "8.4": {
+      "source": "https://wiki.almalinux.org/release-notes/",
+      "values": {
+        "kernel": "4.18.0-305"
+      }
+    },
+    "8.5": {
+      "source": "https://wiki.almalinux.org/release-notes/",
+      "values": {
+        "kernel": "4.18.0-348"
+      }
+    },
+    "8.6": {
+      "source": "https://wiki.almalinux.org/release-notes/",
+      "values": {
+        "kernel": "4.18.0-372.9.1"
+      }
+    },
+    "8.7": {
+      "source": "https://wiki.almalinux.org/release-notes/",
+      "values": {
+        "kernel": "4.18.0-425.3.1"
+      }
+    },
+    "8.8": {
+      "source": "https://wiki.almalinux.org/release-notes/",
+      "values": {
+        "kernel": "4.18.0-477.10.1"
+      }
+    },
+    "8.9": {
+      "source": "https://wiki.almalinux.org/release-notes/",
+      "values": {
+        "kernel": "4.18.0-513.5.1"
+      }
+    },
+    "9.0": {
+      "source": "https://wiki.almalinux.org/release-notes/",
+      "values": {
+        "kernel": "5.14.0-70.13.1"
+      }
+    },
+    "9.1": {
+      "source": "https://wiki.almalinux.org/release-notes/",
+      "values": {
+        "kernel": "5.14.0-162.6.1"
+      }
+    },
+    "9.2": {
+      "source": "https://wiki.almalinux.org/release-notes/",
+      "values": {
+        "kernel": "5.14.0-284.11.1"
+      }
+    },
+    "9.3": {
+      "source": "https://wiki.almalinux.org/release-notes/",
+      "values": {
+        "kernel": "5.14.0-362.8.1"
+      }
+    },
+    "9.4": {
+      "source": "https://wiki.almalinux.org/release-notes/",
+      "values": {
+        "kernel": "5.14.0-427.13.1"
+      }
+    },
+    "9.5": {
+      "source": "https://wiki.almalinux.org/release-notes/",
+      "values": {
+        "kernel": "5.14.0-503.11.1"
+      }
+    },
+    "9.6": {
+      "source": "https://wiki.almalinux.org/release-notes/",
+      "values": {
+        "kernel": "5.14.0-570.12.1"
+      }
+    },
+    "9.7": {
+      "source": "https://wiki.almalinux.org/release-notes/",
+      "values": {
+        "kernel": "5.14.0-611.5.1"
+      }
+    },
+    "9.8": {
+      "source": "https://wiki.almalinux.org/release-notes/",
+      "values": {
+        "kernel": "5.14.0-687.5.3"
+      }
+    },
+    "9.9": {
+      "source": "https://wiki.almalinux.org/release-notes/",
+      "values": {
+        "kernel": "5.14.0-741.22.1"
+      }
+    }
+  },
+  "android": {
+    "1.0": {
+      "source": "https://source.android.com/docs/setup/reference/build-numbers",
+      "values": {
+        "api": "1"
+      }
+    },
+    "1.1": {
+      "source": "https://source.android.com/docs/setup/reference/build-numbers",
+      "values": {
+        "api": "2"
+      }
+    },
+    "1.5": {
+      "source": "https://source.android.com/docs/setup/reference/build-numbers",
+      "values": {
+        "api": "3"
+      }
+    },
+    "1.6": {
+      "source": "https://source.android.com/docs/setup/reference/build-numbers",
+      "values": {
+        "api": "4"
+      }
+    },
+    "10": {
+      "source": "https://source.android.com/docs/setup/reference/build-numbers",
+      "values": {
+        "api": "29"
+      }
+    },
+    "11": {
+      "source": "https://source.android.com/docs/setup/reference/build-numbers",
+      "values": {
+        "api": "30"
+      }
+    },
+    "12": {
+      "source": "https://source.android.com/docs/setup/reference/build-numbers",
+      "values": {
+        "api": "31"
+      }
+    },
+    "12L": {
+      "source": "https://source.android.com/docs/setup/reference/build-numbers",
+      "values": {
+        "api": "32"
+      }
+    },
+    "13": {
+      "source": "https://source.android.com/docs/setup/reference/build-numbers",
+      "values": {
+        "api": "33"
+      }
+    },
+    "14": {
+      "source": "https://source.android.com/docs/setup/reference/build-numbers",
+      "values": {
+        "api": "34"
+      }
+    },
+    "15": {
+      "source": "https://source.android.com/docs/setup/reference/build-numbers",
+      "values": {
+        "api": "35"
+      }
+    },
+    "16": {
+      "source": "https://source.android.com/docs/setup/reference/build-numbers",
+      "values": {
+        "api": "36"
+      }
+    },
+    "16 QPR2": {
+      "source": "https://source.android.com/docs/setup/reference/build-numbers",
+      "values": {
+        "api": "36.1"
+      }
+    },
+    "17": {
+      "source": "https://source.android.com/docs/setup/reference/build-numbers",
+      "values": {
+        "api": "37"
+      }
+    },
+    "17 QPR2": {
+      "source": "https://source.android.com/docs/setup/reference/build-numbers",
+      "values": {
+        "api": "37.2"
+      }
+    },
+    "2.0": {
+      "source": "https://source.android.com/docs/setup/reference/build-numbers",
+      "values": {
+        "api": "5"
+      }
+    },
+    "2.0.1": {
+      "source": "https://source.android.com/docs/setup/reference/build-numbers",
+      "values": {
+        "api": "6"
+      }
+    },
+    "2.1": {
+      "source": "https://source.android.com/docs/setup/reference/build-numbers",
+      "values": {
+        "api": "7"
+      }
+    },
+    "3.0": {
+      "source": "https://source.android.com/docs/setup/reference/build-numbers",
+      "values": {
+        "api": "11"
+      }
+    },
+    "3.1": {
+      "source": "https://source.android.com/docs/setup/reference/build-numbers",
+      "values": {
+        "api": "12"
+      }
+    },
+    "5.0": {
+      "source": "https://source.android.com/docs/setup/reference/build-numbers",
+      "values": {
+        "api": "21"
+      }
+    },
+    "5.1": {
+      "source": "https://source.android.com/docs/setup/reference/build-numbers",
+      "values": {
+        "api": "22"
+      }
+    },
+    "6.0": {
+      "source": "https://source.android.com/docs/setup/reference/build-numbers",
+      "values": {
+        "api": "23"
+      }
+    },
+    "7.0": {
+      "source": "https://source.android.com/docs/setup/reference/build-numbers",
+      "values": {
+        "api": "24"
+      }
+    },
+    "7.1": {
+      "source": "https://source.android.com/docs/setup/reference/build-numbers",
+      "values": {
+        "api": "25"
+      }
+    },
+    "8.0.0": {
+      "source": "https://source.android.com/docs/setup/reference/build-numbers",
+      "values": {
+        "api": "26"
+      }
+    },
+    "8.1.0": {
+      "source": "https://source.android.com/docs/setup/reference/build-numbers",
+      "values": {
+        "api": "27"
+      }
+    },
+    "9": {
+      "source": "https://source.android.com/docs/setup/reference/build-numbers",
+      "values": {
+        "api": "28"
+      }
+    }
+  },
+  "kali": {
+    "1.0.6": {
+      "source": "https://www.kali.org/releases/",
+      "values": {
+        "kernel": "3.12"
+      }
+    },
+    "1.0.7": {
+      "source": "https://www.kali.org/releases/",
+      "values": {
+        "kernel": "3.14"
+      }
+    },
+    "2016.1": {
+      "source": "https://www.kali.org/releases/",
+      "values": {
+        "kernel": "4.3"
+      }
+    },
+    "2016.2": {
+      "source": "https://www.kali.org/releases/",
+      "values": {
+        "kernel": "4.6"
+      }
+    },
+    "2017.1": {
+      "source": "https://www.kali.org/releases/",
+      "values": {
+        "kernel": "4.9"
+      }
+    },
+    "2017.2": {
+      "source": "https://www.kali.org/releases/",
+      "values": {
+        "kernel": "4.12"
+      }
+    },
+    "2017.3": {
+      "source": "https://www.kali.org/releases/",
+      "values": {
+        "kernel": "4.13"
+      }
+    },
+    "2018.1": {
+      "source": "https://www.kali.org/releases/",
+      "values": {
+        "kernel": "4.14.12"
+      }
+    },
+    "2018.2": {
+      "source": "https://www.kali.org/releases/",
+      "values": {
+        "kernel": "4.15"
+      }
+    },
+    "2018.3": {
+      "source": "https://www.kali.org/releases/",
+      "values": {
+        "kernel": "4.17"
+      }
+    },
+    "2018.4": {
+      "source": "https://www.kali.org/releases/",
+      "values": {
+        "kernel": "4.18"
+      }
+    },
+    "2019.1": {
+      "source": "https://www.kali.org/releases/",
+      "values": {
+        "kernel": "4.19.13"
+      }
+    },
+    "2019.2": {
+      "source": "https://www.kali.org/releases/",
+      "values": {
+        "kernel": "4.19.28"
+      }
+    },
+    "2019.3": {
+      "source": "https://www.kali.org/releases/",
+      "values": {
+        "kernel": "5.2.9"
+      }
+    },
+    "2019.4": {
+      "source": "https://www.kali.org/releases/",
+      "values": {
+        "desktop": "Xfce 4.14.1",
+        "kernel": "5.3.9"
+      }
+    },
+    "2020.1": {
+      "source": "https://www.kali.org/releases/",
+      "values": {
+        "desktop": "Xfce 4.14.2",
+        "kernel": "5.4"
+      }
+    },
+    "2020.2": {
+      "source": "https://www.kali.org/releases/",
+      "values": {
+        "desktop": "Xfce 4.14.4",
+        "kernel": "5.5"
+      }
+    },
+    "2020.3": {
+      "source": "https://www.kali.org/releases/",
+      "values": {
+        "desktop": "Xfce 4.14.4",
+        "kernel": "5.7"
+      }
+    },
+    "2020.4": {
+      "source": "https://www.kali.org/releases/",
+      "values": {
+        "desktop": "Xfce 4.14.4",
+        "kernel": "5.9"
+      }
+    },
+    "2021.1": {
+      "source": "https://www.kali.org/releases/",
+      "values": {
+        "desktop": "Xfce 4.16.1",
+        "kernel": "5.10"
+      }
+    },
+    "2021.2": {
+      "source": "https://www.kali.org/releases/",
+      "values": {
+        "desktop": "Xfce 4.16.2",
+        "kernel": "5.10"
+      }
+    },
+    "2021.3": {
+      "source": "https://www.kali.org/releases/",
+      "values": {
+        "desktop": "Xfce 4.16.3",
+        "kernel": "5.10"
+      }
+    },
+    "2021.4": {
+      "source": "https://www.kali.org/releases/",
+      "values": {
+        "desktop": "Xfce 4.16.3",
+        "kernel": "5.14"
+      }
+    },
+    "2022.1": {
+      "source": "https://www.kali.org/releases/",
+      "values": {
+        "desktop": "Xfce 4.16.3",
+        "kernel": "5.15"
+      }
+    },
+    "2022.2": {
+      "source": "https://www.kali.org/releases/",
+      "values": {
+        "desktop": "Xfce 4.16.4",
+        "kernel": "5.16"
+      }
+    },
+    "2022.3": {
+      "source": "https://www.kali.org/releases/",
+      "values": {
+        "desktop": "Xfce 4.16.4",
+        "kernel": "5.18"
+      }
+    },
+    "2022.4": {
+      "source": "https://www.kali.org/releases/",
+      "values": {
+        "desktop": "Xfce 4.16.5",
+        "kernel": "6.0"
+      }
+    },
+    "2023.1": {
+      "source": "https://www.kali.org/releases/",
+      "values": {
+        "desktop": "Xfce 4.18.1",
+        "kernel": "6.1"
+      }
+    },
+    "2023.2": {
+      "source": "https://www.kali.org/releases/",
+      "values": {
+        "desktop": "Xfce 4.18.2",
+        "kernel": "6.1"
+      }
+    },
+    "2023.3": {
+      "source": "https://www.kali.org/releases/",
+      "values": {
+        "desktop": "Xfce 4.18.4",
+        "kernel": "6.3"
+      }
+    },
+    "2023.4": {
+      "source": "https://www.kali.org/releases/",
+      "values": {
+        "desktop": "Xfce 4.18.4",
+        "kernel": "6.5"
+      }
+    },
+    "2024.1": {
+      "source": "https://www.kali.org/releases/",
+      "values": {
+        "desktop": "Xfce 4.18.4",
+        "kernel": "6.6"
+      }
+    },
+    "2024.2": {
+      "source": "https://www.kali.org/releases/",
+      "values": {
+        "desktop": "Xfce 4.18.4",
+        "kernel": "6.6"
+      }
+    },
+    "2024.3": {
+      "source": "https://www.kali.org/releases/",
+      "values": {
+        "desktop": "Xfce 4.18.6",
+        "kernel": "6.8"
+      }
+    },
+    "2024.4": {
+      "source": "https://www.kali.org/releases/",
+      "values": {
+        "desktop": "Xfce 4.18.6",
+        "kernel": "6.11"
+      }
+    },
+    "2025.1": {
+      "source": "https://www.kali.org/releases/",
+      "values": {
+        "desktop": "Xfce 4.20.4",
+        "kernel": "6.12"
+      }
+    },
+    "2025.2": {
+      "source": "https://www.kali.org/releases/",
+      "values": {
+        "desktop": "Xfce 4.20.4",
+        "kernel": "6.12"
+      }
+    },
+    "2025.3": {
+      "source": "https://www.kali.org/releases/",
+      "values": {
+        "desktop": "Xfce 4.20.4",
+        "kernel": "6.12"
+      }
+    },
+    "2025.4": {
+      "source": "https://www.kali.org/releases/",
+      "values": {
+        "desktop": "Xfce 4.20.5",
+        "kernel": "6.16"
+      }
+    },
+    "2026.1": {
+      "source": "https://www.kali.org/releases/",
+      "values": {
+        "desktop": "Xfce 4.20.6",
+        "kernel": "6.18"
+      }
+    },
+    "2026.2": {
+      "source": "https://www.kali.org/releases/",
+      "values": {
+        "desktop": "Xfce 4.20.7",
+        "kernel": "6.19"
+      }
+    },
+    "2026.3": {
+      "source": "https://www.kali.org/releases/",
+      "values": {
+        "desktop": "Xfce 4.20.8",
+        "kernel": "7.1"
+      }
+    }
+  },
+  "rhel": {
+    "10.0": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "6.12.0-55.9.1.el10_0"
+      }
+    },
+    "10.1": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "6.12.0-124.8.1.el10_1"
+      }
+    },
+    "10.2": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "6.12.0-211.7.1.el10_2"
+      }
+    },
+    "10.3": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "6.12.0-264.9.1.el10_3"
+      }
+    },
+    "5.0": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "2.6.18-8"
+      }
+    },
+    "5.10": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "2.6.18-371"
+      }
+    },
+    "5.11": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "2.6.18-398"
+      }
+    },
+    "5.2": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "2.6.18-92"
+      }
+    },
+    "5.3": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "2.6.18-128"
+      }
+    },
+    "5.4": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "2.6.18-164"
+      }
+    },
+    "5.5": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "2.6.18-194"
+      }
+    },
+    "5.6": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "2.6.18-238"
+      }
+    },
+    "5.7": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "2.6.18-274"
+      }
+    },
+    "5.8": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "2.6.18-308"
+      }
+    },
+    "5.9": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "2.6.18-348"
+      }
+    },
+    "6.0": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "2.6.32-71"
+      }
+    },
+    "6.1": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "2.6.32-131.0.15"
+      }
+    },
+    "6.10": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "2.6.32-754"
+      }
+    },
+    "6.2": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "2.6.32-220"
+      }
+    },
+    "6.3": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "2.6.32-279"
+      }
+    },
+    "6.4": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "2.6.32-358"
+      }
+    },
+    "6.5": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "2.6.32-431"
+      }
+    },
+    "6.6": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "2.6.32-504"
+      }
+    },
+    "6.7": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "2.6.32-573"
+      }
+    },
+    "6.8": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "2.6.32-642"
+      }
+    },
+    "6.9": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "2.6.32-696"
+      }
+    },
+    "7.1": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "3.10.0-229"
+      }
+    },
+    "7.2": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "3.10.0-327"
+      }
+    },
+    "7.3": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "3.10.0-514"
+      }
+    },
+    "7.4": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "3.10.0-693"
+      }
+    },
+    "7.5": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "3.10.0-862"
+      }
+    },
+    "7.6": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "3.10.0-957"
+      }
+    },
+    "7.7": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "3.10.0-1062"
+      }
+    },
+    "7.8": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "3.10.0-1127"
+      }
+    },
+    "7.9": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "3.10.0-1160"
+      }
+    },
+    "8.1": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "4.18.0-147"
+      }
+    },
+    "8.10": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "4.18.0-553.el8_10"
+      }
+    },
+    "8.2": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "4.18.0-193"
+      }
+    },
+    "8.3": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "4.18.0-240"
+      }
+    },
+    "8.4": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "4.18.0-305"
+      }
+    },
+    "8.5": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "4.18.0-348"
+      }
+    },
+    "8.6": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "4.18.0-372.9.1"
+      }
+    },
+    "8.7": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "4.18.0-425.3.1"
+      }
+    },
+    "8.8": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "4.18.0-477.10.1.el8_8"
+      }
+    },
+    "8.9": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "4.18.0-513.5.1.el8_9"
+      }
+    },
+    "9.0": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "5.14.0-70.13.1.el9_0"
+      }
+    },
+    "9.1": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "5.14.0-162.6.1.el9_1"
+      }
+    },
+    "9.2": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "5.14.0-284.11.1.el9_2"
+      }
+    },
+    "9.3": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "5.14.0-362.8.1.el9_3"
+      }
+    },
+    "9.4": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "5.14.0-427.13.1.el9_4"
+      }
+    },
+    "9.5": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "5.14.0-503.11.1.el9_5"
+      }
+    },
+    "9.6": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "5.14.0-570.12.1.el9_6"
+      }
+    },
+    "9.7": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "5.14.0-611.5.1.el9_7"
+      }
+    },
+    "9.8": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "5.14.0-687.5.1.el9_8"
+      }
+    },
+    "9.9": {
+      "source": "https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates",
+      "values": {
+        "kernel": "5.14.0-741.14.1.el9_9"
+      }
+    }
+  },
+  "rocky": {
+    "10.0": {
+      "source": "https://docs.rockylinux.org/releases/",
+      "values": {
+        "kernel": "6.12.0-55.14.1"
+      }
+    },
+    "10.1": {
+      "source": "https://docs.rockylinux.org/releases/",
+      "values": {
+        "kernel": "6.12.0-124.8.1"
+      }
+    },
+    "10.2": {
+      "source": "https://docs.rockylinux.org/releases/",
+      "values": {
+        "kernel": "6.12.0-211.16.1"
+      }
+    },
+    "10.3": {
+      "source": "https://docs.rockylinux.org/releases/",
+      "values": {
+        "kernel": "6.12.0-264.16.1"
+      }
+    },
+    "8.10": {
+      "source": "https://docs.rockylinux.org/releases/",
+      "values": {
+        "kernel": "4.18.0-553"
+      }
+    },
+    "8.3": {
+      "source": "https://docs.rockylinux.org/releases/",
+      "values": {
+        "kernel": "4.18.0-240"
+      }
+    },
+    "8.4": {
+      "source": "https://docs.rockylinux.org/releases/",
+      "values": {
+        "kernel": "4.18.0-305"
+      }
+    },
+    "8.5": {
+      "source": "https://docs.rockylinux.org/releases/",
+      "values": {
+        "kernel": "4.18.0-348"
+      }
+    },
+    "8.6": {
+      "source": "https://docs.rockylinux.org/releases/",
+      "values": {
+        "kernel": "4.18.0-372.9.1"
+      }
+    },
+    "8.7": {
+      "source": "https://docs.rockylinux.org/releases/",
+      "values": {
+        "kernel": "4.18.0-425.3.1"
+      }
+    },
+    "8.8": {
+      "source": "https://docs.rockylinux.org/releases/",
+      "values": {
+        "kernel": "4.18.0-477.10.1"
+      }
+    },
+    "8.9": {
+      "source": "https://docs.rockylinux.org/releases/",
+      "values": {
+        "kernel": "4.18.0-513.5.1"
+      }
+    },
+    "9.0": {
+      "source": "https://docs.rockylinux.org/releases/",
+      "values": {
+        "kernel": "5.14.0-70.13.1"
+      }
+    },
+    "9.1": {
+      "source": "https://docs.rockylinux.org/releases/",
+      "values": {
+        "kernel": "5.14.0-162.6.1"
+      }
+    },
+    "9.2": {
+      "source": "https://docs.rockylinux.org/releases/",
+      "values": {
+        "kernel": "5.14.0-284.11.1"
+      }
+    },
+    "9.3": {
+      "source": "https://docs.rockylinux.org/releases/",
+      "values": {
+        "kernel": "5.14.0-362.8.1"
+      }
+    },
+    "9.4": {
+      "source": "https://docs.rockylinux.org/releases/",
+      "values": {
+        "kernel": "5.14.0-427.13.1"
+      }
+    },
+    "9.5": {
+      "source": "https://docs.rockylinux.org/releases/",
+      "values": {
+        "kernel": "5.14.0-503.14.1"
+      }
+    },
+    "9.6": {
+      "source": "https://docs.rockylinux.org/releases/",
+      "values": {
+        "kernel": "5.14.0-570.18.1"
+      }
+    },
+    "9.7": {
+      "source": "https://docs.rockylinux.org/releases/",
+      "values": {
+        "kernel": "5.14.0-611.5.1"
+      }
+    },
+    "9.8": {
+      "source": "https://docs.rockylinux.org/releases/",
+      "values": {
+        "kernel": "5.14.0-687.10.1"
+      }
+    },
+    "9.9": {
+      "source": "https://docs.rockylinux.org/releases/",
+      "values": {
+        "kernel": "5.14.0-741.22.1"
+      }
+    }
+  }
+}

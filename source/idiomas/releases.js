@@ -56,21 +56,35 @@ const releaseAtlas = (() => {
    if(/^\d/.test(numberKey(a)) && /^\d/.test(numberKey(b))) return compare.compare(numberKey(b),numberKey(a));
    return time(b).localeCompare(time(a)) || compare.compare(b.key,a.key);
   });
-  for(const row of rows) if(!row.types.size) row.types.add('unknown');
+  for(const row of rows) {
+   const confirmedDate = RELEASE_NOTES[system]?.[row.key]?.date;
+   if(confirmedDate) row.date = confirmedDate;
+   if(!row.types.size) row.types.add('unknown');
+  }
   cached.set(system,rows);
   return rows;
  }
- function open(system, release='') {
+ function open(system, release='', edition=null) {
   if (!S[system]) return;
   state.system=system;
   state.key=release ? editionKey(system,release) : '';
   state.query='';
   state.types.clear();
   state.page=0;
-  state.edition=null;
+  state.edition=edition;
   const i=records(system).findIndex(row=>row.key===state.key);
   if (i>=0) state.page=Math.floor(i/pageSize);
   navigate('releases');
+ }
+ function openEdition(row) {
+  open(row.system,row.release,EDITIONS.editions.indexOf(row));
+  if(matchMedia('(max-width:700px)').matches) showCard();
+ }
+ function showCard(){
+  const card=$('#release-card');
+  if(!card)return;
+  card.focus({preventScroll:true});
+  card.scrollIntoView({block:'start'});
  }
  function launchLink(id, text=title()) {
   return action('releases:'+id,I('list',16)+text,'btn');
@@ -92,7 +106,7 @@ const releaseAtlas = (() => {
   return [...types].map(id=>`<span class="rel-tag rel-${id}">${category(id)}</span>`).join('');
  }
  function press(key,value,body,isActive){
-  return `<button type="button" data-rel-control="${key}" data-rel-value="${esc(value)}" aria-pressed="${isActive}">${body}</button>`;
+  return `<button type="button" data-rel-control="${key}" data-rel-value="${esc(value)}" ${key==='row'?'aria-controls="release-card"':''} aria-pressed="${isActive}">${body}</button>`;
  }
  function filters(){
   const name=L('Filtrar por tipo','Filter by type','Filtrer par type','Filtra per tipus','種類で絞り込む','Layaman shina akllay');
@@ -144,32 +158,74 @@ const releaseAtlas = (() => {
   }
   return `<div class="rel-no-photo">${I('monitor',16)} ${L('Sin captura en el atlas para esta versión y edición.','No screenshot in the atlas for this release and edition.','Aucune capture dans l’atlas pour cette version et cette édition.','Cap captura a l’atles per a aquesta versió i edició.','このリリースと版の画像は未収録です。','Kay rikchaypa shuyu atlaspi mana tiyan.')}</div>`;
  }
+ function releaseInfo(system,row) {
+  const note=RELEASE_NOTES[system]?.[row.key];
+  const facts=RELEASE_FACTS[system]?.[row.key];
+  // The kernel history already contains translated notes for selected kernel versions.
+  const kernel=system==='linux'&&KERNELS.find(item=>item[1]===row.key);
+  return {
+   summary:note?.summary?.[slots.get(lang)+2] || (kernel ? val(kernel,4) : ''),
+   values:{...facts?.values,...note?.values},
+   sources:[...new Set([note?.source,facts?.source,kernel && row.url].filter(Boolean))]
+  };
+ }
+ function factGrid(row,selected,values) {
+  const exactDate = row.date && rowDate(row);
+  const facts=[
+   [L('Publicación','Published','Publication','Publicació','公開日','Llukshishka puncha'),exactDate],
+   [L('Año documentado','Recorded year','Année documentée','Any documentat','記録年','Killkashka wata'),!exactDate&&row.year],
+   [L('Nombre en clave','Codename','Nom de code','Nom en clau','コードネーム','Pakashka shuti'),row.codename],
+   [L('Tipo de registro','Record type','Type de fiche','Tipus de registre','収録区分','Killkashka laya'),kindLabel(row.kind)],
+   [L('Núcleo de publicación','Release kernel','Noyau de la version','Nucli de la versió','公開時のカーネル','Llukshishka shunku'),values.kernel],
+   [L('Nivel de API','API level','Niveau d’API','Nivell d’API','API レベル','API pata'),values.api],
+   [L('Edición','Edition','Édition','Edició','エディション','Rikchay'),selected?.edition],
+   [L('Entorno o interfaz','Environment or interface','Bureau ou interface','Entorn o interfície','環境・インターフェース','Hampata uta tinkichik'),selected?editionAtlas.envName(selected):values.desktop]
+  ];
+  return `<dl class="rel-facts">${facts.filter(([,value])=>value).map(([label,value])=>
+   `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>`;
+ }
  function detail(row) {
-  const system = selectedSystem();
-  const {items,selected} = chooseEdition(row);
-  const more=L('Opciones de edición','Edition options','Options d’édition','Opcions d’edició','エディションの選択','Rikchay akllaykuna');
+  const system=selectedSystem();
+  const {items,selected}=chooseEdition(row);
+  const info=releaseInfo(system.id,row);
+  const more=L('Elegir edición de esta versión','Choose an edition of this release','Choisir une édition de cette version','Tria una edició d’aquesta versió','このリリースの版を選択','Kay rikchaypa rakinata akllay');
+  const notesTitle=L('Novedades de esta versión','What changed in this release','Nouveautés de cette version','Novetats d’aquesta versió','このリリースの変更点','Kay rikchaypa mushukkuna');
   const sourceLabel=L('Fuente de la versión','Release source','Source de la version','Font de la versió','リリースの出典','Rikchaypa pukyu');
-  const noDetails=L('El archivo documenta el lanzamiento. Las ediciones y los requisitos se muestran cuando hay datos vinculados a esta versión.','The index records this release. Editions and requirements appear when the atlas has data for this version.','L’archive répertorie cette version. Les éditions et prérequis s’affichent quand des données lui sont associées.','L’arxiu registra aquesta versió. Les edicions i els requisits apareixen quan hi ha dades vinculades.','公開履歴に収録されたリリースです。対応データがある場合は版と動作要件を表示します。','Wakaychikka kay rikchayta rikuchin. Kay rikchaypak willay tiyachun mutsushkakunata rikuchin.');
-  const exactId=selected&&EDITIONS.editions.indexOf(selected);
-  return `<article class="rel-detail" aria-label="${esc(row.label)}">
-   <div class="rel-name">${logo(system.id,38)}<div><p>${esc(system.name)} · ${kindLabel(row.kind)}${rowDate(row)?' · '+rowDate(row):''}</p>
-    <h2>${esc(row.label)}${row.codename?' <span>'+esc(row.codename)+'</span>':''}</h2></div></div>
+  const technicalSource=L('Fuente de los datos técnicos','Technical data source','Source des données techniques','Font de les dades tècniques','技術情報の出典','Hillay willaypa pukyu');
+  const noNotes=L('Las notas detalladas de esta versión aún no están incorporadas. Consulta la fuente del lanzamiento.','Detailed notes for this release are awaiting documentation. See the release source.','Les notes de cette version restent à documenter. Consultez la source de la publication.','Les notes d’aquesta versió encara s’han de documentar. Consulta la font del llançament.','詳細なリリースノートは未収録です。リリースの出典をご覧ください。','Kay rikchaypa achka willay chayrak mana tiyan. Llukshishkapa pukyuta rikuy.');
+  const cardLabel=L('Ficha de versión','Release profile','Fiche de version','Fitxa de versió','リリース詳細','Rikchaypa willay');
+  const systemLabel=L('Ficha general del sistema','System overview','Fiche générale du système','Fitxa general del sistema','システム概要','Llikapa tukuy willay');
+  const back=L('Volver a la lista','Back to the list','Retour à la liste','Torna a la llista','リリース一覧に戻る','Rikchaykunaman kutiy');
+  const exactId=selected && EDITIONS.editions.indexOf(selected);
+  const urls=availableLinks(row,selected);
+  return `<article class="rel-detail" id="release-card" tabindex="-1" aria-labelledby="release-card-title" data-release="${esc(row.key)}">
+   <div class="rel-fiche-toolbar"><p>${I('file-text',15)}${cardLabel}</p>
+    <button type="button" class="rel-back" data-rel-control="back">${I('arrow-left',15)}${back}</button>
+   </div>
+   <div class="rel-name">${logo(system.id,38)}<h2 id="release-card-title">${esc(system.name)} <span>${esc(row.label)}</span></h2></div>
    <div class="rel-type-tags">${chips(row.types)}</div>
    ${items.length>1?`<div class="rel-variants" role="group" aria-label="${more}">${items.map(item=>{
-       const idx=EDITIONS.editions.indexOf(item);
-       return press('edition',String(idx),esc(item.edition)+(editionAtlas.photoFor(item)?I('monitor',14):''),item===selected);
-    }).join('')}</div>`:''}
+    const idx=EDITIONS.editions.indexOf(item);
+    return press('edition',String(idx),esc(item.edition)+(editionAtlas.photoFor(item)?I('monitor',14):''),item===selected);
+   }).join('')}</div>`:''}
+   ${factGrid(row,selected,info.values)}
+   <section class="rel-notes">
+    ${info.summary?`<h3>${notesTitle}</h3><p>${esc(info.summary)}</p>`:!Object.keys(info.values).length?`<p class="rel-summary">${noNotes}</p>`:''}
+    <div class="rel-ref">
+     ${info.sources.map((url,i)=>link(esc(url.slice(8)),i===0?(info.summary?T('Documentación','Documentation'):technicalSource):esc(new URL(url).hostname))).join('')}
+     ${urls.filter(url=>!info.sources.includes(url)).map((url,i)=>link(esc(url.slice(8)),i===0?sourceLabel:esc(new URL(url).hostname))).join('')}
+    </div>
+   </section>
    ${photo(selected)}
-   ${selected?`<div class="rel-edition-meta"><strong>${esc(selected.edition)}</strong> · ${esc(editionAtlas.envName(selected))}</div>
-       ${editionAtlas.requirements(selected)}
-       ${action('museumEdition:'+exactId,I('monitor',16)+L('Ver en Desktop Time Machine','View in Desktop Time Machine','Voir dans le musée des bureaux','Mostra a la màquina del temps dels escriptoris','デスクトップのタイムマシンで開く','Hampata pacha purinapi rikuy'),'btn')}`:`<p class="rel-summary">${noDetails}</p>`}
-   <div class="rel-ref">
-    ${availableLinks(row,selected).map((url,i)=>link(esc(url.slice(8)),i===0?sourceLabel:esc(new URL(url).hostname))).join('')}
-    ${action('profile:'+system.id,I('file-text',16)+T('Ver ficha','View profile'),'btn')}
+   ${selected?editionAtlas.requirements(selected):''}
+   <div class="rel-ref rel-secondary">
+    ${selected?action('museumEdition:'+exactId,I('monitor',16)+L('Ver en Desktop Time Machine','View in Desktop Time Machine','Voir dans le musée des bureaux','Mostra a la màquina del temps dels escriptoris','デスクトップのタイムマシンで開く','Hampata pacha purinapi rikuy'),'btn'):''}
+    ${action('profile:'+system.id,I('external-link',15)+systemLabel,'btn')}
    </div>
    ${contextLinks()}
    </article>`;
  }
+
  function empty(){
   const system = selectedSystem();
   const hasHistory=records(state.system).length>0;
@@ -187,6 +243,7 @@ const releaseAtlas = (() => {
   if(state.key!==current.key)state.edition=null;
   state.key=current.key;
   const label=L('Lista de versiones','Release list','Liste des versions','Llista de versions','リリース一覧','Rikchaypa shutikuna');
+  const countLabel=rows.length===1?L('versión','release','version','versió','件','rikchay'):title().toLocaleLowerCase(lang);
   const pagination=(rows.length>pageSize)?`<div class="rel-pages">
    <button type="button" data-rel-control="page" data-rel-value="-1" ${state.page===0?'disabled':''} aria-label="${T('Anterior','Previous')}">${I('chevron-left',18)}</button>
    <span>${state.page+1} / ${Math.ceil(rows.length/pageSize)}</span>
@@ -194,7 +251,7 @@ const releaseAtlas = (() => {
   </div>`:'';
   return `<div class="rel-layout">
    <section class="rel-list-panel" aria-label="${label}"><div class="rel-count" aria-live="polite">
-    <strong>${formatted(rows.length)} ${title().toLocaleLowerCase(lang)}</strong>${rows.length!==records(state.system).length?`<span>${formatted(records(state.system).length)} ${L('en el índice','in the index','dans l’index','a l’índex','件収録','shutikunapi')}</span>`:''}
+    <strong>${formatted(rows.length)} ${countLabel}</strong>${rows.length!==records(state.system).length?`<span>${formatted(records(state.system).length)} ${L('en el índice','in the index','dans l’index','a l’índex','件収録','shutikunapi')}</span>`:''}
    </div><div class="rel-list">${list.map(row=>press('row',row.key,`<span><strong>${esc(row.label)}</strong>
     ${row.codename?`<small>${esc(row.codename)}</small>`:''}</span><small>${rowDate(row)} ${chooseEdition(row).items.some(e=>editionAtlas.photoFor(e))?I('monitor',14):''}</small>`,row===current)).join('')}</div>${pagination}</section>
    ${detail(current)}</div>`;
@@ -212,9 +269,14 @@ const releaseAtlas = (() => {
     <p class="rel-coverage">${coverage} <time datetime="${RELEASE_INDEX.checked}">${RELEASE_INDEX.checked}</time>.</p></section>`;
  }
  function paint(key,value){
+  const listScroll=$('.rel-list')?.scrollTop || 0;
   $('#rel-filters').innerHTML=filters();
   $('#rel-results').innerHTML=resultPanel();
   const focus=$$('[data-rel-control]').find(button=>button.dataset.relControl===key && button.dataset.relValue===value && !button.disabled);
+  if(key==='row'||key==='edition') {
+   const list=$('.rel-list');
+   if(list)list.scrollTop=listScroll;
+  }
   (focus||$('#rel-query')).focus({preventScroll:true});
  }
  document.addEventListener('change',e=>{
@@ -237,6 +299,10 @@ const releaseAtlas = (() => {
   const button=e.target.closest('[data-rel-control]');
   if(!button)return;
   const {relControl:key,relValue:value}=button.dataset;
+  if(key==='back'){
+   $('.rel-list [aria-pressed="true"]')?.focus();
+   return;
+  }
   if(key==='type'){
    if(value==='all')state.types.clear();
    else if(state.types.has(value))state.types.delete(value);
@@ -248,6 +314,7 @@ const releaseAtlas = (() => {
   if(key==='row'){state.key=value;state.edition=null}
   if(key==='edition')state.edition=Number(value);
   paint(key,value);
+  if(key==='row' && matchMedia('(max-width:700px)').matches) showCard();
  });
- return {title,render:pageMarkup,open,launchLink,records};
+ return {title,render:pageMarkup,open,openEdition,launchLink,records};
 })();

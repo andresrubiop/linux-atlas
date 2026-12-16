@@ -165,7 +165,7 @@ const editionAtlas = (() => {
     <p class="ed-kind">${kinds()[row.kind]} · ${envName(row)}</p>
     <div class="ed-source">${link(row.source,L('Documentación de la edición','Edition documentation','Documentation de l’édition','Documentació de l’edició','エディションの資料','Rikchaypa killkakuna'))}</div>
     ${requirements(row)}
-    <div class="ed-links">${action('profile:'+row.system,I('file-text',15)+T('Ver ficha','View profile'),'btn')}</div>
+    <div class="ed-links">${action('releaseEdition:'+ri(row),I('file-text',15)+L('Ficha de esta versión','This release profile','Fiche de cette version','Fitxa d’aquesta versió','このリリースの詳細','Kay rikchaypa willay'),'btn')}${action('profile:'+row.system,L('Ficha general del sistema','System overview','Fiche générale du système','Fitxa general del sistema','システム概要','Llikapa tukuy willay'),'btn')}</div>
    </div></article>`;
  }
  function button(key,value,body,isActive) {

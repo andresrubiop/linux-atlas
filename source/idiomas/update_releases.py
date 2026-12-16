@@ -15,6 +15,7 @@ from bs4 import BeautifulSoup
 import requests
 
 from release_sources import enrich
+from release_facts import release_facts
 
 ROOT = Path(__file__).resolve().parent
 parser = argparse.ArgumentParser(description=__doc__)
@@ -357,6 +358,8 @@ for system in ('ubuntu','debian','linux','fedora','arch','rhel','alpine'):
 payload = {'checked':TODAY,'indexes':dict(indexes),'systems':{k:dict(v) for k,v in sorted(rows.items())}}
 file = ROOT/'data/release-index.json'
 file.write_text(json.dumps(payload,ensure_ascii=False,sort_keys=True,separators=(',',':'))+'\n')
+facts = release_facts(soup, payload['systems'])
+(ROOT/'data/release-facts.json').write_text(json.dumps(facts, ensure_ascii=False, sort_keys=True, indent=2)+'\n')
 print('Indexed',sum(map(len, rows.values())),'release records across',len(rows),'systems')
 if messages:
     print('Unavailable secondary indexes or pages:',len(messages))

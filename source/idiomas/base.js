@@ -373,6 +373,7 @@ document.addEventListener('click',e=>{
  case 'tab':navigate(id);break;
  case 'editions':if(PHASE>=4 && S[id])editionAtlas.launch(id);break;
  case 'releases':if(PHASE>=4 && S[id])releaseAtlas.open(id);break;
+ case 'releaseEdition':if(PHASE>=4 && EDITIONS.editions[id])releaseAtlas.openEdition(EDITIONS.editions[id]);break;
  case 'museumEdition':if(PHASE>=4 && EDITIONS.editions[id])editionAtlas.openEdition(EDITIONS.editions[id]);break;
  case 'expand':full=!full;reset();render();break;
  case 'plus':zoom(1.22);break;

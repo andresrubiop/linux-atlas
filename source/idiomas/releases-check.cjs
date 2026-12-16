@@ -19,14 +19,36 @@ module.exports = async function checkReleases(page) {
  assert.equal(dates['24.04'],'2024-04-25');
  assert.notEqual(dates['24.04.5'],'2024-04-25');
 
+ const card = page.locator('#release-card');
+ const assertVersion = async (key,label) => {
+  assert.equal(await card.getAttribute('data-release'),key);
+  assert.match(await card.locator('h2').textContent(),label);
+  assert.equal(await page.locator('#modal').evaluate(dialog=>dialog.open),false);
+ };
  await find('24.04');
  await openVersion('24.04');
+ await assertVersion('24.04',/Ubuntu 24\.04 LTS/);
+ assert.match(await card.locator('.rel-notes').textContent(),/GNOME 46/);
+ assert.match(await card.locator('.rel-facts').textContent(),/6\.8/);
  assert.match(await page.locator('.rel-capture img').getAttribute('alt'),/Ubuntu 24\.04/);
  await page.waitForFunction(()=>document.querySelector('.rel-capture img')?.naturalWidth>0);
 
  await find('24.04.1');
+ const desktopViewport = page.viewportSize();
+ await page.setViewportSize({width:390,height:844});
  await openVersion('24.04.1');
+ await assertVersion('24.04.1',/Ubuntu 24\.04\.1/);
+ assert.equal(await card.evaluate(el=>el===document.activeElement),true);
+ await page.waitForFunction(() => {
+  const heading = document.querySelector('#release-card-title').getBoundingClientRect();
+  const notes = document.querySelector('#release-card .rel-notes').getBoundingClientRect();
+  return heading.top>=0 && notes.bottom<=innerHeight;
+ });
+ assert.match(await card.locator('.rel-notes').textContent(),/Primera actualización puntual/);
+ assert.doesNotMatch(await card.locator('.rel-facts').textContent(),/6\.8/);
  assert.equal(await page.locator('.rel-capture').count(),0);
+ await page.locator('[data-rel-control="back"]').click();
+ assert.equal(await page.locator('.rel-list [aria-pressed="true"]').evaluate(el=>el===document.activeElement),true);
  await find('24.04');
  await filter('server');
  await openVersion('24.04');
@@ -45,11 +67,20 @@ module.exports = async function checkReleases(page) {
 
  await page.locator('[data-a^="museumEdition:"]:visible').click();
  assert.match(await page.locator('.ed-details h2').textContent(),/Ubuntu Core 24/);
- await click('releases:ubuntu');
+ await page.locator('[data-a^="releaseEdition:"]:visible').click();
+ await assertVersion('24.04',/Ubuntu 24\.04/);
+ assert.match(await card.locator('.rel-facts').textContent(),/Ubuntu Core 24/);
+ assert.match(await card.locator('.ed-req').textContent(),/512 MB/);
+ await page.setViewportSize(desktopViewport);
  await select('arch');
  const first=await page.locator('.rel-list [aria-pressed=true]').textContent();
  await page.locator('[data-rel-control="page"][data-rel-value="1"]').click();
  assert.notEqual(await page.locator('.rel-list [aria-pressed=true]').textContent(),first);
+ await select('rocky');
+ await find('10.0');
+ await openVersion('10.0');
+ await assertVersion('10.0',/Rocky Linux 10\.0/);
+ assert.match(await card.locator('.rel-facts').textContent(),/6\.12\.0-/);
  await select('a578');
  assert.match(await page.locator('.rel-empty').textContent(),/Historial de versiones pendiente/);
 
