@@ -32,6 +32,14 @@ const editionAtlas = (() => {
   setSystem(id);
   navigate('museum');
  }
+ function openEdition(row) {
+  state.mode = 'editions';
+  setSystem(row.system);
+  state.type = row.type;
+  state.release = row.release;
+  state.edition = ri(row);
+  navigate('museum');
+ }
  function panelLink(id) {
   if (id === 'linux') return '';
   return action('editions:'+id,I('monitor',16)+title(),'btn');
@@ -211,7 +219,7 @@ const editionAtlas = (() => {
  function render() {
   const title = L('Máquina del tiempo de escritorios','Desktop Time Machine','Voyage dans le temps des bureaux','Màquina del temps dels escriptoris','デスクトップのタイムマシン','Hampatakunapa pacha purina');
   const intro = L('Explora cómo se veía cada edición y qué equipo necesitaba.','See what each edition looked like and what hardware it required.','Découvrez l’interface de chaque édition et ses besoins matériels.','Explora l’aspecte de cada edició i quin maquinari necessitava.','各エディションの画面と必要な機器を調べましょう。','Sapan rikchaypa shuyuta, mutsushka hillayta rikuy.');
-  return heading(title,intro)+`<div id="editionMuseum">${content()}</div>`;
+  return heading(title,intro,releaseAtlas.launchLink(state.system))+`<div id="editionMuseum">${content()}</div>`;
  }
  function update(control,value){
   const key = control.dataset.edControl;
@@ -230,5 +238,5 @@ const editionAtlas = (() => {
   const control = event.target.closest('button[data-ed-control]');
   if(control && control.getAttribute('aria-pressed')==='false') update(control,control.dataset.edValue);
  });
- return {render, launch, panelLink};
+ return {render, launch, panelLink, openEdition, envName, requirements, photoFor};
 })();

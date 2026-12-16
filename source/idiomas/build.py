@@ -84,7 +84,15 @@ if stage >= 4:
     for photo in photos.values():
         photo['src'] = data(root/photo.pop('file'), 'image/webp')
     edition_script = 'const EDITIONS='+dumps(edition_data)+', EDITION_IMAGES='+dumps(photos)+';\n'
-    for module in ('explore', 'globe', 'museum', 'insights', 'editions'):
+    releases = json.loads(extra('data/release-index.json'))
+    assert set(releases['systems']) <= known_ids
+    for versions in releases['systems'].values():
+        for release in versions.values():
+            assert release['url'].startswith('https://'), release
+            assert release['kind'] in ('release', 'series', 'snapshot'), release
+            assert set(release.get('types', [])) <= {'desktop', 'server', 'other'}, release
+    edition_script += 'const RELEASE_INDEX=' + dumps(releases).replace('<', r'\u003c') + ';\n'
+    for module in ('explore', 'globe', 'museum', 'insights', 'editions', 'releases'):
         scripts += '\n' + extra(module + '.js')
         styles += '\n' + extra(module + '.css')
 styles = styles.replace('ORBIT_IMAGE', data(root/'assets/orbit.webp', 'image/webp'))

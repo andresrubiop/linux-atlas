@@ -63,6 +63,7 @@ async function verify() {
     assert.equal(await page.locator('output').textContent(), '2004');
     await click('year:2026');
     await require('./explore-check.cjs')(page);
+    await require('./releases-check.cjs')(page);
     await click('families');
     await click('family:deb');
     await click('year:2020');
@@ -153,7 +154,7 @@ async function verify() {
           kernel: [''],
           compare: ['table', 'story', 'lineage'],
           world: ['map', 'stats', 'globe'],
-          terminal: [''], museum: [''], anatomy: [''],
+          terminal: [''], museum: [''], releases: [''], anatomy: [''],
           study: ['tour', 'quiz', 'gloss', 'finder'],
         };
         for (const [locale] of languages) {
@@ -243,7 +244,7 @@ async function verify() {
     assert.deepEqual(badProfiles, []);
     assert.deepEqual([...new Set(errors)], []);
     if (!remote) assert.deepEqual(requests, []);
-    console.log('Verified interactive views, six languages, 456 catalog entries, editions and their sources, seven widths and Japanese SVG/PNG exports.');
+    console.log('Verified interactive views, the release browser, six languages, 456 catalog entries, editions and their sources, seven widths and Japanese SVG/PNG exports.');
   } finally {
     await browser.close();
   }

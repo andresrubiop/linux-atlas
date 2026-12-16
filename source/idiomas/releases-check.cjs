@@ -1,0 +1,64 @@
+const assert = require('node:assert/strict');
+
+module.exports = async function checkReleases(page) {
+ const click = key => page.locator(`[data-a="${key}"]:visible`).first().click();
+ const select = id => page.selectOption('#rel-system', id);
+ const filter = id => page.locator(`[data-rel-control="type"][data-rel-value="${id}"]`).click();
+ const openVersion = version => page.locator(`[data-rel-control="row"][data-rel-value="${version}"]`).click();
+ const find = text => page.fill('#rel-query', text);
+
+ await click('explore');
+ await click('experience:releases');
+ assert.equal(await page.locator('#rel-system option').count(),457);
+ assert.ok(await page.evaluate(()=>releaseAtlas.records('ubuntu').length>=60));
+ assert.ok(await page.evaluate(()=>releaseAtlas.records('debian').length>=30));
+ assert.ok(await page.evaluate(()=>releaseAtlas.records('arch').filter(r=>r.kind==='snapshot').length>=100));
+
+ const dates = await page.evaluate(() => Object.fromEntries(
+  releaseAtlas.records('ubuntu').filter(row=>['24.04','24.04.5'].includes(row.key)).map(row=>[row.key,row.date||null])));
+ assert.equal(dates['24.04'],'2024-04-25');
+ assert.notEqual(dates['24.04.5'],'2024-04-25');
+
+ await find('24.04');
+ await openVersion('24.04');
+ assert.match(await page.locator('.rel-capture img').getAttribute('alt'),/Ubuntu 24\.04/);
+ await page.waitForFunction(()=>document.querySelector('.rel-capture img')?.naturalWidth>0);
+
+ await find('24.04.1');
+ await openVersion('24.04.1');
+ assert.equal(await page.locator('.rel-capture').count(),0);
+ await find('24.04');
+ await filter('server');
+ await openVersion('24.04');
+ assert.match(await page.locator('.ed-req').textContent(),/1\.5 GB/);
+ assert.equal(await page.locator('.rel-capture').count(),0);
+ await filter('other');
+ await page.getByRole('button',{name:'Ubuntu Core 24',exact:true}).click();
+ assert.match(await page.locator('.ed-req').textContent(),/512 MB/);
+
+ await click('language');
+ await click('lang:ja');
+ assert.match(await page.locator('main h1').textContent(),/リリース/);
+ assert.match(await page.locator('.ed-req').textContent(),/512 MB/);
+ await click('language');
+ await click('lang:es');
+
+ await page.locator('[data-a^="museumEdition:"]:visible').click();
+ assert.match(await page.locator('.ed-details h2').textContent(),/Ubuntu Core 24/);
+ await click('releases:ubuntu');
+ await select('arch');
+ const first=await page.locator('.rel-list [aria-pressed=true]').textContent();
+ await page.locator('[data-rel-control="page"][data-rel-value="1"]').click();
+ assert.notEqual(await page.locator('.rel-list [aria-pressed=true]').textContent(),first);
+ await select('a578');
+ assert.match(await page.locator('.rel-empty').textContent(),/Historial de versiones pendiente/);
+
+ await select('ubuntu');
+ await find('24.04');
+ await openVersion('24.04');
+ await click('profile:ubuntu');
+ await page.locator('#modal [data-a="releases:ubuntu"]').click();
+ assert.equal(await page.locator('#rel-system').inputValue(),'ubuntu');
+ assert.equal(await page.locator('#modal').evaluate(dialog=>dialog.open),false);
+ await click('home');
+}

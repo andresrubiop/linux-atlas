@@ -37,6 +37,21 @@ Desde **Explorar → Escritorios** se accede a **Ediciones y requisitos**. La vi
 - `source/idiomas/data/edition-images.json` conserva las atribuciones y licencias. Guarda las capturas verificadas para una edición en `source/idiomas/assets/editions/` y enlaza su clave en `image`. Para una captura del archivo anterior, usa `gallery:<id>`. El compilador integra las imágenes en el HTML.
 - Para ampliar la cobertura, documenta primero las ediciones de sistemas que aún muestran la ficha vacía. Consulta las notas de versión y la guía de instalación. Añade las cifras con su arquitectura y contexto. Conserva las versiones históricas junto a las vigentes.
 
+## Visor de versiones
+
+Desde **Explorar → Versiones**, **Cronología**, la ficha de cada sistema o Desktop Time Machine se abre el visor. Se puede buscar por versión, año, nombre en clave o entorno. Los filtros se combinan. **Sin clasificar** incluye entradas cuya fuente no documenta el tipo.
+
+- `source/idiomas/releases.js` combina el índice de fuentes públicas con las ediciones de `editions.json`. La ficha enlaza la fuente de la versión. Al haber coincidencia de versión y edición, reutiliza la captura y los requisitos documentados. Una actualización puntual conserva su propia identidad y nunca hereda una captura de la versión base.
+- `data/release-index.json` es una instantánea verificable para el HTML sin conexión. Cada entrada registra su sistema, versión, fuente y, cuando se conocen, fecha, nombre en clave y tipos. Las series de soporte y las imágenes fechadas se distinguen de los lanzamientos. La fecha de modificación de un directorio no se toma como fecha de lanzamiento.
+- `source/idiomas/update_releases.py` consulta archivos de ISO y tablas de publicación. `release_sources.py` incluye los extractores de documentación específicos de cada proyecto. Los índices complementarios se identifican como tales. La instantánea del 16 de diciembre de 2026 integra 1.472 registros de versiones, series o imágenes de 38 sistemas y 5.269 del núcleo Linux. Las fichas del museo amplían esa cobertura. Para proyectos sin versiones documentadas se muestra la ficha del sistema y las referencias disponibles.
+- Para actualizar la instantánea desde la raíz del repositorio, ejecuta el siguiente comando. El directorio de caché es opcional. Usa uno nuevo para volver a consultar todos los índices. Después recompila el HTML y ejecuta las pruebas.
+
+```sh
+uv run --with requests --with beautifulsoup4 python source/idiomas/update_releases.py
+npm --prefix source run build
+npm --prefix source test
+```
+
 ## Compilación y prueba
 
 Con Python 3, Node.js con npm y Chrome instalados, ejecuta estos comandos desde la raíz del repositorio.
@@ -47,7 +62,7 @@ npm --prefix source run build
 npm --prefix source test
 ```
 
-La prueba automatizada abre el HTML sin conexión, cambia entre los seis idiomas, revisa las vistas en siete anchos, recorre las fichas de ediciones y exporta una ficha japonesa en SVG y PNG. Para verificar la publicación, espera a que termine el flujo de GitHub Pages y abre el atlas o ejecuta la misma prueba contra la URL.
+La prueba automatizada abre el HTML sin conexión, cambia entre los seis idiomas, revisa las vistas en siete anchos, recorre las fichas de ediciones, comprueba la selección y las capturas del visor de versiones y exporta una ficha japonesa en SVG y PNG. Para verificar la publicación, espera a que termine el flujo de GitHub Pages y abre el atlas o ejecuta la misma prueba contra la URL.
 
 ```sh
 node source/idiomas/verify.cjs https://andresrubiop.github.io/linux-atlas/

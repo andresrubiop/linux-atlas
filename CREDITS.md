@@ -57,3 +57,9 @@ The screenshots were resized and encoded as WebP. Each links to its original.
 - [Debian 13 KDE - FOSS software showcase](https://commons.wikimedia.org/wiki/File:Debian_13_KDE_-_FOSS_software_showcase.png) · Paowee · [GPL](https://www.gnu.org/licenses/gpl.html)
 - [Debian 13.0.0 LXDE default desktop - English](https://commons.wikimedia.org/wiki/File:Debian_13.0.0_LXDE_default_desktop_-_English.png) · The Debian Project · [GPL](https://www.gnu.org/licenses/gpl.html)
 - [Ubuntu Unity 24.04 LTS screenshot](https://commons.wikimedia.org/wiki/File:Ubuntu_Unity_24.04_LTS_screenshot.png) · Rudra Saraswat and the Ubuntu Unity community · [GPL](https://www.gnu.org/licenses/gpl.html)
+
+## Índice de versiones · Release index
+
+Las fichas enlazan los archivos y registros de publicación de cada proyecto. El índice incorpora datos de [Ubuntu](https://old-releases.ubuntu.com/releases/), [Debian](https://cdimage.debian.org/mirror/cdimage/archive/), [Fedora](https://archives.fedoraproject.org/pub/archive/fedora/linux/releases/), [Arch Linux](https://archive.archlinux.org/iso/), [Alpine Linux](https://alpinelinux.org/releases/), [Red Hat](https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates) y [Kernel.org](https://www.kernel.org/pub/linux/kernel/), entre otros. Las fichas identifican [endoflife.date](https://endoflife.date/) cuando actúa como fuente complementaria.
+
+Release cards attribute the upstream archives and publication records used for each entry. Edition screenshots and their licenses are listed above.

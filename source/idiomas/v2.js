@@ -39,7 +39,7 @@ function expandedFacts(o){
  const other=rels.filter(a=>a.slice(0,2).includes(o.id));
  return (o.ref?link(esc(o.ref),T('Consultar índice complementario','Open supplementary index')):'')+other.map(([a,b,y,type])=>`<div class="cross"><span>${relLabel(type)} · ${y}</span>${chip(a)} → ${chip(b)}</div>`).join('')+techCard(o)+
  (GALLERY[o.id]||[]).map(([url,caption,credit,img])=>`<figure><img width="100%" src="${img}" alt="${caption}"><figcaption>${link(url,caption)} · ${credit}</figcaption></figure>`).join('')+
- `<div class="chips">${action('focus:'+o.id,I('route',16)+T('Aislar linaje','Trace lineage'),'btn')}${PHASE>=4?editionAtlas.panelLink(o.id):''}${action('save:'+o.id,I('download',16)+T('Exportar','Export'),'btn')}${PHASE>=3&&compareChoices().includes(o.id)?action('addCompare:'+o.id,I('columns-3',16)+T('Comparar','Compare'),'btn'):''}</div>`;
+ `<div class="chips">${action('focus:'+o.id,I('route',16)+T('Aislar linaje','Trace lineage'),'btn')}${PHASE>=4?releaseAtlas.launchLink(o.id)+editionAtlas.panelLink(o.id):''}${action('save:'+o.id,I('download',16)+T('Exportar','Export'),'btn')}${PHASE>=3&&compareChoices().includes(o.id)?action('addCompare:'+o.id,I('columns-3',16)+T('Comparar','Compare'),'btn'):''}</div>`;
 }
 function sourceNotes(){
  return `<h3>${T('Cobertura del archivo','Archive coverage')}</h3><p>${T('Se conservan las 54 fichas originales y la del núcleo. Los otros registros son fichas de archivo. Sus años y vínculos se extrajeron de Linux Distributions Timeline. Se cotejaron nombres y alias con Distro API y las tablas de Wikipedia. Las coincidencias de nombre no validan cada fecha. El gráfico general resume una selección. En Ramas puedes recorrer el índice completo.','The 54 original profiles and the kernel profile are retained. Other records are archive cards. Dates and links were drawn from Linux Distributions Timeline. Names and aliases were cross-checked against Distro API and Wikipedia tables. Name matches do not verify every date. The overview is a selection. Browse the full index in Branches.')}</p>
@@ -235,7 +235,7 @@ function timeline(){
  const a=({1969:'Unix',1977:'BSD',1983:'GNU',1991:'Linux',1993:'Debian',2001:'Mac OS X',2004:'Ubuntu',2008:'Android',2011:'Linux 3.0',2016:'WSL',2020:'WSL 2',2026:'Linux 7.x'})[y];
  return action('milestone:'+y,`<strong>${y}</strong><i></i><small>${a}</small>`)
  }).join('')}</div>`;
- return oldTimeline().replace('<div class="historywrap">',(PHASE>=4?experienceLink('museum'):'')+periods+'<div class="historywrap">');
+ return oldTimeline().replace('<div class="historywrap">',(PHASE>=4?experienceLink('releases')+experienceLink('museum'):'')+periods+'<div class="historywrap">');
 }
 function comparison(){return PHASE>=3?comparePage():classicCompare()}
 function kernels(){return oldKernels()+(PHASE>=3?kernelLab():'')}

@@ -9,6 +9,7 @@ Explora la historia de Linux desde sus raíces en Unix y GNU hasta sus ramas par
 - En **Genealogía**, mueve el control de año o pulsa ▶ para recorrer la historia. Pasa el cursor por un logo o selecciónalo con el teclado para iluminar su linaje. Las barras muestran cuántos registros del catálogo comenzaron cada año. Pulsa una para ir a ese año. El resumen muestra una selección. Abre **Ramas** para recorrer el catálogo completo.
 - En **Universal**, sigue las conexiones entre Unix, BSD, GNU, Linux, Windows y los sistemas de Apple. La leyenda distingue herencia, influencia, integración, sucesión y compatibilidad.
 - En **Comparativa**, elige entre dos y cuatro sistemas. En **Kernels**, sigue paso a paso la lectura de un archivo en Linux.
+- En **Explorar → Versiones**, busca una versión de cualquier sistema del catálogo. Combina los filtros de escritorio, servidor, otras ediciones y versiones sin clasificar. La ficha muestra la captura y los requisitos cuando están vinculados a la versión y edición seleccionadas. Los historiales identifican las fuentes consultadas y distinguen lanzamientos, series e imágenes fechadas.
 - En **Mapa** y **Aprender**, consulta estadísticas, sigue el recorrido guiado o prueba el cuestionario.
 
 Abre **Explorar** con el botón de nueve puntos en la barra superior. Desde ahí puedes cambiar el tema y activar una secuencia de arranque opcional. El atlas incluye los temas Atlas, claro, Cyberpunk, Matrix, ámbar, Nord y Dracula.
@@ -30,6 +31,7 @@ Explore Linux history from its Unix and GNU roots to desktop, server and mobile 
 - In **Genealogy**, drag the year slider or press ▶ to play through the years. Hover over a logo or focus it with the keyboard to trace its ancestry. Each bar counts catalog entries that started that year. Select a bar to jump to that year. Open **Branches** for the full catalog.
 - In **Universal**, follow connections across Unix, BSD, GNU, Linux, Windows and Apple systems. The legend distinguishes code lineage, influence, integration, succession and compatibility.
 - In **Comparison**, choose two to four systems. In **Kernels**, follow a Linux file read step by step.
+- In **Explore → Releases**, look up releases for any system in the catalog. Combine Desktop, Server, Other and Unclassified filters. The card shows screenshots and requirements linked to the selected release and edition. Release histories identify their sources and distinguish releases, series and dated images.
 - In **Map** and **Learn**, explore statistics, take the guided tour or test yourself with the quiz.
 
 Open **Explore** using the nine-dot button in the header. You can switch themes there and enable a skippable startup sequence. Themes include Atlas, light, Cyberpunk, Matrix, amber, Nord and Dracula.

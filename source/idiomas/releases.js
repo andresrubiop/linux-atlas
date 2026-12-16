@@ -1,0 +1,253 @@
+// This browser indexes actual releases from source snapshots and the edition museum.
+const releaseAtlas = (() => {
+ const state = { system:'ubuntu', key:'26.04', query:'', types:new Set(), page:0, edition:null };
+ const pageSize = 16;
+ const categoryIds = ['desktop','server','other','unknown'];
+ const allLabel = () => L('Todos los tipos','All types','Tous les types','Tots els tipus','すべての種類','Tukuy layakuna');
+ const title = () => L('Versiones','Releases','Versions','Versions','リリース','Rikchaykuna');
+ const category = id => ({
+  desktop:L('Escritorio','Desktop','Bureau','Escriptori','デスクトップ','Hampata'),
+  server:L('Servidor','Server','Serveur','Servidor','サーバー','Karak'),
+  other:L('Otras','Other','Autres','Altres','その他','Shukkuna'),
+  unknown:L('Sin clasificar','Unclassified','Non classé','Sense classificar','未分類','Mana rakishka')
+ })[id];
+ const kindLabel = id => ({
+  series:L('Serie','Series','Série','Sèrie','系列','Tanta'),
+  snapshot:L('Imagen fechada','Dated image','Image datée','Imatge datada','日付付きイメージ','Punchayuk shuyu'),
+  release:L('Lanzamiento','Release','Publication','Llançament','リリース','Llukshishka')
+ })[id];
+
+ // Base releases and point releases are different keys. Only verified aliases share a key.
+ function editionKey(system, name) {
+  let key = name.replace(/ LTS$/,'');
+  if (system==='debian') {
+   const version = key.match(/^\d+(?:\.\d+)?(?= )/)?.[0];
+   return version && !version.includes('.') ? version+'.0' : version || key;
+  }
+  if (system==='mint' || system==='lmde') return key.split(' ')[0];
+  if (system==='centos') return key.replace(/^(\d+\.\d+) \((\d+)\)$/,'$1.$2');
+  if (system==='android') return key.replace(/^AOSP /,'');
+  return key;
+ }
+
+ const cached = new Map();
+ function records(system) {
+  if(cached.has(system))return cached.get(system);
+  const byKey = new Map(Object.entries(RELEASE_INDEX.systems[system] || {}).map(([key,row])=>[
+   key, {...row, key, types:new Set(row.types || []), editions:[]}
+  ]));
+  const merged = EDITIONS.editions.filter(row => row.system===system);
+  for(const edition of merged){
+   const key = editionKey(system,edition.release);
+   if(!byKey.has(key)){
+    byKey.set(key,{key,label:edition.release,url:'https://'+edition.source,year:edition.year,
+       kind:edition.release==='Rolling'?'series':'release',types:new Set(),editions:[]});
+   }
+   const row=byKey.get(key);
+   row.editions.push(edition);
+   row.types.add(edition.type);
+   if(!row.year && edition.year) row.year=edition.year;
+   if(edition.release.includes(' LTS') && !row.label.includes(' LTS')) row.label=edition.release;
+  }
+  const compare = new Intl.Collator('en',{numeric:true});
+  const numberKey = row => row.key.replace(/^Core /,'');
+  const time = row => row.date || (row.year ? String(row.year).padEnd(10,'-') : '');
+  const rows=[...byKey.values()].sort((a,b)=>{
+   if(/^\d/.test(numberKey(a)) && /^\d/.test(numberKey(b))) return compare.compare(numberKey(b),numberKey(a));
+   return time(b).localeCompare(time(a)) || compare.compare(b.key,a.key);
+  });
+  for(const row of rows) if(!row.types.size) row.types.add('unknown');
+  cached.set(system,rows);
+  return rows;
+ }
+ function open(system, release='') {
+  if (!S[system]) return;
+  state.system=system;
+  state.key=release ? editionKey(system,release) : '';
+  state.query='';
+  state.types.clear();
+  state.page=0;
+  state.edition=null;
+  const i=records(system).findIndex(row=>row.key===state.key);
+  if (i>=0) state.page=Math.floor(i/pageSize);
+  navigate('releases');
+ }
+ function launchLink(id, text=title()) {
+  return action('releases:'+id,I('list',16)+text,'btn');
+ }
+ const formatted=n=>new Intl.NumberFormat(lang).format(n);
+ const selectedSystem=()=>S[state.system];
+ function rowDate(row) {
+  const opts={year:'numeric',month:'short',day:'numeric',timeZone:'UTC'};
+  return row.date ? new Intl.DateTimeFormat(lang,opts).format(new Date(row.date+'T00:00:00Z')) : row.year || '';
+ }
+ function filterRows() {
+  const term=norm(state.query);
+  return records(state.system).filter(row =>
+   (!state.types.size || [...state.types].some(id=>row.types.has(id))) &&
+   (!term || norm([row.key,row.label,row.date??'',row.year??'',row.codename??'',
+     ...row.editions.map(e=>e.edition+' '+e.environment)].join(' ')).includes(term)));
+ }
+ function chips(types) {
+  return [...types].map(id=>`<span class="rel-tag rel-${id}">${category(id)}</span>`).join('');
+ }
+ function press(key,value,body,isActive){
+  return `<button type="button" data-rel-control="${key}" data-rel-value="${esc(value)}" aria-pressed="${isActive}">${body}</button>`;
+ }
+ function filters(){
+  const name=L('Filtrar por tipo','Filter by type','Filtrer par type','Filtra per tipus','種類で絞り込む','Layaman shina akllay');
+  const icon={desktop:'monitor',server:'server',other:'boxes',unknown:'circle-help'};
+  const totals = {};
+  for(const row of records(state.system)) for(const id of row.types) totals[id]=(totals[id]||0)+1;
+  return `<div class="rel-filter" role="group" aria-label="${name}">
+    ${press('type','all',allLabel(),!state.types.size)}
+    ${categoryIds.filter(id=>totals[id]||id!=='unknown').map(id=>press('type',id,
+     I(icon[id],15)+`<span>${category(id)}</span><small>${formatted(totals[id]||0)}</small>`,state.types.has(id))).join('')}
+   </div>`;
+ }
+ function selector(){
+  const groups = [
+   [L('Con historial documentado','With documented history','Avec historique documenté','Amb historial documentat','履歴の収録あり','Killkashka wiñaykawsaywan'),true],
+   [L('Resto del catálogo','Rest of the catalog','Reste du catalogue','Resta del catàleg','その他のシステム','Shuk llikakuna'),false]
+  ];
+  const ordered=[...all].sort((a,b)=>a.name.localeCompare(b.name,lang));
+  const known=new Set([...Object.keys(RELEASE_INDEX.systems),...EDITIONS.editions.map(e=>e.system)]);
+  return `<label class="rel-field"><span>${T('Sistema','System')}</span><select id="rel-system">
+    ${groups.map(([label,present])=>`<optgroup label="${esc(label)}">${ordered.filter(o=>known.has(o.id)===present)
+      .map(o=>`<option value="${o.id}"${state.system===o.id?' selected':''}>${esc(o.name)}</option>`).join('')}</optgroup>`).join('')}
+   </select></label>`;
+ }
+ function chooseEdition(row) {
+  const items=row.editions.filter(e=>!state.types.size||state.types.has(e.type));
+  const selected=items.find(e=>EDITIONS.editions.indexOf(e)===state.edition) ||
+    items.find(e=>editionAtlas.photoFor(e)) || items[0];
+  return {items,selected};
+ }
+ function availableLinks(row,edition) {
+  const urls = [...new Set(edition ? [row.url,'https://'+edition.source] : [row.url])];
+  return urls.filter(url=>url.startsWith('https://'));
+ }
+ function contextLinks(){
+  const o=selectedSystem();
+  const refs=Object.entries(RELEASE_INDEX.indexes[o.id]||{});
+  const heading=L('Archivos consultados','Indexes consulted','Archives consultées','Arxius consultats','参照した公開履歴','Maskashka wakaychikkuna');
+  if(!refs.length) return `<div class="rel-index-links">${link(o.url,T('Referencia','Reference'))}</div>`;
+  return `<details class="rel-index-links"><summary>${heading}</summary><ul>${refs.map(([url,kind])=>
+    `<li>${link(esc(url.slice(8)),esc(new URL(url).hostname))}${kind==='supplement'?' · '+L('Fuente complementaria','Supplementary source','Source complémentaire','Font complementària','補助資料','Yapashka pukyu'):''}</li>`).join('')}</ul></details>`;
+ }
+ function photo(edition){
+  const capture = edition && editionAtlas.photoFor(edition);
+  if (capture) {
+   const label=L('Captura de esta edición','Screenshot of this edition','Capture de cette édition','Captura d’aquesta edició','この版のスクリーンショット','Kay rikchaypa shuyu');
+   return `<figure class="rel-capture"><img src="${capture.src}" alt="${esc(capture.caption)}">
+    <figcaption>${label} · ${link(capture.url,esc(capture.credit))}</figcaption></figure>`;
+  }
+  return `<div class="rel-no-photo">${I('monitor',16)} ${L('Sin captura en el atlas para esta versión y edición.','No screenshot in the atlas for this release and edition.','Aucune capture dans l’atlas pour cette version et cette édition.','Cap captura a l’atles per a aquesta versió i edició.','このリリースと版の画像は未収録です。','Kay rikchaypa shuyu atlaspi mana tiyan.')}</div>`;
+ }
+ function detail(row) {
+  const system = selectedSystem();
+  const {items,selected} = chooseEdition(row);
+  const more=L('Opciones de edición','Edition options','Options d’édition','Opcions d’edició','エディションの選択','Rikchay akllaykuna');
+  const sourceLabel=L('Fuente de la versión','Release source','Source de la version','Font de la versió','リリースの出典','Rikchaypa pukyu');
+  const noDetails=L('El archivo documenta el lanzamiento. Las ediciones y los requisitos se muestran cuando hay datos vinculados a esta versión.','The index records this release. Editions and requirements appear when the atlas has data for this version.','L’archive répertorie cette version. Les éditions et prérequis s’affichent quand des données lui sont associées.','L’arxiu registra aquesta versió. Les edicions i els requisits apareixen quan hi ha dades vinculades.','公開履歴に収録されたリリースです。対応データがある場合は版と動作要件を表示します。','Wakaychikka kay rikchayta rikuchin. Kay rikchaypak willay tiyachun mutsushkakunata rikuchin.');
+  const exactId=selected&&EDITIONS.editions.indexOf(selected);
+  return `<article class="rel-detail" aria-label="${esc(row.label)}">
+   <div class="rel-name">${logo(system.id,38)}<div><p>${esc(system.name)} · ${kindLabel(row.kind)}${rowDate(row)?' · '+rowDate(row):''}</p>
+    <h2>${esc(row.label)}${row.codename?' <span>'+esc(row.codename)+'</span>':''}</h2></div></div>
+   <div class="rel-type-tags">${chips(row.types)}</div>
+   ${items.length>1?`<div class="rel-variants" role="group" aria-label="${more}">${items.map(item=>{
+       const idx=EDITIONS.editions.indexOf(item);
+       return press('edition',String(idx),esc(item.edition)+(editionAtlas.photoFor(item)?I('monitor',14):''),item===selected);
+    }).join('')}</div>`:''}
+   ${photo(selected)}
+   ${selected?`<div class="rel-edition-meta"><strong>${esc(selected.edition)}</strong> · ${esc(editionAtlas.envName(selected))}</div>
+       ${editionAtlas.requirements(selected)}
+       ${action('museumEdition:'+exactId,I('monitor',16)+L('Ver en Desktop Time Machine','View in Desktop Time Machine','Voir dans le musée des bureaux','Mostra a la màquina del temps dels escriptoris','デスクトップのタイムマシンで開く','Hampata pacha purinapi rikuy'),'btn')}`:`<p class="rel-summary">${noDetails}</p>`}
+   <div class="rel-ref">
+    ${availableLinks(row,selected).map((url,i)=>link(esc(url.slice(8)),i===0?sourceLabel:esc(new URL(url).hostname))).join('')}
+    ${action('profile:'+system.id,I('file-text',16)+T('Ver ficha','View profile'),'btn')}
+   </div>
+   ${contextLinks()}
+   </article>`;
+ }
+ function empty(){
+  const system = selectedSystem();
+  const hasHistory=records(state.system).length>0;
+  const note=hasHistory?L('No hay versiones que coincidan con estos filtros.','No releases match these filters.','Aucune version ne correspond à ces filtres.','Cap versió coincideix amb aquests filtres.','条件に一致するリリースがありません。','Kay akllaywan rikchay mana taririnchu.') :
+   L('Historial de versiones pendiente de documentar.','Release history is awaiting documentation.','Historique des versions à documenter.','Historial de versions pendent de documentar.','リリース履歴は調査中です。','Rikchaykunapa killkay chayrak rurakun.');
+  return `<div class="rel-empty">${logo(system.id,36)}<h2>${esc(system.name)}</h2><p>${note}</p>${contextLinks()}
+    ${action('profile:'+system.id,T('Ver ficha','View profile'),'btn')}</div>`;
+ }
+ function resultPanel(){
+  const rows = filterRows();
+  if(!rows.length)return empty();
+  state.page=Math.max(0,Math.min(state.page,Math.ceil(rows.length/pageSize)-1));
+  const list=rows.slice(state.page*pageSize,(state.page+1)*pageSize);
+  const current=list.find(row=>row.key===state.key)||list[0];
+  if(state.key!==current.key)state.edition=null;
+  state.key=current.key;
+  const label=L('Lista de versiones','Release list','Liste des versions','Llista de versions','リリース一覧','Rikchaypa shutikuna');
+  const pagination=(rows.length>pageSize)?`<div class="rel-pages">
+   <button type="button" data-rel-control="page" data-rel-value="-1" ${state.page===0?'disabled':''} aria-label="${T('Anterior','Previous')}">${I('chevron-left',18)}</button>
+   <span>${state.page+1} / ${Math.ceil(rows.length/pageSize)}</span>
+   <button type="button" data-rel-control="page" data-rel-value="1" ${list.at(-1)===rows.at(-1)?'disabled':''} aria-label="${T('Siguiente','Next')}">${I('chevron-right',18)}</button>
+  </div>`:'';
+  return `<div class="rel-layout">
+   <section class="rel-list-panel" aria-label="${label}"><div class="rel-count" aria-live="polite">
+    <strong>${formatted(rows.length)} ${title().toLocaleLowerCase(lang)}</strong>${rows.length!==records(state.system).length?`<span>${formatted(records(state.system).length)} ${L('en el índice','in the index','dans l’index','a l’índex','件収録','shutikunapi')}</span>`:''}
+   </div><div class="rel-list">${list.map(row=>press('row',row.key,`<span><strong>${esc(row.label)}</strong>
+    ${row.codename?`<small>${esc(row.codename)}</small>`:''}</span><small>${rowDate(row)} ${chooseEdition(row).items.some(e=>editionAtlas.photoFor(e))?I('monitor',14):''}</small>`,row===current)).join('')}</div>${pagination}</section>
+   ${detail(current)}</div>`;
+ }
+ function pageMarkup(){
+  const headingText=L('Visor de versiones','Release browser','Explorateur de versions','Visualitzador de versions','リリース一覧','Rikchaykuna rikuna');
+  const description=L('Consulta lanzamientos, actualizaciones puntuales e imágenes fechadas por sistema.','Browse releases, point updates and dated images by system.','Parcourez les versions, les mises à jour et les images datées par système.','Consulta llançaments, actualitzacions puntuals i imatges datades per sistema.','システムごとにリリース、ポイント更新、日付付きイメージを確認できます。','Sapan llikapa rikchaykunata, mushukyachiykunata, punchayuk shuyukunata rikuy.');
+  const terms=L('Buscar versión, año o entorno','Find a release, year or desktop','Chercher une version, une année ou un bureau','Cerca una versió, any o escriptori','版・年・デスクトップを検索','Rikchayta, watata uta hampatata mashkay');
+  const coverage=L('Índice de fuentes consultadas hasta','Sources indexed through','Sources indexées jusqu’au','Fonts indexades fins al','資料の確認日','Pukyukuna rikushka pacha');
+  return heading(headingText,description,state.system==='linux'?action('tab:kernel',I('cpu',16)+coreMenu(),'btn'):
+    action('editions:'+state.system,I('monitor',16)+'Desktop Time Machine','btn'))+
+    `<section class="panel rel-browser"><div class="rel-controls">${selector()}
+    <label class="rel-field"><span>${terms}</span><input type="search" id="rel-query" value="${esc(state.query)}" autocomplete="off"></label>
+    </div><div id="rel-filters">${filters()}</div><div id="rel-results">${resultPanel()}</div>
+    <p class="rel-coverage">${coverage} <time datetime="${RELEASE_INDEX.checked}">${RELEASE_INDEX.checked}</time>.</p></section>`;
+ }
+ function paint(key,value){
+  $('#rel-filters').innerHTML=filters();
+  $('#rel-results').innerHTML=resultPanel();
+  const focus=$$('[data-rel-control]').find(button=>button.dataset.relControl===key && button.dataset.relValue===value && !button.disabled);
+  (focus||$('#rel-query')).focus({preventScroll:true});
+ }
+ document.addEventListener('change',e=>{
+  if(e.target.id!=='rel-system'||!S[e.target.value]) return;
+  state.system=e.target.value;
+  state.key='';
+  state.query='';
+  state.page=0;
+  state.edition=null;
+  render();
+  $('#rel-system').focus({preventScroll:true});
+ });
+ document.addEventListener('input',e=>{
+  if(e.target.id!=='rel-query') return;
+  state.query=e.target.value;
+  state.page=0;
+  $('#rel-results').innerHTML=resultPanel();
+ });
+ document.addEventListener('click',e=>{
+  const button=e.target.closest('[data-rel-control]');
+  if(!button)return;
+  const {relControl:key,relValue:value}=button.dataset;
+  if(key==='type'){
+   if(value==='all')state.types.clear();
+   else if(state.types.has(value))state.types.delete(value);
+   else state.types.add(value);
+   state.page=0;
+   state.edition=null;
+  }
+  if(key==='page')state.page+=Number(value);
+  if(key==='row'){state.key=value;state.edition=null}
+  if(key==='edition')state.edition=Number(value);
+  paint(key,value);
+ });
+ return {title,render:pageMarkup,open,launchLink,records};
+})();
