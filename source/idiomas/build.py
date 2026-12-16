@@ -46,7 +46,7 @@ for id in [r[0] for r in systems]+['windows','mac']:
             svg=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="{c}"/><text x="24" y="{30 if len(txt)>1 else 34}" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="{18 if len(txt)>1 else 28}" fill="white">{txt}</text></svg>'
     logos[id]=data(svg,'image/svg+xml')
 ico={}
-for key in "pause play skip-forward skip-back circle-arrow-right arrow-down-to-line download chevron-left chevron-right chevrons-right list-tree chart-column chart-bar-big earth map-pin graduation-cap route sparkles network printer book flag merge unplug calendar-range git-merge git-fork git-branch history cpu columns-3 panels-top-left network clock-3 search globe globe-2 chevron-down moon sun book-open info layers-3 layout-grid list-filter arrow-up-right arrow-right arrow-left x calendar calendar-days code-xml package boxes circle-check building-2 user-round users round display circle-dot circle-help minus plus maximize minimize scan focus mouse-pointer-2 hand move check link-2 external-link binary workflow calendar-range panel-right-open panel-right-close list chevron-right tablet-smartphone server monitor book-open-text puzzle command share-2 refresh-ccw icons chart-no-axes-gantt file-text waypoints scale".split():
+for key in "terminal pause play skip-forward skip-back circle-arrow-right arrow-down-to-line download chevron-left chevron-right chevrons-right list-tree chart-column chart-bar-big earth map-pin graduation-cap route sparkles network printer book flag merge unplug calendar-range git-merge git-fork git-branch history cpu columns-3 panels-top-left network clock-3 search globe globe-2 chevron-down moon sun book-open info layers-3 layout-grid list-filter arrow-up-right arrow-right arrow-left x calendar calendar-days code-xml package boxes circle-check building-2 user-round users round display circle-dot circle-help minus plus maximize minimize scan focus mouse-pointer-2 hand move check link-2 external-link binary workflow calendar-range panel-right-open panel-right-close list chevron-right tablet-smartphone server monitor book-open-text puzzle command share-2 refresh-ccw icons chart-no-axes-gantt file-text waypoints scale".split():
     p=N/'lucide-static/icons'/(key+'.svg')
     if p.exists(): ico[key]=re.sub(r'\s+',' ',p.read_text().split('<svg')[1].split('>',1)[1].split('</svg>')[0])
 dumps=lambda x:json.dumps(x,ensure_ascii=False,separators=(',',':'))
@@ -64,7 +64,8 @@ for key,pairs in json.loads(extra('pairs.json')).items():
         assert len(values)==4 and all(values),(key,idx,line)
         if es in i18n:assert values==i18n[es],es
         i18n[es]=values
-styles+='\n'+extra('locale.css')
+styles += '\n' + extra('locale.css') + '\n' + extra('atlas.css')
+styles = styles.replace('ORBIT_IMAGE', data(root/'assets/orbit.webp', 'image/webp'))
 japanese_font = data(root/'assets/atlas-japanese.woff2', 'font/woff2')
 japanese_style = '@font-face{font-family:AtlasJapanese;src:url('+japanese_font+') format("woff2");font-display:swap}'
 mono_data = data(mono_font/'files/cascadia-mono-latin-wght-normal.woff2', 'font/woff2')

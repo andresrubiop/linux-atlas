@@ -46,6 +46,17 @@ async function verify() {
     assert.deepEqual(typography, { preferred: 'Consolas', fallback: ['loaded'] });
     const control = key => page.locator(`[data-a="${key}"]:visible`).first();
     const click = key => control(key).click();
+    assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
+    assert.equal(await page.locator('.launch').count(), 36);
+    await control('node:mint').hover();
+    assert.deepEqual(await page.locator('.traced').evaluateAll(edges => edges.map(edge => edge.dataset.branch).sort()),
+      ['debian', 'mint', 'ubuntu']);
+    await click('theme');
+    assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
+    await click('theme');
+    await click('year:2004');
+    assert.equal(await page.locator('output').textContent(), '2004');
+    await click('year:2026');
     await click('families');
     await click('family:deb');
     await click('year:2020');

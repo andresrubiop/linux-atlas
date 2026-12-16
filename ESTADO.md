@@ -11,6 +11,9 @@ El atlas ofrece seis idiomas y conserva la genealogía, la cronología, el explo
 - Si una traducción japonesa añade caracteres, amplía el subconjunto WOFF2 de `source/idiomas/assets/`. Se generó a partir de Noto Sans CJK JP 2.004 regular con FontTools, seleccionando el índice 0 del TTC y el repertorio japonés de los archivos `.txt` y `.js`.
 - La pila tipográfica se define como `--atlas-font` en `source/idiomas/base.css`. El navegador usa Consolas cuando está instalada y recurre a Cascadia Mono y a los glifos japoneses integrados en el HTML.
 
+- El tema oscuro inicial y el tema claro están en `source/idiomas/atlas.css`. El navegador conserva la elección del usuario. El compilador integra la portada `source/idiomas/assets/orbit.webp`.
+- La genealogía de `base.js` reutiliza los contornos del mapa como fondo. La posición de cada logo muestra parentesco. La pestaña Mapa muestra el origen geográfico. Las barras de `v2.js` cuentan los inicios por año para la familia o el linaje seleccionado.
+
 ## Compilación y prueba
 
 Con Python 3, Node.js con npm y Chrome instalados, ejecuta estos comandos desde la raíz del repositorio.

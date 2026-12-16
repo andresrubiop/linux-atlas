@@ -6,7 +6,7 @@ const setPref=(k,v)=>{try{localStorage.setItem('atlas-'+k,v)}catch{}};
 
 const languages=[['es','Español'],['en','English'],['fr','Français'],['ca','Català'],['ja','日本語'],['qu-EC','Kichwa (Ecuador)']];
 const slots=new Map(languages.map(([code],idx)=>[code,idx-2]));
-let lang=getPref('lang','es'), dark=getPref('theme','light')==='dark';
+let lang=getPref('lang','es'), dark=getPref('theme','dark')==='dark';
 if(!slots.has(lang))lang='es';
 function T(es,en){
  if(lang==='es')return es;
@@ -34,7 +34,7 @@ function profileText(o,second=false){
 const S=Object.fromEntries(RECORDS.map(([id,name,year,p,f,author,pkg,es,en,es2,en2,url])=>[id,{id,name,year:+year,p,f,author,pkg,es,en,es2,en2,url}]));
 const all=Object.values(S), kids=id=>all.filter(o=>o.p===id);
 const families={
- deb:['Debian','#e64476','debian'],red:['Red Hat','#ed5445','redhat'],slack:['Slackware','#69738e','slack'],suse:['SUSE','#38ac65','suse'],arch:['Arch','#2198e5','arch'],gentoo:['Gentoo','#9262d7','gentoo'],other:['','#d08c18','android']
+ deb:['Debian','#ff527c','debian'],red:['Red Hat','#ff644b','redhat'],slack:['Slackware','#8ca6d2','slack'],suse:['SUSE','#52ce89','suse'],arch:['Arch','#33acff','arch'],gentoo:['Gentoo','#b484ff','gentoo'],other:['','#ffb851','android']
 };
 const famName=f=>f==='other'?T('Otras ramas','Other branches'):families[f]?.[0]||T('Núcleo','Kernel');
 const famList=Object.keys(families);
@@ -56,7 +56,7 @@ function nav(){
  const titles={tree:T('Genealogía','Genealogy'),time:T('Cronología','Timeline'),kernel:coreMenu(),compare:T('Comparativa','Comparison'),...(PHASE>=4?{world:T('Mapa','Map'),study:T('Aprender','Learn')}:{})};
  document.title='Linux Atlas';
  $('header').innerHTML=`<div class="shell topbar">
- ${action('home',logo('linux',38)+'<span>Linux Atlas</span>','brand')}
+ ${action('home',logo('linux',38)+'<span>Linux <b>Atlas</b></span>','brand')}
  <nav>${Object.entries(titles).map(([key,title],i)=>action('tab:'+key,I(['git-fork','history','cpu','columns-3','earth','graduation-cap'][i],18)+title,active(page===key))).join('')}</nav>
  <div class="toptools">
  ${action('search',I('search')+`<span>${T('Buscar sistema…','Search systems…')}</span><kbd>/</kbd>`,'search',T('Buscar sistema','Search systems'))}
@@ -67,18 +67,18 @@ function nav(){
  $('footer').innerHTML=`<div class="shell foot">${page==='tree'&&mode!=='branches'&&mode!=='universal'?`<span>${I('hand',15)} ${T('Arrastra para mover el árbol','Drag to pan')} <b>·</b> ${T('Usa la rueda para hacer zoom','Scroll to zoom')}</span>`:'<span>Linux Atlas</span>'}${action('sources',I('book-open',16)+T('Fuentes y metodología','Sources and methodology'))}</div>`;
 }
 function heading(title,sub,tools=''){
- return `<div class="intro"><div><h1>${title}</h1><p>${sub}</p></div>${tools?`<div class="toolbar">${tools}</div>`:''}</div>`;
+ return `<div class="intro"><div><h1>${I('terminal', 28)}<span>${title}</span></h1><p>${sub}</p></div>${tools?`<div class="toolbar">${tools}</div>`:''}</div>`;
 }
 function familyMenu(){
  return `<div class="dropdown">${action('families',(fam?dot(fam):I('layers-3',17))+(fam?famName(fam):T('Todas las familias','All families'))+I('chevron-down',15),'btn famMenu')}
  <div class="menu family" hidden>${['',...famList].map(f=>action('family:'+f,`${f?dot(f):I('network',16)}${f?famName(f):T('Todas las familias','All families')} <small>${f?all.filter(d=>d.f===f).length:all.length-1}</small>`,active(f===fam))).join('')}</div></div>`;
 }
 const overview={
- linux:[84,314],debian:[260,110],ubuntu:[503,64],mint:[860,52],zorin:[871,156],pop:[660,140],kali:[423,165],
+ linux:[84,314],debian:[260,110],ubuntu:[503,64],mint:[860,48],zorin:[871,156],pop:[660,140],kali:[423,165],
  redhat:[260,254],fedora:[421,300],rhel:[601,263],centos:[854,264],rocky:[863,370],
  slack:[260,373],suse:[511,389],opensuse:[690,389],
- arch:[260,495],manjaro:[448,526],endeavour:[655,526],steam:[870,484],
- gentoo:[260,616],chromium:[508,619],chrome:[780,619]
+ arch:[260,495],manjaro:[421,526],endeavour:[655,526],steam:[870,484],
+ gentoo:[260,616],chromium:[535,616],chrome:[780,619]
 };
 const layouts={
  deb:{debian:[115,321],ubuntu:[375,158],mint:[629,48],pop:[851,48],zorin:[629,143],elementary:[851,143],kubuntu:[629,240],xubuntu:[851,240],lubuntu:[629,337],neon:[851,337],kali:[337,484],tails:[337,595],lmde:[480,484],mx:[480,595],pi:[649,484],devuan:[649,595],knoppix:[860,484],steam1:[860,595]},
@@ -95,6 +95,18 @@ function graphPath(x,y,u,v,pct=.5){
  if(Math.abs(y-v)<44)return `M${x} ${y}C${m+15} ${y} ${m-15} ${v} ${u} ${v}`;
  return `M${x} ${y} H${m-r} Q${m} ${y} ${m} ${y+r*sign} V${v-r*sign} Q${m} ${v} ${m+r} ${v} H${u}`;
 }
+// Use the same coastlines as the geography view, without adding a second data set.
+const land = Object.values(WORLD).map(country => country[4]).join(' ');
+function mapBackdrop(){
+ if (!land) return '';
+ return `<svg class="land" viewBox="0 0 1080 450" preserveAspectRatio="none" aria-hidden="true">
+  <defs><pattern id="atlas-dots" width="5" height="5" patternUnits="userSpaceOnUse">
+   <circle cx="2.5" cy="2.5" r="1.45" fill="currentColor"/>
+  </pattern></defs>
+  <path d="${land}" fill="url(#atlas-dots)" fill-rule="evenodd"/>
+ </svg>`;
+}
+
 function graph(){
  const small=matchMedia('(max-width: 680px)').matches;
  const phone={linux:[96,345],debian:[307,75],ubuntu:[568,66],mint:[833,66],redhat:[307,193],fedora:[568,178],stream:[833,178],rhel:[568,284],rocky:[833,284],slack:[307,366],suse:[568,394],opensuse:[833,394],arch:[307,474],manjaro:[650,502],gentoo:[307,580],chromium:[573,603],chrome:[839,603]};
@@ -102,10 +114,8 @@ function graph(){
  if(mode==='radial')return radialGraph();
  if(!Object.keys(pts).some(i=>visible(S[i])))pts={linux:[500,307]};
  const keep=new Set(Object.keys(pts).filter(i=>visible(S[i])).flatMap(lineage));pts=Object.fromEntries(Object.entries(pts).filter(([id])=>keep.has(id)&&S[id].year<=year));
-  let edges='',nodes='';
- function stroke(d,color){
-   edges+=`<path vector-effect="non-scaling-stroke" d="${d}" stroke="${color}"/>`;
- }
+ let edges='',nodes='';
+ const ancestors = new Set(lineage(selected));
  const route=(p,id,x,y,u,v)=>{
     const c=families[S[id].f][1];
     let path=graphPath(x,y,u,v);
@@ -121,7 +131,7 @@ function graph(){
       }
       if(id==='pop')path=graphPath(x,y,u,v,.55);
       if(id==='zorin')path=`M503 64 H554 C597 64 596 89 640 89 H746 C811 89 776 156 842 156 H871`;
-      if(id==='mint')path='M503 64 H554 C637 64 624 52 686 52 H860';
+      if(id==='mint')path='M503 64 H554 C637 64 624 48 686 48 H860';
       if(id==='rocky')path=graphPath(x,y,u,v,.52);
       if(id==='steam')path='M260 495 H344 C377 495 384 480 420 480 H779 Q824 480 870 484';
       if(id==='endeavour')path='M260 495 H338 C386 495 362 490 406 490 H528 C566 490 559 526 613 526 H655';
@@ -135,14 +145,15 @@ function graph(){
        }
     }else if(fam==='arch')path=graphPath(x,y,u,v,.51);
     else if(fam==='red'&&['rocky','stream'].includes(id))path=graphPath(x,y,u,v,.55);
-    stroke(path,c);
+    const state = ancestors.has(id) ? ' class="ancestral"' : '';
+    edges += `<path data-branch="${id}"${state} vector-effect="non-scaling-stroke" d="${path}" stroke="${c}"/>`;
  };
  for(const [id,[x,y]] of Object.entries(pts)){
    let p=S[id].p;
    while(p!=='-'&&!pts[p])p=S[p].p;
    if(p!=='-')route(p,id,...pts[p],x,y);
    const label=name(id);
-   nodes+=`<button class="node ${nodeStyle(id)} ${id===selected?'chosen ':''}${id==='linux'?'root':''} ${fam&&['red','deb'].includes(fam)?'dense':''}" style="left:${x/10}%;top:${y/7}%;--tint:${id==='ubuntu'?'#f65b22':families[S[id].f]?.[1]||'#2460dc'}" data-a="node:${id}" aria-pressed="${id===selected}"><span class="orb">${logo(id,38)}</span><span class="label">${label}<small>${S[id].year}</small></span></button>`;
+   nodes+=`<button class="node ${nodeStyle(id)} ${id===selected?'chosen ':''}${id==='linux'?'root':''} ${fam&&['red','deb'].includes(fam)?'dense':''}" style="left:${x/10}%;top:${y/7}%;--tint:${id==='ubuntu'?'#f65b22':families[S[id].f]?.[1]||'var(--blue)'}" data-a="node:${id}" aria-pressed="${id===selected}"><span class="orb">${logo(id,38)}</span><span class="label">${label}<small>${S[id].year}</small></span></button>`;
  }
  return `<div id="plane" class="${fam?'familyPlane':''}"><svg class="lines" viewBox="0 0 1000 700" fill="none" preserveAspectRatio="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${edges}</svg>${nodes}</div>`;
 }
@@ -150,7 +161,7 @@ function oldTree(){
  let count=all.filter(d=>d.f===fam).length;
  return `<div class="treegrid${full?' full':''}"><section class="board panel">
  ${treeControls()}
-  ${mode==='branches'?branchTree():`<div id="viewport">${graph()}<div class="zoom">${action('minus',I('minus',17),'',T('Alejar','Zoom out'))}${action('reset','100%','zoomLabel',T('Centrar y restablecer','Recenter and reset'))}${action('plus',I('plus',17),'',T('Acercar','Zoom in'))}<em></em>${action('reset',I('scan',18),'',T('Ajustar al área','Fit to view'))}</div>
+  ${mode==='branches'?branchTree():`<div id="viewport">${mapBackdrop()}${graph()}<div class="zoom">${action('minus',I('minus',17),'',T('Alejar','Zoom out'))}${action('reset','100%','zoomLabel',T('Centrar y restablecer','Recenter and reset'))}${action('plus',I('plus',17),'',T('Acercar','Zoom in'))}<em></em>${action('reset',I('scan',18),'',T('Ajustar al área','Fit to view'))}</div>
  ${action('expand',I(full?'minimize':'maximize',18),'maximize',full?T('Salir','Exit'):T('Ampliar árbol','Expand tree'))}
  ${full?action('profile:'+selected,logo(selected,23)+name(selected)+I('arrow-up-right',16),'btn fullProfile'):''}
  </div>`}
@@ -159,31 +170,10 @@ function oldTree(){
 }
 
 function panorama(o){
- const id='p'+(layer?'modal':'side')+o.id;
- const hue=({ubuntu:0,linux:10,linuxmint:75,mint:80,pop:156,zorin:195,elementary:205,fedora:205,kali:202,rocky:127,manjaro:126,steam:212,chrome:184})[o.id]??({deb:320,red:340,slack:220,suse:85,arch:188,gentoo:251,other:134}[o.f]||0);
- return `<div class="cover"><svg style="filter:hue-rotate(${hue}deg)" viewBox="0 0 420 157" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
- <defs>
- <linearGradient id="${id}s" x2=".22" y2="1"><stop stop-color="#ff6a36"/><stop offset=".59" stop-color="#ffac59"/><stop offset="1" stop-color="#ffe795"/></linearGradient>
- <linearGradient id="${id}b" x2=".95" y2=".5"><stop stop-color="#ff632d"/><stop offset="1" stop-color="#d72e36"/></linearGradient>
- <linearGradient id="${id}c" x2=".8" y2=".35"><stop stop-color="#ac2046"/><stop offset="1" stop-color="#f64126"/></linearGradient>
- <linearGradient id="${id}d" x2=".75" y2="1"><stop stop-color="#d52938"/><stop offset="1" stop-color="#741144"/></linearGradient>
- <filter id="${id}n"><feTurbulence type="fractalNoise" baseFrequency=".68" numOctaves="3" stitchTiles="stitch"/></filter>
- </defs>
- <path d="M0 0H420V157H0Z" fill="url(#${id}s)"/>
- <circle fill="#ffe496" cx="298" cy="69" r="36" opacity=".16"/><circle fill="#fff3bb" cx="298" cy="69" r="26"/>
- <path d="M0 70L77 54 104 57 123 55 156 61 184 62 213 69 239 72 277 78 334 60 354 55 377 52 420 36V157H0Z" fill="#ff9350"/>
- <path d="M0 16C52 28 70 51 100 55C159 63 189 86 244 89L326 105V157H0" fill="#ff7737"/>
- <path d="M420 39C372 47 334 77 289 84S180 127 132 133L112 157H420" fill="#ff6633"/>
- <path d="M0 40C46 45 77 78 144 81S236 122 360 118L420 157H0" fill="url(#${id}b)"/>
- <path d="M420 60C373 61 348 94 286 99S194 136 104 146L46 157H420" fill="url(#${id}c)"/>
- <path d="M0 76C84 79 102 110 153 111C209 113 219 147 298 157H0" fill="#cb2839"/>
- <path d="M420 80C374 91 363 110 301 119C238 128 206 146 108 157H420" fill="url(#${id}d)"/>
- <path d="M0 87C67 96 114 132 162 134S239 132 285 157H0" fill="#a21a42"/>
- <path d="M420 106C354 118 310 154 196 157H420" fill="#671242"/>
- <path d="M0 119Q60 107 144 157H0" fill="#751244"/>
- <g stroke="#8e3432" stroke-width="1.4" stroke-linecap="round" fill="none"><path d="M194 37q5 0 8 4q2-5 7-6M217 26q4 0 6 3q2-4 5-5M235 43q3 0 5 3q2-3 4-3"/></g>
- <path d="M0 0H420V157H0Z" filter="url(#${id}n)" opacity=".12" style="mix-blend-mode:multiply"/>
- </svg></div>`;
+ const hue = { ubuntu: 0, linux: 135, mint: 85, zorin: 177, fedora: 192, rocky: 131 };
+ const familyHue = { deb: 320, red: 345, slack: 211, suse: 86, arch: 182, gentoo: 248, other: 140 };
+ const rotation = hue[o.id] ?? familyHue[o.f] ?? 0;
+ return `<div class="cover" style="--rotation:${rotation}deg" aria-hidden="true"></div>`;
 }
 function facts(o){
  const rows=[
@@ -313,6 +303,17 @@ function zoom(f,e){
  let z=Math.min(3.5,Math.max(.5,view.z*f)),x=e?e.clientX-r.x-r.width/2:0,y=e?e.clientY-r.y-r.height/2:0;
  view={z,x:x-(x-view.x)*z/view.z,y:y-(y-view.y)*z/view.z};position();
 }
+function traceBranch(viewport, target){
+ const node = target?.closest('.node');
+ const id = node?.dataset.a.split(':')[1];
+ if (viewport.dataset.trace === id) return;
+ if (id) viewport.dataset.trace = id;
+ else delete viewport.dataset.trace;
+ const path = id && new Set(lineage(id));
+ for (const edge of viewport.querySelectorAll('[data-branch]')) {
+  edge.classList.toggle('traced', Boolean(path?.has(edge.dataset.branch)));
+ }
+}
 function render(){
  nav();document.body.classList.toggle('fullscreen',full);
  $('main').className='shell '+page;
@@ -323,11 +324,13 @@ function render(){
  window.onresize=()=>{if(!document.body.contains(vp))return;sizeNodes()}; const sizeNodes=()=>{
   const plane=$('#plane',vp);if(!plane)return;if(matchMedia('(max-width:680px)').matches){plane.removeAttribute('style');position();return;}
   const w=vp.clientWidth,h=vp.clientHeight;
-  plane.style.setProperty('--base',Math.min(70,Math.max(40,Math.min(w*.059,h*.082)))+'px');
-  plane.style.setProperty('--font',Math.min(16,Math.max(11.5,Math.min(w*.0159,h*.022)))+'px');
+  plane.style.setProperty('--base',Math.min(70,Math.max(31,Math.min(w*.063,h*.076)))+'px');
+  plane.style.setProperty('--font',Math.min(16,Math.max(10.5,Math.min(w*.018,h*(fam ? .023 : .0265))))+'px');
  };
  sizeNodes();requestAnimationFrame(sizeNodes);
 
+ vp.onpointerover = vp.onfocusin = event => traceBranch(vp, event.target);
+ vp.onpointerleave = vp.onfocusout = () => traceBranch(vp);
  vp.onwheel=e=>{if(e.target.closest('.zoom'))return;e.preventDefault();zoom(Math.exp(-Math.max(-130,Math.min(130,e.deltaY))*.0016),e)};
  vp.onpointerdown=e=>{
    if(e.button!==0||e.target.closest('button:not(.node)'))return;

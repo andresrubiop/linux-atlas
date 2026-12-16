@@ -73,10 +73,26 @@ function tree(){
  isolated?T('Linaje de','Lineage of')+' '+S[selected].name:mode==='overview'?T('Elige una familia o abre «Ramas» para recorrer el catálogo completo.','Explore the main lines or open Branches to browse the full catalog.'):(many(`${total} entrées dans la sélection.`,`${total} registres en aquesta selecció.`,`選択範囲には${total}件あります。`,`Kaypi ${total} willaykuna tiyan.`)||T(`${total} registros en esta selección.`,`${total} records in this selection.`)),
  familyMenu()+action('catalog',I('layout-grid',17)+T('Catálogo','Catalog')+`<small>${all.length-1}</small>`,'btn'))+oldTree();
 }
+function launchHistory(){
+ const counts = Array(36).fill(0);
+ for (const record of scoped(fam)) {
+  if (record.year < 1991 || record.year > 2026 || (isolated && !kin(record.id))) continue;
+  counts[record.year - 1991]++;
+ }
+ const peak = Math.max(1, ...counts);
+ return counts.map((count, index) => {
+  const date = 1991 + index;
+  const label = `${date} · ${T('Inicios','Starts')}: ${count}`;
+  const height = count ? Math.max(6, 100 * count / peak) : 0;
+  // The adjacent range input provides keyboard control over the same years.
+  return `<button type="button" class="launch${active(date === year)}" data-a="year:${date}" tabindex="-1" aria-label="${label}"><span style="height:${height}%"></span></button>`;
+ }).join('');
+}
+
 function timeBar(){
  const seen=scoped(fam).filter(o=>o.year<=year&&(!isolated||kin(o.id)));
  const born=seen.filter(o=>o.year===year),gone=seen.filter(o=>ended(o));
- return `<div class="timeMachine"><div class="machineRow">${action('play',I(timer?'pause':'play',18),'playtime',timer?T('Pausa','Pause'):T('Reproducir historia','Play history'))}${action('step:-1',I('chevron-left',17),'tool',T('Anterior','Previous'))}<output>${year}</output>${action('step:1',I('chevron-right',17),'tool',T('Siguiente','Next'))}<div class="track"><input id="range" aria-label="${T('Año','Year')}" type="range" min="1991" max="2026" value="${year}" style="--pct:${(year-1991)/35*100}%"><div>${[1991,2000,2010,2020,2026].map(y=>action('year:'+y,String(y))).join('')}</div></div></div>
+ return `<div class="timeMachine"><div class="machineRow">${action('play',I(timer?'pause':'play',18),'playtime',timer?T('Pausa','Pause'):T('Reproducir historia','Play history'))}${action('step:-1',I('chevron-left',17),'tool',T('Anterior','Previous'))}<output>${year}</output>${action('step:1',I('chevron-right',17),'tool',T('Siguiente','Next'))}<div class="track"><section class="launches" aria-label="${T('Inicios','Starts')}">${launchHistory()}</section><input id="range" aria-label="${T('Año','Year')}" type="range" min="1991" max="2026" value="${year}" style="--pct:${(year-1991)/35*100}%"><div>${[1991,2000,2010,2020,2026].map(y=>action('year:'+y,String(y))).join('')}</div></div></div>
  <div class="machineInfo"><button data-a="yearbook">${seen.length-(hideEnded?gone.length:0)} ${T('registros','records')} · <strong>+${born.length} ${T('en','in')} ${year}</strong> ${I('chevron-right',14)}</button>${action('ended',`<span class="toggle${active(!hideEnded)}"></span>${T('Incluir históricas','Include past projects')}`,'')} </div></div>`;
 }
 function changeYear(value){
@@ -99,6 +115,7 @@ function changeYear(value){
    $('#plane').style.cssText=style;position();
   }
   $('aside').innerHTML=$('aside',holder).innerHTML;
+  $('.launches').replaceWith($('.launches',holder));
   $('.machineInfo').innerHTML=$('.machineInfo',holder).innerHTML;
   $('output').textContent=year;slider.value=year;slider.style.setProperty('--pct',(year-1991)/35*100+'%');
   $('.playtime').innerHTML=I(timer?'pause':'play',18);
