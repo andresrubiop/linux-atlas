@@ -27,7 +27,8 @@ body{background:linear-gradient(180deg,var(--bg),color-mix(in srgb,var(--pale) 4
 .node.past .orb{border:1.7px dashed var(--tint);box-shadow:none}.node.past:not(.chosen) .orb img{opacity:.74}.node.kin .orb{border:2px solid var(--tint)}
 .node.chosen.past .orb{box-shadow:0 0 0 5px color-mix(in srgb,var(--tint) 20%,transparent)}
 .node.kin .label{color:var(--ink)}.orbital .label{white-space:normal;width:125px;line-height:1.12}.parentBtn,.pager,.noKids{position:absolute;left:14px;top:15px;z-index:2}.pager{top:auto;left:auto;right:12px;bottom:18px;font-size:13px;background:var(--paper);border-radius:8px;border:1px solid var(--line)}.noKids{top:73%;left:50%;transform:translateX(-50%)}
-.forest{height:0;min-height:520px;flex:1;overflow:auto;overscroll-behavior:contain;position:relative;padding:0 18px 23px;background:linear-gradient(120deg,var(--paper),var(--soft))}
+.board:has(.forest)>:is(.tabline,.timeMachine,.legend){flex-shrink:0}
+.forest{height:0;min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;position:relative;padding:0 18px 23px;background:linear-gradient(120deg,var(--paper),var(--soft))}
 .forestHeader{position:sticky;top:0;background:var(--paper);padding:13px 9px;z-index:2;color:var(--blue);font-size:12px;border-bottom:1px solid var(--line)}
 .forest ul{list-style:none;padding:0;margin:0}.forest ul ul{margin-left:19px;padding-left:22px;border-left:1px solid var(--line)}
 .forest li{position:relative}.forest li li:before{content:"";position:absolute;top:0;left:-23px;width:22px;height:22px;border:solid var(--branch);border-width:0 0 2px 2px;border-radius:0 0 0 10px}
@@ -44,7 +45,7 @@ details{padding:13px 0}summary{cursor:pointer;font-weight:620}pre{white-space:pr
 @media(max-width:1190px){.tabline{padding:8px}.tabline .choices button{padding:0 7px}.machineInfo{font-size:11px}.legend{gap:4px}.legend button{font-size:11px}.brand sup{display:none}.toptools{gap:12px}}
 @media(max-width:1000px){.tabline .tool span{display:none}.tabline .choices button{padding:0 6px}.tabline .chips{gap:0}}
 @media(max-height:830px) and (min-width:901px){.intro{margin:12px 0}.intro h1{font-size:26px}.intro p{margin-top:2px;font-size:13px}.topbar{height:55px}.board{min-height:600px}.treegrid>aside .cover{height:105px}.treegrid>aside dl>div{padding-block:6px}.treegrid>aside .relate{padding-top:12px}#viewport{min-height:490px}.tabline{padding-block:5px}.legend{min-height:39px;padding-block:3px}.timeMachine{padding-block:7px}.machineInfo{margin-top:5px}.foot{padding:10px 0}.node .label{top:calc(100% + 4px)}}
-@media(max-width:900px){.topbar{height:auto;gap:0}.board{height:clamp(695px,78svh,900px)}.tabline .choices{gap:2px}.forest{min-height:0}#viewport{min-height:0}}
+@media(max-width:900px){.topbar{height:auto;gap:0}.board{height:clamp(695px,78svh,900px)}.tabline .choices{gap:2px}#viewport{min-height:0}}
 @media(max-width:680px){
  .topbar{padding-top:7px}.intro{margin:13px 0;gap:9px}.board{height:clamp(595px,72svh,720px)}.tabline{gap:4px;padding:6px}.tabline .choices button,.tabline .tool{font-size:11px;padding:0 5px;gap:3px;height:30px}.tabline .choices button svg{display:none}.tabline .tool{min-width:24px}.tabline .tool span{display:none}.tabline .chips{gap:0}.tabline .choices{flex-wrap:nowrap}.tabline .tool[data-a="fold"]{display:none}
  .timeMachine{padding:7px 10px}.track{margin-left:2px}.track button{font-size:9px}.machineInfo{font-size:10px;gap:5px}.machineInfo button{gap:4px}.machineRow{gap:0}.machineRow .tool{min-width:19px;padding:2px}.machineRow output{font-size:17px}.playtime{height:28px;width:28px;margin-right:3px}.playtime svg{width:14px}

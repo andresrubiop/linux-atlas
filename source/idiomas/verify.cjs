@@ -169,6 +169,12 @@ async function verify() {
               if (document.documentElement.scrollWidth > innerWidth + 1) {
                 problems.push([locale, pane, variant, document.documentElement.scrollWidth]);
               }
+              if (pane === 'tree' && variant === 'branches') {
+                const bottom = $('.board').getBoundingClientRect().bottom;
+                if ($('.legend').getBoundingClientRect().bottom > bottom + 1) {
+                  problems.push([locale, pane, variant, 'family filters clipped']);
+                }
+              }
               const header = $('.topbar');
               if (header.scrollWidth > header.clientWidth + 1) problems.push([locale, pane, variant, 'header overflow']);
               if ($('main').innerHTML.includes('undefined')) problems.push([locale, pane, variant, 'undefined']);
