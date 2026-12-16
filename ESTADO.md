@@ -46,14 +46,33 @@ Desde **Explorar → Versiones**, **Cronología**, la ficha de cada sistema o De
 - `data/release-updates.json` conserva la fecha y el anuncio de 27 actualizaciones puntuales de Debian y 23 de Ubuntu. Debian muestra los recuentos de sus tablas por categoría. Ubuntu muestra incidencias distintas por sección cuando publica tablas estructuradas en sus notas oficiales. La instantánea contiene recuentos para 11 actualizaciones de Ubuntu. La ficha vincula los datos a las fuentes de la versión exacta.
 - `data/release-index.json` es una instantánea verificable para el HTML sin conexión. Cada entrada registra su sistema, versión, fuente y, cuando se conocen, fecha, nombre en clave y tipos. Las series de soporte y las imágenes fechadas se distinguen de los lanzamientos. La fecha de modificación de un directorio no se toma como fecha de lanzamiento.
 - `source/idiomas/update_releases.py` consulta archivos de ISO y tablas de publicación. `release_sources.py` incluye los extractores de documentación específicos de cada proyecto. Los índices complementarios se identifican como tales. La instantánea del 16 de diciembre de 2026 integra 1.472 registros de versiones, series o imágenes de 38 sistemas y 5.269 del núcleo Linux. Las fichas del museo amplían esa cobertura. Para proyectos sin versiones documentadas se muestra la ficha del sistema y las referencias disponibles.
+- `data/release-archive.json` incorpora 2.325 registros de 359 sistemas y metadatos de proyecto de 220 fichas. `update_release_archive.py` consulta archivos de proyectos, ArchiveOS, OS.Watch, ibiblio y referencias históricas. Conserva las fechas de las imágenes por separado de las de publicación. Los nombres de archivo permiten registrar escritorios y arquitecturas cuando están identificados. Las arquitecturas y escritorios de un proyecto tienen su propio apartado cuando la fuente describe el proyecto en general. El índice oficial de Arch Linux documenta el núcleo de sus imágenes.
+- El selector de familia incluye los sistemas con historial y los que solo tienen ficha histórica. Cuando no hay una versión verificable, la ficha muestra la familia, la base de origen, el período documentado y las fuentes disponibles. Las capturas y requisitos se vinculan a una edición concreta.
 - Para actualizar la instantánea desde la raíz del repositorio, ejecuta el siguiente comando. El directorio de caché es opcional. Usa uno nuevo para volver a consultar todos los índices. Después recompila el HTML y ejecuta las pruebas.
 
 ```sh
 uv run --with requests --with beautifulsoup4 python source/idiomas/update_releases.py
 uv run --with requests --with beautifulsoup4 python source/idiomas/update_point_releases.py
+uv run --with requests --with beautifulsoup4 python source/idiomas/update_release_archive.py
 npm --prefix source run build
 npm --prefix source test
 ```
+
+### Cobertura por familia
+
+| Familia | Fichas | Con versiones documentadas | Registros de versión, serie o imagen |
+| --- | ---: | ---: | ---: |
+| Debian | 185 | 162 | 1.128 |
+| Red Hat | 81 | 65 | 405 |
+| Slackware | 36 | 31 | 100 |
+| SUSE | 13 | 11 | 67 |
+| Arch | 26 | 22 | 405 |
+| Gentoo | 23 | 18 | 182 |
+| Otras ramas | 92 | 67 | 1.148 |
+| Núcleo Linux | 1 | 1 | 5.269 |
+| Total | 457 | 377 | 8.704 |
+
+Quedan 80 fichas históricas sin una versión identificada. En los historiales existentes, la cobertura de parches, capturas y requisitos depende de las fuentes disponibles para cada versión y edición.
 
 ## Compilación y prueba
 

@@ -1,6 +1,6 @@
 .rel-browser{overflow:hidden;overflow-wrap:anywhere}
 .rel-controls{
- display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);
+ display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.1fr) minmax(0,1.1fr);
  gap:16px;padding:17px clamp(12px,2vw,26px);background:var(--soft);
  border-bottom:1px solid var(--line)
 }
@@ -73,6 +73,8 @@
 .rel-index-links{margin-block:14px 0}
 .rel-index-links summary{cursor:pointer}
 .rel-index-links ul{padding-inline-start:22px;line-height:1.8}
+.rel-media code{overflow-wrap:anywhere}
+.rel-project p{font-size:13px;line-height:1.6;margin:10px 0 8px}
 .rel-empty h2{margin:8px 0}
 .rel-empty button{margin-top:13px}
 .rel-coverage{border-top:1px solid var(--line);padding:11px clamp(12px,2vw,26px)}
@@ -93,12 +95,12 @@
 .rel-back{display:none}
 .rel-name #release-card-title{overflow-wrap:anywhere}
 .rel-name #release-card-title span{font-size:1em;color:var(--ink);font-weight:inherit}
-.rel-facts{
+.rel-facts,.rel-project-facts{
  margin:15px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:7px
 }
-.rel-facts>div{display:block;min-width:0;padding:10px 12px;background:var(--soft);border:1px solid var(--line);border-radius:7px}
-.rel-facts dt{font-size:11px;color:var(--muted);margin-bottom:4px}
-.rel-facts dd{margin:0;text-align:start;font-size:13px;font-weight:650;overflow-wrap:anywhere}
+:is(.rel-facts,.rel-project-facts)>div{display:block;min-width:0;padding:10px 12px;background:var(--soft);border:1px solid var(--line);border-radius:7px}
+:is(.rel-facts,.rel-project-facts) dt{font-size:11px;color:var(--muted);margin-bottom:4px}
+:is(.rel-facts,.rel-project-facts) dd{margin:0;text-align:start;font-size:13px;font-weight:650;overflow-wrap:anywhere}
 .rel-notes{margin:15px 0 12px}
 .rel-notes h3{font-size:14px;margin:0 0 5px;color:var(--ink)}
 .rel-notes p{font-size:13px;line-height:1.6;margin:0 0 8px}
@@ -118,6 +120,6 @@
 .ed-links{flex-wrap:wrap}
 @media(max-width:700px){
  .rel-back{display:flex;max-width:56%;text-align:start;padding:4px 7px;min-height:34px;color:var(--muted);border:1px solid var(--line);border-radius:6px}
- .rel-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
- .rel-facts>div{padding:8px}
+ .rel-facts,.rel-project-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ :is(.rel-facts,.rel-project-facts)>div{padding:8px}
 }

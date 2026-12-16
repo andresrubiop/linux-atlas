@@ -92,6 +92,15 @@ if stage >= 4:
             assert release['kind'] in ('release', 'series', 'snapshot'), release
             assert set(release.get('types', [])) <= {'desktop', 'server', 'other'}, release
     edition_script += 'const RELEASE_INDEX=' + dumps(releases).replace('<', r'\u003c') + ';\n'
+    archive = json.loads(extra('data/release-archive.json'))
+    assert (set(archive['systems']) | set(archive['indexes']) | set(archive['projects'])) <= known_ids
+    for versions in archive['systems'].values():
+        for release in versions.values():
+            assert release['url'].startswith('https://') and release['kind'] in ('release', 'snapshot', 'series'), release
+            assert set(release.get('types', [])) <= {'desktop', 'server', 'other'}, release
+    assert all(url.startswith('https://') for refs in archive['indexes'].values() for url in refs)
+    assert all(info['source'].startswith('https://') for info in archive['projects'].values())
+    edition_script += 'const RELEASE_ARCHIVE=' + dumps(archive).replace('<', r'\u003c') + ';\n'
     for filename, constant in (('release-notes.json', 'RELEASE_NOTES'), ('release-facts.json', 'RELEASE_FACTS')):
         details = json.loads(extra('data/' + filename))
         for system, versions in details.items():

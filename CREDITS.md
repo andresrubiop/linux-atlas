@@ -10,6 +10,7 @@ The atlas includes references in profiles and under **Sources and methodology**.
 - [Distro API](https://github.com/devnyxie/distro-api) · [List of Linux distributions](https://en.wikipedia.org/wiki/List_of_Linux_distributions) · [Comparison of Linux distributions](https://en.wikipedia.org/wiki/Comparison_of_Linux_distributions)
 - [Natural Earth](https://www.naturalearthdata.com/) · Admin 0 countries, 1:110m · [Debian Derivatives Census](https://wiki.debian.org/Derivatives/CensusFull)
 - [Linux Kernel Archives](https://www.kernel.org/) · [KernelNewbies](https://kernelnewbies.org/LinuxVersions)
+- [ArchiveOS](https://archiveos.org/about-archiveos/) · [Archivo de imágenes de ArchiveOS](https://sourceforge.net/projects/archiveos/files/) · [OS.Watch](https://os.watch/systems) · [ibiblio Linux Archives](https://www.ibiblio.org/pub/historic-linux/distributions/) · Metadatos de versiones e imágenes. Cada ficha enlaza a su fuente. · Release and image metadata. Each profile links to its source.
 
 ## Diseño · Design
 

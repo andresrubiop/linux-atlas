@@ -13,6 +13,14 @@ module.exports = async function checkReleases(page) {
  assert.ok(await page.evaluate(()=>releaseAtlas.records('ubuntu').length>=60));
  assert.ok(await page.evaluate(()=>releaseAtlas.records('debian').length>=30));
  assert.ok(await page.evaluate(()=>releaseAtlas.records('arch').filter(r=>r.kind==='snapshot').length>=100));
+ assert.ok(await page.evaluate(()=>all.filter(o=>releaseAtlas.records(o.id).length).length>=360));
+ await page.selectOption('#rel-family','slack');
+ assert.equal(await page.locator('#rel-system option[value="ubuntu"]').count(),0);
+ await select('a35');
+ assert.match(await page.locator('#release-card-title').textContent(),/VectorLinux 7\.2/);
+ assert.match(await page.locator('.rel-media').textContent(),/VL64-7\.2-STD-FINAL\.iso/);
+ await page.selectOption('#rel-family','');
+ await select('ubuntu');
 
  const dates = await page.evaluate(() => Object.fromEntries(
   releaseAtlas.records('ubuntu').filter(row=>['24.04','24.04.5'].includes(row.key)).map(row=>[row.key,row.date||null])));
@@ -102,8 +110,22 @@ module.exports = async function checkReleases(page) {
  await openVersion('10.0');
  await assertVersion('10.0',/Rocky Linux 10\.0/);
  assert.match(await card.locator('.rel-facts').textContent(),/6\.12\.0-/);
- await select('a578');
+ await select('a40');
  assert.match(await page.locator('.rel-empty').textContent(),/Historial de versiones pendiente/);
+ assert.match(await page.locator('.rel-empty .rel-project-facts').textContent(),/Slackware/);
+ await select('a578');
+ await assertVersion('1994',/Yggdrasil Linux 1994/);
+ assert.match(await card.locator('.rel-media').textContent(),/Yggdrasil-1994\.tar\.bz2/);
+ await select('a339');
+ await find('25.2');
+ await filter('server');
+ await assertVersion('25.2',/Pardus \(Debian\) 25\.2/);
+ assert.match(await card.locator('.rel-facts').textContent(),/GNOME · Xfce/);
+ assert.match(await card.locator('.rel-media').textContent(),/Pardus-25\.2-SERVER-amd64\.iso/);
+ await select('pi');
+ await find('2013-09-16');
+ await assertVersion('2013-09-16',/Raspberry Pi OS 2013-09-16/);
+ assert.match(await card.locator('.rel-facts').textContent(),/Fecha de la imagen.*ARMhf/);
 
  await select('ubuntu');
  await find('24.04');

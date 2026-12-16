@@ -1,6 +1,6 @@
 // This browser indexes actual releases from source snapshots and the edition museum.
 const releaseAtlas = (() => {
- const state = { system:'ubuntu', key:'26.04', query:'', types:new Set(), page:0, edition:null };
+ const state = { system:'ubuntu', family:'', key:'26.04', query:'', types:new Set(), page:0, edition:null };
  const pageSize = 16;
  const categoryIds = ['desktop','server','other','unknown'];
  const allLabel = () => L('Todos los tipos','All types','Tous les types','Tots els tipus','すべての種類','Tukuy layakuna');
@@ -37,6 +37,12 @@ const releaseAtlas = (() => {
   const byKey = new Map(Object.entries(RELEASE_INDEX.systems[system] || {}).map(([key,row])=>[
    key, {...row, key, types:new Set(row.types || []), editions:[]}
   ]));
+  for(const [label,entry] of Object.entries(RELEASE_ARCHIVE.systems[system] || {})){
+   const key=editionKey(system,label);
+   const current=byKey.get(key);
+   const types=new Set([...(current?.types || []), ...(entry.types || [])]);
+   byKey.set(key,{...entry,...current,key,types,editions:[],archiveURL:entry.url});
+  }
   const merged = EDITIONS.editions.filter(row => row.system===system);
   for(const edition of merged){
    const key = editionKey(system,edition.release);
@@ -59,8 +65,12 @@ const releaseAtlas = (() => {
   }
   const compare = new Intl.Collator('en',{numeric:true});
   const numberKey = row => row.key.replace(/^Core /,'');
-  const time = row => row.date || (row.year ? String(row.year).padEnd(10,'-') : '');
+  const time = row => row.date || row.imageDate || (row.year ? String(row.year).padEnd(10,'-') : '');
   const rows=[...byKey.values()].sort((a,b)=>{
+   if(a.kind==='snapshot' && b.kind==='snapshot' && time(a) && time(b)) {
+    const order=time(b).localeCompare(time(a));
+    if(order)return order;
+   }
    if(/^\d/.test(numberKey(a)) && /^\d/.test(numberKey(b))) return compare.compare(numberKey(b),numberKey(a));
    return time(b).localeCompare(time(a)) || compare.compare(b.key,a.key);
   });
@@ -69,6 +79,7 @@ const releaseAtlas = (() => {
  }
  function open(system, release='', edition=null) {
   if (!S[system]) return;
+  if (state.family && S[system].f!==state.family) state.family='';
   state.system=system;
   state.key=release ? editionKey(system,release) : '';
   state.query='';
@@ -94,15 +105,16 @@ const releaseAtlas = (() => {
  }
  const formatted=n=>new Intl.NumberFormat(lang).format(n);
  const selectedSystem=()=>S[state.system];
- function rowDate(row) {
+ function rowDate(row,day=row.date || row.imageDate) {
   const opts={year:'numeric',month:'short',day:'numeric',timeZone:'UTC'};
-  return row.date ? new Intl.DateTimeFormat(lang,opts).format(new Date(row.date+'T00:00:00Z')) : row.year || '';
+  return day ? new Intl.DateTimeFormat(lang,opts).format(new Date(day+'T00:00:00Z')) : row.year || '';
  }
  function filterRows() {
   const term=norm(state.query);
   return records(state.system).filter(row =>
    (!state.types.size || [...state.types].some(id=>row.types.has(id))) &&
-   (!term || norm([row.key,row.label,row.date??'',row.year??'',row.codename??'',
+   (!term || norm([row.key,row.label,row.date??'',row.imageDate??'',row.year??'',row.codename??'',
+     ...(row.desktops || []),...(row.architectures || []),
      ...row.editions.map(e=>e.edition+' '+e.environment)].join(' ')).includes(term)));
  }
  function chips(types) {
@@ -127,12 +139,18 @@ const releaseAtlas = (() => {
    [L('Con historial documentado','With documented history','Avec historique documenté','Amb historial documentat','履歴の収録あり','Killkashka wiñaykawsaywan'),true],
    [L('Resto del catálogo','Rest of the catalog','Reste du catalogue','Resta del catàleg','その他のシステム','Shuk llikakuna'),false]
   ];
-  const ordered=[...all].sort((a,b)=>a.name.localeCompare(b.name,lang));
-  const known=new Set([...Object.keys(RELEASE_INDEX.systems),...EDITIONS.editions.map(e=>e.system)]);
+  const ordered=all.filter(o=>!state.family||o.f===state.family).sort((a,b)=>a.name.localeCompare(b.name,lang));
+  const known=new Set([...Object.keys(RELEASE_INDEX.systems),...Object.keys(RELEASE_ARCHIVE.systems),...EDITIONS.editions.map(e=>e.system)]);
   return `<label class="rel-field"><span>${T('Sistema','System')}</span><select id="rel-system">
     ${groups.map(([label,present])=>`<optgroup label="${esc(label)}">${ordered.filter(o=>known.has(o.id)===present)
       .map(o=>`<option value="${o.id}"${state.system===o.id?' selected':''}>${esc(o.name)}</option>`).join('')}</optgroup>`).join('')}
    </select></label>`;
+ }
+ function familySelector(){
+  return `<label class="rel-field"><span>${T('Familia','Family')}</span><select id="rel-family">
+   <option value="">${T('Todas las familias','All families')}</option>
+   ${famList.map(f=>`<option value="${f}"${state.family===f?' selected':''}>${famName(f)}</option>`).join('')}
+  </select></label>`;
  }
  function chooseEdition(row) {
   const items=row.editions.filter(e=>!state.types.size||state.types.has(e.type));
@@ -141,14 +159,17 @@ const releaseAtlas = (() => {
   return {items,selected};
  }
  function availableLinks(row,edition) {
-  const urls = [...new Set(edition ? [row.url,'https://'+edition.source] : [row.url])];
-  return urls.filter(url=>url.startsWith('https://'));
+  const urls = [...new Set([row.url,row.archiveURL,edition && 'https://'+edition.source])];
+  return urls.filter(url=>url?.startsWith('https://'));
  }
  function contextLinks(){
   const o=selectedSystem();
-  const refs=Object.entries(RELEASE_INDEX.indexes[o.id]||{});
+  const refs=Object.entries({...RELEASE_ARCHIVE.indexes[o.id],...RELEASE_INDEX.indexes[o.id]});
   const heading=L('Archivos consultados','Indexes consulted','Archives consultées','Arxius consultats','参照した公開履歴','Maskashka wakaychikkuna');
-  if(!refs.length) return `<div class="rel-index-links">${link(o.url,T('Referencia','Reference'))}</div>`;
+  if(!refs.length) return `<div class="rel-index-links rel-ref">
+   ${o.url?link(esc(o.url),T('Referencia','Reference')):''}
+   ${o.ref&&o.ref!==o.url?link(esc(o.ref),L('Fuente complementaria','Supplementary source','Source complémentaire','Font complementària','補助資料','Yapashka pukyu')):''}
+   </div>`;
   return `<details class="rel-index-links"><summary>${heading}</summary><ul>${refs.map(([url,kind])=>
     `<li>${link(esc(url.slice(8)),esc(new URL(url).hostname))}${kind==='supplement'?' · '+L('Fuente complementaria','Supplementary source','Source complémentaire','Font complementària','補助資料','Yapashka pukyu'):''}</li>`).join('')}</ul></details>`;
  }
@@ -168,7 +189,7 @@ const releaseAtlas = (() => {
   const kernel=system==='linux'&&KERNELS.find(item=>item[1]===row.key);
   return {
    summary:note?.summary?.[slots.get(lang)+2] || (kernel ? val(kernel,4) : ''),
-   values:{...facts?.values,...note?.values},
+   values:{...facts?.values,...note?.values,...(row.kernel?{kernel:row.kernel}:{})},
    sources:[...new Set([note?.source,facts?.source,kernel && row.url].filter(Boolean))]
   };
  }
@@ -176,13 +197,15 @@ const releaseAtlas = (() => {
   const exactDate = row.date && rowDate(row);
   const facts=[
    [L('Publicación','Published','Publication','Publicació','公開日','Llukshishka puncha'),exactDate],
-   [L('Año documentado','Recorded year','Année documentée','Any documentat','記録年','Killkashka wata'),!exactDate&&row.year],
+   [L('Fecha de la imagen','Image date','Date de l’image','Data de la imatge','イメージの日付','Shuyupa puncha'),row.imageDate&&row.imageDate!==row.date&&rowDate(row,row.imageDate)],
+   [L('Año documentado','Recorded year','Année documentée','Any documentat','記録年','Killkashka wata'),!exactDate&&!row.imageDate&&row.year],
    [L('Nombre en clave','Codename','Nom de code','Nom en clau','コードネーム','Pakashka shuti'),row.codename],
    [L('Tipo de registro','Record type','Type de fiche','Tipus de registre','収録区分','Killkashka laya'),kindLabel(row.kind)],
    [L('Núcleo de publicación','Release kernel','Noyau de la version','Nucli de la versió','公開時のカーネル','Llukshishka shunku'),values.kernel],
    [L('Nivel de API','API level','Niveau d’API','Nivell d’API','API レベル','API pata'),values.api],
    [L('Edición','Edition','Édition','Edició','エディション','Rikchay'),selected?.edition],
-   [L('Entorno o interfaz','Environment or interface','Bureau ou interface','Entorn o interfície','環境・インターフェース','Hampata uta tinkichik'),selected?editionAtlas.envName(selected):values.desktop]
+   [L('Entorno o interfaz','Environment or interface','Bureau ou interface','Entorn o interfície','環境・インターフェース','Hampata uta tinkichik'),selected?editionAtlas.envName(selected):values.desktop||row.desktops?.join(' · ')],
+   [L('Arquitecturas documentadas','Documented architectures','Architectures documentées','Arquitectures documentades','収録アーキテクチャ','Killkashka ruraykuna'),row.architectures?.join(' · ')]
   ];
   return `<dl class="rel-facts">${facts.filter(([,value])=>value).map(([label,value])=>
    `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>`;
@@ -229,7 +252,7 @@ const releaseAtlas = (() => {
   const notesTitle=L('Novedades de esta versión','What changed in this release','Nouveautés de cette version','Novetats d’aquesta versió','このリリースの変更点','Kay rikchaypa mushukkuna');
   const sourceLabel=L('Fuente de la versión','Release source','Source de la version','Font de la versió','リリースの出典','Rikchaypa pukyu');
   const technicalSource=L('Fuente de los datos técnicos','Technical data source','Source des données techniques','Font de les dades tècniques','技術情報の出典','Hillay willaypa pukyu');
-  const noNotes=L('Las notas detalladas de esta versión aún no están incorporadas. Consulta la fuente del lanzamiento.','Detailed notes for this release are awaiting documentation. See the release source.','Les notes de cette version restent à documenter. Consultez la source de la publication.','Les notes d’aquesta versió encara s’han de documentar. Consulta la font del llançament.','詳細なリリースノートは未収録です。リリースの出典をご覧ください。','Kay rikchaypa achka willay chayrak mana tiyan. Llukshishkapa pukyuta rikuy.');
+  const noNotes=L('Notas de versión pendientes de documentar.','Release notes are awaiting documentation.','Notes de version à documenter.','Notes de versió pendents de documentar.','リリースノートは未収録です。','Rikchaypa killkay chayrak mana tiyan.');
   const cardLabel=L('Ficha de versión','Release profile','Fiche de version','Fitxa de versió','リリース詳細','Rikchaypa willay');
   const systemLabel=L('Ficha general del sistema','System overview','Fiche générale du système','Fitxa general del sistema','システム概要','Llikapa tukuy willay');
   const back=L('Volver a la lista','Back to the list','Retour à la liste','Torna a la llista','リリース一覧に戻る','Rikchaykunaman kutiy');
@@ -247,30 +270,58 @@ const releaseAtlas = (() => {
    }).join('')}</div>`:''}
    ${factGrid(row,selected,info.values)}
    <section class="rel-notes">
-    ${info.summary?`<h3>${notesTitle}</h3><p>${esc(info.summary)}</p>`:!update&&!Object.keys(info.values).length?`<p class="rel-summary">${noNotes}</p>`:''}
+    ${info.summary?`<h3>${notesTitle}</h3><p>${esc(info.summary)}</p>`:!update&&!row.media?.length&&!Object.keys(info.values).length?`<p class="rel-summary">${noNotes}</p>`:''}
     <div class="rel-ref">
      ${info.sources.map((url,i)=>link(esc(url.slice(8)),i===0?(info.summary?T('Documentación','Documentation'):technicalSource):esc(new URL(url).hostname))).join('')}
      ${urls.filter(url=>!info.sources.includes(url)).map((url,i)=>link(esc(url.slice(8)),i===0?sourceLabel:esc(new URL(url).hostname))).join('')}
     </div>
    </section>
    ${updateDetails(update)}
-   ${photo(selected)}
-   ${selected?editionAtlas.requirements(selected):''}
+   ${row.media?.length?`<details class="rel-index-links rel-media">
+    <summary>${L('Imágenes conservadas','Archived images','Images conservées','Imatges conservades','保存されたイメージ','Wakaychishka shuyukuna')} · ${formatted(row.media.length)}</summary>
+    <ul>${row.media.map(name=>`<li><code>${esc(name)}</code></li>`).join('')}</ul>
+   </details>`:''}
+   ${system.id==='linux'?'':photo(selected)}
+   ${selected?editionAtlas.requirements(selected):system.id!=='linux'?`<p class="rel-summary">
+    ${L('Requisitos de esta versión pendientes de documentar.','Requirements for this release are awaiting documentation.','Configuration requise pour cette version à documenter.','Requisits d’aquesta versió pendents de documentar.','この版の動作要件は未収録です。','Kay rikchaypa mutsurishkakuna chayrak mana killkarinchu.')}</p>`:''}
    <div class="rel-ref rel-secondary">
     ${selected?action('museumEdition:'+exactId,I('monitor',16)+L('Ver en Desktop Time Machine','View in Desktop Time Machine','Voir dans le musée des bureaux','Mostra a la màquina del temps dels escriptoris','デスクトップのタイムマシンで開く','Hampata pacha purinapi rikuy'),'btn'):''}
     ${action('profile:'+system.id,I('external-link',15)+systemLabel,'btn')}
    </div>
    ${contextLinks()}
+   ${projectDetails(system, true)}
    </article>`;
  }
 
+ function projectDetails(system, collapsed=false){
+  const range=[system.year,system.end].filter(Boolean).join(' – ');
+  const parent=S[system.p];
+  const info=RELEASE_ARCHIVE.projects[system.id];
+  const scope=L('Datos del proyecto','Project context','Données du projet','Dades del projecte','プロジェクトの概要','Ruraypa willay');
+  const facts=[
+   [T('Registro','Record'),range],
+   [T('Familia','Family'),famName(system.f)],
+   [T('Origen','Origin'),parent?.name],
+   [L('Otros nombres','Other names','Autres noms','Altres noms','別名','Shuk shutikuna'),system.aka],
+   [L('Escritorios del proyecto','Project desktops','Bureaux du projet','Escriptoris del projecte','プロジェクトのデスクトップ','Ruraypa hampatakuna'),info?.desktops?.join(' · ')],
+   [L('Arquitecturas del proyecto','Project architectures','Architectures du projet','Arquitectures del projecte','プロジェクトのアーキテクチャ','Ruraypa ruraykuna'),info?.architectures?.join(' · ')]
+  ];
+  const content=`<dl class="rel-project-facts">${facts.filter(([,value])=>value).map(([label,value])=>
+   `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>
+   <p>${esc(profileText(system))}</p>
+   ${info?link(esc(info.source.slice(8)),esc(new URL(info.source).hostname)):''}`;
+  return collapsed?`<details class="rel-index-links rel-project"><summary>${scope}</summary>${content}</details>`:content;
+ }
  function empty(){
   const system = selectedSystem();
   const hasHistory=records(state.system).length>0;
   const note=hasHistory?L('No hay versiones que coincidan con estos filtros.','No releases match these filters.','Aucune version ne correspond à ces filtres.','Cap versió coincideix amb aquests filtres.','条件に一致するリリースがありません。','Kay akllaywan rikchay mana taririnchu.') :
    L('Historial de versiones pendiente de documentar.','Release history is awaiting documentation.','Historique des versions à documenter.','Historial de versions pendent de documentar.','リリース履歴は調査中です。','Rikchaykunapa killkay chayrak rurakun.');
-  return `<div class="rel-empty">${logo(system.id,36)}<h2>${esc(system.name)}</h2><p>${note}</p>${contextLinks()}
-    ${action('profile:'+system.id,T('Ver ficha','View profile'),'btn')}</div>`;
+  const context=hasHistory?'':projectDetails(system);
+  return `<article class="rel-empty" aria-labelledby="rel-project-title">
+    <div class="rel-name">${logo(system.id,36)}<h2 id="rel-project-title">${esc(system.name)}</h2></div>
+    <p>${note}</p>${context}${contextLinks()}
+    ${action('profile:'+system.id,T('Ver ficha','View profile'),'btn')}</article>`;
  }
  function resultPanel(){
   const rows = filterRows();
@@ -301,7 +352,7 @@ const releaseAtlas = (() => {
   const coverage=L('Índice de fuentes consultadas hasta','Sources indexed through','Sources indexées jusqu’au','Fonts indexades fins al','資料の確認日','Pukyukuna rikushka pacha');
   return heading(headingText,description,state.system==='linux'?action('tab:kernel',I('cpu',16)+coreMenu(),'btn'):
     action('editions:'+state.system,I('monitor',16)+'Desktop Time Machine','btn'))+
-    `<section class="panel rel-browser"><div class="rel-controls">${selector()}
+    `<section class="panel rel-browser"><div class="rel-controls">${familySelector()}${selector()}
     <label class="rel-field"><span>${terms}</span><input type="search" id="rel-query" value="${esc(state.query)}" autocomplete="off"></label>
     </div><div id="rel-filters">${filters()}</div><div id="rel-results">${resultPanel()}</div>
     <p class="rel-coverage">${coverage} <time datetime="${RELEASE_INDEX.checked}">${RELEASE_INDEX.checked}</time>.</p></section>`;
@@ -318,14 +369,25 @@ const releaseAtlas = (() => {
   (focus||$('#rel-query')).focus({preventScroll:true});
  }
  document.addEventListener('change',e=>{
-  if(e.target.id!=='rel-system'||!S[e.target.value]) return;
-  state.system=e.target.value;
+  const id=e.target.id;
+  const value=e.target.value;
+  if(id==='rel-family'){
+   if(value&&!famList.includes(value))return;
+   state.family=value;
+   if(value&&S[state.system].f!==value) {
+    const members=all.filter(o=>o.f===value).sort((a,b)=>a.name.localeCompare(b.name,lang));
+    state.system=(members.find(o=>records(o.id).length)||members[0]).id;
+   }
+  } else if(id==='rel-system'&&S[value]){
+   state.system=value;
+  } else return;
   state.key='';
   state.query='';
+  state.types.clear();
   state.page=0;
   state.edition=null;
   render();
-  $('#rel-system').focus({preventScroll:true});
+  $('#'+id).focus({preventScroll:true});
  });
  document.addEventListener('input',e=>{
   if(e.target.id!=='rel-query') return;
