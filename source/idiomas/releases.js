@@ -14,6 +14,7 @@ const releaseAtlas = (() => {
  const kindLabel = id => ({
   series:L('Serie','Series','Série','Sèrie','系列','Tanta'),
   snapshot:L('Imagen fechada','Dated image','Image datée','Imatge datada','日付付きイメージ','Punchayuk shuyu'),
+  point:L('Actualización puntual','Point release','Version intermédiaire','Actualització puntual','ポイントリリース','Rikchaypa mushukyachiy'),
   release:L('Lanzamiento','Release','Publication','Llançament','リリース','Llukshishka')
  })[id];
 
@@ -49,6 +50,13 @@ const releaseAtlas = (() => {
    if(!row.year && edition.year) row.year=edition.year;
    if(edition.release.includes(' LTS') && !row.label.includes(' LTS')) row.label=edition.release;
   }
+  for(const row of byKey.values()) {
+   const update = RELEASE_UPDATES[system]?.[row.key];
+   const confirmedDate = RELEASE_NOTES[system]?.[row.key]?.date || update?.date;
+   if(confirmedDate) row.date = confirmedDate;
+   if(update) row.kind = 'point';
+   if(!row.types.size) row.types.add('unknown');
+  }
   const compare = new Intl.Collator('en',{numeric:true});
   const numberKey = row => row.key.replace(/^Core /,'');
   const time = row => row.date || (row.year ? String(row.year).padEnd(10,'-') : '');
@@ -56,11 +64,6 @@ const releaseAtlas = (() => {
    if(/^\d/.test(numberKey(a)) && /^\d/.test(numberKey(b))) return compare.compare(numberKey(b),numberKey(a));
    return time(b).localeCompare(time(a)) || compare.compare(b.key,a.key);
   });
-  for(const row of rows) {
-   const confirmedDate = RELEASE_NOTES[system]?.[row.key]?.date;
-   if(confirmedDate) row.date = confirmedDate;
-   if(!row.types.size) row.types.add('unknown');
-  }
   cached.set(system,rows);
   return rows;
  }
@@ -184,10 +187,44 @@ const releaseAtlas = (() => {
   return `<dl class="rel-facts">${facts.filter(([,value])=>value).map(([label,value])=>
    `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>`;
  }
+ function updateDetails(update) {
+  if(!update)return '';
+  const heading=L('Cambios documentados','Documented changes','Changements documentés','Canvis documentats','収録された変更点','Killkashka tikraykuna');
+  const method=L('Incidencias distintas por sección de las notas oficiales.','Distinct issues per section of the official release notes.','Incidents distincts par section des notes officielles.','Incidències diferents per secció de les notes oficials.','公式リリースノートの各項目で重複を除いた件数です。','Kikin killkaypa sapan rakipi chikan pantaykuna.');
+  const examples=L('Algunos paquetes con cambios','Selected packages with changes','Exemples de paquets modifiés','Alguns paquets amb canvis','変更されたパッケージの例','Wakin tikrashka kipikuna');
+  const notes=L('Notas oficiales de esta versión','Official notes for this release','Notes officielles de cette version','Notes oficials d’aquesta versió','この版の公式リリースノート','Kay rikchaypa kikin killkay');
+  const announcement=L('Anuncio de publicación','Release announcement','Annonce de publication','Anunci del llançament','リリース告知','Llukshishkapa willay');
+  const areas={
+   packages:L('Paquetes con correcciones','Packages with fixes','Paquets corrigés','Paquets corregits','修正対象パッケージ','Allichishka kipikuna'),
+   advisories:L('Avisos de seguridad','Security advisories','Avis de sécurité','Avisos de seguretat','セキュリティ勧告','Wakaychiy willaykuna'),
+   added:L('Paquetes añadidos','Added packages','Paquets ajoutés','Paquets afegits','追加パッケージ','Yapashka kipikuna'),
+   removed:L('Paquetes retirados','Removed packages','Paquets retirés','Paquets retirats','削除パッケージ','Anchuchishka kipikuna'),
+   installer:L('Instalación','Installation','Installation','Instal·lació','インストール','Churay'),
+   upgrade:L('Actualización del sistema','System upgrade','Mise à niveau du système','Actualització del sistema','システムのアップグレード','Llikata mushukyachiy'),
+   desktop:category('desktop'),
+   server:L('Servidor y nube','Server and cloud','Serveur et cloud','Servidor i núvol','サーバーとクラウド','Karakwan puyu'),
+   platform:L('Sistema base','Base system','Système de base','Sistema base','基本システム','Sapi llika'),
+   hardware:L('Núcleo y hardware','Kernel and hardware','Noyau et matériel','Nucli i maquinari','カーネルとハードウェア','Shunku hillaypash'),
+   otherChanges:L('Otros cambios','Other changes','Autres changements','Altres canvis','その他の変更','Shuk tikraykuna')
+  };
+  const counts=Object.keys(areas).filter(id=>update.counts?.[id]);
+  return `<section class="rel-update">
+   ${counts.length?`<h3>${heading}</h3>
+    ${update.announcement?`<p>${method}</p>`:''}
+    <dl>${counts.map(id=>`<div data-update-area="${id}"><dt>${areas[id]}</dt><dd>${formatted(update.counts[id])}</dd></div>`).join('')}</dl>`:''}
+   ${update.packages?.length?`<p class="rel-update-packages">${examples}
+    ${update.packages.map(name=>`<code>${esc(name)}</code>`).join(' ')}</p>`:''}
+   <div class="rel-ref">
+    ${link(esc(update.source.slice(8)),update.source===update.announcement?announcement:notes)}
+    ${update.announcement&&update.announcement!==update.source?link(esc(update.announcement.slice(8)),announcement):''}
+   </div>
+  </section>`;
+ }
  function detail(row) {
   const system=selectedSystem();
   const {items,selected}=chooseEdition(row);
   const info=releaseInfo(system.id,row);
+  const update=RELEASE_UPDATES[system.id]?.[row.key];
   const more=L('Elegir edición de esta versión','Choose an edition of this release','Choisir une édition de cette version','Tria una edició d’aquesta versió','このリリースの版を選択','Kay rikchaypa rakinata akllay');
   const notesTitle=L('Novedades de esta versión','What changed in this release','Nouveautés de cette version','Novetats d’aquesta versió','このリリースの変更点','Kay rikchaypa mushukkuna');
   const sourceLabel=L('Fuente de la versión','Release source','Source de la version','Font de la versió','リリースの出典','Rikchaypa pukyu');
@@ -197,7 +234,7 @@ const releaseAtlas = (() => {
   const systemLabel=L('Ficha general del sistema','System overview','Fiche générale du système','Fitxa general del sistema','システム概要','Llikapa tukuy willay');
   const back=L('Volver a la lista','Back to the list','Retour à la liste','Torna a la llista','リリース一覧に戻る','Rikchaykunaman kutiy');
   const exactId=selected && EDITIONS.editions.indexOf(selected);
-  const urls=availableLinks(row,selected);
+  const urls=availableLinks(row,selected).filter(url=>![update?.source,update?.announcement].includes(url));
   return `<article class="rel-detail" id="release-card" tabindex="-1" aria-labelledby="release-card-title" data-release="${esc(row.key)}">
    <div class="rel-fiche-toolbar"><p>${I('file-text',15)}${cardLabel}</p>
     <button type="button" class="rel-back" data-rel-control="back">${I('arrow-left',15)}${back}</button>
@@ -210,12 +247,13 @@ const releaseAtlas = (() => {
    }).join('')}</div>`:''}
    ${factGrid(row,selected,info.values)}
    <section class="rel-notes">
-    ${info.summary?`<h3>${notesTitle}</h3><p>${esc(info.summary)}</p>`:!Object.keys(info.values).length?`<p class="rel-summary">${noNotes}</p>`:''}
+    ${info.summary?`<h3>${notesTitle}</h3><p>${esc(info.summary)}</p>`:!update&&!Object.keys(info.values).length?`<p class="rel-summary">${noNotes}</p>`:''}
     <div class="rel-ref">
      ${info.sources.map((url,i)=>link(esc(url.slice(8)),i===0?(info.summary?T('Documentación','Documentation'):technicalSource):esc(new URL(url).hostname))).join('')}
      ${urls.filter(url=>!info.sources.includes(url)).map((url,i)=>link(esc(url.slice(8)),i===0?sourceLabel:esc(new URL(url).hostname))).join('')}
     </div>
    </section>
+   ${updateDetails(update)}
    ${photo(selected)}
    ${selected?editionAtlas.requirements(selected):''}
    <div class="rel-ref rel-secondary">

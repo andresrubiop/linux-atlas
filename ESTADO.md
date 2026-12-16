@@ -43,12 +43,14 @@ Desde **Explorar → Versiones**, **Cronología**, la ficha de cada sistema o De
 
 - `source/idiomas/releases.js` muestra la ficha al elegir una versión. En móvil desplaza el foco a esa ficha y ofrece volver a la lista. Desktop Time Machine abre la ficha con la misma versión y edición. Las capturas y requisitos se reutilizan únicamente cuando coinciden ambos datos.
 - `data/release-notes.json` contiene resúmenes y correcciones de fecha con fuente por versión. Cada resumen usa el orden español, inglés, francés, catalán, japonés y kichwa. `data/release-facts.json` conserva datos técnicos comprobados en tablas de documentación de RHEL, Rocky, AlmaLinux, Android y Kali. `release_facts.py` los extrae durante la actualización del índice. Los datos generales de la distribución se consultan desde su ficha independiente.
+- `data/release-updates.json` conserva la fecha y el anuncio de 27 actualizaciones puntuales de Debian y 23 de Ubuntu. Debian muestra los recuentos de sus tablas por categoría. Ubuntu muestra incidencias distintas por sección cuando publica tablas estructuradas en sus notas oficiales. La instantánea contiene recuentos para 11 actualizaciones de Ubuntu. La ficha vincula los datos a las fuentes de la versión exacta.
 - `data/release-index.json` es una instantánea verificable para el HTML sin conexión. Cada entrada registra su sistema, versión, fuente y, cuando se conocen, fecha, nombre en clave y tipos. Las series de soporte y las imágenes fechadas se distinguen de los lanzamientos. La fecha de modificación de un directorio no se toma como fecha de lanzamiento.
 - `source/idiomas/update_releases.py` consulta archivos de ISO y tablas de publicación. `release_sources.py` incluye los extractores de documentación específicos de cada proyecto. Los índices complementarios se identifican como tales. La instantánea del 16 de diciembre de 2026 integra 1.472 registros de versiones, series o imágenes de 38 sistemas y 5.269 del núcleo Linux. Las fichas del museo amplían esa cobertura. Para proyectos sin versiones documentadas se muestra la ficha del sistema y las referencias disponibles.
 - Para actualizar la instantánea desde la raíz del repositorio, ejecuta el siguiente comando. El directorio de caché es opcional. Usa uno nuevo para volver a consultar todos los índices. Después recompila el HTML y ejecuta las pruebas.
 
 ```sh
 uv run --with requests --with beautifulsoup4 python source/idiomas/update_releases.py
+uv run --with requests --with beautifulsoup4 python source/idiomas/update_point_releases.py
 npm --prefix source run build
 npm --prefix source test
 ```

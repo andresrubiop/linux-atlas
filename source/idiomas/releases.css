@@ -103,6 +103,17 @@
 .rel-notes h3{font-size:14px;margin:0 0 5px;color:var(--ink)}
 .rel-notes p{font-size:13px;line-height:1.6;margin:0 0 8px}
 .rel-notes .rel-ref{margin-top:7px}
+.rel-update{margin:14px 0;padding:12px;background:var(--soft);border:1px solid var(--line);border-radius:7px}
+.rel-update h3{font-size:14px;margin:0 0 6px;color:var(--ink)}
+.rel-update p{margin:0 0 8px;color:var(--muted);font-size:12px;line-height:1.6}
+.rel-update dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:7px;margin:0}
+.rel-update dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:3px;padding:8px;background:var(--paper);border:1px solid var(--line);border-radius:5px}
+.rel-update dt{color:var(--muted);font-size:11px;overflow-wrap:anywhere}
+.rel-update dd{margin:0;font-size:20px;line-height:1.15;color:var(--ink);font-weight:650}
+.rel-update .rel-update-packages{margin:10px 0 0}
+.rel-update code{display:inline-block;padding:1px 4px;border:1px solid var(--line);border-radius:4px;color:var(--ink)}
+.rel-update .rel-ref{margin-top:8px}
+.rel-update>.rel-ref:first-child{margin-top:0}
 .rel-secondary{border-top:1px solid var(--line);padding-top:12px}
 .ed-links{flex-wrap:wrap}
 @media(max-width:700px){

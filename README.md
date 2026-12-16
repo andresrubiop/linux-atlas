@@ -10,6 +10,7 @@ Explora la historia de Linux desde sus raíces en Unix y GNU hasta sus ramas par
 - En **Universal**, sigue las conexiones entre Unix, BSD, GNU, Linux, Windows y los sistemas de Apple. La leyenda distingue herencia, influencia, integración, sucesión y compatibilidad.
 - En **Comparativa**, elige entre dos y cuatro sistemas. En **Kernels**, sigue paso a paso la lectura de un archivo en Linux.
 - En **Explorar → Versiones**, busca una versión de cualquier sistema del catálogo. Combina los filtros de escritorio, servidor, otras ediciones y versiones sin clasificar. La ficha de la versión seleccionada aparece al elegirla. Muestra su fecha, novedades y datos técnicos documentados, además de su captura y requisitos cuando corresponden a la edición elegida. Los historiales identifican las fuentes consultadas y distinguen lanzamientos, series e imágenes fechadas.
+- Las actualizaciones puntuales de Debian y Ubuntu con anuncios verificados muestran la fecha exacta y la fuente. Las fichas incluyen recuentos por sección cuando las notas oficiales publican datos estructurados.
 - En **Mapa** y **Aprender**, consulta estadísticas, sigue el recorrido guiado o prueba el cuestionario.
 
 Abre **Explorar** con el botón de nueve puntos en la barra superior. Desde ahí puedes cambiar el tema y activar una secuencia de arranque opcional. El atlas incluye los temas Atlas, claro, Cyberpunk, Matrix, ámbar, Nord y Dracula.
@@ -32,6 +33,7 @@ Explore Linux history from its Unix and GNU roots to desktop, server and mobile 
 - In **Universal**, follow connections across Unix, BSD, GNU, Linux, Windows and Apple systems. The legend distinguishes code lineage, influence, integration, succession and compatibility.
 - In **Comparison**, choose two to four systems. In **Kernels**, follow a Linux file read step by step.
 - In **Explore → Releases**, look up releases for any system in the catalog. Combine Desktop, Server, Other and Unclassified filters. Selecting a release opens its profile in the viewer with documented dates, changes and technical details. Screenshots and requirements match the selected edition. Release histories identify their sources and distinguish releases, series and dated images.
+- Debian and Ubuntu point releases with verified announcements show the exact date and source. Profiles include counts by section when the official notes provide structured data.
 - In **Map** and **Learn**, explore statistics, take the guided tour or test yourself with the quiz.
 
 Open **Explore** using the nine-dot button in the header. You can switch themes there and enable a skippable startup sequence. Themes include Atlas, light, Cyberpunk, Matrix, amber, Nord and Dracula.

@@ -106,6 +106,21 @@ if stage >= 4:
                 if 'summary' in entry:
                     assert len(entry['summary']) == 6 and all(entry['summary']), entry
         edition_script += 'const ' + constant + '=' + dumps(details).replace('<', r'\u003c') + ';\n'
+    updates = json.loads(extra('data/release-updates.json'))
+    update_areas = {
+        'debian': {'packages', 'advisories', 'added', 'removed'},
+        'ubuntu': {'installer', 'upgrade', 'desktop', 'server', 'platform', 'hardware', 'otherChanges'}
+    }
+    for system, versions in updates.items():
+        for version, entry in versions.items():
+            assert version in releases['systems'][system], (system, version)
+            for field in ('source', 'announcement'):
+                assert field not in entry or entry[field].startswith('https://'), entry
+            assert 'source' in entry, entry
+            counts = entry.get('counts', {})
+            assert counts.keys() <= update_areas[system], entry
+            assert all(type(value) is int and value > 0 for value in counts.values()), entry
+    edition_script += 'const RELEASE_UPDATES=' + dumps(updates).replace('<', r'\u003c') + ';\n'
     for module in ('explore', 'globe', 'museum', 'insights', 'editions', 'releases'):
         scripts += '\n' + extra(module + '.js')
         styles += '\n' + extra(module + '.css')

@@ -1,0 +1,609 @@
+{
+  "debian": {
+    "11.10": {
+      "counts": {
+        "advisories": 76,
+        "packages": 62,
+        "removed": 5
+      },
+      "date": "2024-06-29",
+      "packages": [
+        "base-files",
+        "debian-installer",
+        "systemd"
+      ],
+      "source": "https://www.debian.org/News/2024/2024062902"
+    },
+    "11.11": {
+      "counts": {
+        "advisories": 27,
+        "packages": 50,
+        "removed": 4
+      },
+      "date": "2024-08-31",
+      "packages": [
+        "base-files",
+        "debian-installer"
+      ],
+      "source": "https://www.debian.org/News/2024/2024083102"
+    },
+    "11.7": {
+      "counts": {
+        "advisories": 102,
+        "packages": 92,
+        "removed": 5
+      },
+      "date": "2023-04-29",
+      "packages": [
+        "base-files",
+        "debian-installer",
+        "linux",
+        "systemd"
+      ],
+      "source": "https://www.debian.org/News/2023/20230429"
+    },
+    "11.8": {
+      "counts": {
+        "advisories": 115,
+        "packages": 94,
+        "removed": 10
+      },
+      "date": "2023-10-07",
+      "packages": [
+        "base-files",
+        "debian-installer",
+        "linux",
+        "systemd",
+        "openssl"
+      ],
+      "source": "https://www.debian.org/News/2023/2023100702"
+    },
+    "11.9": {
+      "counts": {
+        "advisories": 92,
+        "packages": 70,
+        "removed": 1
+      },
+      "date": "2024-02-10",
+      "packages": [
+        "base-files",
+        "debian-installer",
+        "linux"
+      ],
+      "source": "https://www.debian.org/News/2024/2024021002"
+    },
+    "12.1": {
+      "counts": {
+        "advisories": 26,
+        "packages": 89
+      },
+      "date": "2023-07-22",
+      "packages": [
+        "base-files",
+        "debian-installer",
+        "linux",
+        "systemd"
+      ],
+      "source": "https://www.debian.org/News/2023/20230722"
+    },
+    "12.10": {
+      "counts": {
+        "advisories": 43,
+        "packages": 66,
+        "removed": 3
+      },
+      "date": "2025-03-15",
+      "packages": [
+        "base-files",
+        "debian-installer",
+        "linux",
+        "systemd"
+      ],
+      "source": "https://www.debian.org/News/2025/20250315"
+    },
+    "12.11": {
+      "counts": {
+        "advisories": 45,
+        "packages": 81,
+        "removed": 2
+      },
+      "date": "2025-05-17",
+      "packages": [
+        "base-files",
+        "debian-installer",
+        "linux",
+        "openssl"
+      ],
+      "source": "https://www.debian.org/News/2025/20250517"
+    },
+    "12.12": {
+      "counts": {
+        "advisories": 83,
+        "packages": 135,
+        "removed": 1
+      },
+      "date": "2025-09-06",
+      "packages": [
+        "base-files",
+        "debian-installer",
+        "linux",
+        "systemd",
+        "openssl"
+      ],
+      "source": "https://www.debian.org/News/2025/2025090602"
+    },
+    "12.13": {
+      "counts": {
+        "advisories": 85,
+        "packages": 96,
+        "removed": 6
+      },
+      "date": "2026-01-10",
+      "packages": [
+        "base-files",
+        "debian-installer",
+        "linux",
+        "openssl"
+      ],
+      "source": "https://www.debian.org/News/2026/2026011002"
+    },
+    "12.14": {
+      "counts": {
+        "advisories": 145,
+        "packages": 99,
+        "removed": 2
+      },
+      "date": "2026-05-16",
+      "packages": [
+        "base-files",
+        "debian-installer",
+        "systemd",
+        "openssl"
+      ],
+      "source": "https://www.debian.org/News/2026/2026051602"
+    },
+    "12.15": {
+      "counts": {
+        "advisories": 97,
+        "packages": 88,
+        "removed": 1
+      },
+      "date": "2026-07-11",
+      "packages": [
+        "base-files",
+        "debian-installer",
+        "mesa"
+      ],
+      "source": "https://www.debian.org/News/2026/2026071102"
+    },
+    "12.2": {
+      "counts": {
+        "advisories": 52,
+        "packages": 117,
+        "removed": 1
+      },
+      "date": "2023-10-07",
+      "packages": [
+        "base-files",
+        "debian-installer",
+        "linux",
+        "systemd",
+        "openssl"
+      ],
+      "source": "https://www.debian.org/News/2023/20231007"
+    },
+    "12.4": {
+      "counts": {
+        "advisories": 65,
+        "packages": 94,
+        "removed": 1
+      },
+      "date": "2023-12-10",
+      "packages": [
+        "base-files",
+        "debian-installer",
+        "linux",
+        "systemd"
+      ],
+      "source": "https://www.debian.org/News/2023/20231210"
+    },
+    "12.5": {
+      "counts": {
+        "advisories": 42,
+        "packages": 68
+      },
+      "date": "2024-02-10",
+      "packages": [
+        "base-files",
+        "debian-installer",
+        "linux",
+        "systemd"
+      ],
+      "source": "https://www.debian.org/News/2024/20240210"
+    },
+    "12.6": {
+      "counts": {
+        "advisories": 84,
+        "packages": 162,
+        "removed": 5
+      },
+      "date": "2024-06-29",
+      "packages": [
+        "base-files",
+        "debian-installer",
+        "linux",
+        "systemd",
+        "openssl"
+      ],
+      "source": "https://www.debian.org/News/2024/20240629"
+    },
+    "12.7": {
+      "counts": {
+        "advisories": 55,
+        "packages": 51,
+        "removed": 1
+      },
+      "date": "2024-08-31",
+      "packages": [
+        "base-files",
+        "debian-installer",
+        "linux",
+        "systemd",
+        "openssl"
+      ],
+      "source": "https://www.debian.org/News/2024/20240831"
+    },
+    "12.8": {
+      "counts": {
+        "advisories": 50,
+        "packages": 68
+      },
+      "date": "2024-11-09",
+      "packages": [
+        "base-files",
+        "debian-installer",
+        "linux",
+        "systemd",
+        "openssl"
+      ],
+      "source": "https://www.debian.org/News/2024/20241109"
+    },
+    "12.9": {
+      "counts": {
+        "advisories": 38,
+        "packages": 72,
+        "removed": 2
+      },
+      "date": "2025-01-11",
+      "packages": [
+        "base-files",
+        "debian-installer",
+        "linux",
+        "systemd"
+      ],
+      "source": "https://www.debian.org/News/2025/20250111"
+    },
+    "13.1": {
+      "counts": {
+        "advisories": 16,
+        "packages": 71,
+        "removed": 1
+      },
+      "date": "2025-09-06",
+      "packages": [
+        "base-files",
+        "debian-installer",
+        "linux",
+        "systemd"
+      ],
+      "source": "https://www.debian.org/News/2025/20250906"
+    },
+    "13.2": {
+      "counts": {
+        "advisories": 55,
+        "packages": 123,
+        "removed": 1
+      },
+      "date": "2025-11-15",
+      "packages": [
+        "base-files",
+        "debian-installer",
+        "linux",
+        "systemd",
+        "openssl"
+      ],
+      "source": "https://www.debian.org/News/2025/20251115"
+    },
+    "13.3": {
+      "counts": {
+        "advisories": 37,
+        "packages": 108
+      },
+      "date": "2026-01-10",
+      "packages": [
+        "base-files",
+        "debian-installer",
+        "linux"
+      ],
+      "source": "https://www.debian.org/News/2026/20260110"
+    },
+    "13.4": {
+      "counts": {
+        "advisories": 67,
+        "packages": 111
+      },
+      "date": "2026-03-14",
+      "packages": [
+        "base-files",
+        "debian-installer",
+        "openssl"
+      ],
+      "source": "https://www.debian.org/News/2026/20260314"
+    },
+    "13.5": {
+      "counts": {
+        "advisories": 103,
+        "packages": 144,
+        "removed": 1
+      },
+      "date": "2026-05-16",
+      "packages": [
+        "base-files",
+        "debian-installer",
+        "systemd",
+        "openssl"
+      ],
+      "source": "https://www.debian.org/News/2026/20260516"
+    },
+    "13.6": {
+      "counts": {
+        "advisories": 120,
+        "packages": 124
+      },
+      "date": "2026-07-11",
+      "packages": [
+        "base-files",
+        "debian-installer",
+        "mesa"
+      ],
+      "source": "https://www.debian.org/News/2026/20260711"
+    },
+    "13.7": {
+      "counts": {
+        "advisories": 107,
+        "packages": 106
+      },
+      "date": "2026-09-12",
+      "packages": [
+        "base-files",
+        "debian-installer",
+        "openssl"
+      ],
+      "source": "https://www.debian.org/News/2026/20260912"
+    },
+    "13.8": {
+      "counts": {
+        "advisories": 150,
+        "packages": 122
+      },
+      "date": "2026-11-21",
+      "packages": [
+        "base-files",
+        "debian-installer",
+        "openssl"
+      ],
+      "source": "https://www.debian.org/News/2026/20261121"
+    }
+  },
+  "ubuntu": {
+    "18.04.1": {
+      "announcement": "https://lists.ubuntu.com/archives/ubuntu-announce/2018-July/000234.html",
+      "date": "2018-07-26",
+      "source": "https://lists.ubuntu.com/archives/ubuntu-announce/2018-July/000234.html"
+    },
+    "18.04.2": {
+      "announcement": "https://lists.ubuntu.com/archives/ubuntu-announce/2019-February/000238.html",
+      "date": "2019-02-15",
+      "source": "https://lists.ubuntu.com/archives/ubuntu-announce/2019-February/000238.html"
+    },
+    "18.04.3": {
+      "announcement": "https://lists.ubuntu.com/archives/ubuntu-announce/2019-August/000248.html",
+      "date": "2019-08-08",
+      "source": "https://lists.ubuntu.com/archives/ubuntu-announce/2019-August/000248.html"
+    },
+    "18.04.4": {
+      "announcement": "https://lists.ubuntu.com/archives/ubuntu-announce/2020-February/000254.html",
+      "date": "2020-02-12",
+      "source": "https://lists.ubuntu.com/archives/ubuntu-announce/2020-February/000254.html"
+    },
+    "18.04.5": {
+      "announcement": "https://lists.ubuntu.com/archives/ubuntu-announce/2020-August/000260.html",
+      "date": "2020-08-13",
+      "source": "https://lists.ubuntu.com/archives/ubuntu-announce/2020-August/000260.html"
+    },
+    "18.04.6": {
+      "announcement": "https://lists.ubuntu.com/archives/ubuntu-announce/2021-September/000272.html",
+      "date": "2021-09-17",
+      "source": "https://lists.ubuntu.com/archives/ubuntu-announce/2021-September/000272.html"
+    },
+    "20.04.1": {
+      "announcement": "https://lists.ubuntu.com/archives/ubuntu-announce/2020-August/000259.html",
+      "date": "2020-08-06",
+      "source": "https://lists.ubuntu.com/archives/ubuntu-announce/2020-August/000259.html"
+    },
+    "20.04.2": {
+      "announcement": "https://lists.ubuntu.com/archives/ubuntu-announce/2021-February/000264.html",
+      "date": "2021-02-04",
+      "source": "https://lists.ubuntu.com/archives/ubuntu-announce/2021-February/000264.html"
+    },
+    "20.04.3": {
+      "announcement": "https://lists.ubuntu.com/archives/ubuntu-announce/2021-August/000271.html",
+      "date": "2021-08-26",
+      "source": "https://lists.ubuntu.com/archives/ubuntu-announce/2021-August/000271.html"
+    },
+    "20.04.4": {
+      "announcement": "https://lists.ubuntu.com/archives/ubuntu-announce/2022-February/000277.html",
+      "date": "2022-02-24",
+      "source": "https://lists.ubuntu.com/archives/ubuntu-announce/2022-February/000277.html"
+    },
+    "20.04.5": {
+      "announcement": "https://lists.ubuntu.com/archives/ubuntu-announce/2022-September/000283.html",
+      "date": "2022-09-01",
+      "source": "https://lists.ubuntu.com/archives/ubuntu-announce/2022-September/000283.html"
+    },
+    "20.04.6": {
+      "announcement": "https://lists.ubuntu.com/archives/ubuntu-announce/2023-March/000287.html",
+      "date": "2023-03-23",
+      "source": "https://lists.ubuntu.com/archives/ubuntu-announce/2023-March/000287.html"
+    },
+    "22.04.1": {
+      "announcement": "https://lists.ubuntu.com/archives/ubuntu-announce/2022-August/000282.html",
+      "counts": {
+        "desktop": 77,
+        "hardware": 49,
+        "installer": 4,
+        "otherChanges": 12,
+        "platform": 34,
+        "server": 34,
+        "upgrade": 10
+      },
+      "date": "2022-08-11",
+      "source": "https://documentation.ubuntu.com/release-notes/22.04/1/"
+    },
+    "22.04.2": {
+      "announcement": "https://lists.ubuntu.com/archives/ubuntu-announce/2023-February/000286.html",
+      "counts": {
+        "desktop": 52,
+        "hardware": 181,
+        "installer": 11,
+        "otherChanges": 15,
+        "platform": 93,
+        "server": 61,
+        "upgrade": 6
+      },
+      "date": "2023-02-24",
+      "source": "https://documentation.ubuntu.com/release-notes/22.04/2/"
+    },
+    "22.04.3": {
+      "announcement": "https://lists.ubuntu.com/archives/ubuntu-announce/2023-August/000294.html",
+      "counts": {
+        "desktop": 58,
+        "hardware": 100,
+        "installer": 5,
+        "otherChanges": 24,
+        "platform": 54,
+        "server": 73
+      },
+      "date": "2023-08-10",
+      "source": "https://documentation.ubuntu.com/release-notes/22.04/3/"
+    },
+    "22.04.4": {
+      "announcement": "https://lists.ubuntu.com/archives/ubuntu-announce/2024-February/000299.html",
+      "counts": {
+        "desktop": 19,
+        "hardware": 261,
+        "installer": 17,
+        "otherChanges": 48,
+        "platform": 49,
+        "server": 41,
+        "upgrade": 4
+      },
+      "date": "2024-02-22",
+      "source": "https://documentation.ubuntu.com/release-notes/22.04/4/"
+    },
+    "22.04.5": {
+      "announcement": "https://lists.ubuntu.com/archives/ubuntu-announce/2024-September/000305.html",
+      "counts": {
+        "desktop": 19,
+        "hardware": 168,
+        "installer": 7,
+        "otherChanges": 15,
+        "platform": 45,
+        "server": 49,
+        "upgrade": 6
+      },
+      "date": "2024-09-12",
+      "source": "https://documentation.ubuntu.com/release-notes/22.04/5/"
+    },
+    "24.04.1": {
+      "announcement": "https://lists.ubuntu.com/archives/ubuntu-announce/2024-August/000304.html",
+      "counts": {
+        "desktop": 51,
+        "hardware": 79,
+        "installer": 13,
+        "otherChanges": 9,
+        "platform": 47,
+        "server": 29,
+        "upgrade": 19
+      },
+      "date": "2024-08-29",
+      "source": "https://documentation.ubuntu.com/release-notes/24.04/1/"
+    },
+    "24.04.2": {
+      "announcement": "https://lists.ubuntu.com/archives/ubuntu-announce/2025-February/000308.html",
+      "counts": {
+        "desktop": 90,
+        "hardware": 148,
+        "installer": 9,
+        "otherChanges": 3,
+        "platform": 76,
+        "server": 41,
+        "upgrade": 18
+      },
+      "date": "2025-02-20",
+      "source": "https://documentation.ubuntu.com/release-notes/24.04/2/"
+    },
+    "24.04.3": {
+      "announcement": "https://lists.ubuntu.com/archives/ubuntu-announce/2025-August/000315.html",
+      "counts": {
+        "desktop": 45,
+        "hardware": 89,
+        "installer": 11,
+        "otherChanges": 68,
+        "platform": 71,
+        "server": 11
+      },
+      "date": "2025-08-07",
+      "source": "https://documentation.ubuntu.com/release-notes/24.04/3/"
+    },
+    "24.04.4": {
+      "announcement": "https://lists.ubuntu.com/archives/ubuntu-announce/2026-February/000321.html",
+      "counts": {
+        "desktop": 39,
+        "hardware": 241,
+        "installer": 2,
+        "platform": 112,
+        "server": 42,
+        "upgrade": 1
+      },
+      "date": "2026-02-12",
+      "source": "https://documentation.ubuntu.com/release-notes/24.04/4/"
+    },
+    "24.04.5": {
+      "announcement": "https://lists.ubuntu.com/archives/ubuntu-announce/2026-September/000327.html",
+      "counts": {
+        "desktop": 28,
+        "hardware": 172,
+        "installer": 5,
+        "platform": 91,
+        "server": 51,
+        "upgrade": 2
+      },
+      "date": "2026-09-10",
+      "source": "https://documentation.ubuntu.com/release-notes/24.04/5/"
+    },
+    "26.04.1": {
+      "announcement": "https://lists.ubuntu.com/archives/ubuntu-announce/2026-August/000326.html",
+      "counts": {
+        "desktop": 47,
+        "hardware": 49,
+        "installer": 4,
+        "platform": 67,
+        "server": 20,
+        "upgrade": 5
+      },
+      "date": "2026-08-27",
+      "source": "https://documentation.ubuntu.com/release-notes/26.04/1/"
+    }
+  }
+}
