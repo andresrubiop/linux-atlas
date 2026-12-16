@@ -48,9 +48,14 @@ async function verify() {
     const click = key => control(key).click();
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
     assert.equal(await page.locator('.launch').count(), 36);
+    const traced = () => page.locator('.traced').evaluateAll(edges => edges.map(edge => edge.dataset.branch).sort());
     await control('node:mint').hover();
-    assert.deepEqual(await page.locator('.traced').evaluateAll(edges => edges.map(edge => edge.dataset.branch).sort()),
-      ['debian', 'mint', 'ubuntu']);
+    assert.deepEqual(await traced(), ['debian', 'mint', 'ubuntu']);
+    await page.mouse.move(0, 0);
+    await control('node:ubuntu').focus();
+    assert.deepEqual(await traced(), ['debian', 'ubuntu']);
+    await page.keyboard.press('Tab');
+    assert.deepEqual(await traced(), ['debian', 'mint', 'ubuntu']);
     await click('theme');
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
     await click('theme');

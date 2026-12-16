@@ -802,8 +802,12 @@ function render(){
  };
  sizeNodes();requestAnimationFrame(sizeNodes);
 
- vp.onpointerover = vp.onfocusin = event => traceBranch(vp, event.target);
- vp.onpointerleave = vp.onfocusout = () => traceBranch(vp);
+ const highlight = event => traceBranch(vp, event.target);
+ const clearHighlight = () => traceBranch(vp);
+ vp.addEventListener('pointerover', highlight);
+ vp.addEventListener('pointerleave', clearHighlight);
+ vp.addEventListener('focusin', highlight);
+ vp.addEventListener('focusout', clearHighlight);
  vp.onwheel=e=>{if(e.target.closest('.zoom'))return;e.preventDefault();zoom(Math.exp(-Math.max(-130,Math.min(130,e.deltaY))*.0016),e)};
  vp.onpointerdown=e=>{
    if(e.button!==0||e.target.closest('button:not(.node)'))return;
