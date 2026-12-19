@@ -83,7 +83,7 @@ if stage >= 4:
         assert not photo or photo in photos or (photo.startswith('gallery:') and photo[8:] in gallery), row
     for photo in photos.values():
         photo['src'] = data(root/photo.pop('file'), 'image/webp')
-    edition_script = 'const EDITIONS='+dumps(edition_data)+', EDITION_IMAGES='+dumps(photos)+';\n'
+    edition_script = 'const EDITIONS='+dumps(edition_data)+', EDITION_IMAGES='+dumps(photos).replace('<',r'\u003c')+';\n'
     releases = json.loads(extra('data/release-index.json'))
     assert set(releases['systems']) <= known_ids
     for versions in releases['systems'].values():
@@ -133,6 +133,7 @@ if stage >= 4:
     for module in ('explore', 'globe', 'museum', 'insights', 'editions', 'releases'):
         scripts += '\n' + extra(module + '.js')
         styles += '\n' + extra(module + '.css')
+styles += '\n' + extra('observatory.css').replace('DISPLAY_FONT',data(root/'assets/space-grotesk.woff2','font/woff2'))
 styles = styles.replace('ORBIT_IMAGE', data(root/'assets/orbit.webp', 'image/webp'))
 japanese_font = data(root/'assets/atlas-japanese.woff2', 'font/woff2')
 japanese_style = '@font-face{font-family:AtlasJapanese;src:url('+japanese_font+') format("woff2");font-display:swap}'
@@ -159,7 +160,7 @@ html="""<!DOCTYPE html>
 <!--
 """+'\n'.join([read_license.replace('--','—') for read_license in (
     (mono_font/'LICENSE').read_text(), (N/'lucide-static/LICENSE').read_text(),
-    extra('assets/noto-ofl.txt'),
+    extra('assets/noto-ofl.txt'), extra('assets/space-ofl.txt'),
 )])+"""
 -->
 </body></html>"""

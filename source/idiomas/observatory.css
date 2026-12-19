@@ -1,0 +1,141 @@
+/* Visual system shared by the map, archives and learning views. */
+@font-face {
+ font-family: AtlasDisplay;
+ src: url(DISPLAY_FONT) format("woff2");
+ font-weight: 300 700;
+ font-display: swap;
+}
+:root {
+ --display: AtlasDisplay, AtlasJapanese, sans-serif;
+ --text: system-ui, AtlasJapanese, sans-serif;
+ --bg:#eaf1fa; --paper:#fcfdff; --soft:#eff4fc;
+ --ink:#101d33; --muted:#455976; --line:#c7d6e9;
+ --blue:#006489; --btn:#005d84; --pale:#dbf2ff;
+ --chart:#f6faff; --land:#bcd5ed; --grid:#2460a20b;
+ --sky:#74caff22; --violet:#818af31a; --edge:#16639445;
+ --shadow:0 5px 24px #334a7110;
+}
+:root[data-theme=dark] {
+ --bg:#060b17; --paper:#0e192c; --soft:#14243b;
+ --ink:#ecf5ff; --muted:#acbfd8; --line:#263b57;
+ --blue:#66dfff; --btn:#68defd; --on-btn:#042136; --pale:#113349;
+ --badge:#0b333c; --green:#72edc9;
+ --chart:#081324; --land:#2c5775; --grid:#7db6ff0a;
+ --sky:#1dbbff15; --violet:#565ffe1a; --edge:#71d4ff66;
+ --shadow:0 9px 26px #0002;
+}
+body {background:radial-gradient(ellipse at 8% 0,var(--sky),transparent 48%),radial-gradient(ellipse at 90% 24%,var(--violet),transparent 50%),var(--bg)}
+header{background:color-mix(in srgb,var(--bg) 70%,var(--paper))}
+.brand,.intro h1,main h2,main h3,dialog h2,.subhead,.intro p,nav button {
+ font-family:var(--display);
+}
+.brand {font-size:24px;letter-spacing:-.045em}
+@media(min-width:1201px){nav button {font-size:14px}}
+@media(max-width:1200px){.brand {font-size:19px}}
+.intro h1 {letter-spacing:-.046em;line-height:1.12}
+.intro p,.desc p,.reading p,.rel-notes p,.rel-summary,.ed-req p,.rel-project p,.ed-kind,.rel-coverage {
+ font-family:var(--text);
+ line-height:1.6;
+ letter-spacing:normal;
+ max-width:76ch;
+}
+.intro p {font-size:14px}
+.rel-notes p,.rel-summary,.ed-req p,.ed-kind {font-size:14px}
+.rel-coverage {max-width:none}
+.panel {box-shadow:var(--shadow),inset 0 1px #8bb9f112}
+.board,.treegrid aside,.ed-panel-wrap,.rel-browser {border-color:color-mix(in srgb,var(--edge) 28%,var(--line))}
+.board .tabline,.timeMachine,.rel-controls,.ed-filters {
+ background:linear-gradient(105deg,var(--paper) 10%,var(--soft));
+}
+.primary,.playtime {background:linear-gradient(115deg,var(--btn),color-mix(in srgb,var(--btn) 76%,#6484fa))}
+.primary:hover,.playtime:hover{background:var(--btn)}
+#viewport {
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),
+ radial-gradient(ellipse at 40% 36%,var(--sky),transparent 68%), radial-gradient(ellipse at 67% 90%,var(--violet),transparent 62%);
+ background-size:44px 44px,44px 44px,cover,cover;
+}
+.meridians {
+ position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+ color:var(--blue);opacity:.125;
+}
+.land {opacity:.72;mask-image:radial-gradient(ellipse,#000 30%,#0004)}
+#viewport::before,#viewport::after {
+ content:"";position:absolute;left:2%;right:2%;height:5px;pointer-events:none;
+ background:repeating-linear-gradient(90deg,var(--edge) 0 1px,transparent 1px 2%);
+ mask-image:linear-gradient(90deg,transparent,#000 32%,#000 68%,transparent);
+}
+#viewport::after {bottom:0}
+.node .label {background:color-mix(in srgb,var(--chart) 79%,transparent);border-radius:4px}
+.node.chosen .orb::before {
+ content:"";position:absolute;inset:-9px;border-radius:50%;pointer-events:none;
+ background:repeating-conic-gradient(from -18deg,var(--tint) 0deg 36deg,transparent 36deg 90deg);
+ mask:radial-gradient(closest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));
+}
+.node.chosen .label {margin-top:6px}
+[data-theme=dark] .node.chosen .orb {background:radial-gradient(ellipse at 50% 25%,color-mix(in srgb,var(--tint) 30%,var(--chart)),var(--chart))}
+[data-theme=dark] .ancestral {filter:drop-shadow(0 0 4px currentColor)}
+.launch span {background:linear-gradient(var(--blue),var(--edge));opacity:.7}
+.launch.active span,.launch:hover span {opacity:1}
+#rel-filters [data-rel-control=photos]{margin-inline-start:auto}
+.rel-name #release-card-title span {color:var(--blue);font-size:.88em}
+.rel-capture {padding:6px 6px 9px;border-radius:12px;background:var(--chart)}
+.rel-capture img {max-height:clamp(290px,45vh,530px)}
+.rel-capture figcaption,.ed-preview figcaption {font:12px/1.5 var(--text);color:var(--muted);overflow-wrap:anywhere}
+.rel-list button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--edge)}
+.rel-no-photo {padding:0;background:none;flex-wrap:wrap}
+.rel-no-photo a {color:var(--blue)}
+.rel-no-photo,.rel-summary {font-family:var(--text)}
+.ed-stage img,.rel-capture img {cursor:zoom-in}
+.photo-zoom {display:block;width:100%;height:100%;padding:0}
+.photo-zoom:focus-visible {outline-offset:-3px}
+dialog.capture-view {border:1px solid var(--line);padding:10px;background:var(--chart);width:fit-content;max-width:96vw;max-height:96dvh}
+.capture-view img {display:block;max-width:100%;max-height:79dvh;object-fit:contain}
+.capture-view form {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 4px 0;font-size:12px}
+.capture-view button {flex:none}
+@media(max-width:700px){
+ .intro p {font-size:13px}
+ .brand {font-size:21px}
+ #rel-filters [data-rel-control=photos]{margin-inline-start:0}
+ .meridians{opacity:.07}
+ .node.chosen .orb::before {inset:-6px}
+ .node.chosen .label{margin-top:3px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .btn,.chip,.rel-filter button,.rel-list button,.ed-roles button,.choices button,.tool {
+  transition:background-color .14s,border-color .14s,color .14s;
+ }
+ .node .orb {transition:box-shadow .18s ease-out}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+/* Keep the chosen release and its essentials visible together at laptop widths. */
+.rel-detail {container-type:inline-size}
+@container (min-width:655px){
+ .rel-visual {display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,31%);gap:14px;align-items:start}
+ .rel-visual .rel-facts {grid-template-columns:1fr}
+ .rel-visual .rel-facts>div {padding:8px 11px}
+ .rel-visual .rel-capture {min-width:0}
+}
+.rel-notes:has(.rel-ref:empty):not(:has(p)) {display:none}
+.treegrid .cardActions {flex-wrap:wrap}
+.treegrid .cardActions .btn {padding-inline:9px}
+.treegrid .cardActions .primary {white-space:normal;line-height:1.15;padding-inline:8px;min-width:86px}
+:root:not([data-theme=dark]) .lines path {opacity:.96;filter:brightness(.74)}
+:root:not([data-theme=dark]) .land {opacity:.54}
+:root[data-palette]:not([data-palette=atlas]) {
+ --edge:color-mix(in srgb,var(--blue) 35%,transparent);
+ --sky:color-mix(in srgb,var(--blue) 7%,transparent);
+ --violet:transparent;
+}
+:root[data-palette]:not([data-palette=atlas]) :is(.primary,.playtime){background:var(--btn)}
+@media(max-width:540px){
+ .topbar nav {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:auto;gap:1px 6px;overflow:visible}
+ .topbar nav button {flex-direction:row;font-size:12px;letter-spacing:-.025em;min-height:35px;white-space:normal;line-height:1.1;overflow-wrap:anywhere}
+ .topbar nav button svg {flex:none}
+ .topbar nav .active {background:var(--pale);border-radius:5px 5px 0 0}
+ .topbar nav .active::after {box-shadow:none}
+ .land {opacity:.45}
+}
+@media(max-width:355px){.topbar nav button svg {display:none}}

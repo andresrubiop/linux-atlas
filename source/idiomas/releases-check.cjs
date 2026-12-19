@@ -13,7 +13,24 @@ module.exports = async function checkReleases(page) {
  assert.ok(await page.evaluate(()=>releaseAtlas.records('ubuntu').length>=60));
  assert.ok(await page.evaluate(()=>releaseAtlas.records('debian').length>=30));
  assert.ok(await page.evaluate(()=>releaseAtlas.records('arch').filter(r=>r.kind==='snapshot').length>=100));
- assert.ok(await page.evaluate(()=>all.filter(o=>releaseAtlas.records(o.id).length).length>=360));
+ assert.deepEqual(await page.evaluate(()=>all.filter(o=>!releaseAtlas.records(o.id).length).map(o=>o.id)),[]);
+ const broken = await page.evaluate(async()=>{
+  const failures=[];
+  for(const system of all){
+   for(const row of releaseAtlas.records(system.id)){
+    if(!row.url?.startsWith('https://'))failures.push([system.id,row.key,'url']);
+    for(const edition of row.editions.filter(e=>e.image)){
+     const photo=editionAtlas.photoFor(edition);
+     const image=new Image();
+     image.src=photo.src;
+     try {await image.decode()} catch {failures.push(edition.image)}
+     if(!photo.credit||!photo.url||!photo.caption||!image.naturalWidth)failures.push(edition.image);
+    }
+   }
+  }
+  return failures;
+ });
+ assert.deepEqual(broken,[]);
  await page.selectOption('#rel-family','slack');
  assert.equal(await page.locator('#rel-system option[value="ubuntu"]').count(),0);
  await select('a35');
@@ -110,9 +127,37 @@ module.exports = async function checkReleases(page) {
  await openVersion('10.0');
  await assertVersion('10.0',/Rocky Linux 10\.0/);
  assert.match(await card.locator('.rel-facts').textContent(),/6\.12\.0-/);
+ await select('debian');
+ await find('13.0');
+ await openVersion('13.0');
+ assert.equal(await page.evaluate(()=>releaseAtlas.records('debian').some(r=>r.key==='13')),false);
+ assert.match(await card.locator('.rel-facts').textContent(),/2025/);
  await select('a40');
- assert.match(await page.locator('.rel-empty').textContent(),/Historial de versiones pendiente/);
- assert.match(await page.locator('.rel-empty .rel-project-facts').textContent(),/Slackware/);
+ await assertVersion('0.592',/DNALinux 0\.592/);
+ await select('a672');
+ assert.match(await card.locator('.rel-facts').textContent(),/Configuración documentada/);
+ assert.match(await card.locator('.ed-req').textContent(),/4 MB/);
+ await select('ubuntu');
+ await page.locator('[data-rel-control="photos"]').click();
+ await find('8.04');
+ await openVersion('8.04');
+ await filter('server');
+ assert.match(await card.locator('img[alt*="server"]').getAttribute('alt'),/hardy-server/);
+ await card.locator('.photo-zoom').click();
+ await page.locator('.capture-view[open] img').waitFor();
+ await page.keyboard.press('Escape');
+ await page.locator('.capture-view').waitFor({state:'detached'});
+ await select('ubuntu');
+ await find('16.04.1');
+ await openVersion('16.04.1');
+ assert.match(await card.locator('.ed-req').textContent(),/384 MiB/);
+ assert.equal(await card.locator('.rel-capture').count(),0);
+ await select('xubuntu');
+ await find('18.04');
+ await openVersion('18.04');
+ assert.match(await card.locator('.rel-capture img').getAttribute('alt'),/Xubuntu 18\.04/);
+ await find('zzzzz');
+ assert.equal(await page.locator('.rel-empty').count(),1);
  await select('a578');
  await assertVersion('1994',/Yggdrasil Linux 1994/);
  assert.match(await card.locator('.rel-media').textContent(),/Yggdrasil-1994\.tar\.bz2/);

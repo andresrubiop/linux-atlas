@@ -41,7 +41,7 @@ function globeView(){
    <span><i></i>${L('Selección','Selection','Sélection','Selecció','選択','Akllashka')}</span>
    <span><i></i>${L('Antepasado y derivada','Ancestor and derivative','Ancêtre et dérivé','Avantpassat i derivada','祖先と派生版','Ñawpa sapiwan miraywan')}</span>
   </div>
-  <p id="agHelp">${help} ${T('Usa la rueda para hacer zoom','Scroll to zoom')} (+ / −).</p>
+  <p id="agHelp">${help} ${wheelHint()} (+ / −).</p>
  </section>
  <section class="panel agBrowser">
   <div class="agFilters">
@@ -352,7 +352,7 @@ function mountGlobe(){
   e.preventDefault();flight=null;hover='';draw();
  });
  listen(canvas,'wheel',e=>{
-  if(e.ctrlKey||e.metaKey)return;
+  if(!e.altKey||e.ctrlKey||e.metaKey)return;
   e.preventDefault();scale(Math.exp(-clamp(-180,180,e.deltaY*(e.deltaMode?20:1))*.002));
  });
  const fingers=new Map();

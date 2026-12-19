@@ -219,6 +219,8 @@ function extendedActions(a,id,b){
    if(!visible(S[id])){isolated=false;hideEnded=false}
    const sc=$('.forest')?.scrollTop;
    setFocus(id);locate=false;render();
+   revealAtlas($('.node.chosen .orb'),true);
+   revealAtlas($('.treegrid > aside .badge'),true);
    if(sc&&$('.forest'))$('.forest').scrollTop=sc;
    if((!full&&matchMedia('(max-width:900px)').matches)||(mode==='branches'&&full))openLayer('profile',id);
    break}

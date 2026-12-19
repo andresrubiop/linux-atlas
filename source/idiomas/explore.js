@@ -1,5 +1,6 @@
 // Extra views share the catalog, the active language and the original navigation.
 const L=(es,en,fr,ca,ja,qu)=>[es,en,fr,ca,ja,qu][slots.get(lang)+2];
+const wheelHint=()=>L('Zoom con Alt + rueda','Alt + scroll to zoom','Zoom avec Alt + molette','Zoom amb Alt + roda','Alt + ホイールで拡大・縮小','Alt + ruedawan hatunyachiy');
 const globeLabel=()=>L('Globo 3D','3D globe','Globe 3D','Globus 3D','3D地球儀','3D Allpa');
 const lineageLabel=()=>L('Linajes','Lineages','Lignées','Llinatges','系統比較','Ayllukuna');
 const exploreLabel=()=>L('Explorar','Explore','Explorer','Explora','探索','Maskay');
@@ -28,7 +29,7 @@ function shortcuts(){
 function exploreMenu(){
  return `<h2>${exploreLabel()}</h2><div class="allTools">${Object.keys(experiences()).map(k=>experienceLink(k,true)).join('')}</div>`;
 }
-const paletteColors={atlas:'#52ebbf',cyberpunk:'#22edff',matrix:'#72ff83',amber:'#ffbf54',nord:'#88c0d0',dracula:'#bd93f9'};
+const paletteColors={atlas:'#66dfff',cyberpunk:'#22edff',matrix:'#72ff83',amber:'#ffbf54',nord:'#88c0d0',dracula:'#bd93f9'};
 let palette=getPref('palette','atlas');
 if(!Object.hasOwn(paletteColors,palette))palette='atlas';
 function appearanceMenu(){

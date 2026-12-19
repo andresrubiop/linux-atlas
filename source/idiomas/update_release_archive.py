@@ -574,7 +574,7 @@ def main():
         upstream_archives(cached, pool, snapshot)
         structured_notices(cached, pool, snapshot)
         encyclopedia(cached, pool, snapshot)
-    result = {"systems": snapshot.systems, "indexes": snapshot.indexes, "projects": snapshot.projects}
+    result = {"checked": date.today().isoformat(), "systems": snapshot.systems, "indexes": snapshot.indexes, "projects": snapshot.projects}
     path.write_text(json.dumps(result, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n")
     print(sum(map(len, snapshot.systems.values())), "records across", len(snapshot.systems), "systems", flush=True)
 

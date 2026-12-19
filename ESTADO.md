@@ -11,7 +11,8 @@ El atlas ofrece seis idiomas y conserva la genealogía, la cronología, el explo
 - Si una traducción japonesa añade caracteres, amplía el subconjunto WOFF2 de `source/idiomas/assets/`. Se generó a partir de Noto Sans CJK JP 2.004 regular con FontTools, seleccionando el índice 0 del TTC y el repertorio japonés de los archivos `.txt` y `.js`.
 - La pila tipográfica se define como `--atlas-font` en `source/idiomas/base.css`. El navegador usa Consolas cuando está instalada y recurre a Cascadia Mono y a los glifos japoneses integrados en el HTML.
 
-- El tema oscuro inicial y el tema claro están en `source/idiomas/atlas.css`. El navegador conserva la elección del usuario. El compilador integra la portada `source/idiomas/assets/orbit.webp`.
+- `source/idiomas/observatory.css` concentra la paleta, los meridianos, los estados de selección y la adaptación móvil. Space Grotesk distingue los títulos y la tipografía del sistema facilita la lectura de párrafos. Se mantienen Consolas y Cascadia Mono para datos y controles. Las pautas de diseño y movimiento proceden de [frontend-design](https://www.skills.sh/anthropics/skills/frontend-design) y [Animate](https://www.skills.sh/pbakaus/impeccable/animate).
+- `revealAtlas` en `base.js` anima solo la navegación y las selecciones explícitas durante 170 o 235 ms. Respeta `prefers-reduced-motion`. El globo y la genealogía usan Alt y la rueda para ampliar. La rueda normal desplaza la página excepto si el árbol ocupa la pantalla completa.
 - La genealogía de `base.js` reutiliza los contornos del mapa como fondo. La posición de cada logo muestra parentesco. La pestaña Mapa muestra el origen geográfico. Las barras de `v2.js` cuentan los inicios por año para la familia o el linaje seleccionado.
 
 ## Experiencias interactivas
@@ -29,7 +30,9 @@ uv run --with fonttools --with brotli python source/idiomas/japanese.py /usr/sha
 
 ## Desktop Time Machine
 
-Desde **Explorar → Escritorios** se accede a **Ediciones y requisitos**. La vista reúne 154 registros con filtros de escritorio (94), servidor (22) y otras ediciones (38). Cubre las 54 distribuciones con ficha detallada, incluidas las ramas de openSUSE, y cinco entradas del archivo. La cobertura se amplía por edición y versión a medida que se verifican sus fuentes. Se puede abrir una distribución directamente desde su ficha. **Historia de los escritorios** contiene el museo por décadas y el gráfico histórico de Ubuntu.
+Desde **Explorar → Escritorios** se accede a **Ediciones y requisitos**. La vista reúne 429 fichas de 96 sistemas con 367 de escritorio, 23 de servidor y 39 de otras ediciones. Hay 120 referencias de requisitos, entre ellas los mínimos de instalación para imágenes concretas de los [archivos de Ubuntu](https://old-releases.ubuntu.com/releases/). La RAM para instalar y las recomendaciones de uso tienen etiquetas diferentes. **Historia de los escritorios** conserva el museo por décadas y el gráfico de Ubuntu.
+
+El filtro **Con captura** comprueba la edición elegida y está disponible cuando alguna versión del tipo seleccionado tiene imagen. Las 281 capturas se reparten entre 273 registros de 56 sistemas. Todas se abren sin conexión en el visor y en el museo. En ausencia de imagen se puede iniciar una búsqueda específica en Wikimedia Commons. Los créditos y licencias están en [CREDITS.md](CREDITS.md).
 
 - `source/idiomas/editions.js` conserva la selección, traduce la interfaz y genera la vista de cada edición. `editions.css` define el diseño. Las recreaciones de GNOME, KDE y Xfce se reutilizan desde `museum.js`. Las demás ilustraciones incluyen consolas, paneles de administración web, dispositivos móviles y modos de juego.
 - `source/idiomas/data/editions.json` contiene el catálogo. `system` referencia un identificador válido del atlas. `release`, `edition` y `type` describen la versión, variante y uso. `kind` distingue una edición del proyecto, una variante oficial, una opción del instalador, una configuración documentada o un modo. `year` es optativo para opciones continuas. `collections` permite consultar variantes de Ubuntu o ramas de openSUSE desde su ficha principal.
@@ -46,8 +49,8 @@ Desde **Explorar → Versiones**, **Cronología**, la ficha de cada sistema o De
 - `data/release-updates.json` conserva la fecha y el anuncio de 27 actualizaciones puntuales de Debian y 23 de Ubuntu. Debian muestra los recuentos de sus tablas por categoría. Ubuntu muestra incidencias distintas por sección cuando publica tablas estructuradas en sus notas oficiales. La instantánea contiene recuentos para 11 actualizaciones de Ubuntu. La ficha vincula los datos a las fuentes de la versión exacta.
 - `data/release-index.json` es una instantánea verificable para el HTML sin conexión. Cada entrada registra su sistema, versión, fuente y, cuando se conocen, fecha, nombre en clave y tipos. Las series de soporte y las imágenes fechadas se distinguen de los lanzamientos. La fecha de modificación de un directorio no se toma como fecha de lanzamiento.
 - `source/idiomas/update_releases.py` consulta archivos de ISO y tablas de publicación. `release_sources.py` incluye los extractores de documentación específicos de cada proyecto. Los índices complementarios se identifican como tales. La instantánea del 16 de diciembre de 2026 integra 1.472 registros de versiones, series o imágenes de 38 sistemas y 5.269 del núcleo Linux. Las fichas del museo amplían esa cobertura. Para proyectos sin versiones documentadas se muestra la ficha del sistema y las referencias disponibles.
-- `data/release-archive.json` incorpora 2.325 registros de 359 sistemas y metadatos de proyecto de 220 fichas. `update_release_archive.py` consulta archivos de proyectos, ArchiveOS, OS.Watch, ibiblio y referencias históricas. Conserva las fechas de las imágenes por separado de las de publicación. Los nombres de archivo permiten registrar escritorios y arquitecturas cuando están identificados. Las arquitecturas y escritorios de un proyecto tienen su propio apartado cuando la fuente describe el proyecto en general. El índice oficial de Arch Linux documenta el núcleo de sus imágenes.
-- El selector de familia incluye los sistemas con historial y los que solo tienen ficha histórica. Cuando no hay una versión verificable, la ficha muestra la familia, la base de origen, el período documentado y las fuentes disponibles. Las capturas y requisitos se vinculan a una edición concreta.
+- `data/release-archive.json` incorpora 2.456 registros de 438 sistemas y metadatos de proyecto de 220 fichas. `update_release_archive.py` consulta archivos de proyectos, ArchiveOS, OS.Watch, ibiblio y referencias históricas. Conserva las fechas de las imágenes por separado de las de publicación. Los nombres de archivo permiten registrar escritorios y arquitecturas cuando están identificados. Las arquitecturas y escritorios de un proyecto tienen su propio apartado cuando la fuente describe el proyecto en general. El índice oficial de Arch Linux documenta el núcleo de sus imágenes.
+- Al 19 de diciembre de 2026, el archivo complementario suma 131 registros de 79 proyectos que antes carecían de historial. Se conservaron las fechas solo cuando había evidencia. Tiny SliTaz describe una configuración de su [constructor oficial](https://tiny.slitaz.org/) para 386SX con Linux 2.6.20 y 4 MB. La marca `configuration` separa ese ejemplo de los lanzamientos numerados.
 - Para actualizar la instantánea desde la raíz del repositorio, ejecuta el siguiente comando. El directorio de caché es opcional. Usa uno nuevo para volver a consultar todos los índices. Después recompila el HTML y ejecuta las pruebas.
 
 ```sh
@@ -60,19 +63,19 @@ npm --prefix source test
 
 ### Cobertura por familia
 
-| Familia | Fichas | Con versiones documentadas | Registros de versión, serie o imagen |
+| Familia | Fichas | Con historial | Registros |
 | --- | ---: | ---: | ---: |
-| Debian | 185 | 162 | 1.128 |
-| Red Hat | 81 | 65 | 405 |
-| Slackware | 36 | 31 | 100 |
-| SUSE | 13 | 11 | 67 |
-| Arch | 26 | 22 | 405 |
-| Gentoo | 23 | 18 | 182 |
-| Otras ramas | 92 | 67 | 1.148 |
+| Debian | 185 | 185 | 1.260 |
+| Red Hat | 81 | 81 | 435 |
+| Slackware | 36 | 36 | 110 |
+| SUSE | 13 | 13 | 71 |
+| Arch | 26 | 26 | 418 |
+| Gentoo | 23 | 23 | 188 |
+| Otras ramas | 92 | 91 | 1.189 |
 | Núcleo Linux | 1 | 1 | 5.269 |
-| Total | 457 | 377 | 8.704 |
+| Total | 457 | 456 | 8.940 |
 
-Quedan 80 fichas históricas sin una versión identificada. En los historiales existentes, la cobertura de parches, capturas y requisitos depende de las fuentes disponibles para cada versión y edición.
+El [informe por sistema](COBERTURA.md) se regenera con `node source/idiomas/coverage.cjs` después de compilar. Los registros incluyen 5.269 del núcleo y una configuración de Tiny SliTaz. La cobertura de versiones históricas, parches, capturas, requisitos y notas técnicas sigue siendo parcial. Priorizar ediciones con fuentes oficiales, conservar la atribución y evitar heredar capturas o requisitos de otra edición. Sigue pendiente una revisión lingüística del kichwa por hablantes.
 
 ## Compilación y prueba
 
@@ -89,3 +92,7 @@ La prueba automatizada abre el HTML sin conexión, cambia entre los seis idiomas
 ```sh
 node source/idiomas/verify.cjs https://andresrubiop.github.io/linux-atlas/
 ```
+
+## Última fase reservada para otra sesión
+
+Por petición del usuario, mantener Linux como eje y dejar para el final la ampliación de Windows, macOS, Android e iOS. Esta sesión conserva la comparativa y las entradas previas. En la siguiente fase, revisar primero los identificadores ya presentes para evitar duplicados y aplicar el mismo visor de versiones, fichas, filtros, fuentes, capturas e idiomas. Diferenciar parentesco, núcleo compartido, compatibilidad e influencia histórica.

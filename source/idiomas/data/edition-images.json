@@ -96,5 +96,1853 @@
     "caption": "Ubuntu Unity 24.04 LTS screenshot",
     "credit": "Rudra Saraswat and the Ubuntu Unity community · GPL",
     "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "ubuntu-20-04-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Desktop_Ubuntu_20.04.png",
+    "file": "assets/editions/ubuntu-20-04-gnome.webp",
+    "caption": "Desktop Ubuntu 20.04",
+    "credit": "Giorgosarv18 ( talk · contribs ) · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "ubuntu-11-04-unity": {
+    "url": "commons.wikimedia.org/wiki/File:Ubuntu-11-04-zxx.png",
+    "file": "assets/editions/ubuntu-11-04-unity.webp",
+    "caption": "Ubuntu-11-04-zxx",
+    "credit": "Tripallokavipasek · GPL / CC BY-SA 3.0 / GFDL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "ubuntu-13-10-unity": {
+    "url": "commons.wikimedia.org/wiki/File:Ubuntu-13.10.png",
+    "file": "assets/editions/ubuntu-13-10-unity.webp",
+    "caption": "Ubuntu-13.10",
+    "credit": "Alexis900 · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "ubuntu-17-10-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Ubuntu-17.10-ca.png",
+    "file": "assets/editions/ubuntu-17-10-gnome.webp",
+    "caption": "Ubuntu-17.10-ca",
+    "credit": "Alexis900 · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "ubuntu-4-10-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Ubuntu-desktop-2-410-20080706.png",
+    "file": "assets/editions/ubuntu-4-10-gnome.webp",
+    "caption": "Ubuntu-desktop-2-410-20080706",
+    "credit": "The original uploader was Altonbr at English Wikipedia . · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "ubuntu-5-04-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Ubuntu-desktop-2-504-20080706.png",
+    "file": "assets/editions/ubuntu-5-04-gnome.webp",
+    "caption": "Ubuntu-desktop-2-504-20080706",
+    "credit": "Altonbr at English Wikipedia · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "ubuntu-5-10-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Ubuntu-desktop-2-510-20080706.png",
+    "file": "assets/editions/ubuntu-5-10-gnome.webp",
+    "caption": "Ubuntu-desktop-2-510-20080706",
+    "credit": "The original uploader was Altonbr at English Wikipedia . · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "ubuntu-6-06-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Ubuntu-desktop-2-606-20080706.png",
+    "file": "assets/editions/ubuntu-6-06-gnome.webp",
+    "caption": "Ubuntu-desktop-2-606-20080706",
+    "credit": "Altonbr at English Wikipedia · GPL / CC BY-SA 2.5",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "ubuntu-6-10-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Ubuntu-desktop-2-610-20080708.png",
+    "file": "assets/editions/ubuntu-6-10-gnome.webp",
+    "caption": "Ubuntu-desktop-2-610-20080708",
+    "credit": "Altonbr at English Wikipedia · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "ubuntu-7-10-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Ubuntu-desktop-2-710-20080708.png",
+    "file": "assets/editions/ubuntu-7-10-gnome.webp",
+    "caption": "Ubuntu-desktop-2-710-20080708",
+    "credit": "Altonbr at en.wikipedia · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "ubuntu-10-04-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Ubuntu_10.04_screenshot.png",
+    "file": "assets/editions/ubuntu-10-04-gnome.webp",
+    "caption": "Ubuntu 10.04 screenshot",
+    "credit": "Canonical Ltd. / Ubuntu Foundation · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "ubuntu-11-10-unity": {
+    "url": "commons.wikimedia.org/wiki/File:Ubuntu_11.10_Final.png",
+    "file": "assets/editions/ubuntu-11-10-unity.webp",
+    "caption": "Ubuntu 11.10 Final",
+    "credit": "Canonical ( Unity interface and monochromatic icons) Mozilla Foundation (Firefox and Thunderbird) GNOME project LibreOffice/OpenOffice.org contributors · GPLv3",
+    "license": "https://www.gnu.org/licenses/gpl-3.0.html"
+  },
+  "ubuntu-12-04-unity": {
+    "url": "commons.wikimedia.org/wiki/File:Ubuntu_12.04.png",
+    "file": "assets/editions/ubuntu-12-04-unity.webp",
+    "caption": "Ubuntu 12.04",
+    "credit": "Ikonoko123 · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "ubuntu-13-04-unity": {
+    "url": "commons.wikimedia.org/wiki/File:Ubuntu_13.04_Desktop.png",
+    "file": "assets/editions/ubuntu-13-04-unity.webp",
+    "caption": "Ubuntu 13.04 Desktop",
+    "credit": "Tim Schulz · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "ubuntu-14-04-unity": {
+    "url": "commons.wikimedia.org/wiki/File:Ubuntu_14.04-English-25.04.2014.png",
+    "file": "assets/editions/ubuntu-14-04-unity.webp",
+    "caption": "Ubuntu 14.04-English-25.04.2014",
+    "credit": "Mlan76 · CC BY-SA 3.0",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "ubuntu-14-10-unity": {
+    "url": "commons.wikimedia.org/wiki/File:Ubuntu_14.10_Utopic_Desktop.png",
+    "file": "assets/editions/ubuntu-14-10-unity.webp",
+    "caption": "Ubuntu 14.10 Utopic Desktop",
+    "credit": "Canonical · LGPL",
+    "license": "https://www.gnu.org/licenses/lgpl.html"
+  },
+  "ubuntu-15-04-unity": {
+    "url": "commons.wikimedia.org/wiki/File:Ubuntu_15.04.png",
+    "file": "assets/editions/ubuntu-15-04-unity.webp",
+    "caption": "Ubuntu 15.04",
+    "credit": "Cjbayliss · GFDL / CC BY-SA 3.0",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "ubuntu-15-10-unity": {
+    "url": "commons.wikimedia.org/wiki/File:Ubuntu_15.10_English.png",
+    "file": "assets/editions/ubuntu-15-10-unity.webp",
+    "caption": "Ubuntu 15.10 English",
+    "credit": "Canonical · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "ubuntu-16-04-unity": {
+    "url": "commons.wikimedia.org/wiki/File:Ubuntu_16.04_Desktop.png",
+    "file": "assets/editions/ubuntu-16-04-unity.webp",
+    "caption": "Ubuntu 16.04 Desktop",
+    "credit": "Kesäperuna · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "ubuntu-16-10-unity": {
+    "url": "commons.wikimedia.org/wiki/File:Ubuntu_16.10_English.png",
+    "file": "assets/editions/ubuntu-16-10-unity.webp",
+    "caption": "Ubuntu 16.10 English",
+    "credit": "Canonical Ltd · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "ubuntu-17-04-unity": {
+    "url": "commons.wikimedia.org/wiki/File:Ubuntu_17.04_ukr.png",
+    "file": "assets/editions/ubuntu-17-04-unity.webp",
+    "caption": "Ubuntu 17.04 ukr",
+    "credit": "Canonical Ltd., Ubuntu Foundation · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "ubuntu-18-04-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Ubuntu_18.04.png",
+    "file": "assets/editions/ubuntu-18-04-gnome.webp",
+    "caption": "Ubuntu 18.04",
+    "credit": "Minecraftgamerpc69 · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "ubuntu-18-10-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Ubuntu_18.10.png",
+    "file": "assets/editions/ubuntu-18-10-gnome.webp",
+    "caption": "Ubuntu 18.10",
+    "credit": "The fb209 , Canonical · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "ubuntu-19-04-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Ubuntu_19.04_%22Disco_Dingo%22.png",
+    "file": "assets/editions/ubuntu-19-04-gnome.webp",
+    "caption": "Ubuntu 19.04 \"Disco Dingo\"",
+    "credit": "JulianVilla26 · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "ubuntu-19-10-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Ubuntu_19.10_Eoan_Ermine.png",
+    "file": "assets/editions/ubuntu-19-10-gnome.webp",
+    "caption": "Ubuntu 19.10 Eoan Ermine",
+    "credit": "DistroWatch/Canonical · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "ubuntu-20-10-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Ubuntu_20.10_2880p_EN_31_12_2020_13_51_50.png",
+    "file": "assets/editions/ubuntu-20-10-gnome.webp",
+    "caption": "Ubuntu 20.10 2880p EN 31 12 2020 13 51 50",
+    "credit": "OS: Canonical Foundation, Ubuntu community Screenshot: PantheraLeo1359531 · GPL / MPL 2 / CC BY 3.0",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "ubuntu-22-04-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Ubuntu_22.04_LTS_Jammy_Jellyfish.png",
+    "file": "assets/editions/ubuntu-22-04-gnome.webp",
+    "caption": "Ubuntu 22.04 LTS Jammy Jellyfish",
+    "credit": "Canonical Ltd · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "ubuntu-22-10-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Ubuntu_22.10_Kinetic_Kudu.png",
+    "file": "assets/editions/ubuntu-22-10-gnome.webp",
+    "caption": "Ubuntu 22.10 Kinetic Kudu",
+    "credit": "Canonical Ltd. · GPLv3",
+    "license": "https://www.gnu.org/licenses/gpl-3.0.html"
+  },
+  "ubuntu-23-04-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Ubuntu_23.04_Lunar_Lobster_English.png",
+    "file": "assets/editions/ubuntu-23-04-gnome.webp",
+    "caption": "Ubuntu 23.04 Lunar Lobster English",
+    "credit": "Canonical Ltd. · GPLv3",
+    "license": "https://www.gnu.org/licenses/gpl-3.0.html"
+  },
+  "ubuntu-23-10-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Ubuntu_23.10_Mantic_Minotaur_Desktop_English.png",
+    "file": "assets/editions/ubuntu-23-10-gnome.webp",
+    "caption": "Ubuntu 23.10 Mantic Minotaur Desktop English",
+    "credit": "Canonical Ltd. · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "ubuntu-24-10-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Ubuntu_24.10_Oracular_Oriole_Desktop_English.png",
+    "file": "assets/editions/ubuntu-24-10-gnome.webp",
+    "caption": "Ubuntu 24.10 Oracular Oriole Desktop English",
+    "credit": "Canonical Ltd. · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "ubuntu-25-04-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Ubuntu_25.04_default_desktop_-_English.png",
+    "file": "assets/editions/ubuntu-25-04-gnome.webp",
+    "caption": "Ubuntu 25.04 default desktop - English",
+    "credit": "Canonical Limited · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "ubuntu-25-10-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Ubuntu_25.10_default_desktop_-_English.png",
+    "file": "assets/editions/ubuntu-25-10-gnome.webp",
+    "caption": "Ubuntu 25.10 default desktop - English",
+    "credit": "Canonical Limited · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "ubuntu-26-10-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Ubuntu_26.10_default_desktop_light_-_English.png",
+    "file": "assets/editions/ubuntu-26-10-gnome.webp",
+    "caption": "Ubuntu 26.10 default desktop light - English",
+    "credit": "Canonical Limited · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "ubuntu-7-04-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Ubuntu_7.04_Feisty_Fawn.png",
+    "file": "assets/editions/ubuntu-7-04-gnome.webp",
+    "caption": "Ubuntu 7.04 Feisty Fawn",
+    "credit": " · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "ubuntu-9-04-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Ubuntu_9.04_Jaunty_Jackalope.png",
+    "file": "assets/editions/ubuntu-9-04-gnome.webp",
+    "caption": "Ubuntu 9.04 Jaunty Jackalope",
+    "credit": "Software and Art: Various / Screenshot: Il Palazzo-sama . · GPL / CC BY-SA 2.5",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "ubuntu-9-10-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Ubuntu_9.10.png",
+    "file": "assets/editions/ubuntu-9-10-gnome.webp",
+    "caption": "Ubuntu 9.10",
+    "credit": "Canonical Ltd. / Ubuntu Foundation · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "ubuntu-12-10-unity": {
+    "url": "commons.wikimedia.org/wiki/File:Ubuntu_Desktop_12.10.png",
+    "file": "assets/editions/ubuntu-12-10-unity.webp",
+    "caption": "Ubuntu Desktop 12.10",
+    "credit": "Nozomimous · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "ubuntu-21-04-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:VirtualBox_Ubuntu_21.04_ENG_22_04_2021_19_59_34.png",
+    "file": "assets/editions/ubuntu-21-04-gnome.webp",
+    "caption": "VirtualBox Ubuntu 21.04 ENG 22 04 2021 19 59 34",
+    "credit": "OS by Canoncial Ltd./Screenshot by PantheraLeo1359531 😺 ( talk )@ · GPL / MPL 2",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "ubuntu-21-10-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:VirtualBox_Ubuntu_21.10_15_10_2021_13_19_12_ENG.png",
+    "file": "assets/editions/ubuntu-21-10-gnome.webp",
+    "caption": "VirtualBox Ubuntu 21.10 15 10 2021 13 19 12 ENG",
+    "credit": "OS by Canoncial Ltd./Screenshot by PantheraLeo1359531 😺 ( talk ) · GPL / MPL 2 / LGPL / MPL 1.1",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "kubuntu-20-04-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Desktop_Kubuntu_20.04.png",
+    "file": "assets/editions/kubuntu-20-04-kde.webp",
+    "caption": "Desktop Kubuntu 20.04",
+    "credit": "Funkruf / Canonical Ltd. · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "kubuntu-12-10-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Kubuntu-12.10-desktop.png",
+    "file": "assets/editions/kubuntu-12-10-kde.webp",
+    "caption": "Kubuntu-12.10-desktop",
+    "credit": "kubuntu.org · CC BY-SA 3.0 / GPL",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "kubuntu-9-04-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Kubuntu-9.04-DesktopEffects.png",
+    "file": "assets/editions/kubuntu-9-04-kde.webp",
+    "caption": "Kubuntu-9.04-DesktopEffects",
+    "credit": "Screenshot taken by ugriffin. · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "kubuntu-9-10-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Kubuntu-9.10.png",
+    "file": "assets/editions/kubuntu-9-10-kde.webp",
+    "caption": "Kubuntu-9.10",
+    "credit": "Aniol · GPL / CC BY-SA 4.0",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "kubuntu-11-04-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Kubuntu-desktop1104.png",
+    "file": "assets/editions/kubuntu-11-04-kde.webp",
+    "caption": "Kubuntu-desktop1104",
+    "credit": "Kimse84 at Danish Wikipedia · CC BY-SA 3.0",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "kubuntu-5-04-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Kubuntu.5.04.KDE.png",
+    "file": "assets/editions/kubuntu-5-04-kde.webp",
+    "caption": "Kubuntu.5.04.KDE",
+    "credit": "Rbuj · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "kubuntu-5-10-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Kubuntu.5.10.KDE.png",
+    "file": "assets/editions/kubuntu-5-10-kde.webp",
+    "caption": "Kubuntu.5.10.KDE",
+    "credit": "Rbuj · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "kubuntu-6-06-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Kubuntu.6.06.KDE.png",
+    "file": "assets/editions/kubuntu-6-06-kde.webp",
+    "caption": "Kubuntu.6.06.KDE",
+    "credit": "Rbuj · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "kubuntu-6-10-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Kubuntu.6.10.KDE.png",
+    "file": "assets/editions/kubuntu-6-10-kde.webp",
+    "caption": "Kubuntu.6.10.KDE",
+    "credit": "Rbuj · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "kubuntu-7-04-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Kubuntu.7.04.KDE.png",
+    "file": "assets/editions/kubuntu-7-04-kde.webp",
+    "caption": "Kubuntu.7.04.KDE",
+    "credit": "Rbuj · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "kubuntu-7-10-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Kubuntu.7.10.KDE.png",
+    "file": "assets/editions/kubuntu-7-10-kde.webp",
+    "caption": "Kubuntu.7.10.KDE",
+    "credit": "Rbuj · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "kubuntu-8-04-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Kubuntu.8.04.KDE.png",
+    "file": "assets/editions/kubuntu-8-04-kde.webp",
+    "caption": "Kubuntu.8.04.KDE",
+    "credit": "Rbuj · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "kubuntu-10-10-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Kubuntu1010.png",
+    "file": "assets/editions/kubuntu-10-10-kde.webp",
+    "caption": "Kubuntu1010",
+    "credit": " · Public domain",
+    "license": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "kubuntu-15-10-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Kubuntu1510.png",
+    "file": "assets/editions/kubuntu-15-10-kde.webp",
+    "caption": "Kubuntu1510",
+    "credit": "TwoAtHi1 · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "kubuntu-10-04-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Kubuntu_10.04_main_menu.png",
+    "file": "assets/editions/kubuntu-10-04-kde.webp",
+    "caption": "Kubuntu 10.04 main menu",
+    "credit": "Canonical · GPL / GFDL / CC BY-SA 4.0",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "kubuntu-12-04-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Kubuntu_12_04.png",
+    "file": "assets/editions/kubuntu-12-04-kde.webp",
+    "caption": "Kubuntu 12 04",
+    "credit": "Funkruf / Ubuntu Fondation · GPL / GFDL / CC BY-SA 4.0",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "kubuntu-13-10-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Kubuntu_13.10.png",
+    "file": "assets/editions/kubuntu-13-10-kde.webp",
+    "caption": "Kubuntu 13.10",
+    "credit": "Software: Kubuntu Linux Screenshot: VulcanSphere · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "kubuntu-13-04-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Kubuntu_13_04.png",
+    "file": "assets/editions/kubuntu-13-04-kde.webp",
+    "caption": "Kubuntu 13 04",
+    "credit": "Funkruf · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "kubuntu-14-04-3-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Kubuntu_14.04.3-LTS.png",
+    "file": "assets/editions/kubuntu-14-04-3-kde.webp",
+    "caption": "Kubuntu 14.04.3-LTS",
+    "credit": "Rumumba · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "kubuntu-14-10-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Kubuntu_14_10.jpeg",
+    "file": "assets/editions/kubuntu-14-10-kde.webp",
+    "caption": "Kubuntu 14 10",
+    "credit": "Funkruf / Canonical · GPL / GFDL / CC BY-SA 3.0",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "kubuntu-15-04-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Kubuntu_15.04_screenshot.png",
+    "file": "assets/editions/kubuntu-15-04-kde.webp",
+    "caption": "Kubuntu 15.04 screenshot",
+    "credit": "Kubuntu Community · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "kubuntu-16-04-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Kubuntu_16.04.png",
+    "file": "assets/editions/kubuntu-16-04-kde.webp",
+    "caption": "Kubuntu 16.04",
+    "credit": "Funkruf / Cononical · GPL / GFDL / CC BY-SA 3.0",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "kubuntu-16-10-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Kubuntu_16.10_Desktop.png",
+    "file": "assets/editions/kubuntu-16-10-kde.webp",
+    "caption": "Kubuntu 16.10 Desktop",
+    "credit": "Funkruf / Cononical · GPL / GFDL / CC BY-SA 4.0",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "kubuntu-17-04-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Kubuntu_17.04_screenshot.png",
+    "file": "assets/editions/kubuntu-17-04-kde.webp",
+    "caption": "Kubuntu 17.04 screenshot",
+    "credit": "Kubuntu Community · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "kubuntu-17-10-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Kubuntu_17.10_Eng.png",
+    "file": "assets/editions/kubuntu-17-10-kde.webp",
+    "caption": "Kubuntu 17.10 Eng",
+    "credit": "SXim · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "kubuntu-18-04-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Kubuntu_18.04_Desktop.jpg",
+    "file": "assets/editions/kubuntu-18-04-kde.webp",
+    "caption": "Kubuntu 18.04 Desktop",
+    "credit": "Funkruf / Canonical · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "kubuntu-18-10-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Kubuntu_18.10.png",
+    "file": "assets/editions/kubuntu-18-10-kde.webp",
+    "caption": "Kubuntu 18.10",
+    "credit": "Kubuntu Community · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "kubuntu-19-04-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Kubuntu_19.04_screenshot.png",
+    "file": "assets/editions/kubuntu-19-04-kde.webp",
+    "caption": "Kubuntu 19.04 screenshot",
+    "credit": "Kubuntu Community · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "kubuntu-19-10-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Kubuntu_19.10_screenshot.png",
+    "file": "assets/editions/kubuntu-19-10-kde.webp",
+    "caption": "Kubuntu 19.10 screenshot",
+    "credit": "Kubuntu Community · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "kubuntu-20-10-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Kubuntu_20.10_screenshot.png",
+    "file": "assets/editions/kubuntu-20-10-kde.webp",
+    "caption": "Kubuntu 20.10 screenshot",
+    "credit": "Kubuntu Community · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "kubuntu-21-04-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Kubuntu_21.04_Desktop_en.png",
+    "file": "assets/editions/kubuntu-21-04-kde.webp",
+    "caption": "Kubuntu 21.04 Desktop en",
+    "credit": "Diego Carvalho · GPL / CC BY-SA 4.0",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "kubuntu-21-10-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Kubuntu_21.10_Desktop.png",
+    "file": "assets/editions/kubuntu-21-10-kde.webp",
+    "caption": "Kubuntu 21.10 Desktop",
+    "credit": "Kubuntu Community · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "kubuntu-22-04-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Kubuntu_22.04_eng.png",
+    "file": "assets/editions/kubuntu-22-04-kde.webp",
+    "caption": "Kubuntu 22.04 eng",
+    "credit": "Kubuntu devs · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "kubuntu-22-10-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Kubuntu_22.10_English.png",
+    "file": "assets/editions/kubuntu-22-10-kde.webp",
+    "caption": "Kubuntu 22.10 English",
+    "credit": "Hiro · CC BY-SA 4.0 / GPL",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "kubuntu-23-04-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Kubuntu_23.04_English.png",
+    "file": "assets/editions/kubuntu-23-04-kde.webp",
+    "caption": "Kubuntu 23.04 English",
+    "credit": "Kubuntu Community · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "kubuntu-23-10-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Kubuntu_23.10_with_menu_-_English.png",
+    "file": "assets/editions/kubuntu-23-10-kde.webp",
+    "caption": "Kubuntu 23.10 with menu - English",
+    "credit": "Kubuntu Community · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "kubuntu-24-10-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Kubuntu_24.10_screenshot.png",
+    "file": "assets/editions/kubuntu-24-10-kde.webp",
+    "caption": "Kubuntu 24.10 screenshot",
+    "credit": "Kubuntu Community · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "kubuntu-25-04-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Kubuntu_25.04_Dolphin_24.12.3_Breeze_-_English.png",
+    "file": "assets/editions/kubuntu-25-04-kde.webp",
+    "caption": "Kubuntu 25.04 Dolphin 24.12.3 Breeze - English",
+    "credit": "Kubuntu devs · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "kubuntu-25-10-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Kubuntu_25.10_Kate_25.08.1_welcome_-_English.png",
+    "file": "assets/editions/kubuntu-25-10-kde.webp",
+    "caption": "Kubuntu 25.10 Kate 25.08.1 welcome - English",
+    "credit": "Kubuntu devs · GPL / LGPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "kubuntu-26-04-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Kubuntu_26.04_LTS_default_desktop_-_English.png",
+    "file": "assets/editions/kubuntu-26-04-kde.webp",
+    "caption": "Kubuntu 26.04 LTS default desktop - English",
+    "credit": "Kubuntu devs · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "kubuntu-26-10-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Kubuntu_26.10_default_desktop_-_English.png",
+    "file": "assets/editions/kubuntu-26-10-kde.webp",
+    "caption": "Kubuntu 26.10 default desktop - English",
+    "credit": "Kubuntu devs · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "xubuntu-12-04-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Xubuntu-12.04-en.png",
+    "file": "assets/editions/xubuntu-12-04-xfce.webp",
+    "caption": "Xubuntu-12.04-en",
+    "credit": "xubuntu.org · GPLv3",
+    "license": "https://www.gnu.org/licenses/gpl-3.0.html"
+  },
+  "xubuntu-6-10-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Xubuntu-6.10.png",
+    "file": "assets/editions/xubuntu-6-10-xfce.webp",
+    "caption": "Xubuntu-6.10",
+    "credit": "Canonical and Xfce · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "xubuntu-6-06-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Xubuntu606.png",
+    "file": "assets/editions/xubuntu-6-06-xfce.webp",
+    "caption": "Xubuntu606",
+    "credit": " · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "xubuntu-7-04-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Xubuntu704.png",
+    "file": "assets/editions/xubuntu-7-04-xfce.webp",
+    "caption": "Xubuntu704",
+    "credit": "Originally uploaded to English Wikipedia by en:User:Macic7 · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "xubuntu-7-10-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Xubuntu710_01_Xfce_4_4_1_1280.png",
+    "file": "assets/editions/xubuntu-7-10-xfce.webp",
+    "caption": "Xubuntu710 01 Xfce 4 4 1 1280",
+    "credit": "Didier Misson · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "xubuntu-8-10-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Xubuntu810.png",
+    "file": "assets/editions/xubuntu-8-10-xfce.webp",
+    "caption": "Xubuntu810",
+    "credit": "Software developed by Canonical, Inc., the Ubuntu Foundation and contributors · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "xubuntu-10-04-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Xubuntu_10.04_desktop_pl.png",
+    "file": "assets/editions/xubuntu-10-04-xfce.webp",
+    "caption": "Xubuntu 10.04 desktop pl",
+    "credit": "pavroo · GPL / GFDL / CC BY-SA 4.0",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "xubuntu-10-10-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Xubuntu_10.10_Screenshot.png",
+    "file": "assets/editions/xubuntu-10-10-xfce.webp",
+    "caption": "Xubuntu 10.10 Screenshot",
+    "credit": " · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "xubuntu-11-10-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Xubuntu_11.10_English.png",
+    "file": "assets/editions/xubuntu-11-10-xfce.webp",
+    "caption": "Xubuntu 11.10 English",
+    "credit": "Xubuntu Development team · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "xubuntu-12-10-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Xubuntu_12.10_(Quantal_Quetzal).png",
+    "file": "assets/editions/xubuntu-12-10-xfce.webp",
+    "caption": "Xubuntu 12.10 (Quantal Quetzal)",
+    "credit": "OpenCage · CC0",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "xubuntu-13-04-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Xubuntu_13.04_English.png",
+    "file": "assets/editions/xubuntu-13-04-xfce.webp",
+    "caption": "Xubuntu 13.04 English",
+    "credit": "Xubuntu Community · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "xubuntu-13-10-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Xubuntu_13.10_English.png",
+    "file": "assets/editions/xubuntu-13-10-xfce.webp",
+    "caption": "Xubuntu 13.10 English",
+    "credit": "Xubuntu Community · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "xubuntu-14-04-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Xubuntu_14.04_LTS.png",
+    "file": "assets/editions/xubuntu-14-04-xfce.webp",
+    "caption": "Xubuntu 14.04 LTS",
+    "credit": "Xubuntu Community · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "xubuntu-14-10-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Xubuntu_14.10_English.png",
+    "file": "assets/editions/xubuntu-14-10-xfce.webp",
+    "caption": "Xubuntu 14.10 English",
+    "credit": "Xubuntu Community · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "xubuntu-15-04-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Xubuntu_15.04_English.png",
+    "file": "assets/editions/xubuntu-15-04-xfce.webp",
+    "caption": "Xubuntu 15.04 English",
+    "credit": "Xubuntu Community · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "xubuntu-15-10-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Xubuntu_15.10_English.png",
+    "file": "assets/editions/xubuntu-15-10-xfce.webp",
+    "caption": "Xubuntu 15.10 English",
+    "credit": "Xubuntu Community · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "xubuntu-16-04-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Xubuntu_16.04_English.png",
+    "file": "assets/editions/xubuntu-16-04-xfce.webp",
+    "caption": "Xubuntu 16.04 English",
+    "credit": "Xubuntu Community · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "xubuntu-16-10-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Xubuntu_16.10_English.png",
+    "file": "assets/editions/xubuntu-16-10-xfce.webp",
+    "caption": "Xubuntu 16.10 English",
+    "credit": "Xubuntu Community · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "xubuntu-17-04-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Xubuntu_17.04_English.png",
+    "file": "assets/editions/xubuntu-17-04-xfce.webp",
+    "caption": "Xubuntu 17.04 English",
+    "credit": "Lubuntu Community and LXDE Foundation · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "xubuntu-17-10-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Xubuntu_17.10_Desktop.jpg",
+    "file": "assets/editions/xubuntu-17-10-xfce.webp",
+    "caption": "Xubuntu 17.10 Desktop",
+    "credit": "Funkruf / Canonical · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "xubuntu-18-04-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Xubuntu_18.04_LTS_English.png",
+    "file": "assets/editions/xubuntu-18-04-xfce.webp",
+    "caption": "Xubuntu 18.04 LTS English",
+    "credit": "The Xubuntu Community · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "xubuntu-18-10-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Xubuntu_18.10_Desktop.jpg",
+    "file": "assets/editions/xubuntu-18-10-xfce.webp",
+    "caption": "Xubuntu 18.10 Desktop",
+    "credit": "Funkruf / Canonical · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "xubuntu-19-04-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Xubuntu_19.04_%22Disco_Dingo%22_Screenshot.png",
+    "file": "assets/editions/xubuntu-19-04-xfce.webp",
+    "caption": "Xubuntu 19.04 \"Disco Dingo\" Screenshot",
+    "credit": "JulianVilla26 · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "xubuntu-19-10-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Xubuntu_19.10_Desktop.png",
+    "file": "assets/editions/xubuntu-19-10-xfce.webp",
+    "caption": "Xubuntu 19.10 Desktop",
+    "credit": "Diego Carvalho · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "xubuntu-20-04-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Xubuntu_20.04.png",
+    "file": "assets/editions/xubuntu-20-04-xfce.webp",
+    "caption": "Xubuntu 20.04",
+    "credit": "Funkruf / Canonical Ltd. · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "xubuntu-20-10-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Xubuntu_20.10_2880p_31_12_2020_17_01_26.png",
+    "file": "assets/editions/xubuntu-20-10-xfce.webp",
+    "caption": "Xubuntu 20.10 2880p 31 12 2020 17 01 26",
+    "credit": "Canonical Ltd. · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "xubuntu-21-04-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Xubuntu_21.04_Desktop_en.png",
+    "file": "assets/editions/xubuntu-21-04-xfce.webp",
+    "caption": "Xubuntu 21.04 Desktop en",
+    "credit": "Diego Carvalho · GPL / CC BY-SA 4.0",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "xubuntu-21-10-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Xubuntu_21.10_Desktop_en.png",
+    "file": "assets/editions/xubuntu-21-10-xfce.webp",
+    "caption": "Xubuntu 21.10 Desktop en",
+    "credit": "Diego Carvalho · GPL / CC BY-SA 4.0",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "xubuntu-22-04-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Xubuntu_22.04_Desktop_en.png",
+    "file": "assets/editions/xubuntu-22-04-xfce.webp",
+    "caption": "Xubuntu 22.04 Desktop en",
+    "credit": "Diego Carvalho · GPL / CC BY-SA 4.0",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "xubuntu-22-10-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Xubuntu_22.10.png",
+    "file": "assets/editions/xubuntu-22-10-xfce.webp",
+    "caption": "Xubuntu 22.10",
+    "credit": "Xubuntu community · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "xubuntu-23-04-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Xubuntu_23.04_Desktop_English.png",
+    "file": "assets/editions/xubuntu-23-04-xfce.webp",
+    "caption": "Xubuntu 23.04 Desktop English",
+    "credit": "Xubuntu Community · GPL / MIT",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "xubuntu-23-10-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Xubuntu_23.10_default_desktop_English.png",
+    "file": "assets/editions/xubuntu-23-10-xfce.webp",
+    "caption": "Xubuntu 23.10 default desktop English",
+    "credit": "The Xubuntu Team · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "xubuntu-24-10-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Xubuntu_24.10_default_desktop_-_English.png",
+    "file": "assets/editions/xubuntu-24-10-xfce.webp",
+    "caption": "Xubuntu 24.10 default desktop - English",
+    "credit": "The Xubuntu team · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "xubuntu-25-04-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Xubuntu_25.04_default_desktop_-_English.png",
+    "file": "assets/editions/xubuntu-25-04-xfce.webp",
+    "caption": "Xubuntu 25.04 default desktop - English",
+    "credit": "The Xubuntu Team · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "xubuntu-25-10-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Xubuntu_25.10_default_desktop_-_English.png",
+    "file": "assets/editions/xubuntu-25-10-xfce.webp",
+    "caption": "Xubuntu 25.10 default desktop - English",
+    "credit": "The Xubuntu Team · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "xubuntu-26-04-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Xubuntu_26.04_LTS_default_desktop_-_English.png",
+    "file": "assets/editions/xubuntu-26-04-xfce.webp",
+    "caption": "Xubuntu 26.04 LTS default desktop - English",
+    "credit": "The Xubuntu Team · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "xubuntu-26-10-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Xubuntu_26.10_default_desktop_-_English.png",
+    "file": "assets/editions/xubuntu-26-10-xfce.webp",
+    "caption": "Xubuntu 26.10 default desktop - English",
+    "credit": "The Xubuntu Team · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "xubuntu-8-04-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Xubuntu_8.04_Korean.png",
+    "file": "assets/editions/xubuntu-8-04-xfce.webp",
+    "caption": "Xubuntu 8.04 Korean",
+    "credit": "Canonical Ltd. · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "lubuntu-10-10-lxde": {
+    "url": "commons.wikimedia.org/wiki/File:Lubuntu_10.10_default_desktop.png",
+    "file": "assets/editions/lubuntu-10-10-lxde.webp",
+    "caption": "Lubuntu 10.10 default desktop",
+    "credit": "Lubuntu Community and LXDE Foundation · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "lubuntu-11-04-lxde": {
+    "url": "commons.wikimedia.org/wiki/File:Lubuntu_11.04_Natty_Narwhal.png",
+    "file": "assets/editions/lubuntu-11-04-lxde.webp",
+    "caption": "Lubuntu 11.04 Natty Narwhal",
+    "credit": "Lubuntu Community and LXDE Foundation · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "lubuntu-11-10-lxde": {
+    "url": "commons.wikimedia.org/wiki/File:Lubuntu_11.10_Oneiric_Ocelot.png",
+    "file": "assets/editions/lubuntu-11-10-lxde.webp",
+    "caption": "Lubuntu 11.10 Oneiric Ocelot",
+    "credit": "Lubuntu Community and LXDE Foundation · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "lubuntu-12-04-lxde": {
+    "url": "commons.wikimedia.org/wiki/File:Lubuntu_12.04.png",
+    "file": "assets/editions/lubuntu-12-04-lxde.webp",
+    "caption": "Lubuntu 12.04",
+    "credit": "Mewtu · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "lubuntu-13-04-lxde": {
+    "url": "commons.wikimedia.org/wiki/File:Lubuntu_13.04_English.png",
+    "file": "assets/editions/lubuntu-13-04-lxde.webp",
+    "caption": "Lubuntu 13.04 English",
+    "credit": "Lubuntu Community and LXDE Foundation · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "lubuntu-13-10-lxde": {
+    "url": "commons.wikimedia.org/wiki/File:Lubuntu_13.10_English.png",
+    "file": "assets/editions/lubuntu-13-10-lxde.webp",
+    "caption": "Lubuntu 13.10 English",
+    "credit": "Lubuntu Community and LXDE Foundation · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "lubuntu-14-04-lxde": {
+    "url": "commons.wikimedia.org/wiki/File:Lubuntu_14.04_LTS_English.png",
+    "file": "assets/editions/lubuntu-14-04-lxde.webp",
+    "caption": "Lubuntu 14.04 LTS English",
+    "credit": "Lubuntu Community and LXDE Foundation · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "lubuntu-14-10-lxde": {
+    "url": "commons.wikimedia.org/wiki/File:Lubuntu_14.10_English.png",
+    "file": "assets/editions/lubuntu-14-10-lxde.webp",
+    "caption": "Lubuntu 14.10 English",
+    "credit": "Lubuntu Community and LXDE Foundation · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "lubuntu-15-04-lxde": {
+    "url": "commons.wikimedia.org/wiki/File:Lubuntu_15.04_English.png",
+    "file": "assets/editions/lubuntu-15-04-lxde.webp",
+    "caption": "Lubuntu 15.04 English",
+    "credit": "Lubuntu Community and LXDE Foundation · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "lubuntu-15-10-lxde": {
+    "url": "commons.wikimedia.org/wiki/File:Lubuntu_15.10_English.png",
+    "file": "assets/editions/lubuntu-15-10-lxde.webp",
+    "caption": "Lubuntu 15.10 English",
+    "credit": "Lubuntu Community and LXDE Foundation · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "lubuntu-16-04-lxde": {
+    "url": "commons.wikimedia.org/wiki/File:Lubuntu_16.04_English.png",
+    "file": "assets/editions/lubuntu-16-04-lxde.webp",
+    "caption": "Lubuntu 16.04 English",
+    "credit": "Lubuntu Community and LXDE Foundation · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "lubuntu-16-10-lxde": {
+    "url": "commons.wikimedia.org/wiki/File:Lubuntu_16.10_English.png",
+    "file": "assets/editions/lubuntu-16-10-lxde.webp",
+    "caption": "Lubuntu 16.10 English",
+    "credit": "Lubuntu Community and LXDE Foundation · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "lubuntu-17-04-lxde": {
+    "url": "commons.wikimedia.org/wiki/File:Lubuntu_17.04_English.png",
+    "file": "assets/editions/lubuntu-17-04-lxde.webp",
+    "caption": "Lubuntu 17.04 English",
+    "credit": "Lubuntu Community and LXDE Foundation · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "lubuntu-17-10-lxde": {
+    "url": "commons.wikimedia.org/wiki/File:Lubuntu_17.10_Desktop.jpg",
+    "file": "assets/editions/lubuntu-17-10-lxde.webp",
+    "caption": "Lubuntu 17.10 Desktop",
+    "credit": "Funkruf / Canonical · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "lubuntu-18-10-lxqt": {
+    "url": "commons.wikimedia.org/wiki/File:Lubuntu_18.10_English.png",
+    "file": "assets/editions/lubuntu-18-10-lxqt.webp",
+    "caption": "Lubuntu 18.10 English",
+    "credit": "Lubuntu Community and the LXQt team · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "lubuntu-19-04-lxqt": {
+    "url": "commons.wikimedia.org/wiki/File:Lubuntu_19.04.png",
+    "file": "assets/editions/lubuntu-19-04-lxqt.webp",
+    "caption": "Lubuntu 19.04",
+    "credit": "Funkruf / Canonical · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "lubuntu-19-10-lxqt": {
+    "url": "commons.wikimedia.org/wiki/File:Lubuntu_19.10_English.jpg",
+    "file": "assets/editions/lubuntu-19-10-lxqt.webp",
+    "caption": "Lubuntu 19.10 English",
+    "credit": "Lubuntu Community and the LXQt team · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "lubuntu-20-04-lxqt": {
+    "url": "commons.wikimedia.org/wiki/File:Lubuntu_20.04.png",
+    "file": "assets/editions/lubuntu-20-04-lxqt.webp",
+    "caption": "Lubuntu 20.04",
+    "credit": "Funkruf / Canonical Ltd. · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "lubuntu-20-10-lxqt": {
+    "url": "commons.wikimedia.org/wiki/File:Lubuntu_20.10_2880p_EN_20201231_31_12_2020_18_01_35.png",
+    "file": "assets/editions/lubuntu-20-10-lxqt.webp",
+    "caption": "Lubuntu 20.10 2880p EN 20201231 31 12 2020 18 01 35",
+    "credit": "Canonical Ltd. /Screenshot by User:PantheraLeo1359531 · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "lubuntu-21-04-lxqt": {
+    "url": "commons.wikimedia.org/wiki/File:Lubuntu_21.04_Desktop_en.png",
+    "file": "assets/editions/lubuntu-21-04-lxqt.webp",
+    "caption": "Lubuntu 21.04 Desktop en",
+    "credit": "Diego Carvalho · GPL / CC BY-SA 4.0",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "lubuntu-21-10-lxqt": {
+    "url": "commons.wikimedia.org/wiki/File:Lubuntu_21.10_default_desktop_English.jpg",
+    "file": "assets/editions/lubuntu-21-10-lxqt.webp",
+    "caption": "Lubuntu 21.10 default desktop English",
+    "credit": "Mahtamun Hoque Fahim and the Lubuntu community · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "lubuntu-22-04-lxqt": {
+    "url": "commons.wikimedia.org/wiki/File:Lubuntu_22.04_LTS_default_desktop_English.jpg",
+    "file": "assets/editions/lubuntu-22-04-lxqt.webp",
+    "caption": "Lubuntu 22.04 LTS default desktop English",
+    "credit": "Lubuntu community · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "lubuntu-22-10-lxqt": {
+    "url": "commons.wikimedia.org/wiki/File:Lubuntu_22.10.jpg",
+    "file": "assets/editions/lubuntu-22-10-lxqt.webp",
+    "caption": "Lubuntu 22.10",
+    "credit": "Lubuntu community · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "lubuntu-23-04-lxqt": {
+    "url": "commons.wikimedia.org/wiki/File:Lubuntu_23.04_default_desktop_English.jpg",
+    "file": "assets/editions/lubuntu-23-04-lxqt.webp",
+    "caption": "Lubuntu 23.04 default desktop English",
+    "credit": "Lubuntu community · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "lubuntu-23-10-lxqt": {
+    "url": "commons.wikimedia.org/wiki/File:Lubuntu_23.10_default_desktop_English.jpg",
+    "file": "assets/editions/lubuntu-23-10-lxqt.webp",
+    "caption": "Lubuntu 23.10 default desktop English",
+    "credit": "Lubuntu community · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "lubuntu-24-04-lxqt": {
+    "url": "commons.wikimedia.org/wiki/File:Lubuntu_24.04_LTS_screenshot.png",
+    "file": "assets/editions/lubuntu-24-04-lxqt.webp",
+    "caption": "Lubuntu 24.04 LTS screenshot",
+    "credit": "Lubuntu community · GPL / MIT",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "lubuntu-24-10-lxqt": {
+    "url": "commons.wikimedia.org/wiki/File:Lubuntu_24.10_default_desktop_-_English.jpg",
+    "file": "assets/editions/lubuntu-24-10-lxqt.webp",
+    "caption": "Lubuntu 24.10 default desktop - English",
+    "credit": "The Lubuntu Community · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "lubuntu-25-04-lxqt": {
+    "url": "commons.wikimedia.org/wiki/File:Lubuntu_25.04_default_desktop_-_English.jpg",
+    "file": "assets/editions/lubuntu-25-04-lxqt.webp",
+    "caption": "Lubuntu 25.04 default desktop - English",
+    "credit": "Lubuntu Team · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "lubuntu-25-10-lxqt": {
+    "url": "commons.wikimedia.org/wiki/File:Lubuntu_25.10_default_desktop_-_English.jpg",
+    "file": "assets/editions/lubuntu-25-10-lxqt.webp",
+    "caption": "Lubuntu 25.10 default desktop - English",
+    "credit": "Lubuntu Team · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "lubuntu-26-04-lxqt": {
+    "url": "commons.wikimedia.org/wiki/File:Lubuntu_26.04_LTS_default_desktop_-_English.jpg",
+    "file": "assets/editions/lubuntu-26-04-lxqt.webp",
+    "caption": "Lubuntu 26.04 LTS default desktop - English",
+    "credit": "Lubuntu Team · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "lubuntu-26-10-lxqt": {
+    "url": "commons.wikimedia.org/wiki/File:Lubuntu_26.10_default_desktop_-_English.jpg",
+    "file": "assets/editions/lubuntu-26-10-lxqt.webp",
+    "caption": "Lubuntu 26.10 default desktop - English",
+    "credit": "Lubuntu Team · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "lubuntu-18-04-lxde": {
+    "url": "commons.wikimedia.org/wiki/File:Lubuntu_Desktop_18.04.png",
+    "file": "assets/editions/lubuntu-18-04-lxde.webp",
+    "caption": "Lubuntu Desktop 18.04",
+    "credit": "Oleg720 · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "a165-26-04-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Edubuntu_26.04_LTS_default_desktop_-_English.png",
+    "file": "assets/editions/a165-26-04-gnome.webp",
+    "caption": "Edubuntu 26.04 LTS default desktop - English",
+    "credit": "Amy Eickmeyer, Project Leader, et al, Canonical Limited · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "a190-9-10-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:UbuntuStudio9.10_Multitasking.png",
+    "file": "assets/editions/a190-9-10-gnome.webp",
+    "caption": "UbuntuStudio9.10 Multitasking",
+    "credit": "The original uploader was Huabdo at English Wikipedia . · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "a190-25-04-kde-plasma": {
+    "url": "commons.wikimedia.org/wiki/File:Ubuntu_Studio_25.04.png",
+    "file": "assets/editions/a190-25-04-kde-plasma.webp",
+    "caption": "Ubuntu Studio 25.04",
+    "credit": "GKCMXLL · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "a238-17-04-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Ubuntu_Gnome_17.04.png",
+    "file": "assets/editions/a238-17-04-gnome.webp",
+    "caption": "Ubuntu Gnome 17.04",
+    "credit": "Pinguinguy · GPL / CC0",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "a264-22-04-ukui": {
+    "url": "commons.wikimedia.org/wiki/File:Ubuntu_Kylin_22.04.jpg",
+    "file": "assets/editions/a264-22-04-ukui.webp",
+    "caption": "Ubuntu Kylin 22.04",
+    "credit": "Canonical Limited · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "a267-26-10-mate": {
+    "url": "commons.wikimedia.org/wiki/File:Ubuntu_MATE_26.10_default_desktop_-_English.png",
+    "file": "assets/editions/a267-26-10-mate.webp",
+    "caption": "Ubuntu MATE 26.10 default desktop - English",
+    "credit": "Ubuntu MATE Team · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "ubuntu-8-04-server": {
+    "url": "commons.wikimedia.org/wiki/File:Ubuntu-hardy-server-20080508.png",
+    "file": "assets/editions/ubuntu-8-04-server.webp",
+    "caption": "Ubuntu-hardy-server-20080508",
+    "credit": "Altonbr at English Wikipedia · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "fedora-17-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora-17-GNOME-Desktop.png",
+    "file": "assets/editions/fedora-17-gnome.webp",
+    "caption": "Fedora-17-GNOME-Desktop",
+    "credit": "Authors of Fedora · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "fedora-28-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora28.png",
+    "file": "assets/editions/fedora-28-gnome.webp",
+    "caption": "Fedora28",
+    "credit": "Bjarneeins · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "fedora-10-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_10_GNOME.png",
+    "file": "assets/editions/fedora-10-gnome.webp",
+    "caption": "Fedora 10 GNOME",
+    "credit": "Fedora team · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "fedora-11-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_11_GNOME.png",
+    "file": "assets/editions/fedora-11-gnome.webp",
+    "caption": "Fedora 11 GNOME",
+    "credit": "Fedora team · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "fedora-12-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_12_GNOME.png",
+    "file": "assets/editions/fedora-12-gnome.webp",
+    "caption": "Fedora 12 GNOME",
+    "credit": "Fedora team · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "fedora-14-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_14_GNOME.png",
+    "file": "assets/editions/fedora-14-gnome.webp",
+    "caption": "Fedora 14 GNOME",
+    "credit": "Fedora Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "fedora-15-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_15_GNOME.png",
+    "file": "assets/editions/fedora-15-gnome.webp",
+    "caption": "Fedora 15 GNOME",
+    "credit": "Fedora Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "fedora-16-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_16_default_Desktop.png",
+    "file": "assets/editions/fedora-16-gnome.webp",
+    "caption": "Fedora 16 default Desktop",
+    "credit": "Fedora , RedHat · GPLv3",
+    "license": "https://www.gnu.org/licenses/gpl-3.0.html"
+  },
+  "fedora-18-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_18_with_GNOME.png",
+    "file": "assets/editions/fedora-18-gnome.webp",
+    "caption": "Fedora 18 with GNOME",
+    "credit": "The original uploader was PaulFrields at English Wikipedia . · CC BY 3.0 / GPL",
+    "license": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "fedora-19-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_19_with_GNOME.png",
+    "file": "assets/editions/fedora-19-gnome.webp",
+    "caption": "Fedora 19 with GNOME",
+    "credit": "יוסף אור · CC BY-SA 3.0",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "fedora-20-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_20_with_GNOME.png",
+    "file": "assets/editions/fedora-20-gnome.webp",
+    "caption": "Fedora 20 with GNOME",
+    "credit": "Barsic.Plus · CC BY-SA 3.0",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "fedora-21-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_21_desktop_screenshot.png",
+    "file": "assets/editions/fedora-21-gnome.webp",
+    "caption": "Fedora 21 desktop screenshot",
+    "credit": "Debrell · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "fedora-22-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_22_GNOME_activities_screenshot.png",
+    "file": "assets/editions/fedora-22-gnome.webp",
+    "caption": "Fedora 22 GNOME activities screenshot",
+    "credit": "Debrell · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "fedora-23-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_23_Workstation.png",
+    "file": "assets/editions/fedora-23-gnome.webp",
+    "caption": "Fedora 23 Workstation",
+    "credit": "Kekmon · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "fedora-24-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_24.jpg",
+    "file": "assets/editions/fedora-24-gnome.webp",
+    "caption": "Fedora 24",
+    "credit": "Funkruf · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "fedora-26-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_26_GNOME.png",
+    "file": "assets/editions/fedora-26-gnome.webp",
+    "caption": "Fedora 26 GNOME",
+    "credit": "Funkruf / Fedora Projekt · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "fedora-27-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_27_gnome_shell.png",
+    "file": "assets/editions/fedora-27-gnome.webp",
+    "caption": "Fedora 27 gnome shell",
+    "credit": "Tetizeraz · CC BY-SA 4.0 / GFDL / GPL / MPL 2 / CC BY-SA 3.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "fedora-29-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_29_GNOME.png",
+    "file": "assets/editions/fedora-29-gnome.webp",
+    "caption": "Fedora 29 GNOME",
+    "credit": "Xqgex · GFDL / CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "fedora-30-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_30_GNOME.png",
+    "file": "assets/editions/fedora-30-gnome.webp",
+    "caption": "Fedora 30 GNOME",
+    "credit": "Xqgex · GFDL / CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "fedora-31-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_31.png",
+    "file": "assets/editions/fedora-31-gnome.webp",
+    "caption": "Fedora 31",
+    "credit": "Funkruf / Fedora Community · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "fedora-32-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_32_GNOME_desktop.png",
+    "file": "assets/editions/fedora-32-gnome.webp",
+    "caption": "Fedora 32 GNOME desktop",
+    "credit": "Mab879 · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "fedora-33-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_33_GNOME_Desktop_en.png",
+    "file": "assets/editions/fedora-33-gnome.webp",
+    "caption": "Fedora 33 GNOME Desktop en",
+    "credit": "Diego Carvalho · GPL / CC BY-SA 4.0",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "fedora-34-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_34_GNOME_Desktop_Day_en.png",
+    "file": "assets/editions/fedora-34-gnome.webp",
+    "caption": "Fedora 34 GNOME Desktop Day en",
+    "credit": "Diego Carvalho · GPL / CC BY-SA 4.0",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "fedora-36-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_36_workstation_default_appearance.png",
+    "file": "assets/editions/fedora-36-gnome.webp",
+    "caption": "Fedora 36 workstation default appearance",
+    "credit": "Ravi Dwivedi · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "fedora-38-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_38_GNOME.png",
+    "file": "assets/editions/fedora-38-gnome.webp",
+    "caption": "Fedora 38 GNOME",
+    "credit": "WilcoVerhoef · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "fedora-39-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_39_GNOME.png",
+    "file": "assets/editions/fedora-39-gnome.webp",
+    "caption": "Fedora 39 GNOME",
+    "credit": "WilcoVerhoef · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "fedora-41-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_41_With_Gnome_47.png",
+    "file": "assets/editions/fedora-41-gnome.webp",
+    "caption": "Fedora 41 With Gnome 47",
+    "credit": "Bakabaka9 · CC0",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "fedora-43-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_43_Workstation.png",
+    "file": "assets/editions/fedora-43-gnome.webp",
+    "caption": "Fedora 43 Workstation",
+    "credit": "The Fedora Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "fedora-44-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_44_Workstation.png",
+    "file": "assets/editions/fedora-44-gnome.webp",
+    "caption": "Fedora 44 Workstation",
+    "credit": "The Fedora Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "fedora-45-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_45-Glassy.png",
+    "file": "assets/editions/fedora-45-gnome.webp",
+    "caption": "Fedora 45-Glassy",
+    "credit": "JustVixo · CC0",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "fedora-8-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_8_GNOME.png",
+    "file": "assets/editions/fedora-8-gnome.webp",
+    "caption": "Fedora 8 GNOME",
+    "credit": "Chris Grant · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "fedora-Core-4-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_Core_4.png",
+    "file": "assets/editions/fedora-Core-4-gnome.webp",
+    "caption": "Fedora Core 4",
+    "credit": "en:User:Juansempere · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "fedora-Core-5-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_Core_5.png",
+    "file": "assets/editions/fedora-Core-5-gnome.webp",
+    "caption": "Fedora Core 5",
+    "credit": "Unknown author Unknown author · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "fedora-40-kde-plasma": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_Linux_40_KDE_Plasma.png",
+    "file": "assets/editions/fedora-40-kde-plasma.webp",
+    "caption": "Fedora Linux 40 KDE Plasma",
+    "credit": "Allman · CC0",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "fedora-35-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_Workstation_35.png",
+    "file": "assets/editions/fedora-35-gnome.webp",
+    "caption": "Fedora Workstation 35",
+    "credit": "OS by Fedora-Projekt/Screenshot by Johannes Kalliauer · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "fedora-40-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_Workstation_40.png",
+    "file": "assets/editions/fedora-40-gnome.webp",
+    "caption": "Fedora Workstation 40",
+    "credit": "UkrainianSSR · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "a694-45-desktop": {
+    "url": "commons.wikimedia.org/wiki/File:4MLinux_45.0_screenshot.png",
+    "file": "assets/editions/a694-45-desktop.webp",
+    "caption": "4MLinux 45.0 screenshot",
+    "credit": "Software: 4MLinux and JWM developers Wallpaper: 4MLinux Screenshot: DistroWatch · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "a556-19-4-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Antergos_19.4_with_GNOME_3.32.0_screenshot.png",
+    "file": "assets/editions/a556-19-4-gnome.webp",
+    "caption": "Antergos 19.4 with GNOME 3.32.0 screenshot",
+    "credit": "Alexandre Filgueira and team · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "pop-21-10-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Apps_Pop%21_OS_21.10.png",
+    "file": "assets/editions/pop-21-10-gnome.webp",
+    "caption": "Apps Pop! OS 21.10",
+    "credit": "System76 · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "a564-2022-01-18-openbox": {
+    "url": "commons.wikimedia.org/wiki/File:ArchLabs-2022.01.18.png",
+    "file": "assets/editions/a564-2022-01-18-openbox.webp",
+    "caption": "ArchLabs-2022.01.18",
+    "credit": "Dobbie03 · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "a52-2-4-0-desktop": {
+    "url": "commons.wikimedia.org/wiki/File:Austrumi_2.4.0.jpg",
+    "file": "assets/editions/a52-2-4-0-desktop.webp",
+    "caption": "Austrumi 2.4.0",
+    "credit": "Sistema Operativo Austrumi. · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "a486-23-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Caixa_Magica_23_GNOME.png",
+    "file": "assets/editions/a486-23-gnome.webp",
+    "caption": "Caixa Magica 23 GNOME",
+    "credit": "LusoEditor · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "a515-22-desktop": {
+    "url": "commons.wikimedia.org/wiki/File:Calculate_Linux_22_screenshot.png",
+    "file": "assets/editions/a515-22-desktop.webp",
+    "caption": "Calculate Linux 22 screenshot",
+    "credit": "Calculate Linux developers · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "a306-8-0-cinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:Canaima_8.0_Kavanay%C3%A9n_Cinnamon_Espa%C3%B1ol_2024-10-18.png",
+    "file": "assets/editions/a306-8-0-cinnamon.webp",
+    "caption": "Canaima 8.0 Kavanayén Cinnamon Español 2024-10-18",
+    "credit": "DanieruOtakuBoy · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-19-3-cinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:Cinnamon_4.4.8_on_Linux_Mint_19.3.png",
+    "file": "assets/editions/mint-19-3-cinnamon.webp",
+    "caption": "Cinnamon 4.4.8 on Linux Mint 19.3",
+    "credit": "Linux Mint Devs · GPL / MPL 2 / CC BY-SA 4.0 / GFDL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "a201-11-openbox": {
+    "url": "commons.wikimedia.org/wiki/File:CrunchBang_11_Waldorf.png",
+    "file": "assets/editions/a201-11-openbox.webp",
+    "caption": "CrunchBang 11 Waldorf",
+    "credit": "Anestis17 · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-10-0-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_10_Buster_GNOME.png",
+    "file": "assets/editions/debian-10-0-gnome.webp",
+    "caption": "Debian 10 Buster GNOME",
+    "credit": "Diego Carvalho · GPL / GFDL / CC BY-SA 4.0",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-11-0-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_11_with_GNOME_desktop.png",
+    "file": "assets/editions/debian-11-0-gnome.webp",
+    "caption": "Debian 11 with GNOME desktop",
+    "credit": "Граймс · CC BY-SA 4.0 / GPL",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "debian-12-0-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_12_(Bookworm)_-_GNOME_desktop.png",
+    "file": "assets/editions/debian-12-0-gnome.webp",
+    "caption": "Debian 12 (Bookworm) - GNOME desktop",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-8-2-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_8.2_GNOME_desktop.png",
+    "file": "assets/editions/debian-8-2-gnome.webp",
+    "caption": "Debian 8.2 GNOME desktop",
+    "credit": "Rprpr · GPL / MPL 2 / CC BY-SA 4.0",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-9-0-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_9_(Stretch)_with_GNOME_Shell_3.22.png",
+    "file": "assets/editions/debian-9-0-gnome.webp",
+    "caption": "Debian 9 (Stretch) with GNOME Shell 3.22",
+    "credit": "FredN · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "a360-23-dde": {
+    "url": "commons.wikimedia.org/wiki/File:Deepin_23.webp",
+    "file": "assets/editions/a360-23-dde.webp",
+    "caption": "Deepin 23",
+    "credit": "Deepin Co. · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "a206-1-6-desktop": {
+    "url": "commons.wikimedia.org/wiki/File:EasyPeasy16.png",
+    "file": "assets/editions/a206-1-6-desktop.webp",
+    "caption": "EasyPeasy16",
+    "credit": "EasyPeasy Community · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "elementary-8-pantheon": {
+    "url": "commons.wikimedia.org/wiki/File:ElementaryOS8.0-Desktop.png",
+    "file": "assets/editions/elementary-8-pantheon.webp",
+    "caption": "ElementaryOS8.0-Desktop",
+    "credit": "elementary.io · GPLv3",
+    "license": "https://www.gnu.org/licenses/gpl-3.0.html"
+  },
+  "elementary-0-3-1-pantheon": {
+    "url": "commons.wikimedia.org/wiki/File:Elementary_OS_0.3.1.png",
+    "file": "assets/editions/elementary-0-3-1-pantheon.webp",
+    "caption": "Elementary OS 0.3.1",
+    "credit": "Spitzl · GPLv3",
+    "license": "https://www.gnu.org/licenses/gpl-3.0.html"
+  },
+  "elementary-5-1-pantheon": {
+    "url": "commons.wikimedia.org/wiki/File:Elementary_OS_5.1_Hera.png",
+    "file": "assets/editions/elementary-5-1-pantheon.webp",
+    "caption": "Elementary OS 5.1 Hera",
+    "credit": "elementary, Inc. · GPLv3",
+    "license": "https://www.gnu.org/licenses/gpl-3.0.html"
+  },
+  "elementary-6-1-pantheon": {
+    "url": "commons.wikimedia.org/wiki/File:Elementary_OS_6.1.png",
+    "file": "assets/editions/elementary-6-1-pantheon.webp",
+    "caption": "Elementary OS 6.1",
+    "credit": "elementary, Inc. · GPLv3",
+    "license": "https://www.gnu.org/licenses/gpl-3.0.html"
+  },
+  "elementary-7-0-pantheon": {
+    "url": "commons.wikimedia.org/wiki/File:Elementary_OS_7.0_Horus.jpg",
+    "file": "assets/editions/elementary-7-0-pantheon.webp",
+    "caption": "Elementary OS 7.0 Horus",
+    "credit": "elementary.io · GPLv3",
+    "license": "https://www.gnu.org/licenses/gpl-3.0.html"
+  },
+  "a658-2-5-2-lxde": {
+    "url": "commons.wikimedia.org/wiki/File:Foresightlinux_lxde_2.5.2.png",
+    "file": "assets/editions/a658-2-5-2-lxde.webp",
+    "caption": "Foresightlinux lxde 2.5.2",
+    "credit": "Foresight Community · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "redhat-9-Shrike-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:GNOME_2.2_on_Red_Hat_Linux_9_--_2003-02.png",
+    "file": "assets/editions/redhat-9-Shrike-gnome.webp",
+    "caption": "GNOME 2.2 on Red Hat Linux 9 -- 2003-02",
+    "credit": "GNOME & Red Hat · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "a184-4-0-desktop": {
+    "url": "commons.wikimedia.org/wiki/File:GNew_Sense_4.0_desktop.png",
+    "file": "assets/editions/a184-4-0-desktop.webp",
+    "caption": "GNew Sense 4.0 desktop",
+    "credit": "MisterSanderson · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "a638-016-desktop": {
+    "url": "commons.wikimedia.org/wiki/File:GoboLinux_016.png",
+    "file": "assets/editions/a638-016-desktop.webp",
+    "caption": "GoboLinux 016",
+    "credit": "LodeRunner · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "a50-4-3-4-openbox": {
+    "url": "commons.wikimedia.org/wiki/File:Kwort_Linux_4.3.4_default_desktop.png",
+    "file": "assets/editions/a50-4-3-4-openbox.webp",
+    "caption": "Kwort Linux 4.3.4 default desktop",
+    "credit": "Vezhlys · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-22-cinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:LinuxMint22-Wilma-English.png",
+    "file": "assets/editions/mint-22-cinnamon.webp",
+    "caption": "LinuxMint22-Wilma-English",
+    "credit": "User:Mipinggrey · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "lmde-2-cinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:Lmde2.png",
+    "file": "assets/editions/lmde-2-cinnamon.webp",
+    "caption": "Lmde2",
+    "credit": "Dps pushkar · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "mx-23-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:MX_Linux_23_MX_Tools.jpg",
+    "file": "assets/editions/mx-23-xfce.webp",
+    "caption": "MX Linux 23 MX Tools",
+    "credit": "FullScale4Me · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mageia-8-desktop": {
+    "url": "commons.wikimedia.org/wiki/File:Mageia_8_Welcome_screen.png",
+    "file": "assets/editions/mageia-8-desktop.webp",
+    "caption": "Mageia 8 Welcome screen",
+    "credit": "Mageia developers · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "manjaro-24-0-kde-plasma": {
+    "url": "commons.wikimedia.org/wiki/File:Manjaro_Linux_24.0_KDE_Plasma_Desktop_English.png",
+    "file": "assets/editions/manjaro-24-0-kde-plasma.webp",
+    "caption": "Manjaro Linux 24.0 KDE Plasma Desktop English",
+    "credit": "NotRepubilcTV · GPL / MIT",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "a139-11-0-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Mepis11.png",
+    "file": "assets/editions/a139-11-0-kde.webp",
+    "caption": "Mepis11",
+    "credit": "Treize1101 · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "a439-2-1-desktop": {
+    "url": "commons.wikimedia.org/wiki/File:Moblin_Linux_2.1.png",
+    "file": "assets/editions/a439-2-1-desktop.webp",
+    "caption": "Moblin Linux 2.1",
+    "credit": "Moblin website (various contributors to the code) · CC BY-SA 3.0",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "a390-2013-kde": {
+    "url": "commons.wikimedia.org/wiki/File:OpenMandriva_LX_2013.png",
+    "file": "assets/editions/a390-2013-kde.webp",
+    "caption": "OpenMandriva LX 2013",
+    "credit": "OpenMandriva Artwork Team · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "a390-2014-kde": {
+    "url": "commons.wikimedia.org/wiki/File:OpenMandriva_Lx_2014_Phosphorus.png",
+    "file": "assets/editions/a390-2014-kde.webp",
+    "caption": "OpenMandriva Lx 2014 Phosphorus",
+    "credit": "OpenMandriva Association · CC BY-SA 1.0 / GPL",
+    "license": "https://creativecommons.org/licenses/by-sa/1.0/"
+  },
+  "a390-3-03-kde-plasma": {
+    "url": "commons.wikimedia.org/wiki/File:OpenMandriva_Lx_3.03.jpg",
+    "file": "assets/editions/a390-3-03-kde-plasma.webp",
+    "caption": "OpenMandriva Lx 3.03",
+    "credit": "Marshmallych · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "a390-4-2-kde-plasma": {
+    "url": "commons.wikimedia.org/wiki/File:OpenMandriva_Lx_4.2_screenshot.png",
+    "file": "assets/editions/a390-4-2-kde-plasma.webp",
+    "caption": "OpenMandriva Lx 4.2 screenshot",
+    "credit": "OpenMandriva Lx developers · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "opensuse-11-0-kde": {
+    "url": "commons.wikimedia.org/wiki/File:OpenSUSE-11.0-KDE3.5.png",
+    "file": "assets/editions/opensuse-11-0-kde.webp",
+    "caption": "OpenSUSE-11.0-KDE3.5",
+    "credit": "Novell and KDE · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "opensuse-10-2-kde": {
+    "url": "commons.wikimedia.org/wiki/File:OpenSUSE_10.2_-_screenshot_1.png",
+    "file": "assets/editions/opensuse-10-2-kde.webp",
+    "caption": "OpenSUSE 10.2 - screenshot 1",
+    "credit": "Tomasz Szreder · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "opensuse-15-1-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:OpenSUSE_15.1_GNOME_default.png",
+    "file": "assets/editions/opensuse-15-1-gnome.webp",
+    "caption": "OpenSUSE 15.1 GNOME default",
+    "credit": "Nasagattosuse · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "opensuse-16-0-kde-plasma": {
+    "url": "commons.wikimedia.org/wiki/File:OpenSUSE_Leap_16.0_screenshot.webp",
+    "file": "assets/editions/opensuse-16-0-kde-plasma.webp",
+    "caption": "OpenSUSE Leap 16.0 screenshot",
+    "credit": "Software: openSUSE and KDE developers Wallpaper: openSUSE Screenshot: DistroWatch, uploaded by VulcanSphere · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "a474-9-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Oracle_Linux_9_screenshot.png",
+    "file": "assets/editions/a474-9-gnome.webp",
+    "caption": "Oracle Linux 9 screenshot",
+    "credit": "Paowee · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "a378-2020-10-desktop": {
+    "url": "commons.wikimedia.org/wiki/File:PCLinuxOS_2020.10_screenshot.png",
+    "file": "assets/editions/a378-2020-10-desktop.webp",
+    "caption": "PCLinuxOS 2020.10 screenshot",
+    "credit": "PCLinuxOS developers · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "a339-25-1-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Pardus_25.1_Gnome_ekran_g%C3%B6r%C3%BCnt%C3%BCs%C3%BC.webp",
+    "file": "assets/editions/a339-25-1-gnome.webp",
+    "caption": "Pardus 25.1 Gnome ekran görüntüsü",
+    "credit": "Veritas.vos.Liberabit.58 · CC0",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "a237-12-04-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Pinguy-os-desktop-12-04.png",
+    "file": "assets/editions/a237-12-04-gnome.webp",
+    "caption": "Pinguy-os-desktop-12-04",
+    "credit": "Antoni Norman (Pinguy) · CC BY 2.0 / GPL",
+    "license": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "a642-5-2-8-Lucid-desktop": {
+    "url": "commons.wikimedia.org/wiki/File:Puppy_Linux_5.2.8.png",
+    "file": "assets/editions/a642-5-2-8-Lucid-desktop.webp",
+    "caption": "Puppy Linux 5.2.8",
+    "credit": "Mick Amadio, chief developer, Larry Short, coordinator et al · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "a642-5-5-Slacko-desktop": {
+    "url": "commons.wikimedia.org/wiki/File:Puppy_Linux_5.5_Slacko.png",
+    "file": "assets/editions/a642-5-5-Slacko-desktop.webp",
+    "caption": "Puppy Linux 5.5 Slacko",
+    "credit": "Mick Amadio, chief developer, Larry Short, coordinator et al · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "a642-5-4-Slacko-desktop": {
+    "url": "commons.wikimedia.org/wiki/File:Puppy_Linux_Slacko_5.4.png",
+    "file": "assets/editions/a642-5-4-Slacko-desktop.webp",
+    "caption": "Puppy Linux Slacko 5.4",
+    "credit": "Mick Amadio, chief developer, Larry Short, coordinator et al · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "a642-5-7-Slacko-desktop": {
+    "url": "commons.wikimedia.org/wiki/File:Puppy_Linux_Slacko_5.7.png",
+    "file": "assets/editions/a642-5-7-Slacko-desktop.webp",
+    "caption": "Puppy Linux Slacko 5.7",
+    "credit": "Mick Amadio, chief developer, Larry Short, coordinator et al · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "a642-6-0-Tahrpup-desktop": {
+    "url": "commons.wikimedia.org/wiki/File:Puppy_Linux_Tahrpup_6.0_CE.png",
+    "file": "assets/editions/a642-6-0-Tahrpup-desktop.webp",
+    "caption": "Puppy Linux Tahrpup 6.0 CE",
+    "credit": "Mick Amadio, chief developer, Larry Short, coordinator et al · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "a642-7-5-Xenialpup-desktop": {
+    "url": "commons.wikimedia.org/wiki/File:Puppy_Linux_Xenialpup_7.5_CE.jpg",
+    "file": "assets/editions/a642-7-5-Xenialpup-desktop.webp",
+    "caption": "Puppy Linux Xenialpup 7.5 CE",
+    "credit": "Philip Broughton and the Puppy Linux team · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "a642-5-3-0-Slacko-desktop": {
+    "url": "commons.wikimedia.org/wiki/File:Puppy_linux_5.3.0_Slacko_puppy.png",
+    "file": "assets/editions/a642-5-3-0-Slacko-desktop.webp",
+    "caption": "Puppy linux 5.3.0 Slacko puppy",
+    "credit": "Mick Amadio, chief developer, Larry Short, coordinator et al · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "a353-4-8-trinity": {
+    "url": "commons.wikimedia.org/wiki/File:Q4OS_4.8_Gemini.png",
+    "file": "assets/editions/a353-4-8-trinity.webp",
+    "caption": "Q4OS 4.8 Gemini",
+    "credit": "Bfull342 · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "a446-4-1-2-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Qubes_OS_ws_4-1-2.png",
+    "file": "assets/editions/a446-4-1-2-xfce.webp",
+    "caption": "Qubes OS ws 4-1-2",
+    "credit": "The Qubes OS Project, Invisible Things Labs, Joanna Rutkowska · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "a389-12-2021-1-desktop": {
+    "url": "commons.wikimedia.org/wiki/File:Rosa_Fresh_12_2021.1.png",
+    "file": "assets/editions/a389-12-2021-1-desktop.webp",
+    "caption": "Rosa Fresh 12 2021.1",
+    "credit": "sloopcool · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "a510-19-03-desktop": {
+    "url": "commons.wikimedia.org/wiki/File:Sabayon_Linux_19.03_screenshot.png",
+    "file": "assets/editions/a510-19-03-desktop.webp",
+    "caption": "Sabayon Linux 19.03 screenshot",
+    "credit": "Sabayon Linux developers · GPL / GPLv2 / GPLv3 / GFDL 1.3",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "a470-7-desktop": {
+    "url": "commons.wikimedia.org/wiki/File:Scientific_Linux_7.png",
+    "file": "assets/editions/a470-7-desktop.webp",
+    "caption": "Scientific Linux 7",
+    "credit": "Fermilab, CERN, DESY and ETH Zurich · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "elementary-5-0-pantheon": {
+    "url": "commons.wikimedia.org/wiki/File:Scrivania_di_elementary_OS_5.0_Juno.png",
+    "file": "assets/editions/elementary-5-0-pantheon.webp",
+    "caption": "Scrivania di elementary OS 5.0 Juno",
+    "credit": "elementary, Inc. · GPLv3",
+    "license": "https://www.gnu.org/licenses/gpl-3.0.html"
+  },
+  "slack-15-0-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Slackware_15.0_screenshot.png",
+    "file": "assets/editions/slack-15-0-kde.webp",
+    "caption": "Slackware 15.0 screenshot",
+    "credit": "Software: The Slackware Linux Project Screenshot: VulcanSphere · GPL / LGPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "a671-2-0-desktop": {
+    "url": "commons.wikimedia.org/wiki/File:SliTaz-Ver2.0-screenshot.png",
+    "file": "assets/editions/a671-2-0-desktop.webp",
+    "caption": "SliTaz-Ver2.0-screenshot",
+    "credit": "Christophe Lincoln · GPL / CC BY-SA 3.0 / GFDL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "a671-3-0-desktop": {
+    "url": "commons.wikimedia.org/wiki/File:SliTaz-Ver3.0-screenshot.png",
+    "file": "assets/editions/a671-3-0-desktop.webp",
+    "caption": "SliTaz-Ver3.0-screenshot",
+    "credit": "Christophe Lincoln · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "a671-4-0-desktop": {
+    "url": "commons.wikimedia.org/wiki/File:Slitaz-4.0.png",
+    "file": "assets/editions/a671-4-0-desktop.webp",
+    "caption": "Slitaz-4.0",
+    "credit": "Linea · CC BY-SA 3.0",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "a704-4-3-budgie": {
+    "url": "commons.wikimedia.org/wiki/File:Solus_Budgie_4.3.jpg",
+    "file": "assets/editions/a704-4-3-budgie.webp",
+    "caption": "Solus Budgie 4.3",
+    "credit": "GetSolus · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "a681-v7-1-desktop": {
+    "url": "commons.wikimedia.org/wiki/File:Tiny_Core_Linux_7.1_screenshot.png",
+    "file": "assets/editions/a681-v7-1-desktop.webp",
+    "caption": "Tiny Core Linux 7.1 screenshot",
+    "credit": "Tiny Core Linux developers · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "a313-4-0-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Uberstudent-4.0-default-desktop.png",
+    "file": "assets/editions/a313-4-0-xfce.webp",
+    "caption": "Uberstudent-4.0-default-desktop",
+    "credit": "Stephen Ewen and http://uberstudent.com · CC BY-SA 3.0",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "a35-7-desktop": {
+    "url": "commons.wikimedia.org/wiki/File:VectorLinux_7_GOLD.png",
+    "file": "assets/editions/a35-7-desktop.webp",
+    "caption": "VectorLinux 7 GOLD",
+    "credit": "Rodrigo Bistolfi · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "a364-21-01-kde-plasma": {
+    "url": "commons.wikimedia.org/wiki/File:VirtualBox_NetRunner_21.01_XOXO_Desktop_22_02_2021_17_44_01.png",
+    "file": "assets/editions/a364-21-01-kde-plasma.webp",
+    "caption": "VirtualBox NetRunner 21.01 XOXO Desktop 22 02 2021 17 44 01",
+    "credit": "OS by Blue Systems ( https://en.wikipedia.org/wiki/Blue_Systems ) /Screenshot by PantheraLeo1359531 😺 ( talk ) · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "a53-6-0-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Zenwalk-6-0.png",
+    "file": "assets/editions/a53-6-0-xfce.webp",
+    "caption": "Zenwalk-6-0",
+    "credit": "Zenwalk project (Jean-Philippe Guillemin and others) · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "zorin-18-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Zorin-18-Desktop_Installed.png",
+    "file": "assets/editions/zorin-18-gnome.webp",
+    "caption": "Zorin-18-Desktop Installed",
+    "credit": "Zorin OS devs · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
   }
 }

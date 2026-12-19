@@ -46,10 +46,13 @@ const editionAtlas = (() => {
  }
  function envName(row) {
   if(row.environment) return row.environment;
+  if(row.type==='desktop')return roleNames().desktop;
   return L('Consola','Console','Console','Consola','コンソール','Kamachina');
  }
  function notes() {
   return {
+   installRam:L('RAM mínima para arrancar el instalador de esta imagen. Las aplicaciones pueden necesitar más memoria.','Minimum RAM for the installer on this image. Applications may need more memory.','Mémoire minimale pour le programme d’installation de cette image. Les applications peuvent en demander davantage.','RAM mínima per a l’instal·lador d’aquesta imatge. Les aplicacions poden necessitar més memòria.','このイメージのインストーラーに必要な最小メモリです。アプリにはさらに必要な場合があります。','Kay shuyuwan churankapak ashalla RAM. Shuk llamkanakunaka ashtawan RAMta mutsunman.'),
+   revision:L('RAM revisada en 2019.','RAM revised in 2019.','RAM révisée en 2019.','RAM revisada el 2019.','RAM は2019年に改訂。','2019 watapi RAM tikrachishka.'),
    iso:L('Instalación desde imagen ISO.','Installation from an ISO image.','Installation depuis une image ISO.','Instal·lació des d’una imatge ISO.','ISO イメージからの導入。','ISO shuyumanta churana.'),
    cloud:L('Imagen de nube. El proveedor puede exigir más recursos.','Cloud image. Providers may require more resources.','Image cloud. Le fournisseur peut exiger plus de ressources.','Imatge de núvol. El proveïdor pot exigir més recursos.','クラウド用イメージ。提供元の要件も確認してください。','Puyu shuyu. Karakka ashtawan hillayta mañanman.'),
    core:L('Comprueba si hay una imagen para tu equipo.','Check for an image for your device.','Vérifiez la disponibilité d’une image pour votre appareil.','Comprova si hi ha una imatge per al teu equip.','機器に対応するイメージを確認してください。','Kamka hillaypak shuyu tiyashkata rikuy.'),
@@ -146,6 +149,24 @@ const editionAtlas = (() => {
   }
   return EDITION_IMAGES[row.image];
  }
+ function captureButton(photo){
+  const label=L('Ampliar captura','Enlarge screenshot','Agrandir la capture','Amplia la captura','画像を拡大','Shuyuta hatunyachiy');
+  return `<button type="button" class="photo-zoom" aria-haspopup="dialog" aria-label="${label} · ${esc(photo.caption)}"><img src="${photo.src}" alt="${esc(photo.caption)}"></button>`;
+ }
+ document.addEventListener('click',event=>{
+  const trigger=event.target.closest('.photo-zoom');
+  if(!trigger)return;
+  const dialog=document.createElement('dialog');
+  const img=trigger.querySelector('img').cloneNode();
+  dialog.className='capture-view';
+  dialog.setAttribute('aria-label',img.alt);
+  dialog.innerHTML=`<form method="dialog"><span>${esc(img.alt)}</span><button class="btn" autofocus>${I('x',16)}${T('Cerrar','Close')}</button></form>`;
+  dialog.prepend(img);
+  dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+  dialog.addEventListener('click',e=>{if(e.target===dialog||e.target===img)dialog.close()});
+  document.body.append(dialog);
+  dialog.showModal();
+ });
  function preview(row) {
   const photo = photoFor(row);
   const title = photo ? L('Captura de la edición','Edition screenshot','Capture de l’édition','Captura de l’edició','この版のスクリーンショット','Rikchaypa shuyu') : schematic();
@@ -153,7 +174,7 @@ const editionAtlas = (() => {
    `${title} · ${envName(row)} · Linux Atlas`;
   return `<figure class="ed-preview">
     <div class="ed-stage" style="--edition-accent:${profileTone[row.system]||'#507c9f'}">
-     ${photo?`<img src="${photo.src}" alt="${esc(photo.caption)}">`:
+     ${photo?captureButton(photo):
       `<div class="ed-illustration" role="img" aria-label="${title} · ${esc(envName(row))}">${scene(row)}</div>`}
     </div><figcaption>${caption}</figcaption>
    </figure>`;
@@ -185,7 +206,8 @@ const editionAtlas = (() => {
  function editionPanel(){
   const rows = from(state.system);
   const typed = rows.filter(row=>row.type===state.type);
-  const versions = [...new Set(typed.map(row=>row.release))];
+  const order = new Map(releaseAtlas.records(state.system).flatMap((row,index)=>row.editions.map(e=>[e.release,index])));
+  const versions = [...new Set(typed.map(row=>row.release))].sort((a,b)=>(order.get(a)??Infinity)-(order.get(b)??Infinity));
   if(!versions.includes(state.release)) state.release = versions[0] ?? '';
   const versionRows = typed.filter(row=>row.release===state.release);
   const row = versionRows.find(row=>ri(row)===state.edition) || versionRows[0];
@@ -227,6 +249,9 @@ const editionAtlas = (() => {
   else state[key]=value;
   const root = control.closest('#editionMuseum');
   root.innerHTML = content();
+  const launch=$('.intro [data-a^="releases:"]');
+  if(launch)launch.dataset.a='releases:'+state.system;
+  revealAtlas($('.ed-meta'));
   const focus = Array.from(root.querySelectorAll('[data-ed-control]')).find(el=>el.dataset.edControl===key && (el.tagName==='SELECT' || el.dataset.edValue===value));
   focus?.focus({preventScroll:true});
  }
@@ -238,5 +263,5 @@ const editionAtlas = (() => {
   const control = event.target.closest('button[data-ed-control]');
   if(control && control.getAttribute('aria-pressed')==='false') update(control,control.dataset.edValue);
  });
- return {render, launch, panelLink, openEdition, envName, requirements, photoFor};
+ return {render, launch, panelLink, openEdition, envName, requirements, photoFor, captureButton};
 })();

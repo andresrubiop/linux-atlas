@@ -187,6 +187,13 @@ async function verify() {
       assert.deepEqual(layoutProblems, [], `Layout at ${width}px`);
     }
 
+    await page.emulateMedia({reducedMotion:'reduce'});
+    assert.equal(await page.evaluate(()=>{
+      lang='es';mode='overview';fam='';year=2026;selected='ubuntu';navigate('tree');
+      document.querySelector('[data-a="node:debian"]').click();
+      return document.getAnimations().length;
+    }),0);
+    await page.emulateMedia({reducedMotion:'no-preference'});
     const editionProblems = await page.evaluate(() => {
       const problems = [];
       const select = (key, value) => {

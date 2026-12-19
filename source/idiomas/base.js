@@ -66,7 +66,7 @@ function nav(){
  <div class="menu" hidden>${languages.map(([k,v])=>action('lang:'+k,'<span lang="'+k+'">'+v+'</span>'+(lang===k?I('check',15):''),active(k===lang))).join('')}</div></div>
  ${action('theme',I(dark?'sun':'moon',20),'iconBtn',T('Cambiar tema','Change theme'))}
  </div></div>`;
- $('footer').innerHTML=`<div class="shell foot">${page==='tree'&&mode!=='branches'&&mode!=='universal'?`<span>${I('hand',15)} ${T('Arrastra para mover el árbol','Drag to pan')} <b>·</b> ${T('Usa la rueda para hacer zoom','Scroll to zoom')}</span>`:'<span>Linux Atlas</span>'}${action('sources',I('book-open',16)+T('Fuentes y metodología','Sources and methodology'))}</div>`;
+ $('footer').innerHTML=`<div class="shell foot">${page==='tree'&&mode!=='branches'&&mode!=='universal'?`<span>${I('hand',15)} ${T('Arrastra para mover el árbol','Drag to pan')} <b>·</b> ${PHASE>=4?wheelHint():T('Usa la rueda para hacer zoom','Scroll to zoom')}</span>`:'<span>Linux Atlas</span>'}${action('sources',I('book-open',16)+T('Fuentes y metodología','Sources and methodology'))}</div>`;
 }
 function heading(title,sub,tools=''){
  return `<div class="intro"><div><h1>${I('terminal', 28)}<span>${title}</span></h1><p>${sub}</p></div>${tools?`<div class="toolbar">${tools}</div>`:''}</div>`;
@@ -101,7 +101,13 @@ function graphPath(x,y,u,v,pct=.5){
 const land = Object.values(WORLD).map(country => country[4]).join(' ');
 function mapBackdrop(){
  if (!land) return '';
- return `<svg class="land" viewBox="0 0 1080 450" preserveAspectRatio="none" aria-hidden="true">
+ return `<svg class="meridians" viewBox="0 0 1080 450" preserveAspectRatio="none" aria-hidden="true">
+   <g fill="none" stroke="currentColor" stroke-width=".75">
+    ${[138,268,380,460,510].map(r=>`<ellipse cx="540" cy="225" rx="${r}" ry="270"/>`).join('')}
+    ${[-2,-1,1,2].map(j=>`<path d="M0 ${225+j*70} Q540 ${225+j*116} 1080 ${225+j*70}"/>`).join('')}
+    <path d="M0 225H1080 M540 0V450" stroke-dasharray="3 6"/>
+   </g>
+  </svg><svg class="land" viewBox="0 0 1080 450" preserveAspectRatio="none" aria-hidden="true">
   <defs><pattern id="atlas-dots" width="5" height="5" patternUnits="userSpaceOnUse">
    <circle cx="2.5" cy="2.5" r="1.45" fill="currentColor"/>
   </pattern></defs>
@@ -195,7 +201,7 @@ function summary(id){
  let o=S[id],children=kids(id).filter(d=>d.year<=year);
  return `${headingCard(o)}<div class="relate">
  ${children.length?`<h4>${id==='linux'?T('Ramas principales','Main branches'):T('Derivadas','Derivatives')}</h4><div class="relatives">${children.slice(0,5).map(d=>action('goto:'+d.id,logo(d.id,24),'child',d.name)).join('')}${children.length>5?action('profile:'+id,'+'+(children.length-5),'child more',T('Ver todas','View all')):''}</div>`:`<h4>${T('Rama de origen','Parent branch')}</h4>${o.p==="-"?T("Primera versión del núcleo","First kernel release"):chip(o.p)}`}</div>
- <div class="cardActions">${action('focus:'+id,I('route',18),'btn',T('Aislar linaje','Isolate lineage'))}${action('profile:'+id,T('Ver ficha','View profile')+I('arrow-right',17),'primary')}</div>`;
+ <div class="cardActions">${action('focus:'+id,I('route',18),'btn',T('Aislar linaje','Isolate lineage'))}${PHASE>=4?releaseAtlas.launchLink(id):''}${action('profile:'+id,T('Ver ficha','View profile')+I('arrow-right',17),'primary')}</div>`;
 }
 const chip=id=>action('profile:'+id,logo(id,22)+name(id),'chip');
 function detail(id){
@@ -342,7 +348,7 @@ function render(){
  vp.addEventListener('pointerleave', clearHighlight);
  vp.addEventListener('focusin', highlight);
  vp.addEventListener('focusout', clearHighlight);
- vp.onwheel=e=>{if(e.target.closest('.zoom'))return;e.preventDefault();zoom(Math.exp(-Math.max(-130,Math.min(130,e.deltaY))*.0016),e)};
+ vp.onwheel=e=>{if((!full&&!e.altKey)||e.ctrlKey||e.metaKey||e.target.closest('.zoom'))return;e.preventDefault();zoom(Math.exp(-Math.max(-130,Math.min(130,e.deltaY))*.0016),e)};
  vp.onpointerdown=e=>{
    if(e.button!==0||e.target.closest('button:not(.node),.miniMap'))return;
    drag={id:e.pointerId,x:e.clientX,y:e.clientY,a:view.x,b:view.y,moved:false};
@@ -355,8 +361,15 @@ function render(){
  };
  vp.onpointerup=vp.onpointercancel=()=>{drag=null;vp.classList.remove('dragging')};
 }
+// Animate explicit navigation only. Filtering and resizing keep the reading position still.
+function revealAtlas(element, node=false){
+ if(!element?.animate || matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const frames=node ? [{transform:'scale(.86)'},{transform:'scale(1)'}]
+   : [{opacity:.76,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}];
+ element.animate(frames,{duration:node?235:170,easing:'cubic-bezier(.2,.8,.25,1)'});
+}
 function navigate(k){
- pause();closeLayer();page=k;full=false;render();window.scrollTo(0,0);
+ pause();closeLayer();page=k;full=false;render();window.scrollTo(0,0);revealAtlas($('main .intro'));
 }
 function hideMenus(except){$$('.menu').forEach(el=>{if(el!==except)el.hidden=true})}
 document.addEventListener('click',e=>{
