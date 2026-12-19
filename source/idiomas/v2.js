@@ -66,12 +66,16 @@ function treeControls(){
  ${mode==='branches'?action('expand',I(full?'minimize':'maximize',17),'tool',T('Ampliar','Expand')):''}</div></div>`;
 }
 function tree(){
- if(mode==='universal')return universe();
+ if(PHASE>=4&&studio.special())return studio.intro()+studio.renderScene();
+ return (PHASE>=4?studio.intro():'')+linuxTree();
+}
+function linuxTree(){
+ if(mode==='universal')return (PHASE>=4?studio.bar():'')+universe();
  if(mode==='overview'&&!fam&&matchMedia('(max-width:680px)').matches&&!'linux debian ubuntu mint redhat fedora stream rhel rocky slack suse opensuse arch manjaro gentoo chromium chrome'.split(' ').includes(selected)){mode='branches';setFocus(selected)}
  const total=available(fam).length;
  return heading(fam?famName(fam):T('Genealogía de Linux','Linux genealogy'),
  isolated?T('Linaje de','Lineage of')+' '+S[selected].name:mode==='overview'?T('Elige una familia o abre «Ramas» para recorrer el catálogo completo.','Explore the main lines or open Branches to browse the full catalog.'):(many(`${total} entrées dans la sélection.`,`${total} registres en aquesta selecció.`,`選択範囲には${total}件あります。`,`Kaypi ${total} willaykuna tiyan.`)||T(`${total} registros en esta selección.`,`${total} records in this selection.`)),
- familyMenu()+action('catalog',I('layout-grid',17)+T('Catálogo','Catalog')+`<small>${all.length-1}</small>`,'btn'))+oldTree()+(PHASE>=4&&!full?shortcuts():'');
+ familyMenu()+action('catalog',I('layout-grid',17)+T('Catálogo','Catalog')+`<small>${all.length-1}</small>`,'btn'))+(PHASE>=4?studio.bar():'')+oldTree()+(PHASE>=4&&!full?shortcuts():'');
 }
 function launchHistory(){
  const counts = Array(36).fill(0);
@@ -101,6 +105,7 @@ function changeYear(value){
  if(!visible(S[selected])){
    selected=lineage(selected).reverse().find(id=>visible(S[id]))||'linux';isolated=false;
  }
+ if(PHASE>=4&&studio.isTree()){studio.liveYear();return}
  if(mode==='radial')orbitPage=0;
  const before=$('.forest')?.scrollTop;
  const slider=$('#range');
@@ -180,6 +185,13 @@ function afterPaint(){
 }
 function extendedActions(a,id,b){
  if(a!=='play'&&timer){pause();if($('.playtime')){$('.playtime').innerHTML=I('play',18);$('.playtime').title=T('Reproducir historia','Play history')}}
+ if(PHASE>=4){
+  if(studio.change(a,id))return true;
+  if(a==='home')studio.home();
+  if(['show','goto','focus','family'].includes(a)){
+   studio.linux();studio.reset();studio.updateLink();
+  }
+ }
  if(PHASE>=4&&exploreAction(a,id))return true;
  if(PHASE>=3&&phaseThree(a,id,b))return true;
  if(PHASE>=4&&phaseFour(a,id,b))return true;

@@ -66,7 +66,7 @@ function nav(){
  <div class="menu" hidden>${languages.map(([k,v])=>action('lang:'+k,'<span lang="'+k+'">'+v+'</span>'+(lang===k?I('check',15):''),active(k===lang))).join('')}</div></div>
  ${action('theme',I(dark?'sun':'moon',20),'iconBtn',T('Cambiar tema','Change theme'))}
  </div></div>`;
- $('footer').innerHTML=`<div class="shell foot">${page==='tree'&&mode!=='branches'&&mode!=='universal'?`<span>${I('hand',15)} ${T('Arrastra para mover el árbol','Drag to pan')} <b>·</b> ${PHASE>=4?wheelHint():T('Usa la rueda para hacer zoom','Scroll to zoom')}</span>`:'<span>Linux Atlas</span>'}${action('sources',I('book-open',16)+T('Fuentes y metodología','Sources and methodology'))}</div>`;
+ $('footer').innerHTML=`<div class="shell foot">${page==='tree'&&!(PHASE>=4&&studio.special())&&mode!=='branches'&&mode!=='universal'?`<span>${I('hand',15)} ${T('Arrastra para mover el árbol','Drag to pan')} <b>·</b> ${PHASE>=4?wheelHint():T('Usa la rueda para hacer zoom','Scroll to zoom')}</span>`:'<span>Linux Atlas</span>'}${action('sources',I('book-open',16)+T('Fuentes y metodología','Sources and methodology'))}</div>`;
 }
 function heading(title,sub,tools=''){
  return `<div class="intro"><div><h1>${I('terminal', 28)}<span>${title}</span></h1><p>${sub}</p></div>${tools?`<div class="toolbar">${tools}</div>`:''}</div>`;
@@ -199,7 +199,7 @@ function facts(o){
 }
 const statusPill=o=>o.archived?archiveStatus(o):retired.has(o.id)?`<span class="status old">${T('Histórica','Historical')}</span>`:`<span class="status">${T('Activa','Active')}</span>`;
 function headingCard(o){
- return `<div class="art">${panorama(o)}<div class="badge">${logo(o.id,56)}</div></div><div class="desc"><div class="pTitle"><h2>${o.name}</h2>${o.id==='linux'?'':statusPill(o)}</div><p>${profileText(o)}</p>${facts(o)}</div>`;
+ return `${PHASE>=4?holograms.markup(o.id):`<div class="art">${panorama(o)}<div class="badge">${logo(o.id,56)}</div></div>`}<div class="desc"><div class="pTitle"><h2>${o.name}</h2>${o.id==='linux'?'':statusPill(o)}</div><p>${profileText(o)}</p>${facts(o)}</div>`;
 }
 function summary(id){
  let o=S[id],children=kids(id).filter(d=>d.year<=year);
@@ -332,6 +332,7 @@ function render(){
  $('main').className='shell '+page;
  $('main').innerHTML=({tree,time:timeline,kernel:kernels,compare:comparison,...(PHASE>=4?{world,study,museum:desktopMuseum,releases:releaseAtlas.render,anatomy:anatomyLab,terminal:terminalPage}:{})})[page]();
  position();afterPaint();
+ if(PHASE>=4){studio.mount();inputLab.mount()}
  if(PHASE>=4 && page==='world' && worldView==='globe')mountGlobe();
  if(page==='terminal'){
   const out=$('#cmdOutput');out.scrollTop=out.scrollHeight;
@@ -393,8 +394,8 @@ function traceLineage(){
      {duration:430,delay:330*i/paths.length,fill:'both',easing:'ease-in-out'}).finished.finally(()=>ray.remove());
  });
 }
-function navigate(k){
- pause();closeLayer();page=k;full=false;render();window.scrollTo(0,0);revealAtlas($('main .intro'));
+function navigate(k,push=false){
+ pause();closeLayer();page=k;full=false;if(PHASE>=4)studio.updateLink(push);render();window.scrollTo(0,0);revealAtlas($('main .intro'));
 }
 function hideMenus(except){$$('.menu').forEach(el=>{if(el!==except)el.hidden=true})}
 document.addEventListener('click',e=>{
@@ -408,7 +409,7 @@ document.addEventListener('click',e=>{
  case 'theme': dark=!dark;setPref('theme',dark?'dark':'light');render();break;
  case 'lang':if(!slots.has(id))break;lang=id;setPref('lang',lang);render();break;
  case 'language':case 'families': b.nextElementSibling.hidden=!b.nextElementSibling.hidden;break;
- case 'tab':navigate(id);break;
+ case 'tab':if(PHASE>=4&&id==='tree'&&page==='tree'&&$('.welcome')){studio.change('welcome');break}navigate(id);break;
  case 'overview':if(PHASE>=4 && ['windows','mac','ios'].includes(id))openLayer('overview',id);break;
  case 'editions':if(PHASE>=4 && releaseSystems[id])editionAtlas.launch(id);break;
  case 'releases':if(PHASE>=4 && releaseSystems[id])releaseAtlas.open(id);break;

@@ -1,0 +1,20 @@
+atlas-hologram{position:relative;isolation:isolate;display:block;height:clamp(174px,13vw,220px);color:#a2ecff;overflow:hidden;background:radial-gradient(ellipse at 50% 86%,#23caff66,transparent 34%),radial-gradient(ellipse at 52% 23%,#313c8999,transparent 65%),linear-gradient(147deg,#041738,#0b0e2b 65%,#261656)}
+atlas-hologram::before,atlas-hologram::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
+atlas-hologram::before{background:radial-gradient(1px 1px at 40% 33%,#96f6ff99,transparent) 0 0/43px 37px,radial-gradient(1.5px 1.5px at 75% 2%,#80dbff77,transparent) 0 0/61px 48px}
+atlas-hologram::after{background:linear-gradient(90deg,#769aff45 1px,transparent 1px),linear-gradient(#597cf955 1px,transparent 1px);background-size:23px 23px;transform:perspective(135px) rotateX(68deg) scale(1.8);transform-origin:center 90%;mask-image:linear-gradient(transparent 56%,black)}
+atlas-hologram canvas{display:block;position:absolute;left:50%;transform:translateX(-50%);top:1%;height:80%;max-width:90%;aspect-ratio:1;cursor:grab;touch-action:none;filter:drop-shadow(0 0 4px #7deaff77) drop-shadow(0 0 13px #1589fe99)}
+atlas-hologram canvas:active{cursor:grabbing}
+.holo-disc{position:absolute;top:78%;height:17%;left:50%;transform:translateX(-50%);aspect-ratio:5.4;border-radius:50%;background:radial-gradient(ellipse,#f4ffff 0%,#82fdff 6%,#44aaffaa 26%,#0a316477 33%,#14367f55 54%,#111537 72%);border:1.6px solid #73eaff;box-shadow:0 2px #216197,0 5px #02091b,0 6px #9582ff,0 6px 22px #1e96ff,inset 0 0 12px #25cdff}
+.holo-disc i{position:absolute;width:auto;height:auto;display:block;background:none;margin:0;border:1.5px solid #69f7ff;border-radius:50%;box-shadow:0 0 8px #39eaff;inset:13%}
+.holo-disc i:nth-child(2){inset:25%;border-width:2px}
+.holo-disc i:last-child{inset:-17%;border-style:dashed;opacity:.6}
+.holo-ray{position:absolute;left:50%;transform:translateX(-50%);height:70%;bottom:13%;aspect-ratio:1.44;clip-path:polygon(0 0,100% 0,65% 100%,35% 100%);background:linear-gradient(transparent,#80ffff88),repeating-linear-gradient(90deg,#8fd6ff30 0 1px,transparent 1px 7px);mask-image:linear-gradient(transparent,#0006 33%,#000)}
+.spin-logo{position:absolute;right:12px;bottom:12px;border-radius:50%;width:32px;height:32px;color:inherit;background:#122857c9;border:1px solid #6187b4}
+.spin-logo:hover,.spin-logo:focus-visible{color:white;border-color:currentColor}
+.turn-hint{position:absolute;left:12px;top:10px;max-width:25%;font:550 11px var(--display);display:flex;align-items:center;gap:4px;opacity:.88;pointer-events:none}
+.treegrid>aside atlas-hologram,.profile atlas-hologram,.overview atlas-hologram{margin-bottom:17px;border-bottom:1px solid var(--line)}
+.profile atlas-hologram,.overview atlas-hologram{height:clamp(186px,24vh,260px)}
+@media(max-height:795px) and (min-width:901px){.treegrid>aside atlas-hologram{height:148px}}
+@media(max-width:390px){.turn-hint{font-size:10px;max-width:66px}}
+
+.welcome-actions .btn.primary{width:auto;flex:none}

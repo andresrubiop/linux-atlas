@@ -4,6 +4,16 @@ El sitio se publica en GitHub Pages a partir del archivo `index.html` en la raí
 
 El atlas ofrece seis idiomas y conserva la genealogía, la cronología, el explorador de núcleos, las comparativas con Windows y macOS, el mapa y las actividades. Incluye 54 fichas detalladas, 402 registros históricos y la ficha del núcleo Linux. La revisión lingüística del kichwa por hablantes sigue pendiente.
 
+## Portada, genealogías y anatomía
+
+- La entrada principal presenta el papel de Linux en servidores, ordenadores y teléfonos y sitúa Windows, macOS, Android e iOS en su contexto. La introducción se cierra con la X y se recupera desde el título Linux Atlas o el botón de información en Genealogía. El estado se guarda localmente.
+- En `source/idiomas/`, `studio.js` coordina la plataforma, la vista y el historial del navegador. Las rutas combinan `linux`, `windows`, `mac`, `android` o `ios` con `2d`, `3d` o `anatomy`. Ejemplos de acceso directo son [Linux 3D](https://andresrubiop.github.io/linux-atlas/#linux-3d), [macOS 2D](https://andresrubiop.github.io/linux-atlas/#mac-2d) y [Anatomía de Android](https://andresrubiop.github.io/linux-atlas/#android-anatomy).
+- `projection.js` da volumen a los logotipos y proyecta sus puntos en Canvas con control de profundidad. Algunos registros usan monogramas. Los hologramas son simulaciones interactivas que funcionan sin WebGL ni servicios externos. La entrada breve respeta el movimiento reducido. El giro continuo del árbol se activa manualmente.
+- `gene-data.js` construye el árbol de Linux con el núcleo y los 456 registros del catálogo. Las otras vistas reúnen las versiones base documentadas y sus antecedentes. La leyenda distingue sucesión de versiones, parentesco e integración. El alcance de los historiales se detalla en [COBERTURA.md](COBERTURA.md). `gene-scene.js` dibuja y gestiona la cámara. Arrastrar gira, Mayús y arrastrar desplaza, Alt y rueda o un gesto de pinza cambia la escala. La lista permite encontrar nodos que se solapan.
+- `lab.js` y `lab.css` guían una operación ilustrativa de calculadora en seis etapas. El selector conserva la etapa al cambiar de plataforma. La demostración usa GNOME con Wayland, Win32, AppKit, Android Views y UIKit como ejemplos. Las implementaciones concretas de cada calculadora pueden variar. Los enlaces de los pasos llevan a su documentación.
+- [El modelo isométrico](source/idiomas/figure/README.md) tiene una variante de escritorio y otra táctil. Para regenerarlas con la skill Anatomy, ejecuta `node source/idiomas/figure/build.mjs --audit`. La compilación normal incorpora los SVG, el CSS y la licencia MIT ya guardados. El HTML sigue funcionando sin conexión.
+- `npm --prefix source test` incluye `studio-check.cjs`. Comprueba el giro de los emblemas, la cámara, el filtro de familias, las rutas, la vuelta desde una ficha y la comparación de las cinco plataformas. Tras cambiar glifos japoneses, actualiza la fuente antes de compilar. Las nuevas capturas de referencia son [Genealogía 3D](docs/holograma.png) y [Anatomía](docs/anatomia.png).
+
 ## Edición
 
 - Los datos en español e inglés están en `source/src/` y en los módulos JavaScript de `source/idiomas/`. Los registros históricos, la geografía y las imágenes se cargan desde `source/idiomas/data/`.
@@ -21,7 +31,7 @@ La compilación de la fase 4 añade varios pares de archivos JS y CSS a partir d
 
 - `explore` define el menú, los temas, el arranque opcional, el minimapa, el comparador de linajes, la terminal simulada y el gráfico de requisitos de Ubuntu Desktop. La función `L` recibe textos en el orden español, inglés, francés, catalán, japonés y kichwa.
 - `globe` convierte las costas de `WORLD` en una proyección ortográfica interactiva sobre canvas. Usa los países de `regions` en `v4.js`. Al añadir un país, revisa la lista de continentes.
-- `museum` genera los escritorios y la anatomía. `insights` calcula las estadísticas y clasifica las recomendaciones. Las reglas del asistente se encuentran en `options` y `suggestions`.
+- `museum` genera los escritorios y aporta textos sobre las capas de Linux a `lab`. `insights` calcula las estadísticas y clasifica las recomendaciones. Las reglas del asistente se encuentran en `options` y `suggestions`.
 - `explore-check.cjs` prueba las interacciones durante la verificación general. Para ampliar el repertorio japonés, usa FontTools y Brotli con la colección regular de Noto Sans CJK antes de compilar.
 
 ```sh

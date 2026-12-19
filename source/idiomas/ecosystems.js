@@ -11,7 +11,7 @@ const releaseProfile=id=>S[id]?'profile:'+id:'overview:'+id;
 function platformOverview(id){
  const system=releaseSystems[id];
  const roots=id==='windows'?['win1','win9','nt','windows','wsl']:['mach','bsd','darwin',id];
- return `<div class="padded"><h2>${logo(id,30)} ${system.name}</h2>
+ return holograms.markup(id)+`<div class="padded"><h2>${logo(id,30)} ${system.name}</h2>
   <p>${releaseFamily(system.f)} · ${system.year}</p>
   ${platformLinks(id)}
   <div class="platform-path">${roots.map(key=>`<section>

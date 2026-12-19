@@ -1,0 +1,82 @@
+const assert = require('node:assert/strict');
+
+module.exports=async function checkStudio(page){
+ const click = key => page.locator(`[data-a="${key}"]:visible`).first().click();
+ const drawing=page.locator('#gene-scene canvas');
+ const emit=async key=>page.evaluate(k=>document.querySelector(`[data-a="${k}"]`).click(),key);
+ await click('home');
+ const logo=page.locator('.welcome atlas-hologram canvas');
+ await page.waitForFunction(()=>document.querySelector('.welcome canvas')?.dataset.angle);
+ assert.ok(await logo.evaluate(c=>c.getContext('2d').getImageData(20,20,260,260).data.some(v=>v>0)));
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await click('dimension:3d');
+ await page.waitForFunction(()=>document.querySelector('#gene-scene canvas')?.dataset.nodes==='457');
+ assert.match(page.url(),/#linux-3d$/);
+ const drag=async target=>{
+  const r=await target.boundingBox();
+  await page.mouse.move(r.x+r.width*.49,r.y+r.height*.41);
+  await page.mouse.down();
+  await page.mouse.move(r.x+r.width*.73,r.y+r.height*.58,{steps:5});
+  await page.mouse.up();
+  await page.waitForTimeout(80);
+ };
+ const emblem=page.locator('.treegrid atlas-hologram canvas');
+ await page.waitForFunction(()=>document.querySelector('.treegrid atlas-hologram canvas')?.dataset.angle);
+ const angle=await emblem.getAttribute('data-angle');
+ await drag(emblem);
+ assert.notEqual(await emblem.getAttribute('data-angle'),angle);
+ await drag(drawing);
+ assert.notEqual(await drawing.getAttribute('data-yaw'),'0.000');
+ await click('cam:reset');
+ await drawing.focus();
+ await page.keyboard.press('ArrowRight');
+ await page.waitForFunction(()=>document.querySelector('#gene-scene canvas')?.dataset.yaw==='0.180');
+ await page.selectOption('#gene-pick','mint');
+ assert.match(await page.locator('.pTitle h2').textContent(),/Linux Mint/);
+ await click('studioProfile');
+ assert.equal(await page.locator('#modal atlas-hologram').count(),1);
+ await page.keyboard.press('Escape');
+ await click('family:deb');
+ assert.ok(await page.locator('#gene-pick option').count()<200);
+ await click('year:2004');
+ assert.equal(await page.locator('#gene-pick option[value="mint"]').count(),0);
+ await click('year:2026');
+ await click('family:');
+ await click('treeOS:windows');
+ await click('dimension:2d');
+ assert.equal(await page.locator('#gene-pick option').count(),94);
+ await page.selectOption('#gene-pick',{label:'XP · 2001'});
+ await click('studioProfile');
+ assert.match(await page.locator('#release-card-title').textContent(),/Windows XP/);
+ await click('treeBack');
+ assert.equal(await page.locator('#gene-pick option:checked').textContent(),'XP · 2001');
+ for(const os of ['windows','mac','android','ios','linux']){
+  await click('treeOS:'+os);
+  await emit('dimension:3d');
+  await page.waitForFunction(()=>Number(document.querySelector('#gene-scene canvas')?.dataset.nodes)>18);
+  const valid=await page.evaluate(os=>{
+   const {nodes,lookup}=geneData(os);
+   const releases=releaseAtlas.records(os).filter(r=>!r.base);
+   return [nodes.every(n=>n.parents.every(p=>lookup.has(p.id))&&Number.isFinite(n.year)),
+    os==='linux'||releases.every(r=>nodes.some(n=>n.version===r.key))];
+  },os);
+  assert.deepEqual(valid,[true,true],os);
+  await click('anatomyOS:'+os);
+  assert.match(page.url(),new RegExp('#'+os+'-anatomy$'));
+  assert.equal(await page.locator('.iso-svg').count(),1);
+  await page.locator('.bench-path [data-part-step="1"]').click();
+  assert.match(await page.locator('.arch-detail').textContent(),/Linux|XNU|Windows NT/);
+  await page.locator('.bench-path button[aria-pressed=true]').press('End');
+  assert.equal(await page.locator('.answer').textContent(),'42');
+  await click('treeBack');
+ }
+ await click('anatomyOS:linux');
+ await page.locator('.bench-path [data-part-step="4"]').click();
+ await click('anatomyOS:ios');
+ assert.match(await page.locator('.mu-demo').textContent(),/touchUpInside/);
+ assert.equal(await page.locator('.mu-lab').getAttribute('data-stage'),'4');
+ await page.goBack();
+ await page.waitForFunction(()=>studio.os==='linux'&&document.querySelector('.mu-demo')?.textContent.includes('GtkButton'));
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ await click('home');
+};

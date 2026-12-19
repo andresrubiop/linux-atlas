@@ -8,7 +8,9 @@
 
 Explora la historia de Linux desde sus raíces en Unix y GNU hasta sus ramas para escritorio, servidores y dispositivos móviles. El selector de idioma conserva la vista y la selección. Puedes usar el atlas en español, inglés, francés, catalán, japonés y kichwa unificado del Ecuador. La traducción al kichwa está abierta a revisión lingüística.
 
-- **Holograma** es el tema inicial. El pulso de luz recorre el linaje seleccionado y se detiene. Los títulos usan Orbitron y los controles, Oxanium.
+- Arrastra el **holograma de Tux** en la portada para girarlo. También puedes girar los emblemas de las fichas. Si cierras la introducción, pulsa **Linux Atlas** para verla de nuevo.
+- En [**Genealogía 3D**](https://andresrubiop.github.io/linux-atlas/#linux-3d), elige Linux, Windows, macOS, Android o iOS. Arrastra para girar, mantén Mayús al arrastrar para desplazar la vista y usa dos dedos para ampliar. Selecciona un nodo en el árbol o en la lista y pulsa **Ver ficha**. El selector **2D** conserva el sistema.
+- En [**Anatomía**](https://andresrubiop.github.io/linux-atlas/#linux-anatomy), sigue en seis pasos lo que ocurre al pulsar el signo igual en una calculadora. Cambia de sistema en cualquier paso para comparar el recorrido de un clic o un toque. [Ver una captura](docs/anatomia.png)
 - En **Genealogía**, mueve el control de año o pulsa ▶ para recorrer la historia. Pasa el cursor por un logo o selecciónalo con el teclado para iluminar su linaje. Las barras muestran cuántos registros del catálogo comenzaron cada año. Pulsa una para ir a ese año. El resumen muestra una selección. Abre **Ramas** para recorrer el catálogo completo.
 - En **Universal**, sigue las conexiones entre Unix, BSD, GNU, Linux, Windows y los sistemas de Apple. La leyenda distingue herencia, influencia, integración, sucesión y compatibilidad.
 - En **Comparativa**, elige entre dos y cuatro sistemas. En **Kernels**, sigue paso a paso la lectura de un archivo en Linux.
@@ -25,7 +27,7 @@ Abre **Explorar** con el botón de nueve puntos en la barra superior. Desde ahí
 - En **Globo 3D**, arrastra la esfera o usa las flechas. Filtra por continente, país y año de origen. Los arcos enlazan cada proyecto con su antepasado más cercano que tiene país documentado.
 - En **Terminal**, prueba `neofetch`, `atlas ubuntu`, `history debian`, `tree linux` o `compare arch fedora`. El simulador consulta solo el catálogo. Usa las flechas arriba y abajo para recuperar comandos y `clear` para limpiar la pantalla.
 - En **Linajes**, elige dos entradas para descubrir su último antepasado común. Al ampliar el árbol de **Genealogía**, pulsa en el minimapa para desplazarte.
-- En **Escritorios → Ediciones y requisitos**, combina el tipo de edición, la distribución, la versión y el entorno. La máquina del tiempo reúne 598 fichas de 99 sistemas con capturas o ilustraciones, enlaces a documentación y cifras de hardware cuando están publicadas. **Historia de los escritorios** conserva el recorrido por décadas de GNOME, KDE y Xfce. **Anatomía de Linux** sigue un clic por seis capas.
+- En **Escritorios → Ediciones y requisitos**, combina el tipo de edición, la distribución, la versión y el entorno. La máquina del tiempo reúne 598 fichas de 99 sistemas con capturas o ilustraciones, enlaces a documentación y cifras de hardware cuando están publicadas. **Historia de los escritorios** conserva el recorrido por décadas de GNOME, KDE y Xfce.
 - En **Estadísticas**, abre una barra para consultar las fichas correspondientes. El **Recomendador** explica las coincidencias según equipo, experiencia, uso y preferencias. Verifica la compatibilidad de tu hardware en la web del proyecto.
 
 Hay 54 fichas detalladas y 402 registros históricos breves, además de una ficha del núcleo Linux. El mapa localiza 77 registros en 32 países. Las gráficas cuentan entradas del catálogo. Las cifras incluyen etapas y ediciones de algunos proyectos. La ausencia de fecha de cierre no confirma que un proyecto siga activo.
@@ -36,7 +38,9 @@ Para usarlo sin conexión, guarda `index.html` y ábrelo en un navegador. No req
 
 Explore Linux history from its Unix and GNU roots to desktop, server and mobile branches. The language menu preserves your current view and selection. The atlas is available in Spanish, English, French, Catalan, Japanese and Ecuadorian Unified Kichwa. The Kichwa translation is open for linguistic review.
 
-- **Hologram** is the default theme. A light pulse traces the selected lineage once. Headings use Orbitron and controls use Oxanium.
+- Drag the **Tux hologram** on the welcome screen to rotate it. The emblems on profiles rotate too. Select **Linux Atlas** to reopen the introduction.
+- In [**3D Genealogy**](https://andresrubiop.github.io/linux-atlas/#linux-3d), choose Linux, Windows, macOS, Android or iOS. Drag to orbit, Shift-drag to pan and pinch to zoom. Select a node on the tree or in the list and choose **View profile**. Switching to **2D** keeps your chosen system.
+- In [**Anatomy**](https://andresrubiop.github.io/linux-atlas/#linux-anatomy), follow six steps from pressing the equals sign on a calculator to seeing the result. Switch systems at any step to compare how they handle a click or a tap. [View a screenshot](docs/anatomia.png)
 - In **Genealogy**, drag the year slider or press ▶ to play through the years. Hover over a logo or focus it with the keyboard to trace its ancestry. Each bar counts catalog entries that started that year. Select a bar to jump to that year. Open **Branches** for the full catalog.
 - In **Universal**, follow connections across Unix, BSD, GNU, Linux, Windows and Apple systems. The legend distinguishes code lineage, influence, integration, succession and compatibility.
 - In **Comparison**, choose two to four systems. In **Kernels**, follow a Linux file read step by step.
@@ -53,7 +57,7 @@ Open **Explore** using the nine-dot button in the header. You can switch themes 
 - Drag the **3D globe** or rotate it with the arrow keys. Filter by continent, country and starting year. Arcs connect projects to their nearest ancestor with a documented country of origin.
 - In **Terminal**, try `neofetch`, `atlas ubuntu`, `history debian`, `tree linux` or `compare arch fedora`. The simulator only queries the catalog. Use the up and down arrows for previous commands and `clear` to clear the screen.
 - In **Lineages**, select two entries to find their last common ancestor. Zoom in on the **Genealogy** tree and click its minimap to move around.
-- In **Desktops → Editions and requirements**, choose an edition type, distribution, release and environment. Browse 598 entries across 99 systems, with screenshots or illustrations, documentation and hardware figures where available. **Desktop history** covers GNOME, KDE and Xfce across three decades. **Linux anatomy** follows a click across six layers.
+- In **Desktops → Editions and requirements**, choose an edition type, distribution, release and environment. Browse 598 entries across 99 systems, with screenshots or illustrations, documentation and hardware figures where available. **Desktop history** covers GNOME, KDE and Xfce across three decades.
 - In **Statistics**, expand a bar to browse matching profiles. **Distro finder** explains matches based on hardware, experience, use and preferences. Check hardware compatibility on the project website.
 
 The atlas includes 54 detailed profiles, 402 short historical records and a Linux kernel profile. The map locates 77 entries in 32 countries. Charts count catalog records, including distinct periods and editions of some projects. A missing end date does not confirm current activity.

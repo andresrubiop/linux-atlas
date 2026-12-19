@@ -310,6 +310,7 @@ const releaseAtlas = (() => {
    </div>
    <div class="rel-name">${logo(system.id,38)}<h2 id="release-card-title">${esc(row.product||system.name)} <span>${esc(row.label)}</span></h2></div>
    <div class="rel-type-tags">${chips(row.types)}</div>
+   ${['windows','mac','ios','android'].includes(system.id)&&!row.base&&!selected?.image?`<div class="rel-mobile-logo">${holograms.markup(system.id)}</div>`:''}
    ${row.base||children?`<div class="rel-parent">${row.base?
     press('parent',row.base,parentText+' · '+esc(row.base),false):
     press('children',row.key,updateText()+' · '+formatted(children),false)}</div>`:''}
@@ -401,8 +402,8 @@ const releaseAtlas = (() => {
   const description=L('Consulta lanzamientos, actualizaciones puntuales e imágenes fechadas por sistema.','Browse releases, point updates and dated images by system.','Parcourez les versions, les mises à jour et les images datées par système.','Consulta llançaments, actualitzacions puntuals i imatges datades per sistema.','システムごとにリリース、ポイント更新、日付付きイメージを確認できます。','Sapan llikapa rikchaykunata, mushukyachiykunata, punchayuk shuyukunata rikuy.');
   const terms=L('Buscar versión, año o entorno','Find a release, year or desktop','Chercher une version, une année ou un bureau','Cerca una versió, any o escriptori','版・年・デスクトップを検索','Rikchayta, watata uta hampatata mashkay');
   const coverage=L('Índice de fuentes consultadas hasta','Sources indexed through','Sources indexées jusqu’au','Fonts indexades fins al','資料の確認日','Pukyukuna rikushka pacha');
-  return heading(headingText,description,state.system==='linux'?action('tab:kernel',I('cpu',16)+coreMenu(),'btn'):
-    action('editions:'+state.system,I('monitor',16)+'Desktop Time Machine','btn'))+
+  return heading(headingText,description,studio.back()+(state.system==='linux'?action('tab:kernel',I('cpu',16)+coreMenu(),'btn'):
+    action('editions:'+state.system,I('monitor',16)+'Desktop Time Machine','btn')))+
     platformRail(state.system)+`<section class="panel rel-browser"><div class="rel-controls">${familySelector()}${selector()}
     <label class="rel-field"><span>${terms}</span><input type="search" id="rel-query" value="${esc(state.query)}" autocomplete="off"></label>
     </div><div id="rel-filters">${filters()}</div><div id="rel-results">${resultPanel()}</div>

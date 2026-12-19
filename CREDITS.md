@@ -361,3 +361,13 @@ Release cards attribute the upstream archives and publication records used for e
 - [Android 15](https://commons.wikimedia.org/wiki/File:Android_15_Homescreen_Screenshot.png) · The Android Open Source Project · Apache License 2.0
 - [Android 16](https://commons.wikimedia.org/wiki/File:Android_16_home_screen_screenshot.png) · Paowee · Apache License 2.0
 - [Android 17](https://commons.wikimedia.org/wiki/File:Android_17_screenshot.png) · Paowee · Apache License 2.0
+
+## Portada y Anatomía · Introduction and Anatomy
+
+- Contexto móvil · [Android Open Source Project](https://source.android.com/docs/setup/about) · [Apple, The App Store turns 10](https://www.apple.com/newsroom/2018/07/app-store-turns-10/)
+- Ilustraciones isométricas generadas con el kit Anatomy · © 2026 Ryan · [Licencia MIT](source/idiomas/figure/anatomy-license.txt)
+- Linux · [Arquitectura de Wayland](https://wayland.freedesktop.org/architecture.html)
+- Windows · [Controladores HID](https://learn.microsoft.com/en-us/windows-hardware/drivers/hid/keyboard-and-mouse-hid-client-drivers) · [Eventos de botón en Win32](https://learn.microsoft.com/en-us/windows/win32/controls/bn-clicked)
+- macOS · [Eventos de AppKit](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/EventOverview/EventArchitecture/EventArchitecture.html)
+- Android · [Sistema de entrada](https://source.android.com/docs/core/interaction/input)
+- iOS · [Eventos táctiles de UIKit](https://developer.apple.com/documentation/uikit/handling-touches-in-your-view)

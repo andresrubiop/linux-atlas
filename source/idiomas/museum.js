@@ -1,6 +1,6 @@
 // These views keep the selection in their own controls, including across theme/language renders.
 function desktopMuseum(){ return editionAtlas.render() }
-function anatomyLab(){ return atlasExhibits.anatomy() }
+function anatomyLab(){ return inputLab.render() }
 
 const atlasExhibits = (() => {
  const selectedIndex = (group, fallback=0) =>
@@ -194,7 +194,6 @@ const atlasExhibits = (() => {
  }
 
  // Diagram order describes roles. The guided example follows one Wayland input event.
- const route=[5,4,1,2,3,0];
  function layers(){
   return [
    [appsLabel(),'layout-grid','7 × 6 = 42','GNOME','apps.gnome.org/Calculator/',
@@ -222,61 +221,15 @@ const atlasExhibits = (() => {
     L('Pulsa y suelta el botón izquierdo sobre «=». El ratón USB comunica ambos cambios al equipo.','Press and release the left button over “=”. The USB mouse reports both changes to the computer.','Appuyez puis relâchez le bouton gauche sur « = ». La souris USB transmet les deux changements à l’ordinateur.','Prem i deixa anar el botó esquerre sobre «=». El ratolí USB comunica tots dos canvis a l’ordinador.','「=」の上で左ボタンを押して離します。USB マウスは両方の変化をコンピューターに伝えます。','«=» hawapi lluki ñitinata ñitishpa kachay. USB ukucha ishkantin kuyuyta antanikichikman willan.')]
   ];
  }
- function plate([name,icon],i){
-  return `<span class="mu-plate" aria-hidden="true">
-   <svg viewBox="0 0 220 88" fill="none" stroke="currentColor" stroke-linejoin="round">
-    <path class="mu-edge" d="M5 36v12l105 35 105-35V36L110 71Z"/>
-    <path class="mu-face" d="M5 36 110 1l105 35-105 35Z"/>
-    <path opacity=".5" d="M18 36 110 6l92 30-92 30Z M26 36h43l10-5h10m42 10h14l10-5h39M62 50l19-9h9m38-10h13l16-8"/>
-    <path stroke-width="3" stroke-dasharray="3 4" d="m20 47 35 12m143-11-35 12"/>
-   </svg>${I(icon,26)}</span>
-   <span class="mu-line"></span><span class="mu-label"><small>0${i+1}</small>${name}</span>`;
- }
- function lesson(rows,i){
-  const [name,icon,code,ref,url,info,example]=rows[i];
-  return `<div class="mu-eyebrow">${I(icon)}${L('Capa','Layer','Couche','Capa','レイヤー','Pata')} 0${i+1}</div>
-   <h2>${name}</h2><p>${info}</p>
-   <div class="mu-demo"><code>${code}</code><p>${example}</p></div>
-   <div class="mu-links">${link(url,ref)}${i===2?link('www.x.org/','X.Org')+link('wayland.freedesktop.org/docs/html/apa.html','wl_pointer'):''}</div>`;
- }
- function anatomy(){
-  const rows=layers(), i=selectedIndex('layers',5);
-  const title=L('Anatomía de Linux','Anatomy of Linux','Anatomie de Linux','Anatomia del Linux','Linux のしくみ','Linuxpa rakikuna');
-  const intro=L('Explora cada capa o sigue un clic en la calculadora de GNOME con Wayland.',
-   'Explore each layer or follow a click in GNOME Calculator on Wayland.',
-   'Explorez chaque couche ou suivez un clic dans la calculatrice de GNOME sous Wayland.',
-   'Explora cada capa o segueix un clic a la calculadora del GNOME amb Wayland.',
-   '各層を選ぶか、Wayland 上の GNOME 電卓でクリックの流れを追いましょう。',
-   'Sapan patata rikuy uta Waylandwan GNOME yupakpi shuk ñitina ñanta katiy.');
-  return heading(title,intro)+`<section class="panel mu-lab">
-   ${group('layers',title,rows.map(plate),i)}
-   <div class="mu-detail"><div class="mu-steps">
-    <strong>${I('mouse-pointer-2',17)} 7 × 6 =</strong>
-    <button type="button" data-mu-step="-1" aria-label="${L('Paso anterior','Previous step','Étape précédente','Pas anterior','前の手順','Ñawpa puriy')}">${I('arrow-left')}</button>
-    <span>${route.indexOf(i)+1} / 6</span>
-    <button type="button" data-mu-step="1" aria-label="${L('Paso siguiente','Next step','Étape suivante','Pas següent','次の手順','Shamuk puriy')}">${I('arrow-right')}</button>
-   </div><div class="mu-lesson" aria-live="polite" aria-atomic="true">${lesson(rows,i)}</div></div>
-  </section>`;
- }
  document.addEventListener('click',event=>{
-  let btn=event.target.closest('[data-mu-pick],[data-mu-step]');
+  const btn=event.target.closest('[data-mu-pick]');
   if(!btn)return;
   const root=btn.closest('.mu-museum,.mu-lab');
-  if(btn.dataset.muStep){
-   const step=route.indexOf(selectedIndex('layers'))+Number(btn.dataset.muStep);
-   btn=root.querySelectorAll('[data-mu-pick]')[route[(step+route.length)%route.length]];
-  }
   if(btn.getAttribute('aria-pressed')==='true')return;
   const controls=btn.parentElement;
   controls.querySelector('[aria-pressed=true]').setAttribute('aria-pressed','false');
   btn.setAttribute('aria-pressed','true');
   switch(controls.dataset.muGroup){
-   case 'layers':{
-    const i=Number(btn.dataset.muPick);
-    root.querySelector('.mu-steps span').textContent=`${route.indexOf(i)+1} / 6`;
-    root.querySelector('.mu-lesson').innerHTML=lesson(layers(),i);
-    break;
-   }
    case 'archive':showArchive(root);break;
    default:root.querySelector('.mu-content').innerHTML=exhibitPanel(selectedIndex('desktop'),selectedIndex('era'));
   }
@@ -292,5 +245,5 @@ const atlasExhibits = (() => {
   next.focus();
   next.click();
  });
- return {museum,anatomy,scene};
+ return {museum,layers,scene};
 })();

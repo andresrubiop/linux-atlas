@@ -14,7 +14,7 @@
 .mu-controls button:hover,.mu-steps button:hover,[data-mu-group=archive] button:is(:hover,[aria-pressed=true]){color:var(--blue);background:var(--pale)}
 [data-mu-group=desktop] [aria-pressed=true]:hover{background:var(--btn);color:var(--on-btn)}
 .mu-showcase,.mu-lab{display:grid;grid-template-columns:minmax(0,1fr) clamp(330px,29vw,460px)}
-.mu-viewer,[data-mu-group=layers]{background-color:var(--chart);background-image:radial-gradient(var(--dot) .8px,transparent 1px);background-size:18px 18px;padding:var(--gap);border-right:1px solid var(--line);min-width:0}
+.mu-viewer{background-color:var(--chart);background-image:radial-gradient(var(--dot) .8px,transparent 1px);background-size:18px 18px;padding:var(--gap);border-right:1px solid var(--line);min-width:0}
 .mu-viewer{display:flex;flex-direction:column;justify-content:center}
 .mu-screen{width:100%;aspect-ratio:16/9;background:#080e18;position:relative;container-type:inline-size;overflow:hidden;border-radius:7px;box-shadow:0 6px 18px #0002}
 .mu-original,.mu-drawing{height:100%;width:100%}
@@ -38,23 +38,6 @@
 
 /* The six clickable plates share one perspective and signal path. */
 .mu-lab{grid-template-columns:minmax(0,1.28fr) minmax(340px,1fr)}
-[data-mu-group=layers]{display:grid;position:relative;align-content:center;padding:32px 5%;background-image:radial-gradient(ellipse at 27% 50%,var(--pale),transparent 60%),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:auto,26px 26px,26px 26px}
-[data-mu-group=layers] button{--tone:color-mix(in srgb,var(--muted) 80%,var(--blue));position:relative;display:grid;grid-template-columns:46% 1fr 43%;gap:0;min-height:clamp(67px,5.8vw,95px);text-align:left;border-radius:8px}
-.mu-plate{position:relative;width:100%;height:100%;display:grid;place-items:center;color:var(--tone);transition:transform .18s}
-.mu-plate:before{content:"";position:absolute;inset:0 14%;border-inline:1px dashed var(--line)}
-.mu-plate svg:first-child{position:absolute;width:100%;height:130%;pointer-events:none;filter:drop-shadow(0 4px 4px #0002)}
-.mu-plate svg:last-child{position:relative;transform:translateY(-23%)}
-.mu-face{fill:color-mix(in srgb,var(--tone) 10%,var(--paper))}
-.mu-edge{fill:color-mix(in srgb,var(--tone) 42%,var(--chart))}
-.mu-line{height:1px;background:var(--tone);position:relative}
-.mu-line:before{content:"";width:7px;height:7px;border-radius:50%;background:inherit;position:absolute;left:-3px;top:-3px}
-.mu-label{padding:12px;display:flex;align-items:center;gap:12px;font-weight:650;font-size:clamp(13px,1.25vw,19px);border:1px solid var(--line);border-radius:7px;background:var(--paper)}
-.mu-label small{font-weight:500}
-[data-mu-group=layers] button:is(:hover,[aria-pressed=true]){--tone:var(--blue);color:var(--blue)}
-[data-mu-group=layers] [aria-pressed=true] .mu-plate{transform:translate(-3%,-4%);color:var(--on-btn)}
-[data-mu-group=layers] [aria-pressed=true] .mu-face{fill:var(--btn)}
-[data-mu-group=layers] [aria-pressed=true] .mu-label{border-color:currentColor;background:var(--pale)}
-[data-mu-group=layers] [aria-pressed=true] small{color:inherit}
 .mu-detail{padding:clamp(18px,3vw,52px)}
 .mu-steps{padding-bottom:var(--gap);margin-bottom:var(--gap);border-bottom:1px solid var(--line)}
 .mu-steps strong{display:flex;align-items:center;gap:8px;margin-right:auto;font-size:18px}
@@ -183,18 +166,13 @@
 
 @media(max-width:1100px){
  [data-mu-group=archive] button{flex-direction:column;gap:3px;font-size:11px}
- .mu-label{gap:6px;padding:10px 8px}
  .mu-notes p{font-size:13px}
 }
 @media(max-width:880px){
  .mu-showcase,.mu-lab{display:block}
- .mu-viewer,[data-mu-group=layers]{border-right:0;border-bottom:1px solid var(--line)}
+ .mu-viewer{border-right:0;border-bottom:1px solid var(--line)}
  .mu-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  .mu-hardware{border:0;padding-top:0}
- [data-mu-group=layers]{padding:19px 6%}
- [data-mu-group=layers] button{min-height:52px}
- .mu-plate svg:last-child{width:19px;height:19px}
- .mu-label{padding:8px;font-size:14px}
  .mu-controls button{padding-inline:10px}
  .mu-detail{padding:18px}
 }
@@ -212,12 +190,6 @@
  .mu-steps strong{font-size:15px;gap:4px}
 }
 @media(max-width:480px){
- [data-mu-group=layers]{padding:14px 4%}
- [data-mu-group=layers] button{grid-template-columns:40% 1fr 53%;min-height:46px}
- .mu-label{font-size:12px;padding:7px 5px}
- .mu-label small{font-size:10px}
- .mu-plate svg:last-child{width:15px;height:15px}
  .mu-detail{padding:14px}
  .mu-lesson p{font-size:13px}
 }
-@media(prefers-reduced-motion:reduce){.mu-plate{transition:none}}

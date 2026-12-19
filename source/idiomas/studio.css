@@ -1,0 +1,90 @@
+.tree-switch,.dimension,.welcome-actions,.gene-board .tabline label,.gene-board .tabline .btn,.spin-guide,.cam-turn,.g-key{display:flex;align-items:center;gap:8px}
+.tree-switch{margin-bottom:14px}
+.tree-switch .platform-rail{margin:0;flex:1;min-width:0}
+.tree-switch .platform-rail button{padding:8px 3px}
+.dimension{background:var(--chart);border:1px solid var(--line);border-radius:4px 12px;padding:3px;gap:2px}
+.dimension button,.cam-turn button{font:700 14px var(--display);color:var(--muted);border-radius:3px 8px;gap:6px;height:33px;padding:0 13px}
+.dimension button[aria-pressed=true]{background:linear-gradient(115deg,var(--btn),color-mix(in srgb,var(--btn) 76%,#8074ff));color:var(--on-btn,#fff)}
+.dimension button[aria-pressed=false]:hover,.cam-turn button:hover{color:var(--blue);background:var(--pale)}
+.tree-switch .btn{height:41px}
+.tree-switch .info-intro{padding:8px}
+.welcome.panel{position:relative;display:grid;grid-template-columns:1fr 32%;margin:20px 0;align-items:center;isolation:isolate}
+.welcome>div{padding:clamp(18px,2vw,35px);padding-right:0}
+.welcome h2{font:800 clamp(31px,3vw,49px)/1 var(--wide);letter-spacing:-.03em;margin:0 0 14px}
+.welcome h2 b{color:var(--blue);font-weight:inherit}
+.welcome p{max-width:83ch;margin:8px 0;font:400 clamp(14px,1.07vw,17px)/1.54 var(--text);color:var(--muted)}
+.welcome p:first-of-type{color:var(--ink)}
+.welcome-actions{margin-top:16px;flex-wrap:wrap}
+.welcome atlas-hologram{height:100%;min-height:246px;mask-image:linear-gradient(90deg,transparent,#000 18%)}
+.welcome .turn-hint{display:none}
+.welcome .holo-disc{max-width:74%}
+.gene-board .tabline{gap:10px}
+.gene-board .tabline label{max-width:52%;min-width:0;color:var(--blue)}
+.gene-board .tabline select{width:clamp(100px,22vw,320px);border:1px solid var(--line);border-radius:6px;color:var(--ink);font:650 14px var(--display);min-width:0;padding:7px;background:var(--chart);text-overflow:ellipsis}
+.gene-board .tabline .btn{margin-left:auto;height:34px;padding:0 10px;font-size:13px;flex:none}
+.gene-board .tabline small{color:var(--muted)}
+#gene-scene{flex:1;position:relative;min-height:320px;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 52% 52%,#18367685,transparent 64%),linear-gradient(130deg,#03091d,#0d102d 55%,#120b34)}
+#gene-scene canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none}
+#gene-scene canvas:active{cursor:grabbing}
+#gene-scene canvas:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
+.spin-guide{position:absolute;pointer-events:none;top:12px;left:14px;color:#b2d6ff;font:550 12px var(--display)}
+.cam-turn{position:absolute;bottom:16px;right:16px;gap:0;border-radius:4px 12px;background:var(--paper);border:1px solid var(--line)}
+.cam-turn button{padding:0 9px;color:var(--blue)}
+.g-key{font:600 12px var(--display);color:var(--muted)}
+.g-key:before{content:"";width:23px;border-top:2px solid var(--blue)}
+.g-key.next:before{border-top-style:dashed}
+.g-key.use:before{border-top-style:dotted}
+.gene-board .legend{padding:10px}
+.gene-board .tool.active{background:var(--pale);color:var(--blue)}
+.gene-board .legend:has(.g-key){gap:8px 20px}
+@media(min-width:901px){
+ .treegrid:not(.full) .board{min-height:clamp(602px,calc(100svh - 252px),920px)}
+ .treegrid:not(.full) #viewport{min-height:405px}
+ .treegrid>aside .relate{padding-top:10px}
+ .treegrid>aside dl>div{padding-block:5px}
+ .treegrid>aside .cardActions{padding-bottom:14px}
+}
+@media(max-width:1000px){
+ .tree-switch .platform-rail button{font-size:13px;gap:5px}
+ .tree-switch .btn{padding-inline:8px}
+ .dimension button{padding:0 9px}
+ .gene-board .tabline small{display:none}
+}
+@media(max-width:850px){
+ .tree-switch{flex-wrap:wrap;margin-bottom:10px}
+ .tree-switch .platform-rail{flex-basis:100%}
+ .tree-switch .to-lab{margin-left:auto}
+ .tree-switch .btn{font-size:13px;height:35px}
+ .dimension button{height:28px}
+ .welcome.panel{display:flex;flex-direction:column-reverse;align-items:stretch}
+ .welcome atlas-hologram{height:176px;min-height:0;mask-image:linear-gradient(#000 94%,transparent)}
+ .welcome>div{padding:16px}
+ .welcome p{font-size:14px}
+ .welcome-actions .btn{padding:0 10px;font-size:13px}
+ .gene-board .tabline{gap:3px}
+ .gene-board .tabline select{width:100%}
+ .gene-board .tabline label svg{display:none}
+ .gene-board .tabline .btn{font-size:12px;padding:0 6px;gap:2px}
+ .gene-board .tabline .tool{padding:0 6px}
+ .gene-board .legend{padding:6px;gap:4px 9px}
+ .g-key{font-size:10px}
+ .cam-turn{bottom:9px;right:9px}
+ .cam-turn button{height:30px;padding:0 7px}
+ #gene-scene{min-height:0}
+ .spin-guide{font-size:10px;top:6px}
+}
+@media(max-width:465px){
+ .tree-switch .platform-rail button{font-size:11px;gap:3px}
+ .tree-switch .btn{gap:4px}
+ .dimension button{padding-inline:8px;font-size:13px}
+ .welcome .close{right:8px;top:8px}
+ .welcome-actions .btn{font-size:12px}
+}
+@media(max-width:360px){.tree-switch .btn span{display:none}.tree-switch .platform-rail button{font-size:10px}}
+
+#gene-scene .zoom{top:auto;bottom:12px;left:12px}
+#gene-scene .cam-turn{bottom:12px;right:12px}
+#gene-scene .spin-guide{top:9px}
+.rel-mobile-logo{display:none}
+@media(max-width:900px){.rel-mobile-logo{display:block}.rel-mobile-logo atlas-hologram{height:148px;border-radius:5px 16px;margin:9px 0}}
+@media(max-width:380px){#gene-scene .zoom{bottom:8px;left:6px}#gene-scene .cam-turn{bottom:8px;right:6px}.cam-turn button{padding-inline:5px}}

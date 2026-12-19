@@ -135,8 +135,13 @@ if stage >= 4:
     for module in ('explore', 'globe', 'museum', 'insights', 'ecosystems', 'editions', 'releases'):
         scripts += '\n' + extra(module + '.js')
         styles += '\n' + extra(module + '.css')
+    scripts += '\nconst LAB_ART='+dumps([extra('figure/desktop.svg'),extra('figure/touch.svg')])+';\n'+extra('lab.js')
+    for module in ('projection', 'gene-data', 'gene-scene', 'studio'):
+        scripts += '\n' + extra(module+'.js')
 styles += '\n' + extra('observatory.css').replace('DISPLAY_FONT',data(root/'assets/space-grotesk.woff2','font/woff2'))
 styles += '\n' + extra('hologram.css').replace('ORBIT_FONT',data(root/'assets/orbitron.woff2','font/woff2')).replace('OX_FONT',data(root/'assets/oxanium.woff2','font/woff2'))
+if stage >= 4:
+    styles += '\n'+extra('projection.css')+'\n'+extra('studio.css')+'\n'+extra('figure/iso.css')+'\n'+extra('lab.css')
 styles = styles.replace('ORBIT_IMAGE', data(root/'assets/orbit.webp', 'image/webp'))
 japanese_font = data(root/'assets/atlas-japanese.woff2', 'font/woff2')
 japanese_style = '@font-face{font-family:AtlasJapanese;src:url('+japanese_font+') format("woff2");font-display:swap}'
@@ -164,7 +169,7 @@ html="""<!DOCTYPE html>
 """+'\n'.join([read_license.replace('--','—') for read_license in (
     (mono_font/'LICENSE').read_text(), (N/'lucide-static/LICENSE').read_text(),
     extra('assets/noto-ofl.txt'), extra('assets/space-ofl.txt'),
-    extra('assets/apache.txt'), extra('assets/orbitron-ofl.txt'), extra('assets/oxanium-ofl.txt'),
+    extra('figure/anatomy-license.txt'), extra('assets/apache.txt'), extra('assets/orbitron-ofl.txt'), extra('assets/oxanium-ofl.txt'),
 )])+"""
 -->
 </body></html>"""
