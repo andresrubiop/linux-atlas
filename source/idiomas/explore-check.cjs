@@ -107,7 +107,7 @@ module.exports = async function checkExperiences(page) {
   await action('language');
   await action('lang:es');
   await action('profile:mint');
-  await action('editions:mint');
+  await page.locator('#modal [data-a="editions:mint"]').click();
   assert.equal(await page.locator('select[data-ed-control="system"]').inputValue(),'mint');
   await action('home');
   await action('catalog');

@@ -11,8 +11,8 @@ const root=path.resolve(__dirname,'../..');
   const page=await browser.newPage({offline:true});
   await page.goto(pathToFileURL(path.join(root,'index.html')).href);
   const report=await page.evaluate(()=>{
-   const families=[...famList,'-'].map(f=>{
-    const systems=all.filter(o=>o.f===f).sort((a,b)=>a.name.localeCompare(b.name,'es')).map(o=>{
+   const families=[...releaseFamilies,'-'].map(f=>{
+    const systems=releaseCatalog.filter(o=>o.f===f).sort((a,b)=>a.name.localeCompare(b.name,'es')).map(o=>{
      const rows=releaseAtlas.records(o.id);
      const editions=rows.flatMap(row=>row.editions);
      return {name:o.name,entries:rows.length,history:rows.some(row=>row.kind!=='setup'),
@@ -20,11 +20,11 @@ const root=path.resolve(__dirname,'../..');
       photos:editions.filter(e=>editionAtlas.photoFor(e)).length,
       specs:editions.filter(e=>e.requirements).length,editions:editions.length};
     });
-    return {name:f==='-'?'Núcleo Linux':famName(f),systems};
+    return {name:f==='-'?'Núcleo Linux':releaseFamily(f),systems};
    });
    return {date:RELEASE_ARCHIVE.checked,families};
   });
-  const lines=['# Cobertura de Linux Atlas','', 'Corte del '+report.date+'. Los registros incluyen lanzamientos, series, actualizaciones, imágenes fechadas y configuraciones identificadas. Una misma versión puede tener varias ediciones con capturas. La columna de requisitos cuenta ediciones con una referencia de hardware, incluida la orientación general del proyecto o del dispositivo. Un cero indica que el atlas carece de ese dato.',''];
+  const lines=['# Cobertura de Linux Atlas','', 'Corte del '+report.date+'. Los registros incluyen lanzamientos, series, compilaciones, actualizaciones, imágenes fechadas y configuraciones identificadas. Una misma versión puede tener varias ediciones con capturas. La columna de requisitos cuenta ediciones con una referencia de hardware, incluida la orientación general del proyecto o del dispositivo. Un cero indica que el atlas carece de ese dato.',''];
   const keys=['entries','editions','visual','photos','specs'];
   const all=report.families.flatMap(f=>f.systems);
   const sum=rows=>keys.map(k=>rows.reduce((total,row)=>total+row[k],0));

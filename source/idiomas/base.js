@@ -101,7 +101,11 @@ function graphPath(x,y,u,v,pct=.5){
 const land = Object.values(WORLD).map(country => country[4]).join(' ');
 function mapBackdrop(){
  if (!land) return '';
- return `<svg class="meridians" viewBox="0 0 1080 450" preserveAspectRatio="none" aria-hidden="true">
+ const waves=Array.from({length:23},(_,i)=>`<path d="M-50 ${315+i*7} C240 ${610-i*6} 336 ${240+i*8} 627 ${402+i*2} S950 ${194+i*10} 1140 ${352-i*4}"/>`).join('');
+ return `<svg class="holo-mesh" viewBox="0 0 1080 450" preserveAspectRatio="none" aria-hidden="true">
+   <defs><linearGradient id="holo-band"><stop stop-color="#31dfff"/><stop offset=".48" stop-color="#498bff" stop-opacity=".25"/><stop offset="1" stop-color="#b578ff"/></linearGradient></defs>
+   <g fill="none" stroke="url(#holo-band)" stroke-width=".8" opacity=".34">${waves}</g>
+  </svg><svg class="meridians" viewBox="0 0 1080 450" preserveAspectRatio="none" aria-hidden="true">
    <g fill="none" stroke="currentColor" stroke-width=".75">
     ${[138,268,380,460,510].map(r=>`<ellipse cx="540" cy="225" rx="${r}" ry="270"/>`).join('')}
     ${[-2,-1,1,2].map(j=>`<path d="M0 ${225+j*70} Q540 ${225+j*116} 1080 ${225+j*70}"/>`).join('')}
@@ -233,7 +237,7 @@ function results(){
 function openLayer(kind,id){
  layer=kind;profile=id||'';
  modal.className=kind;
- modal.innerHTML=action('close',I('x',18),'close',T('Cerrar','Close'))+(kind==='explore'?exploreMenu():kind==='appearance'?appearanceMenu():kind==='profile'?detail(id):kind==='sources'?sources():kind==='yearbook'?yearBook():kind==='save'?exportsPanel(id):kind==='platform'?platformDetails(id):catalog());
+ modal.innerHTML=action('close',I('x',18),'close',T('Cerrar','Close'))+(kind==='explore'?exploreMenu():kind==='appearance'?appearanceMenu():kind==='profile'?detail(id):kind==='sources'?sources():kind==='yearbook'?yearBook():kind==='save'?exportsPanel(id):kind==='overview'?platformOverview(id):kind==='platform'?platformDetails(id):catalog());
  if(!modal.open)modal.showModal();
  modal.scrollTop=0;
  if($('#query')){$('#query').value=filter;results();$('#query').focus()}
@@ -364,9 +368,30 @@ function render(){
 // Animate explicit navigation only. Filtering and resizing keep the reading position still.
 function revealAtlas(element, node=false){
  if(!element?.animate || matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const frames=node ? [{transform:'scale(.86)'},{transform:'scale(1)'}]
-   : [{opacity:.76,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}];
- element.animate(frames,{duration:node?235:170,easing:'cubic-bezier(.2,.8,.25,1)'});
+ const frames=node ? [{transform:'perspective(480px) translateZ(-92px) rotateY(-25deg)'},{transform:'perspective(480px) translateZ(16px)'}]
+   : [{opacity:.6,transform:'perspective(880px) translateZ(-48px) rotateX(7deg)'},{opacity:1,transform:'perspective(880px) translateZ(0)'}];
+ element.animate(frames,{duration:node?380:320,easing:'cubic-bezier(.2,.8,.25,1)'});
+}
+function startHologram(){
+ if(!document.documentElement.matches('[data-theme=dark][data-palette=atlas]')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const mesh=$('.holo-mesh');
+ if(!mesh?.animate)return;
+ mesh.animate([{transform:'translateY(10%) scale(1.12)',opacity:0},{opacity:1,offset:.65},{transform:'translateY(0) scale(1)',opacity:1}],{duration:950,easing:'cubic-bezier(.18,.75,.2,1)'});
+ traceLineage();
+}
+function traceLineage(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const paths=$$('.lines path.ancestral');
+ paths.forEach((path,i)=>{
+   const ray=path.cloneNode();
+   ray.removeAttribute('data-branch');
+   ray.removeAttribute('class');
+   ray.setAttribute('pathLength','100');
+   ray.style.cssText='stroke:#e1fcff;stroke-width:3;stroke-dasharray:12 110;filter:drop-shadow(0 0 4px #63eaff);pointer-events:none';
+   path.after(ray);
+   ray.animate([{strokeDashoffset:12,opacity:0},{opacity:1,offset:.22},{opacity:1,offset:.72},{strokeDashoffset:-101,opacity:0}],
+     {duration:430,delay:330*i/paths.length,fill:'both',easing:'ease-in-out'}).finished.finally(()=>ray.remove());
+ });
 }
 function navigate(k){
  pause();closeLayer();page=k;full=false;render();window.scrollTo(0,0);revealAtlas($('main .intro'));
@@ -384,8 +409,9 @@ document.addEventListener('click',e=>{
  case 'lang':if(!slots.has(id))break;lang=id;setPref('lang',lang);render();break;
  case 'language':case 'families': b.nextElementSibling.hidden=!b.nextElementSibling.hidden;break;
  case 'tab':navigate(id);break;
- case 'editions':if(PHASE>=4 && S[id])editionAtlas.launch(id);break;
- case 'releases':if(PHASE>=4 && S[id])releaseAtlas.open(id);break;
+ case 'overview':if(PHASE>=4 && ['windows','mac','ios'].includes(id))openLayer('overview',id);break;
+ case 'editions':if(PHASE>=4 && releaseSystems[id])editionAtlas.launch(id);break;
+ case 'releases':if(PHASE>=4 && releaseSystems[id])releaseAtlas.open(id);break;
  case 'releaseEdition':if(PHASE>=4 && EDITIONS.editions[id])releaseAtlas.openEdition(EDITIONS.editions[id]);break;
  case 'museumEdition':if(PHASE>=4 && EDITIONS.editions[id])editionAtlas.openEdition(EDITIONS.editions[id]);break;
  case 'expand':full=!full;reset();render();break;

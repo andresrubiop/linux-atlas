@@ -1944,5 +1944,124 @@
     "caption": "Zorin-18-Desktop Installed",
     "credit": "Zorin OS devs · GPL",
     "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "android-1.5": {
+    "url": "commons.wikimedia.org/wiki/File:Android_Cupcake_home_screen.jpg",
+    "file": "assets/editions/android-1.5.webp",
+    "credit": "Android Police · Apache License 2.0",
+    "license": "https://www.apache.org/licenses/LICENSE-2.0",
+    "caption": "Android 1.5"
+  },
+  "android-1.6": {
+    "url": "commons.wikimedia.org/wiki/File:HTC_Dream_Android_1.6_(AOSP).png",
+    "file": "assets/editions/android-1.6.webp",
+    "credit": "Open Handset Alliance · Apache License 2.0",
+    "license": "https://www.apache.org/licenses/LICENSE-2.0",
+    "caption": "Android 1.6"
+  },
+  "android-2.1": {
+    "url": "commons.wikimedia.org/wiki/File:Nexus_one_home_screen_21.png",
+    "file": "assets/editions/android-2.1.webp",
+    "credit": "Google LLC, AOSP · Apache License 2.0",
+    "license": "https://www.apache.org/licenses/LICENSE-2.0",
+    "caption": "Android 2.1"
+  },
+  "android-2.2": {
+    "url": "commons.wikimedia.org/wiki/File:Android_2.2_Froyo_home.png",
+    "file": "assets/editions/android-2.2.webp",
+    "credit": "LR Guanzon · Apache License 2.0",
+    "license": "https://www.apache.org/licenses/LICENSE-2.0",
+    "caption": "Android 2.2"
+  },
+  "android-3.0": {
+    "url": "commons.wikimedia.org/wiki/File:Android3.0.png",
+    "file": "assets/editions/android-3.0.webp",
+    "credit": "Google LLC, Android Open Source project · Apache License 2.0",
+    "license": "https://www.apache.org/licenses/LICENSE-2.0",
+    "caption": "Android 3.0"
+  },
+  "android-4.0": {
+    "url": "commons.wikimedia.org/wiki/File:Android_4.0.png",
+    "file": "assets/editions/android-4.0.webp",
+    "credit": "The Android Open Source project · CC BY 2.5",
+    "license": "https://creativecommons.org/licenses/by/2.5/",
+    "caption": "Android 4.0"
+  },
+  "android-4.2": {
+    "url": "commons.wikimedia.org/wiki/File:Android_4.2_on_the_Nexus_4.png",
+    "file": "assets/editions/android-4.2.webp",
+    "credit": "The Android Open Source Project · Apache License 2.0",
+    "license": "https://www.apache.org/licenses/LICENSE-2.0",
+    "caption": "Android 4.2"
+  },
+  "android-5.1.1": {
+    "url": "commons.wikimedia.org/wiki/File:Android_Lollipop_screenshot.png",
+    "file": "assets/editions/android-5.1.1.webp",
+    "credit": "Google LLC, The Android Open Source Project · Apache License 2.0",
+    "license": "https://www.apache.org/licenses/LICENSE-2.0",
+    "caption": "Android 5.1.1"
+  },
+  "android-6.0": {
+    "url": "commons.wikimedia.org/wiki/File:Android_Marshmallow_screenshot.png",
+    "file": "assets/editions/android-6.0.webp",
+    "credit": "Google LLC, The Android Open Source Project · Apache License 2.0",
+    "license": "https://www.apache.org/licenses/LICENSE-2.0",
+    "caption": "Android 6.0"
+  },
+  "android-11": {
+    "url": "commons.wikimedia.org/wiki/File:Android_11_Homescreen.png",
+    "file": "assets/editions/android-11.webp",
+    "credit": "The Android Open Source Project · Apache License 2.0",
+    "license": "https://www.apache.org/licenses/LICENSE-2.0",
+    "caption": "Android 11"
+  },
+  "android-12": {
+    "url": "commons.wikimedia.org/wiki/File:Android_12_Homescreen_Screenshot.png",
+    "file": "assets/editions/android-12.webp",
+    "credit": "The Android Open Source Project · Apache License 2.0",
+    "license": "https://www.apache.org/licenses/LICENSE-2.0",
+    "caption": "Android 12"
+  },
+  "android-12L": {
+    "url": "commons.wikimedia.org/wiki/File:Android_12_L_Homescreen_Screenshot.png",
+    "file": "assets/editions/android-12L.webp",
+    "credit": "The Android Open Source Project · Apache License 2.0",
+    "license": "https://www.apache.org/licenses/LICENSE-2.0",
+    "caption": "Android 12L"
+  },
+  "android-13": {
+    "url": "commons.wikimedia.org/wiki/File:Android_13_Homescreen_Screenshot.png",
+    "file": "assets/editions/android-13.webp",
+    "credit": "Paowee · Apache License 2.0",
+    "license": "https://www.apache.org/licenses/LICENSE-2.0",
+    "caption": "Android 13"
+  },
+  "android-14": {
+    "url": "commons.wikimedia.org/wiki/File:Android_14_Homescreen_screenshot.png",
+    "file": "assets/editions/android-14.webp",
+    "credit": "Paowee · Apache License 2.0",
+    "license": "https://www.apache.org/licenses/LICENSE-2.0",
+    "caption": "Android 14"
+  },
+  "android-15": {
+    "url": "commons.wikimedia.org/wiki/File:Android_15_Homescreen_Screenshot.png",
+    "file": "assets/editions/android-15.webp",
+    "credit": "The Android Open Source Project · Apache License 2.0",
+    "license": "https://www.apache.org/licenses/LICENSE-2.0",
+    "caption": "Android 15"
+  },
+  "android-16": {
+    "url": "commons.wikimedia.org/wiki/File:Android_16_home_screen_screenshot.png",
+    "file": "assets/editions/android-16.webp",
+    "credit": "Paowee · Apache License 2.0",
+    "license": "https://www.apache.org/licenses/LICENSE-2.0",
+    "caption": "Android 16"
+  },
+  "android-17": {
+    "url": "commons.wikimedia.org/wiki/File:Android_17_screenshot.png",
+    "file": "assets/editions/android-17.webp",
+    "credit": "Paowee · Apache License 2.0",
+    "license": "https://www.apache.org/licenses/LICENSE-2.0",
+    "caption": "Android 17"
   }
 }

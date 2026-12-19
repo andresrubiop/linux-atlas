@@ -337,3 +337,27 @@ The original Wikimedia Commons file pages document these desktops and releases. 
 Las fichas enlazan los archivos y registros de publicación de cada proyecto. El índice incorpora datos de [Ubuntu](https://old-releases.ubuntu.com/releases/), [Debian](https://cdimage.debian.org/mirror/cdimage/archive/), [Fedora](https://archives.fedoraproject.org/pub/archive/fedora/linux/releases/), [Arch Linux](https://archive.archlinux.org/iso/), [Alpine Linux](https://alpinelinux.org/releases/), [Red Hat](https://access.redhat.com/articles/red-hat-enterprise-linux-release-dates) y [Kernel.org](https://www.kernel.org/pub/linux/kernel/), entre otros. Las fichas identifican [endoflife.date](https://endoflife.date/) cuando actúa como fuente complementaria.
 
 Release cards attribute the upstream archives and publication records used for each entry. Edition screenshots and their licenses are listed above.
+
+## Holograma y plataformas · Hologram and platforms
+
+- [Orbitron](https://github.com/google/fonts/tree/main/ofl/orbitron) y [Oxanium](https://github.com/google/fonts/tree/main/ofl/oxanium). SIL Open Font License 1.1. Las licencias se incluyen en el HTML.
+- [Microsoft Learn](https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information), [Windows Server](https://endoflife.date/windows-server), [Apple](https://support.apple.com/en-us/100100), [Android Open Source Project](https://source.android.com/docs/setup/reference/build-numbers). Las fichas también enlazan las tablas históricas y las capturas externas de Wikipedia.
+- Capturas de Android convertidas a WebP y ajustadas de tamaño para el atlas. Android screenshots resized and converted to WebP. [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0), salvo Android 4.0, [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/).
+
+- [Android 1.5](https://commons.wikimedia.org/wiki/File:Android_Cupcake_home_screen.jpg) · Android Police · Apache License 2.0
+- [Android 1.6](https://commons.wikimedia.org/wiki/File:HTC_Dream_Android_1.6_(AOSP).png) · Open Handset Alliance · Apache License 2.0
+- [Android 2.1](https://commons.wikimedia.org/wiki/File:Nexus_one_home_screen_21.png) · Google LLC, AOSP · Apache License 2.0
+- [Android 2.2](https://commons.wikimedia.org/wiki/File:Android_2.2_Froyo_home.png) · LR Guanzon · Apache License 2.0
+- [Android 3.0](https://commons.wikimedia.org/wiki/File:Android3.0.png) · Google LLC, Android Open Source project · Apache License 2.0
+- [Android 4.0](https://commons.wikimedia.org/wiki/File:Android_4.0.png) · The Android Open Source project · CC BY 2.5
+- [Android 4.2](https://commons.wikimedia.org/wiki/File:Android_4.2_on_the_Nexus_4.png) · The Android Open Source Project · Apache License 2.0
+- [Android 5.1.1](https://commons.wikimedia.org/wiki/File:Android_Lollipop_screenshot.png) · Google LLC, The Android Open Source Project · Apache License 2.0
+- [Android 6.0](https://commons.wikimedia.org/wiki/File:Android_Marshmallow_screenshot.png) · Google LLC, The Android Open Source Project · Apache License 2.0
+- [Android 11](https://commons.wikimedia.org/wiki/File:Android_11_Homescreen.png) · The Android Open Source Project · Apache License 2.0
+- [Android 12](https://commons.wikimedia.org/wiki/File:Android_12_Homescreen_Screenshot.png) · The Android Open Source Project · Apache License 2.0
+- [Android 12L](https://commons.wikimedia.org/wiki/File:Android_12_L_Homescreen_Screenshot.png) · The Android Open Source Project · Apache License 2.0
+- [Android 13](https://commons.wikimedia.org/wiki/File:Android_13_Homescreen_Screenshot.png) · Paowee · Apache License 2.0
+- [Android 14](https://commons.wikimedia.org/wiki/File:Android_14_Homescreen_screenshot.png) · Paowee · Apache License 2.0
+- [Android 15](https://commons.wikimedia.org/wiki/File:Android_15_Homescreen_Screenshot.png) · The Android Open Source Project · Apache License 2.0
+- [Android 16](https://commons.wikimedia.org/wiki/File:Android_16_home_screen_screenshot.png) · Paowee · Apache License 2.0
+- [Android 17](https://commons.wikimedia.org/wiki/File:Android_17_screenshot.png) · Paowee · Apache License 2.0

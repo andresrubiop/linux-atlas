@@ -9,14 +9,14 @@ module.exports = async function checkReleases(page) {
 
  await click('explore');
  await click('experience:releases');
- assert.equal(await page.locator('#rel-system option').count(),457);
+ assert.equal(await page.locator('#rel-system option').count(),460);
  assert.ok(await page.evaluate(()=>releaseAtlas.records('ubuntu').length>=60));
  assert.ok(await page.evaluate(()=>releaseAtlas.records('debian').length>=30));
  assert.ok(await page.evaluate(()=>releaseAtlas.records('arch').filter(r=>r.kind==='snapshot').length>=100));
- assert.deepEqual(await page.evaluate(()=>all.filter(o=>!releaseAtlas.records(o.id).length).map(o=>o.id)),[]);
+ assert.deepEqual(await page.evaluate(()=>releaseCatalog.filter(o=>!releaseAtlas.records(o.id).length).map(o=>o.id)),[]);
  const broken = await page.evaluate(async()=>{
   const failures=[];
-  for(const system of all){
+  for(const system of releaseCatalog){
    for(const row of releaseAtlas.records(system.id)){
     if(!row.url?.startsWith('https://'))failures.push([system.id,row.key,'url']);
     for(const edition of row.editions.filter(e=>e.image)){
@@ -31,6 +31,43 @@ module.exports = async function checkReleases(page) {
   return failures;
  });
  assert.deepEqual(broken,[]);
+ await click('releases:windows');
+ assert.equal(await page.locator('#rel-system').inputValue(),'windows');
+ assert.match(await page.locator('#release-card-title').textContent(),/Windows 11/);
+ assert.match(await page.locator('.ed-req').textContent(),/64 GB/);
+ await click('overview:windows');
+ assert.match(await page.locator('#modal').textContent(),/WSL 2/);
+ await page.keyboard.press('Escape');
+ await page.locator('[data-rel-control=external]').click();
+ assert.equal(await page.locator('#release-card a[href*="wiki/File:"]').count(),1);
+ await page.locator('[data-rel-control=external]').click();
+ await filter('server');
+ await openVersion('Server 2025');
+ assert.match(await page.locator('.ed-req').textContent(),/32 GB/);
+ await page.locator('[data-rel-control=children]').click();
+ assert.equal(await page.locator('[data-rel-control=parent]').getAttribute('data-rel-value'),'Server 2025');
+ await page.locator('[data-rel-control=parent]').click();
+ assert.equal(await page.locator('#release-card').getAttribute('data-release'),'Server 2025');
+ await find('KB3074683');
+ assert.match(await page.locator('.rel-facts').textContent(),/10240\.16405/);
+ await click('releases:mac');
+ await find('Cheetah');
+ assert.match(await page.locator('#release-card-title').textContent(),/Mac OS X 10\.0/);
+ assert.equal(await page.locator('#release-card a[href*="wiki/File:"]').count(),1);
+ await click('releases:ios');
+ await find('27.3');
+ assert.equal(await page.locator('[data-rel-control=parent]').getAttribute('data-rel-value'),'27');
+ await click('releases:android');
+ await find('15');
+ await openVersion('15');
+ assert.equal(await page.locator('.rel-capture img').count(),1);
+ await page.locator('[data-a^="museumEdition:"]').click();
+ assert.match(await page.locator('.ed-meta').textContent(),/AOSP 15/);
+ await click('editions:windows');
+ assert.equal(await page.locator('.ed-illustration[data-os="windows"]').count(),1);
+ await page.locator('[data-a^="releaseEdition:"]').click();
+ assert.match(await page.locator('#release-card-title').textContent(),/Windows/);
+
  await page.selectOption('#rel-family','slack');
  assert.equal(await page.locator('#rel-system option[value="ubuntu"]').count(),0);
  await select('a35');

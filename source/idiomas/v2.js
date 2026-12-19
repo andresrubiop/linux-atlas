@@ -220,7 +220,8 @@ function extendedActions(a,id,b){
    const sc=$('.forest')?.scrollTop;
    setFocus(id);locate=false;render();
    revealAtlas($('.node.chosen .orb'),true);
-   revealAtlas($('.treegrid > aside .badge'),true);
+   revealAtlas($('.treegrid > aside'));
+   traceLineage();
    if(sc&&$('.forest'))$('.forest').scrollTop=sc;
    if((!full&&matchMedia('(max-width:900px)').matches)||(mode==='branches'&&full))openLayer('profile',id);
    break}

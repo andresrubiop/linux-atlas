@@ -27,8 +27,8 @@ assert all(len(r)==12 for r in systems)
 logos={}
 custom=dict(linux='linux-tux',mint='linux-mint',rhel='redhat-icon',redhat='redhat-icon',centos='centos-icon',stream='centos-icon',rocky='rocky-linux-icon',pi='raspberry-pi',arch='archlinux',steam1='steam',zorin='zorin-os',windows='microsoft-windows-icon')
 simple=dict(pop='popos',neon='kdeneon',kali='kalilinux',lmde='linuxmint',mx='mxlinux',alma='almalinux',nobara='nobaralinux',asahi='asahilinux',slack='slackware',sles='suse',leap='opensuse',endeavour='endeavouros',tumble='opensuse',artix='artixlinux',garuda='garudalinux',chromium='googlechrome',nix='nixos',alpine='alpinelinux',void='voidlinux',lineage='lineageos',mac='apple')
-colors=dict(pop='42B5B9',neon='29A0B9',kali='2360A4',tails='59318A',lmde='7AAD36',mx='202932',alma='20A6B5',nobara='443B98',asahi='DF3261',slack='222C47',sles='16AB63',leap='329F65',endeavour='734AAB',tumble='26A58A',opensuse='55A620',artix='1D95BE',garuda='9B3AB5',chromium='4885CA',nix='5277C3',alpine='136085',void='467143',lineage='198780',android='25BD79',gentoo='7362A6',xubuntu='145A99',lubuntu='1481D7',kubuntu='1379C6',devuan='544A83',mac='191D24')
-for id in [r[0] for r in systems]+['windows','mac']:
+colors=dict(pop='42B5B9',neon='29A0B9',kali='2360A4',tails='59318A',lmde='7AAD36',mx='202932',alma='20A6B5',nobara='443B98',asahi='DF3261',slack='222C47',sles='16AB63',leap='329F65',endeavour='734AAB',tumble='26A58A',opensuse='55A620',artix='1D95BE',garuda='9B3AB5',chromium='4885CA',nix='5277C3',alpine='136085',void='467143',lineage='198780',android='25BD79',gentoo='7362A6',xubuntu='145A99',lubuntu='1481D7',kubuntu='1379C6',devuan='544A83',mac='8196BE',ios='9274EB')
+for id in [r[0] for r in systems]+['windows','mac','ios']:
     p=base/'assets'/(custom.get(id,id)+'.svg')
     if p.is_file():
         svg=p.read_text().replace('#DD4814','#F4511E').replace('#A80030','#D70A53')
@@ -70,6 +70,9 @@ if stage >= 4:
     edition_data = json.loads(extra('data/editions.json'))
     photos = json.loads(extra('data/edition-images.json'))
     known_ids = {row[0] for row in systems} | set(json.loads(extra('data/archive.json')))
+    from platform_data import integrate_platforms
+    releases = json.loads(extra('data/release-index.json'))
+    known_ids.update(integrate_platforms(releases,edition_data,photos))
     keys = set()
     gallery = json.loads(extra('data/gallery.json'))
     for row in edition_data['editions']:
@@ -77,27 +80,26 @@ if stage >= 4:
         assert key not in keys, key
         keys.add(key)
         assert row['system'] in known_ids, row
-        assert row['type'] in ('desktop', 'server', 'other'), row
+        assert row['type'] in ('desktop', 'server', 'mobile', 'other'), row
         assert not row.get('requirements') or row['requirements'] in edition_data['requirements'], row
         photo = row.get('image')
         assert not photo or photo in photos or (photo.startswith('gallery:') and photo[8:] in gallery), row
     for photo in photos.values():
         photo['src'] = data(root/photo.pop('file'), 'image/webp')
     edition_script = 'const EDITIONS='+dumps(edition_data)+', EDITION_IMAGES='+dumps(photos).replace('<',r'\u003c')+';\n'
-    releases = json.loads(extra('data/release-index.json'))
     assert set(releases['systems']) <= known_ids
     for versions in releases['systems'].values():
         for release in versions.values():
             assert release['url'].startswith('https://'), release
-            assert release['kind'] in ('release', 'series', 'snapshot'), release
-            assert set(release.get('types', [])) <= {'desktop', 'server', 'other'}, release
+            assert release['kind'] in ('release', 'series', 'snapshot', 'point'), release
+            assert set(release.get('types', [])) <= {'desktop', 'server', 'mobile', 'other'}, release
     edition_script += 'const RELEASE_INDEX=' + dumps(releases).replace('<', r'\u003c') + ';\n'
     archive = json.loads(extra('data/release-archive.json'))
     assert (set(archive['systems']) | set(archive['indexes']) | set(archive['projects'])) <= known_ids
     for versions in archive['systems'].values():
         for release in versions.values():
             assert release['url'].startswith('https://') and release['kind'] in ('release', 'snapshot', 'series'), release
-            assert set(release.get('types', [])) <= {'desktop', 'server', 'other'}, release
+            assert set(release.get('types', [])) <= {'desktop', 'server', 'mobile', 'other'}, release
     assert all(url.startswith('https://') for refs in archive['indexes'].values() for url in refs)
     assert all(info['source'].startswith('https://') for info in archive['projects'].values())
     edition_script += 'const RELEASE_ARCHIVE=' + dumps(archive).replace('<', r'\u003c') + ';\n'
@@ -130,10 +132,11 @@ if stage >= 4:
             assert counts.keys() <= update_areas[system], entry
             assert all(type(value) is int and value > 0 for value in counts.values()), entry
     edition_script += 'const RELEASE_UPDATES=' + dumps(updates).replace('<', r'\u003c') + ';\n'
-    for module in ('explore', 'globe', 'museum', 'insights', 'editions', 'releases'):
+    for module in ('explore', 'globe', 'museum', 'insights', 'ecosystems', 'editions', 'releases'):
         scripts += '\n' + extra(module + '.js')
         styles += '\n' + extra(module + '.css')
 styles += '\n' + extra('observatory.css').replace('DISPLAY_FONT',data(root/'assets/space-grotesk.woff2','font/woff2'))
+styles += '\n' + extra('hologram.css').replace('ORBIT_FONT',data(root/'assets/orbitron.woff2','font/woff2')).replace('OX_FONT',data(root/'assets/oxanium.woff2','font/woff2'))
 styles = styles.replace('ORBIT_IMAGE', data(root/'assets/orbit.webp', 'image/webp'))
 japanese_font = data(root/'assets/atlas-japanese.woff2', 'font/woff2')
 japanese_style = '@font-face{font-family:AtlasJapanese;src:url('+japanese_font+') format("woff2");font-display:swap}'
@@ -154,13 +157,14 @@ html="""<!DOCTYPE html>
 <footer></footer>
 <dialog id="modal"></dialog>
 <script>
-"""+'const PHASE='+str(stage)+', ARCHIVE='+dumps(json.loads(extra('data/archive.json')))+', IDS='+dumps(names)+', FDL='+dumps(extra('data/fdl.txt'))+', WORLD='+(extra('data/world.json') if stage>=4 else '{}')+', GALLERY='+(extra('data/gallery.json') if (root/'data/gallery.json').exists() else '{}')+', RECORDS='+dumps(systems)+', LOGOS='+dumps(logos)+', ICONS='+dumps(ico)+', KERNELS='+dumps(rows('kernel.txt'))+', EVENTS='+dumps(rows('events.txt'))+';\n'+ 'const I18N='+dumps(i18n)+';\n'+edition_script+extra('base.js')+'\n'+scripts+'\nrender();'+\
+"""+'const PHASE='+str(stage)+', ARCHIVE='+dumps(json.loads(extra('data/archive.json')))+', IDS='+dumps(names)+', FDL='+dumps(extra('data/fdl.txt'))+', WORLD='+(extra('data/world.json') if stage>=4 else '{}')+', GALLERY='+(extra('data/gallery.json') if (root/'data/gallery.json').exists() else '{}')+', RECORDS='+dumps(systems)+', LOGOS='+dumps(logos)+', ICONS='+dumps(ico)+', KERNELS='+dumps(rows('kernel.txt'))+', EVENTS='+dumps(rows('events.txt'))+';\n'+ 'const I18N='+dumps(i18n)+';\n'+edition_script+extra('base.js')+'\n'+scripts+'\nrender();startHologram();'+\
 """
 </script>
 <!--
 """+'\n'.join([read_license.replace('--','—') for read_license in (
     (mono_font/'LICENSE').read_text(), (N/'lucide-static/LICENSE').read_text(),
     extra('assets/noto-ofl.txt'), extra('assets/space-ofl.txt'),
+    extra('assets/apache.txt'), extra('assets/orbitron-ofl.txt'), extra('assets/oxanium-ofl.txt'),
 )])+"""
 -->
 </body></html>"""

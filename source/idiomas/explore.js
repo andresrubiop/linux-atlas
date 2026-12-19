@@ -33,7 +33,7 @@ const paletteColors={atlas:'#66dfff',cyberpunk:'#22edff',matrix:'#72ff83',amber:
 let palette=getPref('palette','atlas');
 if(!Object.hasOwn(paletteColors,palette))palette='atlas';
 function appearanceMenu(){
- const labels={atlas:'Atlas',cyberpunk:'Cyberpunk',matrix:'Matrix',amber:L('Ámbar','Amber','Ambre','Ambre','琥珀','Killu'),nord:'Nord',dracula:'Dracula',light:L('Claro','Light','Clair','Clar','ライト','Achik')};
+ const labels={atlas:L('Holograma','Hologram','Hologramme','Holograma','ホログラム','Achik shuyu'),cyberpunk:'Cyberpunk',matrix:'Matrix',amber:L('Ámbar','Amber','Ambre','Ambre','琥珀','Killu'),nord:'Nord',dracula:'Dracula',light:L('Claro','Light','Clair','Clar','ライト','Achik')};
  const checked=dark?palette:'light';
  return `<h2>${studioLabel()}</h2><div class="allTools">
  ${Object.entries(labels).map(([id,label])=>action('palette:'+id,`<i style="--tone:${paletteColors[id]||'#ecf2f3'}"></i>${label}${id===checked?I('check'):''}`,'swatch'+active(id===checked))).join('')}</div>

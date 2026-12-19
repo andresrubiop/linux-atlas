@@ -1,6 +1,6 @@
 # Cobertura de Linux Atlas
 
-Corte del 2026-12-19. Los registros incluyen lanzamientos, series, actualizaciones, imágenes fechadas y configuraciones identificadas. Una misma versión puede tener varias ediciones con capturas. La columna de requisitos cuenta ediciones con una referencia de hardware, incluida la orientación general del proyecto o del dispositivo. Un cero indica que el atlas carece de ese dato.
+Corte del 2026-12-19. Los registros incluyen lanzamientos, series, compilaciones, actualizaciones, imágenes fechadas y configuraciones identificadas. Una misma versión puede tener varias ediciones con capturas. La columna de requisitos cuenta ediciones con una referencia de hardware, incluida la orientación general del proyecto o del dispositivo. Un cero indica que el atlas carece de ese dato.
 
 | Familia | Registros | Ediciones | Versiones con captura | Capturas | Con requisitos |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -10,9 +10,11 @@ Corte del 2026-12-19. Los registros incluyen lanzamientos, series, actualizacion
 | SUSE | 71 | 22 | 5 | 5 | 14 |
 | Arch | 418 | 22 | 3 | 3 | 6 |
 | Gentoo | 188 | 8 | 2 | 2 | 1 |
-| Otras ramas | 1189 | 26 | 15 | 15 | 5 |
+| Otras ramas | 2000 | 62 | 32 | 32 | 41 |
+| Microsoft | 2142 | 90 | 0 | 0 | 8 |
+| Apple | 499 | 43 | 0 | 0 | 3 |
 | Núcleo Linux | 5269 | 0 | 0 | 0 | 0 |
-| Total | 8940 | 429 | 273 | 281 | 120 |
+| Total | 12392 | 598 | 290 | 298 | 167 |
 
 ## Debian
 
@@ -414,7 +416,7 @@ Corte del 2026-12-19. Los registros incluyen lanzamientos, series, actualizacion
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 4MLinux | 20 | 1 | 1 | 1 | 0 |
 | Alpine Linux | 257 | 3 | 0 | 0 | 0 |
-| Android | 39 | 1 | 0 | 0 | 1 |
+| Android | 850 | 37 | 17 | 17 | 37 |
 | Android-x86 | 2 | 0 | 0 | 0 | 0 |
 | Ångström | 1 | 0 | 0 | 0 | 0 |
 | Ark | 1 | 0 | 0 | 0 | 0 |
@@ -504,6 +506,19 @@ Corte del 2026-12-19. Los registros incluyen lanzamientos, series, actualizacion
 | Yoper | 1 | 0 | 0 | 0 | 0 |
 | ZENIX | 1 | 0 | 0 | 0 | 0 |
 | Zeroshell | 2 | 0 | 0 | 0 | 0 |
+
+## Microsoft
+
+| Sistema | Registros | Ediciones | Versiones con captura | Capturas | Con requisitos |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Windows | 2142 | 90 | 0 | 0 | 8 |
+
+## Apple
+
+| Sistema | Registros | Ediciones | Versiones con captura | Capturas | Con requisitos |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| iOS | 275 | 20 | 0 | 0 | 1 |
+| macOS | 224 | 23 | 0 | 0 | 2 |
 
 ## Núcleo Linux
 

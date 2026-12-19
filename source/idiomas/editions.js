@@ -1,16 +1,17 @@
 // Edition facts are independent of the upstream desktop exhibits in museum.js.
 const editionAtlas = (() => {
  const data = EDITIONS.editions;
- const roles = ['desktop', 'server', 'other'];
+ const roles = ['desktop', 'server', 'mobile', 'other'];
  const state = {mode:'editions', system:'ubuntu', type:'desktop', release:'', edition:''};
  const systems = [...new Set([...data.map(row => row.system), ...Object.keys(EDITIONS.collections)])];
  const title = () => L('Ediciones y requisitos','Editions and requirements','Éditions et prérequis','Edicions i requisits','エディションと動作要件','Rikchaykuna, mutsushkakuna');
  const roleNames = () => ({
   desktop:L('Escritorio','Desktop','Bureau','Escriptori','デスクトップ','Hampata'),
   server:L('Servidor','Server','Serveur','Servidor','サーバー','Karak'),
+  mobile:mobileLabel(),
   other:L('Otras ediciones','Other editions','Autres éditions','Altres edicions','その他の版','Shuk rikchaykuna')
  });
- const roleIcons = {desktop:'monitor', server:'server', other:'boxes'};
+ const roleIcons = {desktop:'monitor', server:'server', mobile:'tablet-smartphone', other:'boxes'};
  const kinds = () => ({
   release:L('Edición del proyecto','Project edition','Édition du projet','Edició del projecte','公式エディション','Llamkaypa rikchay'),
   flavor:L('Variante oficial','Official variant','Variante officielle','Variant oficial','公式派生版','Kikin rakiy'),
@@ -111,12 +112,13 @@ const editionAtlas = (() => {
   ? L('Actualización continua','Rolling release','Publication continue','Actualització contínua','ローリングリリース','Katinlla mushukyachiy') : name;
  const schematic = () => L('Vista ilustrada','Illustrated view','Vue illustrée','Vista il·lustrada','構成イメージ','Shuyushka rikuy');
  function scene(row) {
+  if(row.view==='mac'||row.view==='windows')return platformScene(row);
   const app = desktopNames[row.view];
   const group = samples[row.view];
   const year = row.year ?? 2026;
   const env = envName(row);
   const term = `<div class="ed-console"><div class="ed-window-head">${I('terminal',19)} ${env} <span>×</span></div>
-    <div class="ed-console-body"><span>atlas@linux</span> ~<br>${esc(S[row.system].name)} ${esc(releaseName(row.release))}<br><br>atlas@linux:~$ <i></i></div></div>`;
+    <div class="ed-console-body"><span>atlas@linux</span> ~<br>${esc(releaseSystems[row.system].name)} ${esc(releaseName(row.release))}<br><br>atlas@linux:~$ <i></i></div></div>`;
   if (group !== undefined) {
    let era = year < 2010 ? 0 : year < 2020 ? 1 : 2;
    if (row.view === 'kde' && row.environment.startsWith('KDE Plasma 5')) era = 1;
@@ -127,7 +129,7 @@ const editionAtlas = (() => {
    const items = ['CPU','RAM',L('Red','Network','Réseau','Xarxa','ネットワーク','Llika')];
    return `<div class="ed-web"><div class="ed-window-head">${I('globe',18)} ${env}</div>
     <div class="ed-web-body"><aside>${['server','activity','network','terminal'].map(i=>I(i,16)).join('')}</aside>
-    <div><strong>${S[row.system].name}</strong>
+    <div><strong>${releaseSystems[row.system].name}</strong>
     <div class="ed-meters">${items.map((key,i)=>`<div>${key}<b style="--level:${[48,67,29][i]}%"></b></div>`).join('')}</div>
     <div class="ed-web-log">${I('server',18)} ${row.edition} ${I('circle-check',16)}</div></div></div></div>`;
   }
@@ -171,22 +173,22 @@ const editionAtlas = (() => {
   const photo = photoFor(row);
   const title = photo ? L('Captura de la edición','Edition screenshot','Capture de l’édition','Captura de l’edició','この版のスクリーンショット','Rikchaypa shuyu') : schematic();
   const caption = photo ? `${title} · ${link(photo.url,esc(photo.credit))}` :
-   `${title} · ${envName(row)} · Linux Atlas`;
+   `${title} · ${envName(row)} · Linux Atlas ${externalShot(row)}`;
   return `<figure class="ed-preview">
     <div class="ed-stage" style="--edition-accent:${profileTone[row.system]||'#507c9f'}">
      ${photo?captureButton(photo):
-      `<div class="ed-illustration" role="img" aria-label="${title} · ${esc(envName(row))}">${scene(row)}</div>`}
+      `<div class="ed-illustration" data-os="${row.system}" role="img" aria-label="${title} · ${esc(envName(row))}">${scene(row)}</div>`}
     </div><figcaption>${caption}</figcaption>
    </figure>`;
  }
  function details(row) {
   return `<article class="ed-result" data-ed-current="${ri(row)}">${preview(row)}
    <div class="ed-details"><div class="ed-meta">${logo(row.system,30)}<span>${esc(releaseName(row.release))}${row.year?' · '+row.year:''}</span></div>
-    <h2>${esc(S[row.system].name)} <span>${esc(row.edition)}</span></h2>
+    <h2>${esc(releaseSystems[row.system].name)} <span>${esc(['mac','ios','windows','android'].includes(row.system)?row.release:row.edition)}</span></h2>
     <p class="ed-kind">${kinds()[row.kind]} · ${envName(row)}</p>
     <div class="ed-source">${link(row.source,L('Documentación de la edición','Edition documentation','Documentation de l’édition','Documentació de l’edició','エディションの資料','Rikchaypa killkakuna'))}</div>
     ${requirements(row)}
-    <div class="ed-links">${action('releaseEdition:'+ri(row),I('file-text',15)+L('Ficha de esta versión','This release profile','Fiche de cette version','Fitxa d’aquesta versió','このリリースの詳細','Kay rikchaypa willay'),'btn')}${action('profile:'+row.system,L('Ficha general del sistema','System overview','Fiche générale du système','Fitxa general del sistema','システム概要','Llikapa tukuy willay'),'btn')}</div>
+    <div class="ed-links">${action('releaseEdition:'+ri(row),I('file-text',15)+L('Ficha de esta versión','This release profile','Fiche de cette version','Fitxa d’aquesta versió','このリリースの詳細','Kay rikchaypa willay'),'btn')}${action(releaseProfile(row.system),L('Ficha general del sistema','System overview','Fiche générale du système','Fitxa general del sistema','システム概要','Llikapa tukuy willay'),'btn')}</div>
    </div></article>`;
  }
  function button(key,value,body,isActive) {
@@ -200,8 +202,8 @@ const editionAtlas = (() => {
  function noEditions(rows) {
   const message = rows.length ? L('Esta distribución tiene fichas en otra categoría.','This distribution has entries in another category.','Cette distribution a des fiches dans une autre catégorie.','Aquesta distribució té fitxes en una altra categoria.','このディストリビューションの項目は別のカテゴリにあります。','Kay rakiyka shuk rakipi willayta charin.') :
    L('Aún no hay ediciones documentadas en el atlas para este sistema.','This system has no documented editions in the atlas yet.','Aucune édition de ce système n’est encore documentée dans l’atlas.','Encara no hi ha edicions documentades per a aquest sistema.','このシステムのエディション情報はまだ収録されていません。','Kay llikapa rikchaykuna kay atlaspi chayrak mana tiyan.');
-  return `<div class="ed-empty">${logo(state.system,42)}<h2>${esc(S[state.system].name)}</h2><p>${message}</p>
-    ${link(S[state.system].url,T('Referencia','Reference'))}</div>`;
+  return `<div class="ed-empty">${logo(state.system,42)}<h2>${esc(releaseSystems[state.system].name)}</h2><p>${message}</p>
+    ${link(releaseSystems[state.system].url,T('Referencia','Reference'))}</div>`;
  }
  function editionPanel(){
   const rows = from(state.system);
@@ -212,8 +214,8 @@ const editionAtlas = (() => {
   const versionRows = typed.filter(row=>row.release===state.release);
   const row = versionRows.find(row=>ri(row)===state.edition) || versionRows[0];
   state.edition = row ? ri(row) : '';
-  const available = [...new Set([...systems,state.system])].sort((a,b)=>S[a].name.localeCompare(S[b].name,lang));
-  const selectSystem = selector('system',T('Sistema','System'),available.map(id=>[id,S[id].name]),state.system);
+  const available = [...new Set([...systems,state.system])].sort((a,b)=>releaseSystems[a].name.localeCompare(releaseSystems[b].name,lang));
+  const selectSystem = selector('system',T('Sistema','System'),available.map(id=>[id,releaseSystems[id].name]),state.system);
   const selectRelease = selector('release',L('Versión','Release','Version','Versió','リリース','Rikchay'),versions.map(v=>{
    const y = typed.find(row=>row.release===v).year;
    return [v,y?`${releaseName(v)} · ${y}`:releaseName(v)];
@@ -224,7 +226,7 @@ const editionAtlas = (() => {
   const label = L('Tipo de edición','Edition type','Type d’édition','Tipus d’edició','エディションの種類','Rikchaypa laya');
   return `<section class="panel ed-panel-wrap">
     <div class="ed-roles" role="group" aria-label="${label}">
-     ${roles.map(role=>button('type',role,I(roleIcons[role],17)+`<span>${cats[role]}</span>`,state.type===role)).join('')}
+     ${roles.filter(role=>['windows','mac','ios','android'].includes(state.system)?rows.some(e=>e.type===role):role!=='mobile').map(role=>button('type',role,I(roleIcons[role],17)+`<span>${cats[role]}</span>`,state.type===role)).join('')}
     </div>
     <div class="ed-filters">${selectSystem}${row?selectRelease+selectEdition:''}</div>
     ${row?details(row):noEditions(rows)}
@@ -236,7 +238,7 @@ const editionAtlas = (() => {
    ${button('mode','editions',I('layers-3',17)+title(),state.mode==='editions')}
    ${button('mode','history',I('history',17)+desktopHistory,state.mode==='history')}
    </div>
-   ${state.mode==='editions'?editionPanel():atlasExhibits.museum()+hardwareHistory()}`;
+   ${state.mode==='editions'?platformRail(state.system,'editions')+editionPanel():atlasExhibits.museum()+hardwareHistory()}`;
  }
  function render() {
   const title = L('Máquina del tiempo de escritorios','Desktop Time Machine','Voyage dans le temps des bureaux','Màquina del temps dels escriptoris','デスクトップのタイムマシン','Hampatakunapa pacha purina');

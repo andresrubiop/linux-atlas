@@ -2,26 +2,30 @@
 
 **[Abrir el atlas · Open the atlas](https://andresrubiop.github.io/linux-atlas/)**  ·  [HTML sin conexión · Offline HTML](https://github.com/andresrubiop/linux-atlas/raw/refs/heads/main/index.html)
 
+![Linux Atlas · Holograma · Linux genealogy](docs/holograma.png)
+
 ## Español
 
 Explora la historia de Linux desde sus raíces en Unix y GNU hasta sus ramas para escritorio, servidores y dispositivos móviles. El selector de idioma conserva la vista y la selección. Puedes usar el atlas en español, inglés, francés, catalán, japonés y kichwa unificado del Ecuador. La traducción al kichwa está abierta a revisión lingüística.
 
+- **Holograma** es el tema inicial. El pulso de luz recorre el linaje seleccionado y se detiene. Los títulos usan Orbitron y los controles, Oxanium.
 - En **Genealogía**, mueve el control de año o pulsa ▶ para recorrer la historia. Pasa el cursor por un logo o selecciónalo con el teclado para iluminar su linaje. Las barras muestran cuántos registros del catálogo comenzaron cada año. Pulsa una para ir a ese año. El resumen muestra una selección. Abre **Ramas** para recorrer el catálogo completo.
 - En **Universal**, sigue las conexiones entre Unix, BSD, GNU, Linux, Windows y los sistemas de Apple. La leyenda distingue herencia, influencia, integración, sucesión y compatibilidad.
 - En **Comparativa**, elige entre dos y cuatro sistemas. En **Kernels**, sigue paso a paso la lectura de un archivo en Linux.
-- En **Explorar → Versiones**, busca una versión de cualquier sistema del catálogo. Combina los filtros de escritorio, servidor, otras ediciones y versiones sin clasificar. La ficha de la versión seleccionada aparece al elegirla. Muestra su fecha, novedades y datos técnicos documentados, además de su captura y requisitos cuando corresponden a la edición elegida. Los historiales identifican las fuentes consultadas y distinguen lanzamientos, series e imágenes fechadas.
+- En **Explorar → Versiones**, busca una versión de cualquier sistema del catálogo. Combina los filtros de escritorio, servidor, móvil, otras ediciones y versiones sin clasificar. La ficha de la versión seleccionada aparece al elegirla. Muestra su fecha, novedades y datos técnicos documentados, además de su captura y requisitos cuando corresponden a la edición elegida. Los historiales identifican las fuentes consultadas y distinguen lanzamientos, series e imágenes fechadas.
 - Las actualizaciones puntuales de Debian y Ubuntu con anuncios verificados muestran la fecha exacta y la fuente. Las fichas incluyen recuentos por sección cuando las notas oficiales publican datos estructurados.
-- El selector de familia recorre 457 fichas y 8.940 registros. En 456 fichas hay versiones, series o imágenes fechadas. Tiny SliTaz muestra una configuración documentada. Consulta la [cobertura por sistema](COBERTURA.md).
-- Activa **Con captura** en el visor para encontrar las 273 versiones con imágenes en 56 sistemas. Hay 281 capturas ampliables, incluida la consola de Ubuntu Server 8.04. Pulsa la imagen para abrirla y Esc para volver. El filtro respeta el tipo de edición elegido.
+- En **Versiones** y **Escritorios** puedes pasar de Linux a Windows, macOS, Android e iOS. Prueba **Windows → Servidor → Server 2025** y abre sus actualizaciones. También puedes buscar un KB o una compilación. El filtro **Captura externa** abre imágenes en Wikipedia y requiere conexión.
+- El selector de familia recorre 460 fichas y 12.392 registros. En 459 fichas hay versiones, series o imágenes fechadas. Tiny SliTaz muestra una configuración documentada. Consulta la [cobertura por sistema](COBERTURA.md).
+- Activa **Con captura** en el visor para encontrar las 290 versiones con imágenes en 57 sistemas. Hay 298 capturas ampliables, incluida la consola de Ubuntu Server 8.04. Pulsa la imagen para abrirla y Esc para volver. El filtro respeta el tipo de edición elegido.
 - El árbol y el globo se amplían con los botones de zoom o Alt y la rueda. La interfaz respeta la preferencia de movimiento reducido del dispositivo.
 - En **Mapa** y **Aprender**, consulta estadísticas, sigue el recorrido guiado o prueba el cuestionario.
 
-Abre **Explorar** con el botón de nueve puntos en la barra superior. Desde ahí puedes cambiar el tema y activar una secuencia de arranque opcional. El atlas incluye los temas Atlas, claro, Cyberpunk, Matrix, ámbar, Nord y Dracula.
+Abre **Explorar** con el botón de nueve puntos en la barra superior. Desde ahí puedes cambiar el tema y activar una secuencia de arranque opcional. El atlas incluye los temas Holograma, claro, Cyberpunk, Matrix, ámbar, Nord y Dracula.
 
 - En **Globo 3D**, arrastra la esfera o usa las flechas. Filtra por continente, país y año de origen. Los arcos enlazan cada proyecto con su antepasado más cercano que tiene país documentado.
 - En **Terminal**, prueba `neofetch`, `atlas ubuntu`, `history debian`, `tree linux` o `compare arch fedora`. El simulador consulta solo el catálogo. Usa las flechas arriba y abajo para recuperar comandos y `clear` para limpiar la pantalla.
 - En **Linajes**, elige dos entradas para descubrir su último antepasado común. Al ampliar el árbol de **Genealogía**, pulsa en el minimapa para desplazarte.
-- En **Escritorios → Ediciones y requisitos**, combina el tipo de edición, la distribución, la versión y el entorno. La máquina del tiempo reúne 429 fichas de 96 sistemas con capturas o ilustraciones, enlaces a documentación y cifras de hardware cuando están publicadas. **Historia de los escritorios** conserva el recorrido por décadas de GNOME, KDE y Xfce. **Anatomía de Linux** sigue un clic por seis capas.
+- En **Escritorios → Ediciones y requisitos**, combina el tipo de edición, la distribución, la versión y el entorno. La máquina del tiempo reúne 598 fichas de 99 sistemas con capturas o ilustraciones, enlaces a documentación y cifras de hardware cuando están publicadas. **Historia de los escritorios** conserva el recorrido por décadas de GNOME, KDE y Xfce. **Anatomía de Linux** sigue un clic por seis capas.
 - En **Estadísticas**, abre una barra para consultar las fichas correspondientes. El **Recomendador** explica las coincidencias según equipo, experiencia, uso y preferencias. Verifica la compatibilidad de tu hardware en la web del proyecto.
 
 Hay 54 fichas detalladas y 402 registros históricos breves, además de una ficha del núcleo Linux. El mapa localiza 77 registros en 32 países. Las gráficas cuentan entradas del catálogo. Las cifras incluyen etapas y ediciones de algunos proyectos. La ausencia de fecha de cierre no confirma que un proyecto siga activo.
@@ -32,22 +36,24 @@ Para usarlo sin conexión, guarda `index.html` y ábrelo en un navegador. No req
 
 Explore Linux history from its Unix and GNU roots to desktop, server and mobile branches. The language menu preserves your current view and selection. The atlas is available in Spanish, English, French, Catalan, Japanese and Ecuadorian Unified Kichwa. The Kichwa translation is open for linguistic review.
 
+- **Hologram** is the default theme. A light pulse traces the selected lineage once. Headings use Orbitron and controls use Oxanium.
 - In **Genealogy**, drag the year slider or press ▶ to play through the years. Hover over a logo or focus it with the keyboard to trace its ancestry. Each bar counts catalog entries that started that year. Select a bar to jump to that year. Open **Branches** for the full catalog.
 - In **Universal**, follow connections across Unix, BSD, GNU, Linux, Windows and Apple systems. The legend distinguishes code lineage, influence, integration, succession and compatibility.
 - In **Comparison**, choose two to four systems. In **Kernels**, follow a Linux file read step by step.
-- In **Explore → Releases**, look up releases for any system in the catalog. Combine Desktop, Server, Other and Unclassified filters. Selecting a release opens its profile in the viewer with documented dates, changes and technical details. Screenshots and requirements match the selected edition. Release histories identify their sources and distinguish releases, series and dated images.
+- In **Explore → Releases**, look up releases for any system in the catalog. Combine Desktop, Server, Mobile, Other and Unclassified filters. Selecting a release opens its profile in the viewer with documented dates, changes and technical details. Screenshots and requirements match the selected edition. Release histories identify their sources and distinguish releases, series and dated images.
 - Debian and Ubuntu point releases with verified announcements show the exact date and source. Profiles include counts by section when the official notes provide structured data.
-- The family selector spans 457 profiles and 8,940 records. Of those profiles, 456 include releases, series or dated images. Tiny SliTaz shows a documented configuration. See [coverage by system](COBERTURA.md).
-- Select **With screenshot** to find 273 releases with images across 56 systems. Click any of the 281 screenshots to enlarge it, then press Esc to return. Screenshots match the edition filter, including the Ubuntu Server 8.04 console.
+- Switch between Linux, Windows, macOS, Android and iOS in **Releases** and **Desktops**. Try **Windows → Server → Server 2025** and browse its updates. You can also search by KB or build. **External screenshot** links to Wikipedia and requires an internet connection.
+- The family selector spans 460 profiles and 12,392 records. Of those profiles, 459 include releases, series or dated images. Tiny SliTaz shows a documented configuration. See [coverage by system](COBERTURA.md).
+- Select **With screenshot** to find 290 releases with images across 57 systems. Click any of the 298 screenshots to enlarge it, then press Esc to return. Screenshots match the edition filter, including the Ubuntu Server 8.04 console.
 - Use the zoom buttons or Alt and the scroll wheel to zoom the tree and globe. The interface respects the device’s reduced motion preference.
 - In **Map** and **Learn**, explore statistics, take the guided tour or test yourself with the quiz.
 
-Open **Explore** using the nine-dot button in the header. You can switch themes there and enable a skippable startup sequence. Themes include Atlas, light, Cyberpunk, Matrix, amber, Nord and Dracula.
+Open **Explore** using the nine-dot button in the header. You can switch themes there and enable a skippable startup sequence. Themes include Hologram, light, Cyberpunk, Matrix, amber, Nord and Dracula.
 
 - Drag the **3D globe** or rotate it with the arrow keys. Filter by continent, country and starting year. Arcs connect projects to their nearest ancestor with a documented country of origin.
 - In **Terminal**, try `neofetch`, `atlas ubuntu`, `history debian`, `tree linux` or `compare arch fedora`. The simulator only queries the catalog. Use the up and down arrows for previous commands and `clear` to clear the screen.
 - In **Lineages**, select two entries to find their last common ancestor. Zoom in on the **Genealogy** tree and click its minimap to move around.
-- In **Desktops → Editions and requirements**, choose an edition type, distribution, release and environment. Browse 429 entries across 96 systems, with screenshots or illustrations, documentation and hardware figures where available. **Desktop history** covers GNOME, KDE and Xfce across three decades. **Linux anatomy** follows a click across six layers.
+- In **Desktops → Editions and requirements**, choose an edition type, distribution, release and environment. Browse 598 entries across 99 systems, with screenshots or illustrations, documentation and hardware figures where available. **Desktop history** covers GNOME, KDE and Xfce across three decades. **Linux anatomy** follows a click across six layers.
 - In **Statistics**, expand a bar to browse matching profiles. **Distro finder** explains matches based on hardware, experience, use and preferences. Check hardware compatibility on the project website.
 
 The atlas includes 54 detailed profiles, 402 short historical records and a Linux kernel profile. The map locates 77 entries in 32 countries. Charts count catalog records, including distinct periods and editions of some projects. A missing end date does not confirm current activity.

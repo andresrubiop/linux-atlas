@@ -44,7 +44,7 @@ const groupAt=i=>i<5?'unix':i<8?'apple':i<15?'penguin':i<18?'ms':'ind';
 const typeNames=()=>({code:T('Herencia de código','Code lineage'),idea:T('Influencia','Influence'),use:T('Integración','Integration'),next:T('Sucesión','Succession'),compat:T('Compatibilidad','Compatibility')});
 function platformDetails(id){
  const [title,y,by,es,en,url]=platforms[id];
- return `<div class="padded"><h2>${title}</h2><h3>${by} · ${y}</h3><p>${T(es,en)}</p>${link(url,T('Referencia','Reference'))}</div>`;
+ return `<div class="padded"><h2>${title}</h2><h3>${by} · ${y}</h3><p>${T(es,en)}</p>${link(url,T('Referencia','Reference'))}${PHASE>=4?platformLinks(id):''}</div>`;
 }
 function universe(){
  const legend=Object.entries(typeNames());
@@ -54,7 +54,7 @@ function universe(){
  return heading(T('Árbol universal','Universal tree'),T('Cada fila muestra una ruta histórica. Selecciona un sistema para seguir sus conexiones.','Each row shows a historical path. Select a system to trace its connections.'),action('mode:overview',I('arrow-left')+T('Volver a Linux','Back to Linux'),'btn'))+
  `<div class="atlasColumns"><section class="panel routePanel">${picks(groups(),'strand',strand)}
  <div class="keys">${legend.map(([id,t])=>`<span><b class="edge ${id}"></b>${t}</span>`).join('')}</div><div class="routes">${rows}</div></section>
- <div class="panel infoPanel">${o?`<div class="padded">${logo(selectedOS,46)}<h2>${o.name}</h2><p>${profileText(o)}</p>${action('profile:'+o.id,T('Ver ficha','View profile')+I('arrow-up-right',15),'btn')}</div>`:platformDetails(selectedOS)}
+ <div class="panel infoPanel">${o?`<div class="padded">${logo(selectedOS,46)}<h2>${o.name}</h2><p>${profileText(o)}</p>${action('profile:'+o.id,T('Ver ficha','View profile')+I('arrow-up-right',15),'btn')}${PHASE>=4?platformLinks(selectedOS):''}</div>`:platformDetails(selectedOS)}
  <div class="padded"><h3>${T('Vínculos directos','Direct links')}</h3>
  ${paths.flatMap(r=>r.map((k,i)=>i%2&&[r[i-1],r[i+1]].includes(selectedOS)?[r[i-1],k,r[i+1]].join('|'):'')).filter((v,i,a)=>v&&a.indexOf(v)===i).map(str=>{const [a,t,b]=str.split('|');const id=a===selectedOS?b:a;return action('takeLink:'+id,(a===selectedOS?'→ ':'← ')+(S[id]?.name||platforms[id][0])+`<small>${typeNames()[t]}</small>`,'direct')}).join('')}</div></div></div>`;
 }
@@ -83,7 +83,7 @@ function comparePage(){
  <div class="tableScroll"><table><thead><tr><th>Linux Atlas</th>${compareIDs.map((id,i)=>`<th><div class="thLogo">${LOGOS[id]?logo(id,31):I('cpu',30)}${compareIDs.length>2?action('delColumn:'+i,I('x',15),'tool',T('Quitar','Remove')):''}</div>
  <select class="compareSelect" aria-label="${T('Sistema','System')} ${i+1}" data-index="${i}">${options.filter(x=>x===id||!compareIDs.includes(x)).map(x=>`<option value="${x}" ${id===x?'selected':''}>${titleOf(x)}</option>`).join('')}</select></th>`).join('')}</tr></thead>
  <tbody>${fields.map((field,n)=>`<tr><th>${field}</th>${arr.map((d,i)=>`<td>${d[n]}${!n?`<div class="meter" title="${2026-d[0]} ${T('años hasta 2026','years to 2026')}"><div style="width:${(2026-d[0])/40*100}%"></div></div>`:''}</td>`).join('')}</tr>`).join('')}
- <tr><th></th>${compareIDs.map(id=>`<td>${action((S[id]?'profile:':'platform:')+id,T('Ver ficha','View profile')+I('arrow-up-right',14),'chip')}</td>`).join('')}</tr></tbody></table></div>
+ <tr><th></th>${compareIDs.map(id=>`<td>${action((S[id]?'profile:':'platform:')+id,T('Ver ficha','View profile')+I('arrow-up-right',14),'chip')} ${PHASE>=4&&releaseSystems[id]?releaseAtlas.launchLink(id):''}</td>`).join('')}</tr></tbody></table></div>
  <p>${T('Las barras muestran los años transcurridos hasta 2026. ¹ Arquitecturas de ejemplo y cifras orientativas de instalación. Los requisitos dependen de la edición. Consulta la ficha antes de elegir.','Bars show years elapsed to 2026. ¹ Example architectures and indicative installation figures. Requirements depend on the edition. Check the profile before choosing.')}</p></div>`;
 }
 document.addEventListener('change',e=>{

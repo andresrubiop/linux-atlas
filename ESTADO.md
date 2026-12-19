@@ -11,13 +11,13 @@ El atlas ofrece seis idiomas y conserva la genealogía, la cronología, el explo
 - Si una traducción japonesa añade caracteres, amplía el subconjunto WOFF2 de `source/idiomas/assets/`. Se generó a partir de Noto Sans CJK JP 2.004 regular con FontTools, seleccionando el índice 0 del TTC y el repertorio japonés de los archivos `.txt` y `.js`.
 - La pila tipográfica se define como `--atlas-font` en `source/idiomas/base.css`. El navegador usa Consolas cuando está instalada y recurre a Cascadia Mono y a los glifos japoneses integrados en el HTML.
 
-- `source/idiomas/observatory.css` concentra la paleta, los meridianos, los estados de selección y la adaptación móvil. Space Grotesk distingue los títulos y la tipografía del sistema facilita la lectura de párrafos. Se mantienen Consolas y Cascadia Mono para datos y controles. Las pautas de diseño y movimiento proceden de [frontend-design](https://www.skills.sh/anthropics/skills/frontend-design) y [Animate](https://www.skills.sh/pbakaus/impeccable/animate).
-- `revealAtlas` en `base.js` anima solo la navegación y las selecciones explícitas durante 170 o 235 ms. Respeta `prefers-reduced-motion`. El globo y la genealogía usan Alt y la rueda para ampliar. La rueda normal desplaza la página excepto si el árbol ocupa la pantalla completa.
+- `source/idiomas/observatory.css` concentra la paleta, los meridianos, los estados de selección y la adaptación móvil. La opción 02, **Holograma**, se aplica desde `hologram.css` al tema oscuro predeterminado con la clave guardada `atlas`. Orbitron distingue los títulos y Oxanium, los controles. Los párrafos usan la tipografía del sistema y los datos conservan Consolas o Cascadia Mono. Las pautas de diseño y movimiento proceden de [frontend-design](https://www.skills.sh/anthropics/skills/frontend-design) y [Animate](https://www.skills.sh/pbakaus/impeccable/animate).
+- `revealAtlas` aplica profundidad durante 320 o 380 ms. `startHologram` anima la malla al abrir el mapa y `traceLineage` recorre la rama seleccionada una sola vez. Las animaciones respetan `prefers-reduced-motion`. El globo y la genealogía usan Alt y la rueda para ampliar. La rueda normal desplaza la página excepto si el árbol ocupa la pantalla completa.
 - La genealogía de `base.js` reutiliza los contornos del mapa como fondo. La posición de cada logo muestra parentesco. La pestaña Mapa muestra el origen geográfico. Las barras de `v2.js` cuentan los inicios por año para la familia o el linaje seleccionado.
 
 ## Experiencias interactivas
 
-La compilación de la fase 4 añade cuatro pares de archivos JS y CSS a partir de `source/idiomas/`.
+La compilación de la fase 4 añade varios pares de archivos JS y CSS a partir de `source/idiomas/`.
 
 - `explore` define el menú, los temas, el arranque opcional, el minimapa, el comparador de linajes, la terminal simulada y el gráfico de requisitos de Ubuntu Desktop. La función `L` recibe textos en el orden español, inglés, francés, catalán, japonés y kichwa.
 - `globe` convierte las costas de `WORLD` en una proyección ortográfica interactiva sobre canvas. Usa los países de `regions` en `v4.js`. Al añadir un país, revisa la lista de continentes.
@@ -30,9 +30,9 @@ uv run --with fonttools --with brotli python source/idiomas/japanese.py /usr/sha
 
 ## Desktop Time Machine
 
-Desde **Explorar → Escritorios** se accede a **Ediciones y requisitos**. La vista reúne 429 fichas de 96 sistemas con 367 de escritorio, 23 de servidor y 39 de otras ediciones. Hay 120 referencias de requisitos, entre ellas los mínimos de instalación para imágenes concretas de los [archivos de Ubuntu](https://old-releases.ubuntu.com/releases/). La RAM para instalar y las recomendaciones de uso tienen etiquetas diferentes. **Historia de los escritorios** conserva el museo por décadas y el gráfico de Ubuntu.
+Desde **Explorar → Escritorios** se accede a **Ediciones y requisitos**. La vista reúne 598 fichas de 99 sistemas con 437 de escritorio, 50 de servidor, 73 móviles y 38 de otras ediciones. Hay 167 referencias de requisitos, entre ellas los mínimos de instalación para imágenes concretas de los [archivos de Ubuntu](https://old-releases.ubuntu.com/releases/). La RAM para instalar y las recomendaciones de uso tienen etiquetas diferentes. **Historia de los escritorios** conserva el museo por décadas y el gráfico de Ubuntu.
 
-El filtro **Con captura** comprueba la edición elegida y está disponible cuando alguna versión del tipo seleccionado tiene imagen. Las 281 capturas se reparten entre 273 registros de 56 sistemas. Todas se abren sin conexión en el visor y en el museo. En ausencia de imagen se puede iniciar una búsqueda específica en Wikimedia Commons. Los créditos y licencias están en [CREDITS.md](CREDITS.md).
+El filtro **Con captura** comprueba la edición elegida y está disponible cuando alguna versión del tipo seleccionado tiene imagen. Las 298 capturas se reparten entre 290 registros de 57 sistemas. Todas se abren sin conexión en el visor y en el museo. En ausencia de imagen se puede iniciar una búsqueda específica en Wikimedia Commons. Los créditos y licencias están en [CREDITS.md](CREDITS.md).
 
 - `source/idiomas/editions.js` conserva la selección, traduce la interfaz y genera la vista de cada edición. `editions.css` define el diseño. Las recreaciones de GNOME, KDE y Xfce se reutilizan desde `museum.js`. Las demás ilustraciones incluyen consolas, paneles de administración web, dispositivos móviles y modos de juego.
 - `source/idiomas/data/editions.json` contiene el catálogo. `system` referencia un identificador válido del atlas. `release`, `edition` y `type` describen la versión, variante y uso. `kind` distingue una edición del proyecto, una variante oficial, una opción del instalador, una configuración documentada o un modo. `year` es optativo para opciones continuas. `collections` permite consultar variantes de Ubuntu o ramas de openSUSE desde su ficha principal.
@@ -61,6 +61,15 @@ npm --prefix source run build
 npm --prefix source test
 ```
 
+### Windows, macOS, Android e iOS
+
+- `ecosystems.js` incorpora Microsoft y Apple a los dos visores mediante `releaseSystems`. La genealogía y el catálogo principal siguen usando `S` con los 456 proyectos y el núcleo. Android conserva su identificador. La ficha de Windows explica WSL 2 y las de Apple enlazan las raíces BSD y Mach de XNU.
+- `platform_data.py` une `data/platforms.json` y `data/platform-updates.json` al índice durante la compilación. Normaliza los alias de Android 8.0, 8.1 y 12L y conserva la edición AOSP 15. Cada actualización apunta a una versión de origen y permite volver a ella. Su ficha conserva su propia fuente. El nivel de parche de Android no implica fecha de publicación.
+- Windows incluye 90 entradas de escritorio, servidor y móviles más 2.052 compilaciones. macOS reúne 23 versiones mayores y 201 actualizaciones. iOS reúne 20 versiones mayores y 255 actualizaciones. Android suma 37 versiones de referencia y 813 compilaciones. Las búsquedas priorizan la coincidencia exacta.
+- Hay 17 capturas locales de Android y 67 enlaces externos de Windows y Apple, separados del recuento de capturas locales. La máquina del tiempo identifica las ilustraciones. Las referencias de equipo pueden ser específicas de la edición, del producto o del modelo.
+- Para refrescar los historiales ejecuta `uv run --with requests --with beautifulsoup4 python source/idiomas/update_platforms.py`. Revisa las versiones de origen, fechas y fuentes antes de recompilar. Microsoft publica historiales de compilaciones compartidas. Algunas fechas de KB preceden a la disponibilidad general del producto.
+- Queda trabajo para ampliar datos históricos de los cuatro sistemas, incluidas las ediciones, requisitos por modelo y capturas con licencia reutilizable. Las fichas de Apple cubren la línea de Mac OS X en adelante y la de iPhone OS en adelante.
+
 ### Cobertura por familia
 
 | Familia | Fichas | Con historial | Registros |
@@ -71,9 +80,11 @@ npm --prefix source test
 | SUSE | 13 | 13 | 71 |
 | Arch | 26 | 26 | 418 |
 | Gentoo | 23 | 23 | 188 |
-| Otras ramas | 92 | 91 | 1.189 |
+| Otras ramas | 92 | 91 | 2.000 |
+| Microsoft | 1 | 1 | 2.142 |
+| Apple | 2 | 2 | 499 |
 | Núcleo Linux | 1 | 1 | 5.269 |
-| Total | 457 | 456 | 8.940 |
+| Total | 460 | 459 | 12.392 |
 
 El [informe por sistema](COBERTURA.md) se regenera con `node source/idiomas/coverage.cjs` después de compilar. Los registros incluyen 5.269 del núcleo y una configuración de Tiny SliTaz. La cobertura de versiones históricas, parches, capturas, requisitos y notas técnicas sigue siendo parcial. Priorizar ediciones con fuentes oficiales, conservar la atribución y evitar heredar capturas o requisitos de otra edición. Sigue pendiente una revisión lingüística del kichwa por hablantes.
 
@@ -92,7 +103,3 @@ La prueba automatizada abre el HTML sin conexión, cambia entre los seis idiomas
 ```sh
 node source/idiomas/verify.cjs https://andresrubiop.github.io/linux-atlas/
 ```
-
-## Última fase reservada para otra sesión
-
-Por petición del usuario, mantener Linux como eje y dejar para el final la ampliación de Windows, macOS, Android e iOS. Esta sesión conserva la comparativa y las entradas previas. En la siguiente fase, revisar primero los identificadores ya presentes para evitar duplicados y aplicar el mismo visor de versiones, fichas, filtros, fuentes, capturas e idiomas. Diferenciar parentesco, núcleo compartido, compatibilidad e influencia histórica.
