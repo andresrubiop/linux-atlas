@@ -46,7 +46,7 @@ for id in [r[0] for r in systems]+['windows','mac','ios']:
             svg=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="{c}"/><text x="24" y="{30 if len(txt)>1 else 34}" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="{18 if len(txt)>1 else 28}" fill="white">{txt}</text></svg>'
     logos[id]=data(svg,'image/svg+xml')
 ico={}
-for key in "activity palette grid-3x3 git-compare square-terminal terminal pause play skip-forward skip-back circle-arrow-right arrow-down-to-line download chevron-left chevron-right chevrons-right list-tree chart-column chart-bar-big earth map-pin graduation-cap route sparkles network printer book flag merge unplug calendar-range git-merge git-fork git-branch history cpu columns-3 panels-top-left network clock-3 search globe globe-2 chevron-down moon sun book-open info layers-3 layout-grid list-filter arrow-up-right arrow-right arrow-left x calendar calendar-days code-xml package boxes circle-check building-2 user-round users round display circle-dot circle-help minus plus maximize minimize scan focus mouse-pointer-2 hand move check link-2 external-link binary workflow calendar-range panel-right-open panel-right-close list chevron-right tablet-smartphone server monitor book-open-text puzzle command share-2 refresh-ccw icons chart-no-axes-gantt file-text waypoints scale columns-2 images arrow-left-right split-square-horizontal".split():
+for key in "activity palette grid-3x3 git-compare square-terminal terminal pause play skip-forward skip-back circle-arrow-right arrow-down-to-line download chevron-left chevron-right chevrons-right list-tree chart-column chart-bar-big earth map-pin graduation-cap route sparkles network printer book flag merge unplug calendar-range git-merge git-fork git-branch history cpu columns-3 panels-top-left network clock-3 search globe globe-2 chevron-down moon sun book-open info layers-3 layout-grid list-filter arrow-up-right arrow-right arrow-left x calendar calendar-days code-xml package boxes circle-check building-2 user-round users round display circle-dot circle-help minus plus maximize minimize scan focus mouse-pointer-2 hand move check link-2 external-link binary workflow calendar-range panel-right-open panel-right-close list chevron-right tablet-smartphone server monitor book-open-text puzzle command share-2 refresh-ccw icons chart-no-axes-gantt file-text waypoints scale columns-2 images arrow-left-right split-square-horizontal circuit-board".split():
     p=N/'lucide-static/icons'/(key+'.svg')
     if p.exists(): ico[key]=re.sub(r'\s+',' ',p.read_text().split('<svg')[1].split('>',1)[1].split('</svg>')[0])
 dumps=lambda x:json.dumps(x,ensure_ascii=False,separators=(',',':'))
@@ -142,13 +142,14 @@ if stage >= 4:
     for module in ('explore', 'globe', 'museum', 'insights', 'ecosystems', 'editions', 'releases', 'screens'):
         scripts += '\n' + extra(module + '.js')
         styles += '\n' + extra(module + '.css')
-    scripts += '\nconst LAB_ART='+dumps([extra('figure/desktop.svg'),extra('figure/touch.svg')])+';\n'+extra('lab.js')
+    layer_art={key:extra('figure/'+key+'.svg') for key in ('hardware','kernel','libraries','services','interface','apps')}
+    scripts += '\nconst LAYER_ART='+dumps(layer_art)+';\n'+extra('layers.js')
     for module in ('projection', 'gene-data', 'gene-scene', 'studio'):
         scripts += '\n' + extra(module+'.js')
 styles += '\n' + extra('observatory.css').replace('DISPLAY_FONT',data(root/'assets/space-grotesk.woff2','font/woff2'))
 styles += '\n' + extra('hologram.css').replace('ORBIT_FONT',data(root/'assets/orbitron.woff2','font/woff2')).replace('OX_FONT',data(root/'assets/oxanium.woff2','font/woff2'))
 if stage >= 4:
-    styles += '\n'+extra('projection.css')+'\n'+extra('studio.css')+'\n'+extra('figure/iso.css')+'\n'+extra('lab.css')
+    styles += '\n'+extra('projection.css')+'\n'+extra('studio.css')+'\n'+extra('figure/iso.css')+'\n'+extra('layers.css')
 styles = styles.replace('ORBIT_IMAGE', data(root/'assets/orbit.webp', 'image/webp'))
 japanese_font = data(root/'assets/atlas-japanese.woff2', 'font/woff2')
 japanese_style = '@font-face{font-family:AtlasJapanese;src:url('+japanese_font+') format("woff2");font-display:swap}'

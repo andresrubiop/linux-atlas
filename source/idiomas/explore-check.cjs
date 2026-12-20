@@ -129,11 +129,11 @@ module.exports = async function checkExperiences(page) {
   await edPick('mode', 'editions').click();
   await edSelect('system', 'ubuntu');
   await open('anatomy');
-  const layers = new Set();
-  for (let i = 0; i < 6; i++) {
-    layers.add(await page.locator('.mu-lesson').textContent());
-    await page.click('[data-mu-step="1"]');
+  const lessons = new Set();
+  for (const button of await page.locator('.layer-stack button').all()) {
+    await button.locator('.layer-caption').click();
+    lessons.add(await page.locator('#layer-detail article').textContent());
   }
-  assert.equal(layers.size, 6);
+  assert.equal(lessons.size, 6);
   await action('home');
 };

@@ -366,11 +366,10 @@ Release cards attribute the upstream archives and publication records used for e
 
 - Contexto móvil · [Android Open Source Project](https://source.android.com/docs/setup/about) · [Apple, The App Store turns 10](https://www.apple.com/newsroom/2018/07/app-store-turns-10/)
 - Ilustraciones isométricas generadas con el kit Anatomy · © 2026 Ryan · [Licencia MIT](source/idiomas/figure/anatomy-license.txt)
-- Linux · [Arquitectura de Wayland](https://wayland.freedesktop.org/architecture.html)
-- Windows · [Controladores HID](https://learn.microsoft.com/en-us/windows-hardware/drivers/hid/keyboard-and-mouse-hid-client-drivers) · [Eventos de botón en Win32](https://learn.microsoft.com/en-us/windows/win32/controls/bn-clicked)
-- macOS · [Eventos de AppKit](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/EventOverview/EventArchitecture/EventArchitecture.html)
-- Android · [Sistema de entrada](https://source.android.com/docs/core/interaction/input)
-- iOS · [Eventos táctiles de UIKit](https://developer.apple.com/documentation/uikit/handling-touches-in-your-view)
+- Linux · [Controladores del núcleo](https://docs.kernel.org/driver-api/index.html) · [systemd](https://systemd.io/) · [GTK](https://docs.gtk.org/gtk4/) · [Mutter](https://gnome.pages.gitlab.gnome.org/mutter/)
+- Windows · [Modo usuario y modo núcleo](https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/user-mode-and-kernel-mode) · [Servicios](https://learn.microsoft.com/en-us/windows/win32/services/service-control-manager) · [Desktop Window Manager](https://learn.microsoft.com/en-us/windows/win32/dwm/dwm-overview)
+- macOS e iOS · [XNU](https://github.com/apple-oss-distributions/xnu) · [Foundation](https://developer.apple.com/documentation/foundation) · [AppKit](https://developer.apple.com/documentation/appkit) · [UIKit](https://developer.apple.com/documentation/uikit) · [Core Location](https://developer.apple.com/documentation/corelocation)
+- Android · [Arquitectura](https://developer.android.com/guide/platform) · [Núcleo](https://source.android.com/docs/core/architecture/kernel) · [ART](https://source.android.com/docs/core/runtime) · [SurfaceFlinger y WindowManager](https://source.android.com/docs/core/graphics/surfaceflinger-windowmanager)
 
 ## Linux Mint y LMDE · Linux Mint and LMDE
 

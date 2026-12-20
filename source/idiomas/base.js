@@ -330,9 +330,9 @@ function traceBranch(viewport, target){
 function render(){
  nav();document.body.classList.toggle('fullscreen',full);
  $('main').className='shell '+page;
- $('main').innerHTML=({tree,time:timeline,kernel:kernels,compare:comparison,...(PHASE>=4?{world,study,museum:desktopMuseum,releases:releaseAtlas.render,anatomy:anatomyLab,terminal:terminalPage}:{})})[page]();
+ $('main').innerHTML=({tree,time:timeline,kernel:kernels,compare:comparison,...(PHASE>=4?{world,study,museum:desktopMuseum,releases:releaseAtlas.render,anatomy:layerAtlas.render,terminal:terminalPage}:{})})[page]();
  position();afterPaint();
- if(PHASE>=4){studio.mount();inputLab.mount()}
+ if(PHASE>=4)studio.mount();
  if(PHASE>=4 && page==='world' && worldView==='globe')mountGlobe();
  if(page==='terminal'){
   const out=$('#cmdOutput');out.scrollTop=out.scrollHeight;
@@ -395,6 +395,7 @@ function traceLineage(){
  });
 }
 function navigate(k,push=false){
+ if(PHASE>=4&&k==='anatomy'&&page!=='anatomy')layerAtlas.restore();
  pause();closeLayer();page=k;full=false;if(PHASE>=4)studio.updateLink(push);render();window.scrollTo(0,0);revealAtlas($('main .intro'));
 }
 function hideMenus(except){$$('.menu').forEach(el=>{if(el!==except)el.hidden=true})}

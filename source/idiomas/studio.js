@@ -53,8 +53,11 @@ const studio=(()=>{
    page=screens?'museum':'releases';
    return true;
   }
-  const m=location.hash.match(/^#(linux|windows|mac|ios|android)-(2d|3d|anatomy)$/);
-  if(!m)return false;
+  const m=view.match(/^(linux|windows|mac|ios|android)-(2d|3d|anatomy)$/);
+  if(!m||raw.length>1)return false;
+  if(m[2]==='anatomy'){
+   if(!layerAtlas.restore(raw[0]))return false;
+  }else if(raw.length)return false;
   os=m[1];space=m[2]==='3d';welcome=false;
   page=m[2]==='anatomy'?'anatomy':'tree';
   return true;
@@ -64,10 +67,10 @@ const studio=(()=>{
  const linux=()=>{os='linux';welcome=false};
  const special=()=>space||os!=='linux';
  const isTree=()=>page==='tree'&&special();
- // Keep direct links, Back and Forward usable for the 3D and anatomy tours.
+ // Keep direct links, Back and Forward usable for the 3D and anatomy views.
  function updateLink(push=false){
   const hash=page==='museum'&&editionAtlas.comparing?screenPair.route():page==='releases'?releaseAtlas.route():
-    page==='anatomy'?'#'+os+'-anatomy':page==='tree'&&!welcome?'#'+os+(space?'-3d':'-2d'):'';
+    page==='anatomy'?layerAtlas.route():page==='tree'&&!welcome?'#'+os+(space?'-3d':'-2d'):'';
   if(hash===location.hash)return;
   try{
    history[push?'pushState':'replaceState'](null,'',hash||location.href.split('#')[0]);
@@ -86,6 +89,16 @@ const studio=(()=>{
   switch(a){
    case 'welcome':welcome=!welcome;setPref('welcome',welcome?'1':'0');updateLink();render();scrollTo(0,0);break;
    case 'treeOS':case 'dimension':case 'treeBack':case 'anatomyOS':{
+    if(page==='anatomy'&&a==='anatomyOS'){
+     const fromCard=!!document.activeElement?.closest('.layer-other');
+     setOS(id);
+     updateLink(true);
+     render();
+     const target=fromCard?$('.layer-stack [aria-pressed=true]'):$('.platform-rail [aria-pressed=true]');
+     target.focus({preventScroll:true});
+     if(fromCard)$('#layer-detail article').scrollIntoView({block:'nearest'});
+     break;
+    }
     if(a==='dimension')space=id==='3d';
     if(a==='treeOS'||a==='anatomyOS')setOS(id);
     if(a==='treeBack'&&page==='releases'){

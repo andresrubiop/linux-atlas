@@ -1,19 +1,19 @@
-/* Museum and anatomy share the Atlas palette. Pigments inside the drawings stay fixed. */
-.mu-museum,.mu-lab{--gap:clamp(14px,1.6vw,28px);overflow-wrap:anywhere}
-.mu-controls,.mu-steps,.mu-eyebrow,.mu-links,.mu-hardware h3,.mu-hardware>div{display:flex;align-items:center;gap:10px}
+/* Pigments inside the drawings stay fixed. */
+.mu-museum{--gap:clamp(14px,1.6vw,28px);overflow-wrap:anywhere}
+.mu-controls,.mu-eyebrow,.mu-links,.mu-hardware h3,.mu-hardware>div{display:flex;align-items:center;gap:10px}
 .mu-controls{padding:12px var(--gap);justify-content:space-between;border-bottom:1px solid var(--line)}
 .mu-controls [role=group]{display:flex;gap:4px}
-.mu-controls button,.mu-steps button,[data-mu-group=archive] button{min-height:40px;border-radius:7px;padding:6px 15px;color:var(--muted);font-size:14px}
+.mu-controls button,[data-mu-group=archive] button{min-height:40px;border-radius:7px;padding:6px 15px;color:var(--muted);font-size:14px}
 .mu-controls [data-mu-group=desktop]{background:var(--soft);padding:4px;border-radius:9px}
-[data-mu-group=desktop] button[aria-pressed=true],.mu-steps button:last-child{background:var(--btn);color:var(--on-btn)}
+[data-mu-group=desktop] button[aria-pressed=true]{background:var(--btn);color:var(--on-btn)}
 [data-mu-group=era] button{position:relative;padding:2px 17px 14px;letter-spacing:-.04em}
 [data-mu-group=era] button:before,[data-mu-group=era] button:after{content:"";position:absolute;bottom:7px;background:var(--line);height:2px;inset-inline:-2px}
 [data-mu-group=era] button:after{width:8px;height:8px;border-radius:50%;bottom:4px;margin:auto;background:var(--muted)}
 [data-mu-group=era] [aria-pressed=true]{color:var(--blue);font-weight:bold}
 [data-mu-group=era] [aria-pressed=true]:after{background:var(--blue);box-shadow:0 0 0 4px var(--pale)}
-.mu-controls button:hover,.mu-steps button:hover,[data-mu-group=archive] button:is(:hover,[aria-pressed=true]){color:var(--blue);background:var(--pale)}
+.mu-controls button:hover,[data-mu-group=archive] button:is(:hover,[aria-pressed=true]){color:var(--blue);background:var(--pale)}
 [data-mu-group=desktop] [aria-pressed=true]:hover{background:var(--btn);color:var(--on-btn)}
-.mu-showcase,.mu-lab{display:grid;grid-template-columns:minmax(0,1fr) clamp(330px,29vw,460px)}
+.mu-showcase{display:grid;grid-template-columns:minmax(0,1fr) clamp(330px,29vw,460px)}
 .mu-viewer{background-color:var(--chart);background-image:radial-gradient(var(--dot) .8px,transparent 1px);background-size:18px 18px;padding:var(--gap);border-right:1px solid var(--line);min-width:0}
 .mu-viewer{display:flex;flex-direction:column;justify-content:center}
 .mu-screen{width:100%;aspect-ratio:16/9;background:#080e18;position:relative;container-type:inline-size;overflow:hidden;border-radius:7px;box-shadow:0 6px 18px #0002}
@@ -25,27 +25,16 @@
 [data-mu-group=archive] img{width:36px;height:28px;border-radius:2px}
 .mu-credit{text-align:center;margin-top:12px;color:var(--muted);font-size:12px}
 .mu-credit a{vertical-align:middle}
-.mu-notes,.mu-detail{min-width:0;padding:var(--gap)}
+.mu-notes{min-width:0;padding:var(--gap)}
 .mu-notes{display:flex;flex-direction:column;justify-content:space-between;gap:var(--gap)}
 .mu-eyebrow,.mu-hardware h3{color:var(--blue);font-weight:700;letter-spacing:.04em;font-size:14px}
-.mu-notes h2,.mu-lesson h2{font-size:clamp(23px,2.15vw,35px);margin:8px 0 12px}
+.mu-notes h2{font-size:clamp(23px,2.15vw,35px);margin:8px 0 12px}
 .mu-links{margin-top:13px;flex-wrap:wrap;gap:8px 18px;font-size:13px}
 .mu-hardware{border-top:1px solid var(--line);padding-top:var(--gap)}
 .mu-hardware>div{flex-wrap:wrap;justify-content:space-between;margin:14px 0 8px;gap:6px;font-size:13px}
 .mu-hardware strong{font-size:12px;padding:3px 6px;background:var(--soft);border-radius:4px}
 .mu-hardware p{font-size:13px;color:var(--ink)}
 .mu-hardware small{display:block;margin-top:10px}
-
-/* The six clickable plates share one perspective and signal path. */
-.mu-lab{grid-template-columns:minmax(0,1.28fr) minmax(340px,1fr)}
-.mu-detail{padding:clamp(18px,3vw,52px)}
-.mu-steps{padding-bottom:var(--gap);margin-bottom:var(--gap);border-bottom:1px solid var(--line)}
-.mu-steps strong{display:flex;align-items:center;gap:8px;margin-right:auto;font-size:18px}
-.mu-steps button{padding:0;width:40px;background:var(--soft)}
-.mu-steps span{white-space:nowrap;font-size:13px}
-.mu-demo{padding:var(--gap);border-left:3px solid var(--blue);background:var(--soft);margin:22px 0 16px;border-radius:0 8px 8px 0}
-.mu-demo code{display:block;color:var(--blue);font-weight:bold;font-size:clamp(16px,1.5vw,24px);margin-bottom:8px}
-.mu-demo p{color:var(--ink)}
 
 /* Illustrated desktops. One em is a fixed proportion of the whole screen. */
 .mu-desk{position:absolute;inset:0;overflow:hidden;isolation:isolate;font:500 1.58cqw/1.3 var(--atlas-font);color:#252633;--bar:linear-gradient(#fff,#e5e2db);--title:linear-gradient(#ffd18c,#d87322);--folder:#e99744;--sky:linear-gradient(#74304a,#f5823a 46%,#ffdc79 72%);--peak:#b64d36;--near:#531f32}
@@ -169,15 +158,14 @@
  .mu-notes p{font-size:13px}
 }
 @media(max-width:880px){
- .mu-showcase,.mu-lab{display:block}
+ .mu-showcase{display:block}
  .mu-viewer{border-right:0;border-bottom:1px solid var(--line)}
  .mu-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  .mu-hardware{border:0;padding-top:0}
  .mu-controls button{padding-inline:10px}
- .mu-detail{padding:18px}
 }
 @media(max-width:710px){
- .intro:has(+ :is(.mu-lab,.mu-museum)) p{display:block;font-size:12px}
+ .intro:has(+ .mu-museum) p{display:block;font-size:12px}
  .mu-controls{display:grid;grid-template-columns:minmax(0,1fr);padding:10px;gap:8px}
  .mu-controls [role=group]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
  .mu-controls [data-mu-pick]{font-size:13px;gap:4px;padding-inline:2px}
@@ -186,10 +174,4 @@
  .mu-viewer{padding:10px}
  [data-mu-group=archive]{grid-template-columns:1fr 1fr;gap:5px;margin-top:10px}
  [data-mu-group=archive] button{flex-direction:row;gap:5px}
- .mu-steps{gap:7px}
- .mu-steps strong{font-size:15px;gap:4px}
-}
-@media(max-width:480px){
- .mu-detail{padding:14px}
- .mu-lesson p{font-size:13px}
 }

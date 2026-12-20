@@ -1,6 +1,5 @@
 // These views keep the selection in their own controls, including across theme/language renders.
 function desktopMuseum(){ return editionAtlas.render() }
-function anatomyLab(){ return inputLab.render() }
 
 const atlasExhibits = (() => {
  const selectedIndex = (group, fallback=0) =>
@@ -194,37 +193,10 @@ const atlasExhibits = (() => {
  }
 
  // Diagram order describes roles. The guided example follows one Wayland input event.
- function layers(){
-  return [
-   [appsLabel(),'layout-grid','7 × 6 = 42','GNOME','apps.gnome.org/Calculator/',
-    L('Cada aplicación decide qué hacer con las acciones que recibe.','Each app decides what to do with the actions it receives.','Chaque application décide comment réagir aux actions reçues.','Cada aplicació decideix com respon a les accions que rep.','受け取った操作をどう処理するかはアプリが決めます。','Sapan programa chaskishka ruraywan imata ruranata akllan.'),
-    L('Al activar «=», la calculadora evalúa 7 × 6 y muestra 42.','When you activate “=”, the calculator evaluates 7 × 6 and displays 42.','Quand vous activez « = », la calculatrice calcule 7 × 6 et affiche 42.','Quan actives «=», la calculadora calcula 7 × 6 i mostra 42.','「=」を押すと電卓が 7 × 6 を計算し、42 を表示します。','«=» ñitishpaka yupak 7 × 6 yupashpa 42 rikuchin.')],
-   [desktopLabel(),'panels-top-left','GNOME Shell · Mutter','Mutter','gnome.pages.gitlab.gnome.org/mutter/',
-    L('El escritorio organiza las ventanas, los paneles y los espacios de trabajo.','The desktop organizes windows, panels and workspaces.','Le bureau organise les fenêtres, les panneaux et les espaces de travail.','L’escriptori organitza finestres, plafons i espais de treball.','デスクトップはウィンドウやパネル、作業場所をまとめます。','Hampata punkukunata, patakunata, llamkana kuskakunata allichin.'),
-    L('En GNOME con Wayland, el compositor Mutter identifica la ventana bajo el puntero.','In GNOME on Wayland, the Mutter compositor identifies the window under the pointer.','Dans GNOME sous Wayland, le compositeur Mutter repère la fenêtre sous le pointeur.','Al GNOME amb Wayland, el compositor Mutter identifica la finestra sota el punter.','Wayland 上の GNOME では、コンポジターの Mutter がポインターの下のウィンドウを特定します。','Waylandwan GNOMEpi Mutter tantachikka rikuchikpa urapi kak punkuta riksin.')],
-   ['Wayland / X.Org','workflow','wl_pointer.button','Wayland','wayland.freedesktop.org/architecture.html',
-    L('Wayland es un protocolo entre aplicaciones y compositor. En una sesión X11, Xorg es el servidor que comunica las aplicaciones con el sistema gráfico.',
-     'Wayland is a protocol between apps and the compositor. In an X11 session, the Xorg server connects apps to the graphics system.',
-     'Wayland est un protocole entre applications et compositeur. En session X11, le serveur Xorg relie les applications au système graphique.',
-     'Wayland és un protocol entre aplicacions i compositor. En una sessió X11, el servidor Xorg connecta les aplicacions al sistema gràfic.',
-     'Wayland はアプリとコンポジターの通信規約です。X11 ではサーバーの Xorg がアプリと画面表示の仕組みをつなぎます。',
-     'Wayland programakunawan tantachikwan willarinapak kamachimi. X11 llika ukupi Xorg karak programakunata shuyu llikawan tinkichin.'),
-    L('Aquí el compositor envía por Wayland la pulsación y la liberación del botón a la calculadora.','Here the compositor sends the button press and release to the calculator over Wayland.','Ici, le compositeur transmet à la calculatrice la pression et le relâchement du bouton via Wayland.','Aquí el compositor envia a la calculadora per Wayland quan prems i deixes anar el botó.','ここではコンポジターが Wayland でボタンを押したことと離したことを電卓に伝えます。','Kaypi tantachikka Waylandwan ñitishkata, kachashkata yupakman kachan.')],
-   [L('Bibliotecas','Libraries','Bibliothèques','Biblioteques','ライブラリ','Kamukuna'),'boxes','GtkButton::clicked','GTK','docs.gtk.org/gtk4/signal.Button.clicked.html',
-    L('Las bibliotecas aportan código reutilizable. GTK ofrece controles como botones y menús.','Libraries provide reusable code. GTK offers controls such as buttons and menus.','Les bibliothèques fournissent du code réutilisable. GTK propose des boutons et des menus.','Les biblioteques aporten codi reutilitzable. GTK ofereix controls com botons i menús.','ライブラリではコードを再利用できます。GTK はボタンやメニューを提供します。','Kamukuna kutin llamkachina códigota kun. GTK ñitinakunata, akllanakunata kun.'),
-    L('GTK reconoce el clic sobre «=» y emite la señal clicked para la aplicación.','GTK recognizes the click on “=” and emits the clicked signal for the app.','GTK reconnaît le clic sur « = » et émet le signal clicked pour l’application.','GTK reconeix el clic a «=» i emet el senyal clicked per a l’aplicació.','GTK は「=」のクリックを認識し、アプリに clicked シグナルを送ります。','GTK «=» ñitishkata riksishpa programaman clicked willayta kachan.')],
-   [L('Núcleo','Kernel','Noyau','Nucli','カーネル','Shunku'),'cpu','EV_KEY · 1 → 0','Linux','docs.kernel.org/input/event-codes.html',
-    L('El núcleo Linux gestiona la memoria, reparte tiempo de CPU y se comunica con dispositivos mediante controladores.','The Linux kernel manages memory, shares CPU time and talks to devices through drivers.','Le noyau Linux gère la mémoire, répartit le temps processeur et communique avec les appareils via des pilotes.','El nucli Linux gestiona la memòria, reparteix temps de CPU i es comunica amb els dispositius mitjançant controladors.','Linux カーネルはメモリと CPU 時間を管理し、ドライバーを通じて機器と通信します。','Linux shunku yuyayta kamachin, CPU pachata rakin, pushakkunawan hillaykunaman willan.'),
-    L('El subsistema de entrada representa el botón pulsado con 1 y el botón suelto con 0.','The input subsystem reports a press as 1 and a release as 0.','Le système d’entrée indique 1 à la pression et 0 au relâchement.','El sistema d’entrada indica 1 quan prems el botó i 0 quan el deixes anar.','入力システムはボタンを押すと 1、離すと 0 を通知します。','Yaykuna llika ñitishkata 1, kachashkata 0 rikuchin.')],
-   [hardwareLabel(),'mouse-pointer-2','USB','Linux · USB','docs.kernel.org/input/input.html',
-    L('Los componentes físicos captan acciones, procesan datos y muestran resultados.','Physical components capture actions, process data and display results.','Les composants physiques captent les actions, traitent les données et affichent les résultats.','Els components físics capten accions, processen dades i mostren resultats.','機器は操作を受け取り、データを処理し、結果を表示します。','Hillaykuna rurayta chaskin, willayta allichin, tukurita rikuchin.'),
-    L('Pulsa y suelta el botón izquierdo sobre «=». El ratón USB comunica ambos cambios al equipo.','Press and release the left button over “=”. The USB mouse reports both changes to the computer.','Appuyez puis relâchez le bouton gauche sur « = ». La souris USB transmet les deux changements à l’ordinateur.','Prem i deixa anar el botó esquerre sobre «=». El ratolí USB comunica tots dos canvis a l’ordinador.','「=」の上で左ボタンを押して離します。USB マウスは両方の変化をコンピューターに伝えます。','«=» hawapi lluki ñitinata ñitishpa kachay. USB ukucha ishkantin kuyuyta antanikichikman willan.')]
-  ];
- }
  document.addEventListener('click',event=>{
   const btn=event.target.closest('[data-mu-pick]');
   if(!btn)return;
-  const root=btn.closest('.mu-museum,.mu-lab');
+  const root=btn.closest('.mu-museum');
   if(btn.getAttribute('aria-pressed')==='true')return;
   const controls=btn.parentElement;
   controls.querySelector('[aria-pressed=true]').setAttribute('aria-pressed','false');
@@ -245,5 +217,5 @@ const atlasExhibits = (() => {
   next.focus();
   next.click();
  });
- return {museum,layers,scene};
+ return {museum,scene};
 })();
