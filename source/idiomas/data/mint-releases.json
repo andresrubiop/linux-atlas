@@ -1,0 +1,557 @@
+{
+  "mint": {
+    "1.0": {
+      "label": "1.0",
+      "codename": "Ada",
+      "date": "2006-08-27",
+      "url": "https://en.wikipedia.org/wiki/Linux_Mint#Version_history",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ]
+    },
+    "2.0": {
+      "label": "2.0",
+      "codename": "Barbara",
+      "date": "2006-11-13",
+      "url": "https://en.wikipedia.org/wiki/Linux_Mint#Version_history",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ]
+    },
+    "2.1": {
+      "label": "2.1",
+      "codename": "Bea",
+      "date": "2006-12-20",
+      "url": "https://en.wikipedia.org/wiki/Linux_Mint#Version_history",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ]
+    },
+    "2.2": {
+      "label": "2.2",
+      "codename": "Bianca",
+      "date": "2007-02-20",
+      "url": "https://en.wikipedia.org/wiki/Linux_Mint#Version_history",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ]
+    },
+    "3.0": {
+      "label": "3.0",
+      "codename": "Cassandra",
+      "date": "2007-05-30",
+      "url": "https://en.wikipedia.org/wiki/Linux_Mint#Version_history",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ]
+    },
+    "3.1": {
+      "label": "3.1",
+      "codename": "Celena",
+      "date": "2007-09-24",
+      "url": "https://en.wikipedia.org/wiki/Linux_Mint#Version_history",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ]
+    },
+    "4.0": {
+      "label": "4.0",
+      "codename": "Daryna",
+      "date": "2007-11-15",
+      "url": "https://en.wikipedia.org/wiki/Linux_Mint#Version_history",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ]
+    },
+    "5": {
+      "label": "5",
+      "codename": "Elyssa",
+      "date": "2008-06-08",
+      "url": "https://en.wikipedia.org/wiki/Linux_Mint#Version_history",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ]
+    },
+    "6": {
+      "label": "6",
+      "codename": "Felicia",
+      "date": "2008-12-15",
+      "url": "https://blog.linuxmint.com/?p=492",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ]
+    },
+    "7": {
+      "label": "7",
+      "codename": "Gloria",
+      "date": "2009-05-26",
+      "url": "https://blog.linuxmint.com/?p=847",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ]
+    },
+    "8": {
+      "label": "8",
+      "codename": "Helena",
+      "date": "2009-11-28",
+      "url": "https://blog.linuxmint.com/?p=1155",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ]
+    },
+    "9": {
+      "label": "9",
+      "codename": "Isadora",
+      "date": "2010-05-18",
+      "url": "https://blog.linuxmint.com/?p=1403",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ]
+    },
+    "10": {
+      "label": "10",
+      "codename": "Julia",
+      "date": "2010-11-12",
+      "url": "https://blog.linuxmint.com/?p=1581",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ]
+    },
+    "11": {
+      "label": "11",
+      "codename": "Katya",
+      "date": "2011-05-26",
+      "url": "https://blog.linuxmint.com/?p=1760",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ]
+    },
+    "12": {
+      "label": "12",
+      "codename": "Lisa",
+      "date": "2011-11-26",
+      "url": "https://blog.linuxmint.com/?p=1889",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ]
+    },
+    "13": {
+      "label": "13",
+      "codename": "Maya",
+      "date": "2012-05-23",
+      "url": "https://blog.linuxmint.com/?p=2031",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ]
+    },
+    "14": {
+      "label": "14",
+      "codename": "Nadia",
+      "date": "2012-11-20",
+      "url": "https://blog.linuxmint.com/?p=2216",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ]
+    },
+    "15": {
+      "label": "15",
+      "codename": "Olivia",
+      "date": "2013-05-29",
+      "url": "https://blog.linuxmint.com/?p=2366",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ]
+    },
+    "16": {
+      "label": "16",
+      "codename": "Petra",
+      "date": "2013-11-30",
+      "url": "https://blog.linuxmint.com/?p=2489",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ]
+    },
+    "17": {
+      "label": "17",
+      "codename": "Qiana",
+      "date": "2014-05-31",
+      "url": "https://blog.linuxmint.com/?p=2626",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ]
+    },
+    "17.1": {
+      "label": "17.1",
+      "codename": "Rebecca",
+      "date": "2014-11-29",
+      "url": "https://blog.linuxmint.com/?p=2714",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ]
+    },
+    "17.2": {
+      "label": "17.2",
+      "codename": "Rafaela",
+      "date": "2015-06-30",
+      "url": "https://blog.linuxmint.com/?p=2863",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ]
+    },
+    "17.3": {
+      "label": "17.3",
+      "codename": "Rosa",
+      "date": "2015-12-04",
+      "url": "https://blog.linuxmint.com/?p=2947",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ]
+    },
+    "18": {
+      "label": "18",
+      "codename": "Sarah",
+      "date": "2016-06-30",
+      "url": "https://blog.linuxmint.com/?p=3051",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ]
+    },
+    "18.1": {
+      "label": "18.1",
+      "codename": "Serena",
+      "date": "2016-12-16",
+      "url": "https://blog.linuxmint.com/?p=3181",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ]
+    },
+    "18.2": {
+      "label": "18.2",
+      "codename": "Sonya",
+      "date": "2017-07-02",
+      "url": "https://blog.linuxmint.com/?p=3289",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ]
+    },
+    "18.3": {
+      "label": "18.3",
+      "codename": "Sylvia",
+      "date": "2017-11-27",
+      "url": "https://blog.linuxmint.com/?p=3457",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ]
+    },
+    "19": {
+      "label": "19",
+      "codename": "Tara",
+      "date": "2018-06-29",
+      "url": "https://blog.linuxmint.com/?p=3597",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ],
+      "kernel": "4.15",
+      "packageBase": "Ubuntu Bionic",
+      "components": "https://www.linuxmint.com/rel_tara_whatsnew.php"
+    },
+    "19.1": {
+      "label": "19.1",
+      "codename": "Tessa",
+      "date": "2018-12-19",
+      "url": "https://blog.linuxmint.com/?p=3669",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ],
+      "kernel": "4.15",
+      "packageBase": "Ubuntu Bionic",
+      "components": "https://www.linuxmint.com/rel_tessa_whatsnew.php"
+    },
+    "19.2": {
+      "label": "19.2",
+      "codename": "Tina",
+      "date": "2019-08-02",
+      "url": "https://blog.linuxmint.com/?p=3786",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ],
+      "kernel": "4.15",
+      "packageBase": "Ubuntu Bionic",
+      "components": "https://www.linuxmint.com/rel_tina_whatsnew.php"
+    },
+    "19.3": {
+      "label": "19.3",
+      "codename": "Tricia",
+      "date": "2019-12-18",
+      "url": "https://blog.linuxmint.com/?p=3832",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ],
+      "kernel": "5.0",
+      "packageBase": "Ubuntu Bionic",
+      "components": "https://www.linuxmint.com/rel_tricia_whatsnew.php"
+    },
+    "20": {
+      "label": "20",
+      "codename": "Ulyana",
+      "date": "2020-06-27",
+      "url": "https://blog.linuxmint.com/?p=3928",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ],
+      "kernel": "5.4",
+      "packageBase": "Ubuntu Focal",
+      "components": "https://www.linuxmint.com/rel_ulyana_whatsnew.php"
+    },
+    "20.1": {
+      "label": "20.1",
+      "codename": "Ulyssa",
+      "date": "2021-01-08",
+      "url": "https://blog.linuxmint.com/?p=4011",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ],
+      "kernel": "5.4",
+      "packageBase": "Ubuntu Focal",
+      "components": "https://www.linuxmint.com/rel_ulyssa_whatsnew.php"
+    },
+    "20.2": {
+      "label": "20.2",
+      "codename": "Uma",
+      "date": "2021-07-08",
+      "url": "https://blog.linuxmint.com/?p=4102",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ],
+      "kernel": "5.4",
+      "packageBase": "Ubuntu Focal",
+      "components": "https://www.linuxmint.com/rel_uma_whatsnew.php"
+    },
+    "20.3": {
+      "label": "20.3",
+      "codename": "Una",
+      "date": "2022-01-07",
+      "url": "https://blog.linuxmint.com/?p=4220",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ],
+      "kernel": "5.4",
+      "packageBase": "Ubuntu Focal",
+      "components": "https://www.linuxmint.com/rel_una_whatsnew.php"
+    },
+    "21": {
+      "label": "21",
+      "codename": "Vanessa",
+      "date": "2022-07-31",
+      "url": "https://blog.linuxmint.com/?p=4358",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ],
+      "kernel": "5.15",
+      "packageBase": "Ubuntu Jammy",
+      "components": "https://www.linuxmint.com/rel_vanessa_whatsnew.php"
+    },
+    "21.1": {
+      "label": "21.1",
+      "codename": "Vera",
+      "date": "2022-12-20",
+      "url": "https://blog.linuxmint.com/?p=4454",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ],
+      "kernel": "5.15",
+      "packageBase": "Ubuntu Jammy",
+      "components": "https://www.linuxmint.com/rel_vera_whatsnew.php"
+    },
+    "21.2": {
+      "label": "21.2",
+      "codename": "Victoria",
+      "date": "2023-07-16",
+      "url": "https://blog.linuxmint.com/?p=4543",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ],
+      "kernel": "5.15",
+      "packageBase": "Ubuntu Jammy",
+      "components": "https://www.linuxmint.com/rel_victoria_whatsnew.php"
+    },
+    "21.3": {
+      "label": "21.3",
+      "codename": "Virginia",
+      "date": "2024-01-12",
+      "url": "https://blog.linuxmint.com/?p=4624",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ],
+      "kernel": "5.15",
+      "packageBase": "Ubuntu Jammy",
+      "components": "https://www.linuxmint.com/rel_virginia_whatsnew.php"
+    },
+    "22": {
+      "label": "22",
+      "codename": "Wilma",
+      "date": "2024-07-25",
+      "url": "https://blog.linuxmint.com/?p=4731",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ],
+      "kernel": "6.8",
+      "packageBase": "Ubuntu Noble",
+      "components": "https://www.linuxmint.com/rel_wilma_whatsnew.php"
+    },
+    "22.1": {
+      "label": "22.1",
+      "codename": "Xia",
+      "date": "2025-01-16",
+      "url": "https://blog.linuxmint.com/?p=4793",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ],
+      "kernel": "6.8",
+      "packageBase": "Ubuntu Noble",
+      "components": "https://www.linuxmint.com/rel_xia_whatsnew.php"
+    },
+    "22.2": {
+      "label": "22.2",
+      "codename": "Zara",
+      "date": "2025-09-04",
+      "url": "https://blog.linuxmint.com/?p=4881",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ],
+      "kernel": "6.14",
+      "packageBase": "Ubuntu Noble",
+      "components": "https://www.linuxmint.com/rel_zara_whatsnew.php"
+    },
+    "22.3": {
+      "label": "22.3",
+      "codename": "Zena",
+      "date": "2026-01-13",
+      "url": "https://blog.linuxmint.com/?p=4981",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ],
+      "kernel": "6.14",
+      "packageBase": "Ubuntu Noble",
+      "components": "https://www.linuxmint.com/rel_zena_whatsnew.php"
+    },
+    "27": {
+      "label": "27",
+      "codename": "Adrien",
+      "date": "2026-12-18",
+      "url": "https://blog.linuxmint.com/?p=5131",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ],
+      "kernel": "7.0",
+      "packageBase": "Ubuntu Resolute",
+      "components": "https://www.linuxmint.com/rel_adrien_whatsnew.php"
+    }
+  },
+  "lmde": {
+    "2": {
+      "label": "2",
+      "codename": "Betsy",
+      "date": "2015-04-10",
+      "url": "https://blog.linuxmint.com/?p=2808",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ]
+    },
+    "3": {
+      "label": "3",
+      "codename": "Cindy",
+      "date": "2018-08-31",
+      "url": "https://blog.linuxmint.com/?p=3633",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ]
+    },
+    "4": {
+      "label": "4",
+      "codename": "Debbie",
+      "date": "2020-03-20",
+      "url": "https://blog.linuxmint.com/?p=3867",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ]
+    },
+    "5": {
+      "label": "5",
+      "codename": "Elsie",
+      "date": "2022-03-20",
+      "url": "https://blog.linuxmint.com/?p=4287",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ]
+    },
+    "6": {
+      "label": "6",
+      "codename": "Faye",
+      "date": "2023-09-27",
+      "url": "https://blog.linuxmint.com/?p=4570",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ]
+    },
+    "7": {
+      "label": "7",
+      "codename": "Gigi",
+      "date": "2025-10-14",
+      "url": "https://blog.linuxmint.com/?p=4924",
+      "kind": "release",
+      "types": [
+        "desktop"
+      ]
+    }
+  }
+}

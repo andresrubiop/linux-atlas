@@ -1,0 +1,66 @@
+const assert=require('node:assert/strict');
+
+module.exports=async function checkScreens(page){
+ const click=key=>page.locator(`[data-a="${key}"]:visible`).first().click();
+ const choose=(i,id)=>page.selectOption(`[data-shot=image][data-value="${i}"]`,id);
+ const open=hash=>page.evaluate(hash=>{location.hash=hash},hash);
+ const layout=()=>page.waitForSelector('#shots .shot-grid');
+ await open('screens');
+ await layout();
+ const failures=await page.evaluate(()=>{
+  const failed=[],rows=EDITIONS.editions.filter(e=>e.image);
+  if(new Set(rows.map(e=>e.image)).size!==rows.length)failed.push('ambiguous key');
+  for(const row of rows){
+   if(!screenPair.restore([row.image,'mintCinnamon'])||decodeURIComponent(screenPair.route().split('/')[1])!==row.image)failed.push(row.image);
+  }
+  if(screenPair.restore(['missing','mintCinnamon']))failed.push('invalid pair');
+  screenPair.restore([]);
+  return failed;
+ });
+ assert.deepEqual(failures,[]);
+ assert.ok(await page.locator('[data-shot=image]').first().locator('option').count()>=81);
+ await page.locator('[data-shot=example][data-value=debian]').click();
+ await choose(0,'debian-12-10-gnome');
+ await choose(1,'debian-12-10-xfce');
+ const pair='#screens/debian-12-10-gnome/debian-12-10-xfce';
+ assert.ok(page.url().endsWith(pair));
+ await page.locator('.shot-stage button').first().click();
+ await page.locator('dialog.capture-view img').waitFor();
+ await page.keyboard.press('Escape');
+ await page.locator('[data-shot=mode][data-value=wipe]').click();
+ await page.waitForFunction(()=>[...document.querySelectorAll('.shot-wipe img')].filter(i=>i.naturalWidth>0).length===2);
+ const handle=await page.locator('.shot-handle svg').boundingBox();
+ const field=await page.locator('.shot-wipe').boundingBox();
+ assert.ok(Math.abs(handle.y+handle.height/2-field.y-field.height/2)<2);
+ await page.locator('.shot-wipe input').press('ArrowRight');
+ assert.equal(await page.locator('.shot-wipe input').inputValue(),'51');
+ await page.locator('[data-shot=swap]').click();
+ assert.equal(await page.locator('[data-shot=image]').first().inputValue(),'debian-12-10-xfce');
+ await page.locator('[data-shot=swap]').click();
+ await page.locator('.shot-meta [data-a^="releaseEdition:"]').last().click();
+ await page.waitForSelector('#release-card[data-release="12.10"]');
+ assert.match(page.url(),/#release\/debian\/12.10\/Xfce$/);
+ assert.match(await page.locator('.rel-capture img').getAttribute('alt'),/Xfce/);
+ await page.goBack();
+ await layout();
+ assert.ok(page.url().endsWith(pair+'/wipe'));
+ await page.locator('[data-shot=mode][data-value=pair]').click();
+ await page.locator('[data-shot=step][data-value="1:-1"]').click();
+ assert.notEqual(await page.locator('[data-shot=image]').last().inputValue(),'debian-12-10-xfce');
+ await open('release/mint/27/MATE');
+ await page.waitForSelector('#release-card[data-release="27"]');
+ const card=page.locator('#release-card');
+ assert.match(await card.textContent(),/Ubuntu Resolute/);
+ assert.match(await card.textContent(),/7\.0/);
+ assert.equal(await page.locator('.rel-no-photo a').getAttribute('href'),'https://www.linuxmint.com/pictures/screenshots/adrien/mate.png');
+ await page.locator('[data-rel-control=external]').click();
+ await page.locator('[data-rel-control=photos]').click();
+ assert.equal(await page.locator('[data-rel-control=external]').getAttribute('aria-pressed'),'false');
+ assert.equal(await page.locator('.rel-capture img').count(),1);
+ await page.locator('.compare-shot').click();
+ await layout();
+ const history=await page.evaluate(()=>['mint','lmde'].map(id=>releaseAtlas.records(id).filter(r=>['6','7'].includes(r.key)).map(r=>[r.codename,r.date])));
+ assert.deepEqual(history,[[['Gloria','2009-05-26'],['Felicia','2008-12-15']],[['Gigi','2025-10-14'],['Faye','2023-09-27']]]);
+ await page.evaluate(()=>editionAtlas.launch('ubuntu'));
+ await click('home');
+};

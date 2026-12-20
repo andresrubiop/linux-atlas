@@ -4,17 +4,17 @@ Corte del 2026-12-19. Los registros incluyen lanzamientos, series, compilaciones
 
 | Familia | Registros | Ediciones | Versiones con captura | Capturas | Con requisitos |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Debian | 1260 | 253 | 194 | 200 | 82 |
-| Red Hat | 435 | 83 | 49 | 51 | 12 |
-| Slackware | 110 | 15 | 5 | 5 | 0 |
-| SUSE | 71 | 22 | 5 | 5 | 14 |
-| Arch | 418 | 22 | 3 | 3 | 6 |
+| Debian | 1296 | 430 | 262 | 352 | 169 |
+| Red Hat | 435 | 136 | 68 | 107 | 12 |
+| Slackware | 110 | 16 | 6 | 6 | 0 |
+| SUSE | 73 | 53 | 25 | 36 | 14 |
+| Arch | 433 | 50 | 21 | 31 | 6 |
 | Gentoo | 188 | 8 | 2 | 2 | 1 |
 | Otras ramas | 2000 | 62 | 32 | 32 | 41 |
 | Microsoft | 2142 | 90 | 0 | 0 | 8 |
 | Apple | 499 | 43 | 0 | 0 | 3 |
 | Núcleo Linux | 5269 | 0 | 0 | 0 | 0 |
-| Total | 12392 | 598 | 290 | 298 | 167 |
+| Total | 12445 | 888 | 416 | 566 | 254 |
 
 ## Debian
 
@@ -49,12 +49,12 @@ Corte del 2026-12-19. Los registros incluyen lanzamientos, series, compilaciones
 | Damn Vulnerable Linux | 3 | 0 | 0 | 0 | 0 |
 | Danix | 2 | 0 | 0 | 0 | 0 |
 | DeadCD | 2 | 0 | 0 | 0 | 0 |
-| Debian | 149 | 16 | 7 | 9 | 11 |
+| Debian | 149 | 64 | 16 | 62 | 11 |
 | deepin | 2 | 1 | 1 | 1 | 0 |
 | DEFT | 1 | 0 | 0 | 0 | 0 |
 | DeMuDi | 1 | 0 | 0 | 0 | 0 |
 | Descent OS | 1 | 0 | 0 | 0 | 0 |
-| Devuan | 19 | 2 | 0 | 0 | 0 |
+| Devuan | 19 | 5 | 3 | 3 | 0 |
 | Dizinha | 1 | 0 | 0 | 0 | 0 |
 | DoudouLinux | 2 | 0 | 0 | 0 | 0 |
 | Dream Studio | 1 | 0 | 0 | 0 | 0 |
@@ -87,7 +87,7 @@ Corte del 2026-12-19. Los registros incluyen lanzamientos, series, compilaciones
 | Inquisitor | 1 | 0 | 0 | 0 | 0 |
 | K-DEMar | 2 | 0 | 0 | 0 | 0 |
 | Kalango | 2 | 0 | 0 | 0 | 0 |
-| Kali Linux | 64 | 3 | 0 | 0 | 2 |
+| Kali Linux | 64 | 5 | 2 | 2 | 2 |
 | Kanotix | 1 | 0 | 0 | 0 | 0 |
 | KDE neon | 6 | 1 | 0 | 0 | 0 |
 | Kiwi | 1 | 0 | 0 | 0 | 0 |
@@ -99,11 +99,11 @@ Corte del 2026-12-19. Los registros incluyen lanzamientos, series, compilaciones
 | Lihuen | 1 | 0 | 0 | 0 | 0 |
 | Lindows | 5 | 0 | 0 | 0 | 0 |
 | Linux Lite | 10 | 0 | 0 | 0 | 0 |
-| Linux Mint | 20 | 5 | 3 | 5 | 3 |
+| Linux Mint | 44 | 111 | 40 | 81 | 84 |
 | LinuxBBQ | 1 | 0 | 0 | 0 | 0 |
 | Liquid Lemur | 1 | 0 | 0 | 0 | 0 |
 | LliureX | 1 | 0 | 0 | 0 | 0 |
-| LMDE | 2 | 2 | 1 | 1 | 1 |
+| LMDE | 6 | 7 | 5 | 6 | 7 |
 | Lubuntu | 36 | 32 | 32 | 32 | 0 |
 | LXLE | 1 | 0 | 0 | 0 | 0 |
 | Madbox | 1 | 0 | 0 | 0 | 0 |
@@ -121,7 +121,7 @@ Corte del 2026-12-19. Los registros incluyen lanzamientos, series, compilaciones
 | Morphix | 3 | 0 | 0 | 0 | 0 |
 | Musix | 1 | 0 | 0 | 0 | 0 |
 | Muslim Edition | 2 | 0 | 0 | 0 | 0 |
-| MX Linux | 14 | 4 | 1 | 1 | 0 |
+| MX Linux | 16 | 8 | 5 | 5 | 0 |
 | Mythbuntu | 1 | 0 | 0 | 0 | 0 |
 | NepaLinux | 1 | 0 | 0 | 0 | 0 |
 | Netrunner (Debian) | 13 | 1 | 1 | 1 | 0 |
@@ -204,7 +204,7 @@ Corte del 2026-12-19. Los registros incluyen lanzamientos, series, compilaciones
 | Ylmf OS | 2 | 0 | 0 | 0 | 0 |
 | YunoHost | 2 | 0 | 0 | 0 | 0 |
 | Zebuntu | 1 | 0 | 0 | 0 | 0 |
-| Zorin OS | 10 | 4 | 1 | 1 | 3 |
+| Zorin OS | 16 | 13 | 10 | 10 | 3 |
 
 ## Red Hat
 
@@ -225,8 +225,8 @@ Corte del 2026-12-19. Los registros incluyen lanzamientos, series, compilaciones
 | blackPanther | 2 | 0 | 0 | 0 | 0 |
 | BLAG | 1 | 0 | 0 | 0 | 0 |
 | BlueOnyx | 1 | 0 | 0 | 0 | 0 |
-| CentOS Linux | 63 | 3 | 0 | 0 | 0 |
-| CentOS Stream | 3 | 1 | 0 | 0 | 0 |
+| CentOS Linux | 63 | 13 | 9 | 10 | 0 |
+| CentOS Stream | 3 | 8 | 2 | 7 | 0 |
 | Chapeau | 1 | 0 | 0 | 0 | 0 |
 | ClarkConnect | 2 | 0 | 0 | 0 | 0 |
 | Conectiva | 10 | 0 | 0 | 0 | 0 |
@@ -238,7 +238,7 @@ Corte del 2026-12-19. Los registros incluyen lanzamientos, series, compilaciones
 | Eridani | 1 | 0 | 0 | 0 | 0 |
 | EuroLinux (RHEL) | 4 | 0 | 0 | 0 | 0 |
 | EuroLinux (Scientific Linux) | 3 | 0 | 0 | 0 | 0 |
-| Fedora | 51 | 48 | 37 | 39 | 3 |
+| Fedora | 51 | 79 | 40 | 70 | 3 |
 | Fedora Asahi Remix | 1 | 3 | 0 | 0 | 3 |
 | Fermi | 2 | 0 | 0 | 0 | 0 |
 | Finnix (Red Hat) | 1 | 0 | 0 | 0 | 0 |
@@ -250,7 +250,7 @@ Corte del 2026-12-19. Los registros incluyen lanzamientos, series, compilaciones
 | KRUD | 1 | 0 | 0 | 0 | 0 |
 | Linpus | 1 | 0 | 0 | 0 | 0 |
 | LinuxPPC | 2 | 0 | 0 | 0 | 0 |
-| Mageia | 10 | 4 | 1 | 1 | 0 |
+| Mageia | 10 | 9 | 6 | 9 | 0 |
 | Mandrake Linux | 1 | 2 | 0 | 0 | 0 |
 | Maui OS | 1 | 0 | 0 | 0 | 0 |
 | MeeGo | 2 | 0 | 0 | 0 | 0 |
@@ -319,7 +319,7 @@ Corte del 2026-12-19. Los registros incluyen lanzamientos, series, compilaciones
 | Salix | 2 | 0 | 0 | 0 | 0 |
 | Slackel | 5 | 0 | 0 | 0 | 0 |
 | Slackintosh | 1 | 0 | 0 | 0 | 0 |
-| Slackware | 35 | 2 | 1 | 1 | 0 |
+| Slackware | 35 | 3 | 2 | 2 | 0 |
 | Slamd64 | 1 | 0 | 0 | 0 | 0 |
 | Slax | 7 | 1 | 0 | 0 | 0 |
 | SLS | 3 | 1 | 0 | 0 | 0 |
@@ -340,12 +340,12 @@ Corte del 2026-12-19. Los registros incluyen lanzamientos, series, compilaciones
 | Caixa Mágica | 1 | 1 | 1 | 1 | 0 |
 | EasyNAS | 2 | 0 | 0 | 0 | 0 |
 | GeckoLinux | 2 | 0 | 0 | 0 | 0 |
-| Leap | 10 | 9 | 0 | 0 | 8 |
-| openSUSE | 19 | 4 | 4 | 4 | 0 |
+| Leap | 11 | 21 | 9 | 12 | 8 |
+| openSUSE | 19 | 21 | 14 | 21 | 0 |
 | Rockstor (SUSE) | 2 | 0 | 0 | 0 | 0 |
 | SCO Linux | 1 | 0 | 0 | 0 | 0 |
 | Stresslinux | 2 | 0 | 0 | 0 | 0 |
-| SUSE Linux | 1 | 2 | 0 | 0 | 0 |
+| SUSE Linux | 2 | 4 | 1 | 2 | 0 |
 | SUSE Linux Enterprise Desktop | 2 | 0 | 0 | 0 | 0 |
 | SUSE Linux Enterprise Server | 27 | 2 | 0 | 0 | 2 |
 | Tumbleweed | 1 | 4 | 0 | 0 | 4 |
@@ -374,7 +374,7 @@ Corte del 2026-12-19. Los registros incluyen lanzamientos, series, compilaciones
 | Hyperbola | 5 | 0 | 0 | 0 | 0 |
 | KahelOS | 1 | 0 | 0 | 0 | 0 |
 | LinHES | 1 | 0 | 0 | 0 | 0 |
-| Manjaro | 25 | 4 | 1 | 1 | 0 |
+| Manjaro | 40 | 32 | 19 | 29 | 0 |
 | Netrunner Rolling | 9 | 0 | 0 | 0 | 0 |
 | Obarun | 1 | 0 | 0 | 0 | 0 |
 | Parabola | 1 | 0 | 0 | 0 | 0 |

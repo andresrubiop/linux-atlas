@@ -1,0 +1,57 @@
+.shot-toolbar,.shot-toolbar>div,.shot-system,.shot-select,.shot-meta,.shot-examples span{
+ display:flex;align-items:center;gap:8px
+}
+.shot-toolbar,.shot-toolbar>div{flex-wrap:wrap}
+.shot-toolbar,.shot-meta{justify-content:space-between}
+.shot-toolbar{margin:10px 0 14px}
+.shot-examples span{color:var(--blue);font-family:var(--atlas-font);font-weight:700;margin-right:6px}
+.shot-toolbar .btn{padding:0 10px;font-size:13px;height:36px}
+.shot-toolbar [aria-pressed=true]{color:var(--blue);background:var(--pale);border-color:var(--blue)}
+.shot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.shot-grid>*{min-width:0;overflow:hidden}
+.shot-grid article{display:flex;flex-direction:column;--marker:var(--blue)}
+.shot-grid article:nth-child(2){--marker:color-mix(in srgb,var(--blue),var(--ink) 52%)}
+:root[data-theme=dark][data-palette=atlas] .shot-grid article:nth-child(2){--marker:#c5a3ff}
+.shot-picker{padding:14px;display:grid;gap:10px;background:linear-gradient(125deg,color-mix(in srgb,var(--marker),transparent 90%),transparent 68%)}
+.shot-picker>*{min-width:0}
+.shot-system b{background:var(--marker);color:var(--paper);width:27px;height:27px;display:grid;place-items:center;border-radius:2px 7px;font-weight:850}
+.shot-system small{white-space:nowrap;color:var(--muted);font-family:var(--atlas-font)}
+.shot-picker select{height:38px;min-width:0;flex:1;width:0;padding:0 9px;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink);text-overflow:ellipsis;font:14px var(--text);cursor:pointer}
+.shot-system select{font-size:17px;font-weight:700;border-color:transparent;background:transparent}
+.shot-system select option{background:var(--paper);font-size:15px}
+.shot-select .btn{width:38px;height:38px;padding:0;justify-content:center}
+.shot-select .btn:disabled{opacity:.36;cursor:default}
+.shot-stage,.shot-wipe{background:#060b18;position:relative;isolation:isolate}
+.shot-stage{height:clamp(235px,30vw,52vh)}
+.shot-stage img,.shot-wipe img{display:block;width:100%;height:100%;object-fit:contain}
+.shot-stage img{cursor:zoom-in}
+.shot-meta{padding:13px 16px;overflow-wrap:anywhere;gap:12px;font:13px/1.5 var(--text)}
+.shot-meta strong{font-weight:740;font-size:16px}
+.shot-meta p{margin:0;color:var(--muted)}
+.shot-meta a{font-size:12px;color:var(--blue)}
+.shot-meta .btn{flex:none}
+.shot-wipe{grid-column:1/-1;width:min(100%,1050px);height:clamp(310px,51vh,670px);justify-self:center;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.shot-wipe img,.shot-wipe input{position:absolute;inset:0;background:#060b18}
+.shot-wipe img:nth-child(2){clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.shot-wipe input{width:100%;height:100%;margin:0;cursor:ew-resize;opacity:0;touch-action:pan-y}
+.shot-wipe:focus-within{outline:3px solid var(--blue);outline-offset:3px}
+.shot-wipe .shot-handle{position:absolute;left:var(--cut);top:0;height:100%;width:2px;transform:translateX(-50%);background:white;box-shadow:0 0 8px #141534;display:grid;place-content:center}
+.shot-wipe .shot-handle svg{color:white;border:2px solid white;border-radius:50%;background:#143958;width:40px;height:40px;padding:7px}
+.wiping .shot-meta{background:var(--paper);border:1px solid var(--line);border-radius:10px}
+@media(max-width:940px){.shot-meta{flex-wrap:wrap}.shot-picker{padding:10px}.shot-grid{gap:9px}}
+@media(max-width:720px){
+ .shot-grid:not(.wiping){grid-template-columns:minmax(0,1fr)}
+ .shot-stage{height:clamp(192px,63vw,394px)}
+ .shot-toolbar .btn{font-size:12px;padding:0 8px}
+ .shot-toolbar>div{gap:5px}
+ .shot-examples span{width:100%}
+ .wiping .shot-select button,.wiping .shot-system small,.wiping .shot-system img{display:none}
+ .wiping .shot-picker{padding:6px;gap:5px}
+ .wiping .shot-system{gap:4px}
+ .wiping .shot-system b{width:21px;height:22px}
+ .wiping .shot-picker select{font-size:12px;padding:0 2px}
+ .wiping .shot-meta{padding:9px;align-content:space-between}
+ .wiping .shot-meta strong{font-size:13px}
+ .wiping .shot-meta .btn{height:auto;min-height:36px;padding:4px 7px}
+ .shot-wipe{height:clamp(234px,69vw,420px)}
+}

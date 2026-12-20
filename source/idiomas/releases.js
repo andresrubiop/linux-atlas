@@ -69,7 +69,8 @@ const releaseAtlas = (() => {
    if(!row.types.size) row.types.add('unknown');
   }
   const compare = new Intl.Collator('en',{numeric:true});
-  const numberKey = row => row.key.replace(/^Core /,'');
+  // Leap 42.x preceded Leap 15.x.
+  const numberKey = row => system==='leap'?row.key.replace(/^42\./,'14.'):row.key.replace(/^Core /,'');
   const time = row => row.date || row.imageDate || (row.year ? String(row.year).padEnd(10,'-') : '');
   const rows=[...byKey.values()].sort((a,b)=>{
    if(!!a.base!==!!b.base)return a.base?1:-1;
@@ -84,7 +85,7 @@ const releaseAtlas = (() => {
   cached.set(system,rows);
   return rows;
  }
- function open(system, release='', edition=null) {
+ function prepare(system, release='', edition=null) {
   if (!releaseSystems[system]) return;
   if (state.family && releaseSystems[system].f!==state.family) state.family='';
   state.system=system;
@@ -100,7 +101,26 @@ const releaseAtlas = (() => {
   state.updates=!!records(system).find(row=>row.key===state.key)?.base;
   const i=filterRows().findIndex(row=>row.key===state.key);
   if (i>=0) state.page=Math.floor(i/pageSize);
-  navigate('releases');
+ }
+ function open(system, release='', edition=null){
+  if(!releaseSystems[system])return;
+  prepare(system,release,edition);
+  navigate('releases',page!=='releases');
+ }
+ function route(){
+  const parts=[state.system,state.key];
+  const selected=EDITIONS.editions[state.edition];
+  if(selected)parts.push(selected.edition);
+  return '#release/'+parts.map(encodeURIComponent).join('/');
+ }
+ function restore(parts){
+  const [system,version,choice]=parts;
+  if(!Object.hasOwn(releaseSystems,system)||parts.length>3)return false;
+  const row=records(system).find(r=>r.key===version);
+  if(!row)return false;
+  const item=row.editions.find(e=>e.edition===choice);
+  prepare(system,version,item?EDITIONS.editions.indexOf(item):null);
+  return true;
  }
  function openEdition(row) {
   open(row.system,row.release,EDITIONS.editions.indexOf(row));
@@ -125,6 +145,9 @@ const releaseAtlas = (() => {
   return row.editions.some(e=>(!state.types.size||state.types.has(e.type)) && editionAtlas.photoFor(e));
  }
  const updateText=()=>L('Actualizaciones y compilaciones','Updates and builds','Mises à jour et builds','Actualitzacions i compilacions','更新とビルド','Mushukyachiykuna');
+ function hasExternal(row){
+  return !!row.external||row.editions.some(e=>e.external&&(!state.types.size||state.types.has(e.type)));
+ }
  function inScope(row){
   if(state.updates)return !!row.base&&(!state.parent||row.base===state.parent);
   return !row.base||!!norm(state.query);
@@ -132,7 +155,7 @@ const releaseAtlas = (() => {
  function filterRows() {
   const term=norm(state.query);
   const matches=records(state.system).filter(row =>
-   inScope(row) && (!state.external||row.external) && (!state.photos || hasCapture(row)) &&
+   inScope(row) && (!state.external||hasExternal(row)) && (!state.photos || hasCapture(row)) &&
    (!state.types.size || [...state.types].some(id=>row.types.has(id))) &&
    (!term || norm([row.key,row.label,row.kb,row.build,row.product,row.patch,row.date??'',row.imageDate??'',row.year??'',row.codename??'',
      ...(row.desktops || []),...(row.architectures || []),
@@ -152,7 +175,7 @@ const releaseAtlas = (() => {
   const icon={desktop:'monitor',server:'server',mobile:'tablet-smartphone',other:'boxes',unknown:'circle-help'};
   const source=records(state.system);
   const updates=source.filter(row=>row.base).length;
-  const external=source.filter(row=>row.external&&(!state.types.size||[...state.types].some(t=>row.types.has(t)))).length;
+  const external=source.filter(row=>hasExternal(row)&&(!state.types.size||[...state.types].some(t=>row.types.has(t)))).length;
   const webLabel=L('Captura externa','External screenshot','Capture externe','Captura externa','外部の画像','Hawa shuyu');
   const captures=source.filter(hasCapture).length;
   const photoLabel=L('Con captura','With screenshot','Avec capture','Amb captura','画像あり','Shuyuyuk');
@@ -186,7 +209,7 @@ const releaseAtlas = (() => {
   </select></label>`;
  }
  function chooseEdition(row) {
-  const items=row.editions.filter(e=>(!state.photos||editionAtlas.photoFor(e))&&(!state.types.size||state.types.has(e.type)));
+  const items=row.editions.filter(e=>(!state.external||e.external)&&(!state.photos||editionAtlas.photoFor(e))&&(!state.types.size||state.types.has(e.type)));
   const selected=items.find(e=>EDITIONS.editions.indexOf(e)===state.edition) ||
     items.find(e=>editionAtlas.photoFor(e)) || items[0];
   return {items,selected};
@@ -208,6 +231,38 @@ const releaseAtlas = (() => {
   return `<details class="rel-index-links"><summary>${heading}</summary><ul>${refs.map(([url,kind])=>
     `<li>${link(esc(url.slice(8)),esc(new URL(url).hostname))}${kind==='supplement'?' · '+L('Fuente complementaria','Supplementary source','Source complémentaire','Font complementària','補助資料','Yapashka pukyu'):''}</li>`).join('')}</ul></details>`;
  }
+ // Keep the atlas offline until the reader requests an official remote image.
+ const official=edition=>edition?.external?.startsWith('www.linuxmint.com/pictures/screenshots/');
+ function remotePhoto(edition){
+  const label=L('Cargar en la ficha','Load in profile','Charger dans la fiche','Carrega a la fitxa','詳細に読み込む','Willaypi rikuy');
+  return `<div class="rel-no-photo"><button class="btn" type="button" data-load-shot="${EDITIONS.editions.indexOf(edition)}">${I('images',16)}${label}</button> ${externalShot(edition)} <span role="status"></span></div>`;
+ }
+ document.addEventListener('click',async e=>{
+  const button=e.target.closest('[data-load-shot]');
+  if(!button||button.disabled)return;
+  const row=EDITIONS.editions[Number(button.dataset.loadShot)];
+  if(!official(row))return;
+  const box=button.parentElement;
+  const status=$('[role=status]',box);
+  button.disabled=true;
+  status.textContent=L('Cargando…','Loading…','Chargement…','Carregant…','読み込み中…','Apamun…');
+  const img=new Image();
+  img.referrerPolicy='no-referrer';
+  img.src='https://'+row.external;
+  try{
+   await img.decode();
+   if(!button.isConnected)return;
+   const caption=releaseSystems[row.system].name+' '+row.release+' · '+row.edition;
+   const figure=document.createElement('figure');
+   figure.className='rel-capture';
+   figure.innerHTML=editionAtlas.captureButton({src:img.src,caption})+`<figcaption>${esc(caption)} · ${externalShot(row)}</figcaption>`;
+   box.replaceWith(figure);
+   $('button',figure).focus({preventScroll:true});
+  }catch{
+   button.disabled=false;
+   status.textContent=L('No se pudo cargar. Prueba el enlace oficial.','Could not load. Try the official link.','Échec du chargement. Essayez le lien officiel.','No s’ha pogut carregar. Prova l’enllaç oficial.','読み込めません。公式リンクをお試しください。','Mana apamuy usharirkachu. Kikin tinkita rikuy.');
+  }
+ });
  function photo(edition,row){
   const capture = edition && editionAtlas.photoFor(edition);
   if (capture) {
@@ -215,7 +270,8 @@ const releaseAtlas = (() => {
    return `<figure class="rel-capture">${editionAtlas.captureButton(capture)}
     <figcaption>${label} · ${link(capture.url,esc(capture.credit))}</figcaption></figure>`;
   }
-  if(row.external)return `<div class="rel-no-photo">${I('monitor',16)} ${externalShot(row)}</div>`;
+  if(official(edition))return remotePhoto(edition);
+  if(edition?.external||row.external)return `<div class="rel-no-photo">${I('monitor',16)} ${externalShot(edition?.external?edition:row)}</div>`;
   if(row.base)return '';
   const search=L('Buscar en Wikimedia Commons','Search Wikimedia Commons','Chercher sur Wikimedia Commons','Cerca a Wikimedia Commons','ウィキメディア・コモンズで検索','Wikimedia Commonspi maskay');
   const term=[selectedSystem().name,'"'+row.key+'"',edition?.environment||edition?.edition||'', 'screenshot'].join(' ');
@@ -230,7 +286,7 @@ const releaseAtlas = (() => {
   return {
    summary:note?.summary?.[slots.get(lang)+2] || (kernel ? val(kernel,4) : ''),
    values:{...facts?.values,...note?.values,...(row.kernel?{kernel:row.kernel}:{})},
-   sources:[...new Set([note?.source,facts?.source,kernel && row.url].filter(Boolean))]
+   sources:[...new Set([note?.source,facts?.source,row.components,kernel && row.url].filter(Boolean))]
   };
  }
  function factGrid(row,selected,values) {
@@ -239,6 +295,7 @@ const releaseAtlas = (() => {
    [L('Compilación','Build','Build','Compilació','ビルド','Hatarichishka'),row.build],
    ['KB',row.kb],
    ['Darwin',row.darwin],
+   [L('Base de paquetes','Package base','Base de paquets','Base de paquets','パッケージの基盤','Kipikunapa sapi'),row.packageBase],
    [L('Nivel de parche','Patch level','Niveau de correctif','Nivell de pedaç','パッチレベル','Allichina pata'),row.patch],
    [L('Publicación','Published','Publication','Publicació','公開日','Llukshishka puncha'),exactDate],
    [L('Fecha de la imagen','Image date','Date de l’image','Data de la imatge','イメージの日付','Shuyupa puncha'),row.imageDate&&row.imageDate!==row.date&&rowDate(row,row.imageDate)],
@@ -318,6 +375,7 @@ const releaseAtlas = (() => {
     const idx=EDITIONS.editions.indexOf(item);
     return press('edition',String(idx),esc(item.edition)+(editionAtlas.photoFor(item)?I('monitor',14):''),item===selected);
    }).join('')}</div>`:''}
+   ${official(selected)?photo(selected,row):''}
    ${selected && editionAtlas.photoFor(selected)?
     `<div class="rel-visual">${photo(selected,row)}${factGrid(row,selected,info.values)}</div>`:
     factGrid(row,selected,info.values)}
@@ -333,10 +391,11 @@ const releaseAtlas = (() => {
     <summary>${L('Imágenes conservadas','Archived images','Images conservées','Imatges conservades','保存されたイメージ','Wakaychishka shuyukuna')} · ${formatted(row.media.length)}</summary>
     <ul>${row.media.map(name=>`<li><code>${esc(name)}</code></li>`).join('')}</ul>
    </details>`:''}
-   ${system.id!=='linux'&&(!selected||!editionAtlas.photoFor(selected))?photo(selected,row):''}
+   ${system.id!=='linux'&&!official(selected)&&(!selected||!editionAtlas.photoFor(selected))?photo(selected,row):''}
    ${selected?editionAtlas.requirements(selected):!row.base&&system.id!=='linux'?`<p class="rel-summary">
     ${L('Requisitos de esta versión pendientes de documentar.','Requirements for this release are awaiting documentation.','Configuration requise pour cette version à documenter.','Requisits d’aquesta versió pendents de documentar.','この版の動作要件は未収録です。','Kay rikchaypa mutsurishkakuna chayrak mana killkarinchu.')}</p>`:''}
    <div class="rel-ref rel-secondary">
+    ${selected?screenPair.button(selected):''}
     ${selected?action('museumEdition:'+exactId,I('monitor',16)+L('Ver en Desktop Time Machine','View in Desktop Time Machine','Voir dans le musée des bureaux','Mostra a la màquina del temps dels escriptoris','デスクトップのタイムマシンで開く','Hampata pacha purinapi rikuy'),'btn'):''}
     ${action(releaseProfile(system.id),I('external-link',15)+systemLabel,'btn')}
    </div>
@@ -377,12 +436,15 @@ const releaseAtlas = (() => {
  }
  function resultPanel(){
   const rows = filterRows();
-  if(!rows.length)return empty();
+  if(!rows.length){state.key='';state.edition=null;studio.updateLink();return empty()}
   state.page=Math.max(0,Math.min(state.page,Math.ceil(rows.length/pageSize)-1));
   const list=rows.slice(state.page*pageSize,(state.page+1)*pageSize);
   const current=list.find(row=>row.key===state.key)||list[0];
   if(state.key!==current.key)state.edition=null;
   state.key=current.key;
+  const item=chooseEdition(current).selected;
+  state.edition=item?EDITIONS.editions.indexOf(item):null;
+  studio.updateLink();
   const label=L('Lista de versiones','Release list','Liste des versions','Llista de versions','リリース一覧','Rikchaypa shutikuna');
   const countLabel=rows.length===1?L('versión','release','version','versió','件','rikchay'):title().toLocaleLowerCase(lang);
   const pagination=(rows.length>pageSize)?`<div class="rel-pages">
@@ -394,7 +456,7 @@ const releaseAtlas = (() => {
    <section class="rel-list-panel" aria-label="${label}"><div class="rel-count" aria-live="polite">
     <strong>${formatted(rows.length)} ${countLabel}</strong>${rows.length!==records(state.system).length?`<span>${formatted(records(state.system).length)} ${L('en el índice','in the index','dans l’index','a l’índex','件収録','shutikunapi')}</span>`:''}
    </div><div class="rel-list">${list.map(row=>press('row',row.key,`<span><strong>${esc(row.label)}</strong>
-    ${row.codename?`<small>${esc(row.codename)}</small>`:''}</span><small>${rowDate(row)} ${hasCapture(row)?I('monitor',14):row.external?I('external-link',14):''}</small>`,row===current)).join('')}</div>${pagination}</section>
+    ${row.codename?`<small>${esc(row.codename)}</small>`:''}</span><small>${rowDate(row)} ${hasCapture(row)?I('monitor',14):hasExternal(row)?I('external-link',14):''}</small>`,row===current)).join('')}</div>${pagination}</section>
    ${detail(current)}</div>`;
  }
  function pageMarkup(){
@@ -476,6 +538,7 @@ const releaseAtlas = (() => {
    state.updates=false;
    state.parent='';
    state[key]=!state[key];
+   if(state[key])state[key==='photos'?'external':'photos']=false;
    state.page=0;
    state.edition=null;
   }
@@ -484,7 +547,7 @@ const releaseAtlas = (() => {
    else if(state.types.has(value))state.types.delete(value);
    else state.types.add(value);
    if(!records(state.system).some(hasCapture))state.photos=false;
-   if(!records(state.system).some(r=>r.external&&[...state.types].some(t=>r.types.has(t)))&&state.types.size)state.external=false;
+   if(!records(state.system).some(r=>hasExternal(r)&&[...state.types].some(t=>r.types.has(t)))&&state.types.size)state.external=false;
    state.page=0;
    state.edition=null;
   }
@@ -495,5 +558,5 @@ const releaseAtlas = (() => {
   if(['row','edition','children','updates'].includes(key))revealAtlas($('.rel-detail'));
   if((key==='row'||key==='children') && matchMedia('(max-width:700px)').matches) showCard();
  });
- return {title,render:pageMarkup,open,openEdition,launchLink,records};
+ return {title,render:pageMarkup,open,openEdition,launchLink,records,route,restore};
 })();

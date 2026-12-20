@@ -63,6 +63,7 @@ async function verify() {
     assert.equal(await page.locator('output').textContent(), '2004');
     await click('year:2026');
     await require('./studio-check.cjs')(page);
+    await require('./screens-check.cjs')(page);
     await require('./explore-check.cjs')(page);
     await require('./releases-check.cjs')(page);
     await click('families');

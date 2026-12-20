@@ -157,6 +157,17 @@
       "values": {
         "kernel": "6.14"
       }
+    },
+    "27": {
+      "source": "https://www.linuxmint.com/rel_adrien_whatsnew.php",
+      "summary": [
+        "Adrien incorpora Cinnamon 6.8 y el calendario Clockenstein, que permite gestionar eventos locales y sincronizarlos con servicios CalDAV.",
+        "Adrien includes Cinnamon 6.8 and the Clockenstein calendar, which supports local calendars and CalDAV services.",
+        "Adrien intègre Cinnamon 6.8 et le calendrier Clockenstein, compatible avec les calendriers locaux et les services CalDAV.",
+        "Adrien incorpora Cinnamon 6.8 i el calendari Clockenstein, compatible amb calendaris locals i serveis CalDAV.",
+        "Adrien は Cinnamon 6.8 と、ローカルの予定表や CalDAV に対応するカレンダーアプリ Clockenstein を搭載しています。",
+        "Adrien Cinnamon 6.8, Clockenstein watawatana programatapash charin. Kay programa antanikichipi, CalDAV yanapaykunapipash punchakunata allichin."
+      ]
     }
   },
   "kubuntu": {

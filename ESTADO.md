@@ -40,15 +40,23 @@ uv run --with fonttools --with brotli python source/idiomas/japanese.py /usr/sha
 
 ## Desktop Time Machine
 
-Desde **Explorar → Escritorios** se accede a **Ediciones y requisitos**. La vista reúne 598 fichas de 99 sistemas con 437 de escritorio, 50 de servidor, 73 móviles y 38 de otras ediciones. Hay 167 referencias de requisitos, entre ellas los mínimos de instalación para imágenes concretas de los [archivos de Ubuntu](https://old-releases.ubuntu.com/releases/). La RAM para instalar y las recomendaciones de uso tienen etiquetas diferentes. **Historia de los escritorios** conserva el museo por décadas y el gráfico de Ubuntu.
+Desde **Explorar → Escritorios** se accede a **Ediciones y requisitos**. La vista reúne 888 fichas de 99 sistemas con 727 de escritorio, 50 de servidor, 73 móviles y 38 de otras ediciones. Hay 254 ediciones con referencia de requisitos, entre ellas los mínimos de instalación para imágenes concretas de los [archivos de Ubuntu](https://old-releases.ubuntu.com/releases/). La RAM para instalar y las recomendaciones de uso tienen etiquetas diferentes. **Historia de los escritorios** conserva el museo por décadas y el gráfico de Ubuntu.
 
-El filtro **Con captura** comprueba la edición elegida y está disponible cuando alguna versión del tipo seleccionado tiene imagen. Las 298 capturas se reparten entre 290 registros de 57 sistemas. Todas se abren sin conexión en el visor y en el museo. En ausencia de imagen se puede iniciar una búsqueda específica en Wikimedia Commons. Los créditos y licencias están en [CREDITS.md](CREDITS.md).
+El filtro **Con captura** comprueba la edición elegida y está disponible cuando alguna versión del tipo seleccionado tiene imagen. Las 566 capturas se reparten entre 416 registros de 63 sistemas. Todas se abren sin conexión en el visor y en el museo. En ausencia de imagen se puede iniciar una búsqueda específica en Wikimedia Commons. Los créditos y licencias están en [CREDITS.md](CREDITS.md).
 
 - `source/idiomas/editions.js` conserva la selección, traduce la interfaz y genera la vista de cada edición. `editions.css` define el diseño. Las recreaciones de GNOME, KDE y Xfce se reutilizan desde `museum.js`. Las demás ilustraciones incluyen consolas, paneles de administración web, dispositivos móviles y modos de juego.
 - `source/idiomas/data/editions.json` contiene el catálogo. `system` referencia un identificador válido del atlas. `release`, `edition` y `type` describen la versión, variante y uso. `kind` distingue una edición del proyecto, una variante oficial, una opción del instalador, una configuración documentada o un modo. `year` es optativo para opciones continuas. `collections` permite consultar variantes de Ubuntu o ramas de openSUSE desde su ficha principal.
 - `requirements` asocia cada ficha con cifras y una fuente. `scope` indica si corresponden a la versión, la configuración, la documentación general del proyecto o un dispositivo. `minRam`, `minDisk`, `recRam` y `recDisk` son independientes. Conserva ausentes los datos sin cifra documentada. `deviceRam` representa una especificación de dispositivo como Steam Deck.
 - `source/idiomas/data/edition-images.json` conserva las atribuciones y licencias. Guarda las capturas verificadas para una edición en `source/idiomas/assets/editions/` y enlaza su clave en `image`. Para una captura del archivo anterior, usa `gallery:<id>`. El compilador integra las imágenes en el HTML.
 - Para ampliar la cobertura, documenta primero las ediciones de sistemas que aún muestran la ficha vacía. Consulta las notas de versión y la guía de instalación. Añade las cifras con su arquitectura y contexto. Conserva las versiones históricas junto a las vigentes.
+
+### Capturas y fichas del 20 de diciembre de 2026
+
+- El [comparador de capturas](https://andresrubiop.github.io/linux-atlas/#screens) muestra dos imágenes en paralelo o con un divisor móvil. Se abre desde las fichas con foto o en **Explorar → Escritorios → Comparar capturas**. [Vista del comparador](docs/capturas.png)
+- El módulo `screens.js` agrupa las capturas locales por sistema y usa los identificadores de imagen en las rutas `#screens/<imagenA>/<imagenB>` y su variante `/wipe`. Mantén esas claves estables y únicas. `studio.js` y `releases.js` reconocen `#release/<sistema>/<versión>/<edición>`. Se puede omitir la edición. `screens-check.cjs` comprueba las claves, el divisor, los enlaces y el retorno a la pareja seleccionada.
+- Se incorporaron 268 imágenes con licencia y atribución a las 298 anteriores. Las series nuevas incluyen Linux Mint, LMDE, Debian, Devuan, MX Linux, Kali Linux, Zorin OS, Fedora, CentOS Linux y Stream, Mageia, Manjaro, Slackware, SUSE Linux, openSUSE y Leap. Las imágenes incluidas en el HTML se redujeron y convirtieron a WebP. Las licencias, autores y páginas originales se guardan en `edition-images.json` y [CREDITS.md](CREDITS.md). Antes de añadir una captura, verifica la versión y el escritorio con la descripción, comprueba que el archivo es distinto y confirma la licencia.
+- Las 26 referencias directas de Mint y LMDE en `editions.json` se suman a las 67 externas de Microsoft y Apple. Son 93 enlaces externos separados del recuento local. Para las imágenes del dominio de Linux Mint, **Cargar en la ficha** solicita la imagen oficial bajo demanda. El enlace directo sigue disponible cuando falla la carga. En el visor, **Con captura** y **Captura externa** filtran por edición.
+- `data/mint-releases.json` añade las versiones históricas y da prioridad a los anuncios oficiales de lanzamiento frente a las fechas secundarias de soporte en `release-index.json`. Cubre 44 versiones de Mint y seis de LMDE. Los enlaces de componentes documentan el núcleo y la base de paquetes de 17 versiones de Mint. `update_release_archive.py` filtra en OS.Watch las ediciones de Debian que se confundían con las primeras de Mint. Mantén separados [Mint 6 Felicia](https://blog.linuxmint.com/?p=492) y [LMDE 6 Faye](https://blog.linuxmint.com/?p=4570), así como [Mint 7 Gloria](https://blog.linuxmint.com/?p=847) y [LMDE 7 Gigi](https://blog.linuxmint.com/?p=4924). Consulta [las ediciones de Linux Mint](https://www.linuxmint.com/download_all.php) para ampliar el catálogo. Faltan capturas para las tres primeras versiones de Mint y para varios entornos de otras versiones.
 
 ## Visor de versiones
 
@@ -84,17 +92,17 @@ npm --prefix source test
 
 | Familia | Fichas | Con historial | Registros |
 | --- | ---: | ---: | ---: |
-| Debian | 185 | 185 | 1.260 |
+| Debian | 185 | 185 | 1.296 |
 | Red Hat | 81 | 81 | 435 |
 | Slackware | 36 | 36 | 110 |
-| SUSE | 13 | 13 | 71 |
-| Arch | 26 | 26 | 418 |
+| SUSE | 13 | 13 | 73 |
+| Arch | 26 | 26 | 433 |
 | Gentoo | 23 | 23 | 188 |
 | Otras ramas | 92 | 91 | 2.000 |
 | Microsoft | 1 | 1 | 2.142 |
 | Apple | 2 | 2 | 499 |
 | Núcleo Linux | 1 | 1 | 5.269 |
-| Total | 460 | 459 | 12.392 |
+| Total | 460 | 459 | 12.445 |
 
 El [informe por sistema](COBERTURA.md) se regenera con `node source/idiomas/coverage.cjs` después de compilar. Los registros incluyen 5.269 del núcleo y una configuración de Tiny SliTaz. La cobertura de versiones históricas, parches, capturas, requisitos y notas técnicas sigue siendo parcial. Priorizar ediciones con fuentes oficiales, conservar la atribución y evitar heredar capturas o requisitos de otra edición. Sigue pendiente una revisión lingüística del kichwa por hablantes.
 

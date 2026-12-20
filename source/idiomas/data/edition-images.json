@@ -2063,5 +2063,1881 @@
     "credit": "Paowee · Apache License 2.0",
     "license": "https://www.apache.org/licenses/LICENSE-2.0",
     "caption": "Android 17"
+  },
+  "mint-2-2-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_2.2.png",
+    "file": "assets/editions/mint-2-2-gnome.webp",
+    "caption": "Linux Mint 2.2 Bianca · GNOME",
+    "credit": "VARGUX · CC BY-SA 3.0",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "mint-3-0-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Linux-Mint_3.0.png",
+    "file": "assets/editions/mint-3-0-gnome.webp",
+    "caption": "Linux Mint 3.0 Cassandra · GNOME",
+    "credit": "VARGUX · CC BY-SA 3.0",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "mint-3-1-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Mint_Celena_GNOME.png",
+    "file": "assets/editions/mint-3-1-gnome.webp",
+    "caption": "Linux Mint 3.1 Celena · GNOME",
+    "credit": "Typhoner · CC BY-SA 3.0",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "mint-4-0-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_4.0.png",
+    "file": "assets/editions/mint-4-0-gnome.webp",
+    "caption": "Linux Mint 4.0 Daryna · GNOME",
+    "credit": "Drakeee at en.wikipedia · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-5-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Mint-5-0.png",
+    "file": "assets/editions/mint-5-gnome.webp",
+    "caption": "Linux Mint 5 Elyssa · GNOME",
+    "credit": "Linux Mint Community · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-5-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Mint-KDE-5-0.png",
+    "file": "assets/editions/mint-5-kde.webp",
+    "caption": "Linux Mint 5 Elyssa · KDE",
+    "credit": "Linux Mint Community · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-5-fluxbox": {
+    "url": "commons.wikimedia.org/wiki/File:Mint-Fluxbox-5-0.png",
+    "file": "assets/editions/mint-5-fluxbox.webp",
+    "caption": "Linux Mint 5 Elyssa · Fluxbox",
+    "credit": "Linux Mint Community · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-5-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Mint-Xfce-5-0.png",
+    "file": "assets/editions/mint-5-xfce.webp",
+    "caption": "Linux Mint 5 Elyssa · Xfce",
+    "credit": "Linux Mint Community · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-6-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Linuxmint6.felicia.desktop.png",
+    "file": "assets/editions/mint-6-gnome.webp",
+    "caption": "Linux Mint 6 Felicia · GNOME",
+    "credit": "Rionka · CC BY-SA 3.0",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "mint-7-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_7_Gloria_GNOME.png",
+    "file": "assets/editions/mint-7-gnome.webp",
+    "caption": "Linux Mint 7 Gloria · GNOME",
+    "credit": "Victor-Prince · CC BY-SA 3.0",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "mint-8-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Linux-Mint-Helena.png",
+    "file": "assets/editions/mint-8-gnome.webp",
+    "caption": "Linux Mint 8 Helena · GNOME",
+    "credit": "Clement Lefebvre / Linux Mint Community · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-8-lxde": {
+    "url": "commons.wikimedia.org/wiki/File:Linux-Mint-8-LXDE_terminals_info.png",
+    "file": "assets/editions/mint-8-lxde.webp",
+    "caption": "Linux Mint 8 Helena · LXDE",
+    "credit": "VARGUX · CC BY 3.0",
+    "license": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "mint-9-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Linux-Mint-Isadora.png",
+    "file": "assets/editions/mint-9-gnome.webp",
+    "caption": "Linux Mint 9 Isadora · GNOME",
+    "credit": "Clement Lefebvre / Linux Mint Community · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-9-fluxbox": {
+    "url": "commons.wikimedia.org/wiki/File:Linux-Mint9-Fluxbox.png",
+    "file": "assets/editions/mint-9-fluxbox.webp",
+    "caption": "Linux Mint 9 Isadora · Fluxbox",
+    "credit": "Clement Lefebvre / Linux Mint Community · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-9-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Linux-Mint9-KDE.png",
+    "file": "assets/editions/mint-9-kde.webp",
+    "caption": "Linux Mint 9 Isadora · KDE",
+    "credit": "Clement Lefebvre / Linux Mint Community · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-9-lxde": {
+    "url": "commons.wikimedia.org/wiki/File:Linux-Mint9-LXDE.png",
+    "file": "assets/editions/mint-9-lxde.webp",
+    "caption": "Linux Mint 9 Isadora · LXDE",
+    "credit": "Clement Lefebvre / Linux Mint Community · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-9-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Linux-Mint9-Xfce.png",
+    "file": "assets/editions/mint-9-xfce.webp",
+    "caption": "Linux Mint 9 Isadora · Xfce",
+    "credit": "Clement Lefebvre / Linux Mint Community · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-10-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Linux-Mint-Julia.png",
+    "file": "assets/editions/mint-10-gnome.webp",
+    "caption": "Linux Mint 10 Julia · GNOME",
+    "credit": "Linux Mint · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-11-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_Katya.png",
+    "file": "assets/editions/mint-11-gnome.webp",
+    "caption": "Linux Mint 11 Katya · GNOME",
+    "credit": "Opensource community · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-11-lxde": {
+    "url": "commons.wikimedia.org/wiki/File:Katya_LXDE.png",
+    "file": "assets/editions/mint-11-lxde.webp",
+    "caption": "Linux Mint 11 Katya · LXDE",
+    "credit": "Linux Mint Team · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-12-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_Lisa.png",
+    "file": "assets/editions/mint-12-gnome.webp",
+    "caption": "Linux Mint 12 Lisa · GNOME",
+    "credit": "Linux Mint · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-13-mate": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_13.png",
+    "file": "assets/editions/mint-13-mate.webp",
+    "caption": "Linux Mint 13 Maya · MATE",
+    "credit": "Quantenemitter · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-14-cinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Min_14_(Nadia).png",
+    "file": "assets/editions/mint-14-cinnamon.webp",
+    "caption": "Linux Mint 14 Nadia · Cinnamon",
+    "credit": "Clement Lefebvre / Linux Mint Community · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-14-mate": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_14_Nadia_with_MATE.png",
+    "file": "assets/editions/mint-14-mate.webp",
+    "caption": "Linux Mint 14 Nadia · MATE",
+    "credit": "Freebiekr · CC BY-SA 3.0",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "mint-14-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Nadia_KDE.jpg",
+    "file": "assets/editions/mint-14-kde.webp",
+    "caption": "Linux Mint 14 Nadia · KDE",
+    "credit": "Linux Mint · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-15-cinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_Cinnamon_15_rus.png",
+    "file": "assets/editions/mint-15-cinnamon.webp",
+    "caption": "Linux Mint 15 Olivia · Cinnamon",
+    "credit": "Clement Lefebvre · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-15-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_KDE_15.png",
+    "file": "assets/editions/mint-15-kde.webp",
+    "caption": "Linux Mint 15 Olivia · KDE",
+    "credit": "Clement Lefebvre · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-16-cinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_Cinnamon_16_rus.png",
+    "file": "assets/editions/mint-16-cinnamon.webp",
+    "caption": "Linux Mint 16 Petra · Cinnamon",
+    "credit": "Clement Lefebvre · GPLv2",
+    "license": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html"
+  },
+  "mint-16-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_KDE_16_rus.png",
+    "file": "assets/editions/mint-16-kde.webp",
+    "caption": "Linux Mint 16 Petra · KDE",
+    "credit": "Clement Lefebvre · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-17-cinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_17_Cinnamon.png",
+    "file": "assets/editions/mint-17-cinnamon.webp",
+    "caption": "Linux Mint 17 Qiana · Cinnamon",
+    "credit": "Funkruf · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-17-mate": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_17_MATE.png",
+    "file": "assets/editions/mint-17-mate.webp",
+    "caption": "Linux Mint 17 Qiana · MATE",
+    "credit": "Funkruf · CC BY-SA 3.0",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "mint-17-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_KDE_17_rus.png",
+    "file": "assets/editions/mint-17-kde.webp",
+    "caption": "Linux Mint 17 Qiana · KDE",
+    "credit": "Clement Lefebvre · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-18-cinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_18_Cinnamon.png",
+    "file": "assets/editions/mint-18-cinnamon.webp",
+    "caption": "Linux Mint 18 Sarah · Cinnamon",
+    "credit": "Funkruf · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-18-mate": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_18_MATE.png",
+    "file": "assets/editions/mint-18-mate.webp",
+    "caption": "Linux Mint 18 Sarah · MATE",
+    "credit": "Funkruf · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-18-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Lunux_Mint_XFCE_18_rus.png",
+    "file": "assets/editions/mint-18-xfce.webp",
+    "caption": "Linux Mint 18 Sarah · Xfce",
+    "credit": "Clement Lefebvre · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-19-cinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_19_%22Tara%22_(Cinnamon).png",
+    "file": "assets/editions/mint-19-cinnamon.webp",
+    "caption": "Linux Mint 19 Tara · Cinnamon",
+    "credit": "Krator Omen · GPLv2",
+    "license": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html"
+  },
+  "mint-19-mate": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_19_%22Tara%22_(MATE).png",
+    "file": "assets/editions/mint-19-mate.webp",
+    "caption": "Linux Mint 19 Tara · MATE",
+    "credit": "Krator Omen · GPLv2",
+    "license": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html"
+  },
+  "mint-19-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_XFCE_19_rus.png",
+    "file": "assets/editions/mint-19-xfce.webp",
+    "caption": "Linux Mint 19 Tara · Xfce",
+    "credit": "Clement Lefebvre · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-19-1-cinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_19.1_%22Tessa%22_(Cinnamon).png",
+    "file": "assets/editions/mint-19-1-cinnamon.webp",
+    "caption": "Linux Mint 19.1 Tessa · Cinnamon",
+    "credit": "Linux Mint team · GPLv2",
+    "license": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html"
+  },
+  "mint-19-2-cinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_Tina_Cinnamon.png",
+    "file": "assets/editions/mint-19-2-cinnamon.webp",
+    "caption": "Linux Mint 19.2 Tina · Cinnamon",
+    "credit": "The Linux Mint team · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "mint-20-cinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_20_Cinnamon.png",
+    "file": "assets/editions/mint-20-cinnamon.webp",
+    "caption": "Linux Mint 20 Ulyana · Cinnamon",
+    "credit": "Linux Mint Devs · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-20-mate": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_20_MATE.png",
+    "file": "assets/editions/mint-20-mate.webp",
+    "caption": "Linux Mint 20 Ulyana · MATE",
+    "credit": "Funkruf · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-20-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_20_Xfce.png",
+    "file": "assets/editions/mint-20-xfce.webp",
+    "caption": "Linux Mint 20 Ulyana · Xfce",
+    "credit": "Funkruf · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-20-3-cinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_20.3_(Una)_Cinnamon.png",
+    "file": "assets/editions/mint-20-3-cinnamon.webp",
+    "caption": "Linux Mint 20.3 Una · Cinnamon",
+    "credit": "Leonsk29 · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "mint-21-cinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_21_Cinnamon_eng.png",
+    "file": "assets/editions/mint-21-cinnamon.webp",
+    "caption": "Linux Mint 21 Vanessa · Cinnamon",
+    "credit": "Clement Lefebvre · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-21-mate": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_21_MATE_eng.png",
+    "file": "assets/editions/mint-21-mate.webp",
+    "caption": "Linux Mint 21 Vanessa · MATE",
+    "credit": "Clement Lefebvre · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-21-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_21_XFCE_eng.png",
+    "file": "assets/editions/mint-21-xfce.webp",
+    "caption": "Linux Mint 21 Vanessa · Xfce",
+    "credit": "Clement Lefebvre · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-12-cinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:Cinnamon_1.4_on_Linux_Mint_12.png",
+    "file": "assets/editions/mint-12-cinnamon.webp",
+    "caption": "Linux Mint 12 · Cinnamon",
+    "credit": "Lukys · CC BY-SA 3.0",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "mint-17-1-cinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_Cinnamon_17.1_rus.png",
+    "file": "assets/editions/mint-17-1-cinnamon.webp",
+    "caption": "Linux Mint 17.1 · Cinnamon",
+    "credit": "Linux Mint — Clement Lefebvre, screenshot — Well-Informed Optimist · CC BY 3.0",
+    "license": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "mint-17-1-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_KDE_17.1_rus.png",
+    "file": "assets/editions/mint-17-1-kde.webp",
+    "caption": "Linux Mint 17.1 · KDE",
+    "credit": "Linux Mint — Clement Lefebvre, screenshot — Well-Informed Optimist · CC BY 3.0",
+    "license": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "mint-17-2-cinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_Cinnamon_17.2.png",
+    "file": "assets/editions/mint-17-2-cinnamon.webp",
+    "caption": "Linux Mint 17.2 · Cinnamon",
+    "credit": "Linux Mint — Clement Lefebvre, screenshot — Well-Informed Optimist · CC BY 3.0",
+    "license": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "mint-17-2-mate": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_MATE_17.2.png",
+    "file": "assets/editions/mint-17-2-mate.webp",
+    "caption": "Linux Mint 17.2 · MATE",
+    "credit": "Linux Mint — Clement Lefebvre, screenshot — Well-Informed Optimist · CC BY 3.0",
+    "license": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "mint-17-3-cinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_Cinnamon_17.3_eng.png",
+    "file": "assets/editions/mint-17-3-cinnamon.webp",
+    "caption": "Linux Mint 17.3 · Cinnamon",
+    "credit": "developers team · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "mint-17-3-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_KDE_17.3_rus.png",
+    "file": "assets/editions/mint-17-3-kde.webp",
+    "caption": "Linux Mint 17.3 · KDE",
+    "credit": "Linux Mint — Clement Lefebvre, screenshot — Well-Informed Optimist · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "mint-17-3-mate": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_MATE_17.3_rus.png",
+    "file": "assets/editions/mint-17-3-mate.webp",
+    "caption": "Linux Mint 17.3 · MATE",
+    "credit": "Linux Mint — Clement Lefebvre, screenshot — Well-Informed Optimist · CC BY 3.0",
+    "license": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "mint-17-3-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_XFCE_17.3_rus.png",
+    "file": "assets/editions/mint-17-3-xfce.webp",
+    "caption": "Linux Mint 17.3 · Xfce",
+    "credit": "Linux Mint — Clement Lefebvre, screenshot — Well-Informed Optimist · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "mint-18-1-cinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_18.1_Cinnamon_-_info.png",
+    "file": "assets/editions/mint-18-1-cinnamon.webp",
+    "caption": "Linux Mint 18.1 · Cinnamon",
+    "credit": "PrzemexX · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "mint-18-2-cinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_18.2_Cinnamon.png",
+    "file": "assets/editions/mint-18-2-cinnamon.webp",
+    "caption": "Linux Mint 18.2 · Cinnamon",
+    "credit": "Linux Mint · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "mint-18-3-cinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_18.3_Cinnamon_Desktop.png",
+    "file": "assets/editions/mint-18-3-cinnamon.webp",
+    "caption": "Linux Mint 18.3 · Cinnamon",
+    "credit": "Kesäperuna · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "mint-20-1-cinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_20.1_Cinnamon_eng.png",
+    "file": "assets/editions/mint-20-1-cinnamon.webp",
+    "caption": "Linux Mint 20.1 · Cinnamon",
+    "credit": "Clement Lefebvre · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-20-1-mate": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_20.1_Mate_eng.png",
+    "file": "assets/editions/mint-20-1-mate.webp",
+    "caption": "Linux Mint 20.1 · MATE",
+    "credit": "Clement Lefebvre · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-20-1-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_20.1_XFCE_eng.png",
+    "file": "assets/editions/mint-20-1-xfce.webp",
+    "caption": "Linux Mint 20.1 · Xfce",
+    "credit": "Clement Lefebvre · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-20-2-cinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_20.2_Cinnamon_eng.png",
+    "file": "assets/editions/mint-20-2-cinnamon.webp",
+    "caption": "Linux Mint 20.2 · Cinnamon",
+    "credit": "Clement Lefebvre · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-20-2-mate": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_20.2_Mate_eng.png",
+    "file": "assets/editions/mint-20-2-mate.webp",
+    "caption": "Linux Mint 20.2 · MATE",
+    "credit": "Clement Lefebvre · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-20-2-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_20.2_XFCE_eng.png",
+    "file": "assets/editions/mint-20-2-xfce.webp",
+    "caption": "Linux Mint 20.2 · Xfce",
+    "credit": "Clement Lefebvre · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-21-1-cinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_21.1_Cinnamon_eng.png",
+    "file": "assets/editions/mint-21-1-cinnamon.webp",
+    "caption": "Linux Mint 21.1 · Cinnamon",
+    "credit": "Clement Lefebvre · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-21-1-mate": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_21.1_MATE_eng.png",
+    "file": "assets/editions/mint-21-1-mate.webp",
+    "caption": "Linux Mint 21.1 · MATE",
+    "credit": "Clement Lefebvre · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-21-1-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_21.1_XFCE_eng.png",
+    "file": "assets/editions/mint-21-1-xfce.webp",
+    "caption": "Linux Mint 21.1 · Xfce",
+    "credit": "Clement Lefebvre · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-21-2-cinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_21.2_Cinnamon_eng.webp",
+    "file": "assets/editions/mint-21-2-cinnamon.webp",
+    "caption": "Linux Mint 21.2 · Cinnamon",
+    "credit": "Clement Lefebvre · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-21-2-mate": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_21.2_MATE_eng.webp",
+    "file": "assets/editions/mint-21-2-mate.webp",
+    "caption": "Linux Mint 21.2 · MATE",
+    "credit": "Clement Lefebvre · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-21-2-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_21.2_XFCE_eng.webp",
+    "file": "assets/editions/mint-21-2-xfce.webp",
+    "caption": "Linux Mint 21.2 · Xfce",
+    "credit": "Clement Lefebvre · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-21-3-cinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_21.3_Virginia_Cinnamon_default_desktop_-_English.png",
+    "file": "assets/editions/mint-21-3-cinnamon.webp",
+    "caption": "Linux Mint 21.3 · Cinnamon",
+    "credit": "Linux Mint Dev Team · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-21-3-mate": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_21.3_MATE_default_desktop_-_English.png",
+    "file": "assets/editions/mint-21-3-mate.webp",
+    "caption": "Linux Mint 21.3 · MATE",
+    "credit": "Linux Mint Dev Team · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-22-1-cinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_22.1_Cinnamon_en.png",
+    "file": "assets/editions/mint-22-1-cinnamon.webp",
+    "caption": "Linux Mint 22.1 · Cinnamon",
+    "credit": "Clément Lefèbvre, Linux Mint Teams and community · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-22-3-cinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:Linux_Mint_Cinnamon_22.3.png",
+    "file": "assets/editions/mint-22-3-cinnamon.webp",
+    "caption": "Linux Mint 22.3 · Cinnamon",
+    "credit": "Breno Martins de Oliveira Vasconcelos · GPLv3",
+    "license": "https://www.gnu.org/licenses/gpl-3.0.html"
+  },
+  "lmde-2-mate": {
+    "url": "commons.wikimedia.org/wiki/File:LMDE_MATE_2.png",
+    "file": "assets/editions/lmde-2-mate.webp",
+    "caption": "LMDE 2 · MATE",
+    "credit": "Linux Mint — Clement Lefebvre, screenshot — Well-Informed Optimist · CC BY 3.0",
+    "license": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "lmde-3-cinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:LMDE_Cinnamon_3_rus.png",
+    "file": "assets/editions/lmde-3-cinnamon.webp",
+    "caption": "LMDE 3 · Cinnamon",
+    "credit": "Clement Lefebvre · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "lmde-5-cinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:LMDE_Cinnamon_5_rus.png",
+    "file": "assets/editions/lmde-5-cinnamon.webp",
+    "caption": "LMDE 5 · Cinnamon",
+    "credit": "Clement Lefebvre · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "lmde-6-cinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:LMDE_Cinnamon_6_eng.webp",
+    "file": "assets/editions/lmde-6-cinnamon.webp",
+    "caption": "LMDE 6 · Cinnamon",
+    "credit": "Clement Lefebvre · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "lmde-7-cinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:LMDE_Cinnamon_7_eng.webp",
+    "file": "assets/editions/lmde-7-cinnamon.webp",
+    "caption": "LMDE 7 · Cinnamon",
+    "credit": "Clement Lefebvre · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "manjaro-0-8-5-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Manjaro-xfce-085.png",
+    "file": "assets/editions/manjaro-0-8-5-xfce.webp",
+    "caption": "Manjaro 0.8.5 · Xfce",
+    "credit": "Manjaro devs · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "manjaro-0-8-7-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Manjaro-0.8.7-xfce.jpeg",
+    "file": "assets/editions/manjaro-0-8-7-xfce.webp",
+    "caption": "Manjaro 0.8.7 · Xfce",
+    "credit": "http://manjaro.org/ · CC0",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "manjaro-0-8-8-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:2014-02-13-manjaro-0.8.8.png",
+    "file": "assets/editions/manjaro-0-8-8-xfce.webp",
+    "caption": "Manjaro 0.8.8 · Xfce",
+    "credit": "Ravenbird · CC0",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "manjaro-0-8-11-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Manjaro_Linux_Xfce_0.8.11.jpg",
+    "file": "assets/editions/manjaro-0-8-11-xfce.webp",
+    "caption": "Manjaro 0.8.11 · Xfce",
+    "credit": "Manjaro Linux · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "manjaro-0-8-13-desktop": {
+    "url": "commons.wikimedia.org/wiki/File:Manjaro_Linux_0.8.13.jpg",
+    "file": "assets/editions/manjaro-0-8-13-desktop.webp",
+    "caption": "Manjaro 0.8.13 · Desktop",
+    "credit": "Manjaro Linux · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "manjaro-15-09-desktop": {
+    "url": "commons.wikimedia.org/wiki/File:Manjaro-linux-15-09.png",
+    "file": "assets/editions/manjaro-15-09-desktop.webp",
+    "caption": "Manjaro 15.09 · Desktop",
+    "credit": "Jimis2001 · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "manjaro-16-06-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Manjaro_Linux_16.06_Daniella_64-bit_Xfce.jpg",
+    "file": "assets/editions/manjaro-16-06-xfce.webp",
+    "caption": "Manjaro 16.06 · Xfce",
+    "credit": "Philip Müller and the Manjaro Development Team · GPLv2",
+    "license": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html"
+  },
+  "manjaro-17-0-cinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:Manjaro_1700_cinnamon_1024x585.png",
+    "file": "assets/editions/manjaro-17-0-cinnamon.webp",
+    "caption": "Manjaro 17.0 · Cinnamon",
+    "credit": "Bernhard Landauer · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "manjaro-17-0-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Manjaro_1700_Gnome_1390x698.png",
+    "file": "assets/editions/manjaro-17-0-gnome.webp",
+    "caption": "Manjaro 17.0 · GNOME",
+    "credit": "Bernhard Landauer · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "manjaro-17-0-i3": {
+    "url": "commons.wikimedia.org/wiki/File:Manjaro_1700_i3_1396x798.png",
+    "file": "assets/editions/manjaro-17-0-i3.webp",
+    "caption": "Manjaro 17.0 · i3",
+    "credit": "Bernhard Landauer · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "manjaro-18-0-kde-plasma": {
+    "url": "commons.wikimedia.org/wiki/File:Manjaro18-KDE-Hebrew.png",
+    "file": "assets/editions/manjaro-18-0-kde-plasma.webp",
+    "caption": "Manjaro 18.0 · KDE Plasma",
+    "credit": "TheStriker · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "manjaro-18-1-3-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Manjaro_18.1.3_Juhraya_GNOME.png",
+    "file": "assets/editions/manjaro-18-1-3-gnome.webp",
+    "caption": "Manjaro 18.1.3 · GNOME",
+    "credit": "Diego Carvalho · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "manjaro-18-1-3-kde-plasma": {
+    "url": "commons.wikimedia.org/wiki/File:Manjaro_18.1.3_Juhraya_KDE_Plasma.png",
+    "file": "assets/editions/manjaro-18-1-3-kde-plasma.webp",
+    "caption": "Manjaro 18.1.3 · KDE Plasma",
+    "credit": "Diego Carvalho · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "manjaro-18-1-3-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Manjaro_18.1.3_Juhraya_XFCE.png",
+    "file": "assets/editions/manjaro-18-1-3-xfce.webp",
+    "caption": "Manjaro 18.1.3 · Xfce",
+    "credit": "Manjaro devs · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "manjaro-18-1-5-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Manjaro_18.1.5_GNOME.png",
+    "file": "assets/editions/manjaro-18-1-5-gnome.webp",
+    "caption": "Manjaro 18.1.5 · GNOME",
+    "credit": "Funkruf · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "manjaro-18-1-5-kde-plasma": {
+    "url": "commons.wikimedia.org/wiki/File:Manjaro_18.1.5_KDE.png",
+    "file": "assets/editions/manjaro-18-1-5-kde-plasma.webp",
+    "caption": "Manjaro 18.1.5 · KDE Plasma",
+    "credit": "Funkruf · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "manjaro-19-0-2-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Manjaro_Kyria_GNOME_19.0.2.png",
+    "file": "assets/editions/manjaro-19-0-2-gnome.webp",
+    "caption": "Manjaro 19.0.2 · GNOME",
+    "credit": "Diego Carvalho · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "manjaro-19-0-2-kde-plasma": {
+    "url": "commons.wikimedia.org/wiki/File:Manjaro_Kyria_KDE_19.0.2.png",
+    "file": "assets/editions/manjaro-19-0-2-kde-plasma.webp",
+    "caption": "Manjaro 19.0.2 · KDE Plasma",
+    "credit": "P Metzner · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "manjaro-19-0-2-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Manjaro_Kyria_XFCE_19.0.2.png",
+    "file": "assets/editions/manjaro-19-0-2-xfce.webp",
+    "caption": "Manjaro 19.0.2 · Xfce",
+    "credit": "Manjaro devs · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "manjaro-20-0-kde-plasma": {
+    "url": "commons.wikimedia.org/wiki/File:Manjaro_KDE_20.0.png",
+    "file": "assets/editions/manjaro-20-0-kde-plasma.webp",
+    "caption": "Manjaro 20.0 · KDE Plasma",
+    "credit": "Alv Erteynsteyn · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "manjaro-20-2-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Manjaro_20.2_screenshot.png",
+    "file": "assets/editions/manjaro-20-2-xfce.webp",
+    "caption": "Manjaro 20.2 · Xfce",
+    "credit": "Manjaro Linux · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "manjaro-21-0-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Manjaro_Ornara_GNOME_21.0.png",
+    "file": "assets/editions/manjaro-21-0-gnome.webp",
+    "caption": "Manjaro 21.0 · GNOME",
+    "credit": "Diego Carvalho · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "manjaro-21-0-kde-plasma": {
+    "url": "commons.wikimedia.org/wiki/File:Manjaro_Ornara_KDE_21.0.png",
+    "file": "assets/editions/manjaro-21-0-kde-plasma.webp",
+    "caption": "Manjaro 21.0 · KDE Plasma",
+    "credit": "Diego Carvalho · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "manjaro-21-0-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Manjaro_Ornara_Xfce_21.0.png",
+    "file": "assets/editions/manjaro-21-0-xfce.webp",
+    "caption": "Manjaro 21.0 · Xfce",
+    "credit": "Manjaro devs · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "manjaro-21-3-1-kde-plasma": {
+    "url": "commons.wikimedia.org/wiki/File:Manjaro_KDEPlasma_21.3.1_220624-linux515.png",
+    "file": "assets/editions/manjaro-21-3-1-kde-plasma.webp",
+    "caption": "Manjaro 21.3.1 · KDE Plasma",
+    "credit": "VARGUX · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "manjaro-22-1-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Manjaro_Linux_22.1_Xfce_Desktop_English.png",
+    "file": "assets/editions/manjaro-22-1-xfce.webp",
+    "caption": "Manjaro 22.1 · Xfce",
+    "credit": "Manjaro GmbH & Co. KG · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "manjaro-23-0-4-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Manjaro_23.0.4_Xfce_french.png",
+    "file": "assets/editions/manjaro-23-0-4-xfce.webp",
+    "caption": "Manjaro 23.0.4 · Xfce",
+    "credit": "Manjaro Linux , Xfce · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "manjaro-21-0-gnome-classic": {
+    "url": "commons.wikimedia.org/wiki/File:Manjaro_Ornara_GNOME_Classic_21.0.png",
+    "file": "assets/editions/manjaro-21-0-gnome-classic.webp",
+    "caption": "Manjaro 21.0 · GNOME Classic",
+    "credit": "Diego Carvalho · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "suse-10-0-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Suse_10.0_KDE.png",
+    "file": "assets/editions/suse-10-0-kde.webp",
+    "caption": "SUSE Linux 10.0 · KDE",
+    "credit": "JpmGir · fr.opensuse.org · CC BY-SA 3.0",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "suse-10-0-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Suse_10.0_Gnome.png",
+    "file": "assets/editions/suse-10-0-gnome.webp",
+    "caption": "SUSE Linux 10.0 · GNOME",
+    "credit": "JpmGir · fr.opensuse.org · CC BY-SA 3.0",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "opensuse-10-3-desktop": {
+    "url": "commons.wikimedia.org/wiki/File:OpenSUSE_10.3_-_Screenlets.png",
+    "file": "assets/editions/opensuse-10-3-desktop.webp",
+    "caption": "openSUSE 10.3 · Desktop",
+    "credit": "Ricardo 0617 · CC BY-SA 3.0",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "opensuse-11-0-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:OpenSUSE-11.0-GNOME.png",
+    "file": "assets/editions/opensuse-11-0-gnome.webp",
+    "caption": "openSUSE 11.0 · GNOME",
+    "credit": "Novell · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "opensuse-11-1-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Opensuse11-1gnome.png",
+    "file": "assets/editions/opensuse-11-1-gnome.webp",
+    "caption": "openSUSE 11.1 · GNOME",
+    "credit": "Novell/openSUSE project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "opensuse-11-1-kde-plasma": {
+    "url": "commons.wikimedia.org/wiki/File:Opensuse11-1kde4.png",
+    "file": "assets/editions/opensuse-11-1-kde-plasma.webp",
+    "caption": "openSUSE 11.1 · KDE Plasma",
+    "credit": "Novell/openSUSE project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "opensuse-11-2-kde-plasma": {
+    "url": "commons.wikimedia.org/wiki/File:Opensuse112_kde.png",
+    "file": "assets/editions/opensuse-11-2-kde-plasma.webp",
+    "caption": "openSUSE 11.2 · KDE Plasma",
+    "credit": "KDE Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "opensuse-11-3-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:OpenSUSE_11.3_GNOME_desktop.png",
+    "file": "assets/editions/opensuse-11-3-gnome.webp",
+    "caption": "openSUSE 11.3 · GNOME",
+    "credit": "openSUSE team · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "opensuse-11-3-lxde": {
+    "url": "commons.wikimedia.org/wiki/File:OpenSUSE_11.3_LXDE.png",
+    "file": "assets/editions/opensuse-11-3-lxde.webp",
+    "caption": "openSUSE 11.3 · LXDE",
+    "credit": "openSUSE Community/ Funkruf · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "opensuse-11-3-kde-plasma": {
+    "url": "commons.wikimedia.org/wiki/File:OpenSUSE-11.3-KDE4-LiveCD.png",
+    "file": "assets/editions/opensuse-11-3-kde-plasma.webp",
+    "caption": "openSUSE 11.3 · KDE Plasma",
+    "credit": "Nekohan · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "opensuse-11-4-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:OpenSUSE_11.4_-_GNOME.png",
+    "file": "assets/editions/opensuse-11-4-gnome.webp",
+    "caption": "openSUSE 11.4 · GNOME",
+    "credit": "openSUSE team · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "opensuse-11-4-lxde": {
+    "url": "commons.wikimedia.org/wiki/File:OpenSUSE_11.4_-_LXDE.png",
+    "file": "assets/editions/opensuse-11-4-lxde.webp",
+    "caption": "openSUSE 11.4 · LXDE",
+    "credit": "openSUSE team · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "opensuse-11-4-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:OpenSUSE_11.4_-_Xfce.png",
+    "file": "assets/editions/opensuse-11-4-xfce.webp",
+    "caption": "openSUSE 11.4 · Xfce",
+    "credit": "openSUSE team · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "opensuse-11-4-kde-plasma": {
+    "url": "commons.wikimedia.org/wiki/File:OpenSUSE_11.4_KDE_Plasma_desktop.png",
+    "file": "assets/editions/opensuse-11-4-kde-plasma.webp",
+    "caption": "openSUSE 11.4 · KDE Plasma",
+    "credit": "Buhmanator · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "opensuse-12-1-kde-plasma": {
+    "url": "commons.wikimedia.org/wiki/File:OpenSUSE12.1-KDE.png",
+    "file": "assets/editions/opensuse-12-1-kde-plasma.webp",
+    "caption": "openSUSE 12.1 · KDE Plasma",
+    "credit": "Funkruf · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "opensuse-12-2-kde-plasma": {
+    "url": "commons.wikimedia.org/wiki/File:OpenSUSE12.2-KDE.png",
+    "file": "assets/editions/opensuse-12-2-kde-plasma.webp",
+    "caption": "openSUSE 12.2 · KDE Plasma",
+    "credit": "Funkruf · CC BY-SA 3.0",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "opensuse-12-3-kde-plasma": {
+    "url": "commons.wikimedia.org/wiki/File:OpenSUSE_12.3_s_KDE_4.10.jpg",
+    "file": "assets/editions/opensuse-12-3-kde-plasma.webp",
+    "caption": "openSUSE 12.3 · KDE Plasma",
+    "credit": "Honyczek · CC BY-SA 3.0",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "opensuse-13-1-kde-plasma": {
+    "url": "commons.wikimedia.org/wiki/File:OpenSUSE_13.1_Desktop.png",
+    "file": "assets/editions/opensuse-13-1-kde-plasma.webp",
+    "caption": "openSUSE 13.1 · KDE Plasma",
+    "credit": "Funkruf · CC BY 3.0",
+    "license": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "opensuse-13-2-kde-plasma": {
+    "url": "commons.wikimedia.org/wiki/File:OpenSUSE_13.2_(el)_KDE.png",
+    "file": "assets/editions/opensuse-13-2-kde-plasma.webp",
+    "caption": "openSUSE 13.2 · KDE Plasma",
+    "credit": "Ioannis Protonotarios · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "leap-42-2-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:OpenSUSE_42.2_Xfce-ru.png",
+    "file": "assets/editions/leap-42-2-xfce.webp",
+    "caption": "openSUSE Leap 42.2 · Xfce",
+    "credit": "OpenSUSE devs · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "leap-42-3-kde-plasma": {
+    "url": "commons.wikimedia.org/wiki/File:OpenSUSE_Leap_42.3_Desktop.png",
+    "file": "assets/editions/leap-42-3-kde-plasma.webp",
+    "caption": "openSUSE Leap 42.3 · KDE Plasma",
+    "credit": "The openSUSE project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "leap-15-0-gnome-classic": {
+    "url": "commons.wikimedia.org/wiki/File:OpenSUSE_15.0_running_SLE_GNOME_Classic_session.png",
+    "file": "assets/editions/leap-15-0-gnome-classic.webp",
+    "caption": "openSUSE Leap 15.0 · GNOME Classic",
+    "credit": "Nasagattosuse · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "leap-15-0-kde-plasma": {
+    "url": "commons.wikimedia.org/wiki/File:OpenSUSE_Leap_15.0_Desktop.jpg",
+    "file": "assets/editions/leap-15-0-kde-plasma.webp",
+    "caption": "openSUSE Leap 15.0 · KDE Plasma",
+    "credit": "Funkruf / SUSE LLC · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "leap-15-0-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:OpenSuse15.0_.png",
+    "file": "assets/editions/leap-15-0-xfce.webp",
+    "caption": "openSUSE Leap 15.0 · Xfce",
+    "credit": "Malcolm Stelter · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "leap-15-1-kde-plasma": {
+    "url": "commons.wikimedia.org/wiki/File:OpenSUSE_15.1_KDE_default.png",
+    "file": "assets/editions/leap-15-1-kde-plasma.webp",
+    "caption": "openSUSE Leap 15.1 · KDE Plasma",
+    "credit": "Nasagattosuse · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "leap-15-2-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:OpenSUSE_Leap_15.2_GNOME_Activities_en.png",
+    "file": "assets/editions/leap-15-2-gnome.webp",
+    "caption": "openSUSE Leap 15.2 · GNOME",
+    "credit": "Diego Carvalho · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "leap-15-2-kde-plasma": {
+    "url": "commons.wikimedia.org/wiki/File:OpenSUSE_Leap_15.2.png",
+    "file": "assets/editions/leap-15-2-kde-plasma.webp",
+    "caption": "openSUSE Leap 15.2 · KDE Plasma",
+    "credit": "Funkruf · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "leap-15-3-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:OpenSUSE_Leap_15.3_GNOME_Desktop_en.png",
+    "file": "assets/editions/leap-15-3-gnome.webp",
+    "caption": "openSUSE Leap 15.3 · GNOME",
+    "credit": "Diego Carvalho · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "leap-15-4-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:OpenSUSE_Leap_15.4_GNOME_Desktop_en.png",
+    "file": "assets/editions/leap-15-4-gnome.webp",
+    "caption": "openSUSE Leap 15.4 · GNOME",
+    "credit": "Diego Carvalho · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "leap-15-5-kde-plasma": {
+    "url": "commons.wikimedia.org/wiki/File:OpenSUSE_15.5_screenshot.png",
+    "file": "assets/editions/leap-15-5-kde-plasma.webp",
+    "caption": "openSUSE Leap 15.5 · KDE Plasma",
+    "credit": "Software: openSUSE and KDE developers Wallpaper: openSUSE Screenshot: DistroWatch, uploaded by VulcanSphere · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "leap-16-0-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:OpenSUSE_Leap_16.0_GNOME_screenshot.webp",
+    "file": "assets/editions/leap-16-0-gnome.webp",
+    "caption": "openSUSE Leap 16.0 · GNOME",
+    "credit": "Software: openSUSE and GNOME developers Wallpaper: openSUSE Screenshot: DistroWatch, uploaded by VulcanSphere · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "slack-12-0-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Slackware_12.0.png",
+    "file": "assets/editions/slack-12-0-kde.webp",
+    "caption": "Slackware 12.0 · KDE",
+    "credit": "André Vitor Matos User:Andre.vmatos · CC BY-SA 3.0",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "debian-2-2-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Debian-Potato.png",
+    "file": "assets/editions/debian-2-2-gnome.webp",
+    "caption": "Debian 2.2 · GNOME",
+    "credit": "2204happy · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "debian-3-0-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Debian-Woody.png",
+    "file": "assets/editions/debian-3-0-gnome.webp",
+    "caption": "Debian 3.0 · GNOME",
+    "credit": "2204happy · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "debian-3-1-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Debian-Sarge.png",
+    "file": "assets/editions/debian-3-1-gnome.webp",
+    "caption": "Debian 3.1 · GNOME",
+    "credit": "2204happy · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "debian-4-0-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Debian-etch-default-xfce.png",
+    "file": "assets/editions/debian-4-0-xfce.webp",
+    "caption": "Debian 4.0 · Xfce",
+    "credit": "VShaka ( talk ) 20:08, 6 January 2009 (UTC) · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-4-0-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Debian-etch-kde.png",
+    "file": "assets/editions/debian-4-0-kde.webp",
+    "caption": "Debian 4.0 · KDE",
+    "credit": "da:Bruger:Bjerrk · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-5-0-kde": {
+    "url": "commons.wikimedia.org/wiki/File:KDE_Debian_Lenny.png",
+    "file": "assets/editions/debian-5-0-kde.webp",
+    "caption": "Debian 5.0 · KDE",
+    "credit": "KDE Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-7-3-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_7.3_(wheezy)_amd64_with_GNOME_3.4.2.png",
+    "file": "assets/editions/debian-7-3-gnome.webp",
+    "caption": "Debian 7.3 · GNOME",
+    "credit": "John Cruel · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "centos-4-4-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Centos-4.4.png",
+    "file": "assets/editions/centos-4-4-gnome.webp",
+    "caption": "CentOS 4.4 · GNOME",
+    "credit": "User:Олександр Кравчук · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "centos-5-2-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:CentOS_5.2_Korean_(GNOME).png",
+    "file": "assets/editions/centos-5-2-gnome.webp",
+    "caption": "CentOS 5.2 · GNOME",
+    "credit": "iTurtle · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "centos-5-3-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:CentOS_5.3.png",
+    "file": "assets/editions/centos-5-3-gnome.webp",
+    "caption": "CentOS 5.3 · GNOME",
+    "credit": "CentOS · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "centos-6-0-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:CentOS_6.0.png",
+    "file": "assets/editions/centos-6-0-gnome.webp",
+    "caption": "CentOS 6.0 · GNOME",
+    "credit": "Drumbug1 at English Wikipedia · CC0",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "centos-7-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:CentOS_7_GNOME_rus.png",
+    "file": "assets/editions/centos-7-gnome.webp",
+    "caption": "CentOS 7 · GNOME",
+    "credit": "CentOS — The CentOS Project, screenshot — Well-Informed Optimist · CC BY 4.0",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "centos-7-kde": {
+    "url": "commons.wikimedia.org/wiki/File:CentOS_7_KDE_rus.png",
+    "file": "assets/editions/centos-7-kde.webp",
+    "caption": "CentOS 7 · KDE",
+    "credit": "CentOS — The CentOS Project, screenshot — Well-Informed Optimist · CC BY 4.0",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "centos-7-0-1406-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:CentOS_7.0_GNOME.png",
+    "file": "assets/editions/centos-7-0-1406-gnome.webp",
+    "caption": "CentOS 7.0.1406 · GNOME",
+    "credit": "MikeRS · CC0",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "centos-8-0-1905-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:CentOS_8_0_1905_GNOME.png",
+    "file": "assets/editions/centos-8-0-1905-gnome.webp",
+    "caption": "CentOS 8.0.1905 · GNOME",
+    "credit": "Srikanthyalavarthi · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "centos-8-3-2011-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:CentOS_8.3_ENG_03_01_2021_18_22_53.png",
+    "file": "assets/editions/centos-8-3-2011-gnome.webp",
+    "caption": "CentOS 8.3.2011 · GNOME",
+    "credit": "Software: CentOS-Projekt/Screenshot: PantheraLeo1359531 😺 ( talk ) · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "centos-8-5-2111-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:CentOS_8.5_screenshot.png",
+    "file": "assets/editions/centos-8-5-2111-gnome.webp",
+    "caption": "CentOS 8.5.2111 · GNOME",
+    "credit": "Software: CentOS-Project; Screenshot: Paowee · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "devuan-3-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Devuan_Linux_3_Beowulf_default_desktop_-_English.png",
+    "file": "assets/editions/devuan-3-xfce.webp",
+    "caption": "Devuan 3 · Xfce",
+    "credit": "the Dyne.org foundation · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "devuan-4-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Devuan_Linux_4_Chimaera_default_desktop_-_English.png",
+    "file": "assets/editions/devuan-4-xfce.webp",
+    "caption": "Devuan 4 · Xfce",
+    "credit": "Dyne.org foundation · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "devuan-5-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Devuan_Linux_5_Daedalus_default_desktop_-_English.png",
+    "file": "assets/editions/devuan-5-xfce.webp",
+    "caption": "Devuan 5 · Xfce",
+    "credit": "Dyne.org foundation · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "kali-1-0-9a-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Kali_Linux_1.0.9a.png",
+    "file": "assets/editions/kali-1-0-9a-gnome.webp",
+    "caption": "Kali Linux 1.0.9a · GNOME",
+    "credit": "Enock4seth · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "kali-2021-2-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Kali_Linux_2021.2.png",
+    "file": "assets/editions/kali-2021-2-xfce.webp",
+    "caption": "Kali Linux 2021.2 · Xfce",
+    "credit": "Purpurreiher · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mx-18-3-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:MX_Linux_18.3_Default_Desktop.png",
+    "file": "assets/editions/mx-18-3-xfce.webp",
+    "caption": "MX Linux 18.3 · Xfce",
+    "credit": "MX Linux team · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "mx-19-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:MX-19.png",
+    "file": "assets/editions/mx-19-xfce.webp",
+    "caption": "MX Linux 19 · Xfce",
+    "credit": "MX Dev Team · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mx-21-2-1-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:MX_21.2.1_default_desktop_-_English.png",
+    "file": "assets/editions/mx-21-2-1-xfce.webp",
+    "caption": "MX Linux 21.2.1 · Xfce",
+    "credit": "MX Linux developer team · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mx-23-3-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:MX_Linux_23.3_XFCE.png",
+    "file": "assets/editions/mx-23-3-xfce.webp",
+    "caption": "MX Linux 23.3 · Xfce",
+    "credit": "GatoVerde95 · CC BY 4.0",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "mageia-1-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Mageia_1.jpg",
+    "file": "assets/editions/mageia-1-kde.webp",
+    "caption": "Mageia 1 · KDE",
+    "credit": "The original uploader was Killer1987 at Italian Wikipedia . · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mageia-2-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Mageia_2.png",
+    "file": "assets/editions/mageia-2-kde.webp",
+    "caption": "Mageia 2 · KDE",
+    "credit": "No machine-readable author provided. Solbu assumed (based on copyright claims). · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mageia-5-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Mageia5_Xfce.png",
+    "file": "assets/editions/mageia-5-xfce.webp",
+    "caption": "Mageia 5 · Xfce",
+    "credit": "Mageia developers · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mageia-7-kde-plasma": {
+    "url": "commons.wikimedia.org/wiki/File:2021-01-29_05-22-27-Mageia_7-Bureau_Plasma.png",
+    "file": "assets/editions/mageia-7-kde-plasma.webp",
+    "caption": "Mageia 7 · KDE Plasma",
+    "credit": "Nmrk.n · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mageia-9-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Mageia_9_Gnome-Shell.png",
+    "file": "assets/editions/mageia-9-gnome.webp",
+    "caption": "Mageia 9 · GNOME",
+    "credit": "Djseb · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "mageia-9-lxqt": {
+    "url": "commons.wikimedia.org/wiki/File:Mageia_9_LXQt.png",
+    "file": "assets/editions/mageia-9-lxqt.webp",
+    "caption": "Mageia 9 · LXQt",
+    "credit": "Djseb · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "mageia-9-kde-plasma": {
+    "url": "commons.wikimedia.org/wiki/File:Mageia_9_Plasma.png",
+    "file": "assets/editions/mageia-9-kde-plasma.webp",
+    "caption": "Mageia 9 · KDE Plasma",
+    "credit": "Djseb · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "mageia-9-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Mageia_9_Xfce.png",
+    "file": "assets/editions/mageia-9-xfce.webp",
+    "caption": "Mageia 9 · Xfce",
+    "credit": "Djseb · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "zorin-10-desktop": {
+    "url": "commons.wikimedia.org/wiki/File:Zorin_OS_10.png",
+    "file": "assets/editions/zorin-10-desktop.webp",
+    "caption": "Zorin OS 10 · Desktop",
+    "credit": "Донор · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "zorin-11-desktop": {
+    "url": "commons.wikimedia.org/wiki/File:Zorin_OS_11_-_GNOME_2.png",
+    "file": "assets/editions/zorin-11-desktop.webp",
+    "caption": "Zorin OS 11 · Desktop",
+    "credit": "Донор · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "zorin-12-1-desktop": {
+    "url": "commons.wikimedia.org/wiki/File:Zorin_OS_12.1.png",
+    "file": "assets/editions/zorin-12-1-desktop.webp",
+    "caption": "Zorin OS 12.1 · Desktop",
+    "credit": "Донор · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "zorin-15-desktop": {
+    "url": "commons.wikimedia.org/wiki/File:Zorin_OS_15.png",
+    "file": "assets/editions/zorin-15-desktop.webp",
+    "caption": "Zorin OS 15 · Desktop",
+    "credit": "ImpWarfare · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "zorin-17-1-desktop": {
+    "url": "commons.wikimedia.org/wiki/File:Zorin_OS_17.1.png",
+    "file": "assets/editions/zorin-17-1-desktop.webp",
+    "caption": "Zorin OS 17.1 · Desktop",
+    "credit": "Acy1998 · CC0",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "zorin-17-3-desktop": {
+    "url": "commons.wikimedia.org/wiki/File:Zorin_OS_17.3_Desktop.png",
+    "file": "assets/editions/zorin-17-3-desktop.webp",
+    "caption": "Zorin OS 17.3 · Desktop",
+    "credit": "Average USA patriot · CC0",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "zorin-15-3-desktop": {
+    "url": "commons.wikimedia.org/wiki/File:VirtualBox_Zorin_OS_15.3_Edu_ENG_Desktop_x64_11_03_2021_20_22_48.png",
+    "file": "assets/editions/zorin-15-3-desktop.webp",
+    "caption": "Zorin OS 15.3 · Education",
+    "credit": "OS by Artyom Zorin/Screenshot by PantheraLeo1359531 😺 ( talk ) · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "zorin-16-desktop": {
+    "url": "commons.wikimedia.org/wiki/File:Zorin_OS16_Core.png",
+    "file": "assets/editions/zorin-16-desktop.webp",
+    "caption": "Zorin OS 16 · Core",
+    "credit": "OS by Artyom Zorin/Screenshot by -donald- · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "zorin-16-1-desktop": {
+    "url": "commons.wikimedia.org/wiki/File:Zorin-OS-16.1-Core.png",
+    "file": "assets/editions/zorin-16-1-desktop.webp",
+    "caption": "Zorin OS 16.1 · Core",
+    "credit": "Artyom Zorin · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "fedora-33-cinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_33_Cinnamon_Desktop_en.png",
+    "file": "assets/editions/fedora-33-cinnamon.webp",
+    "caption": "Fedora 33 · Cinnamon",
+    "credit": "Linux Mint Devs · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "fedora-7-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Bureau_GNOME_Fedora_7.png",
+    "file": "assets/editions/fedora-7-gnome.webp",
+    "caption": "Fedora 7 · GNOME",
+    "credit": "Mathias Védrines · CC BY-SA 3.0",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "fedora-11-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora11-KDE.png",
+    "file": "assets/editions/fedora-11-kde.webp",
+    "caption": "Fedora 11 · KDE",
+    "credit": "Serg · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "fedora-12-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Escritorio_KDE_Fedora_12.jpeg",
+    "file": "assets/editions/fedora-12-kde.webp",
+    "caption": "Fedora 12 · KDE",
+    "credit": "es:Usuario:Eligna · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "fedora-13-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_13_GNOME.png",
+    "file": "assets/editions/fedora-13-gnome.webp",
+    "caption": "Fedora 13 · GNOME",
+    "credit": "Fedora Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "fedora-15-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_15_KDE.png",
+    "file": "assets/editions/fedora-15-kde.webp",
+    "caption": "Fedora 15 · KDE",
+    "credit": "Funkruf · LGPL",
+    "license": "https://www.gnu.org/licenses/lgpl.html"
+  },
+  "fedora-18-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_18_KDE.png",
+    "file": "assets/editions/fedora-18-kde.webp",
+    "caption": "Fedora 18 · KDE",
+    "credit": "Funkruf /Fedora Foundation · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "fedora-19-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_19_Desktop_KED.png",
+    "file": "assets/editions/fedora-19-kde.webp",
+    "caption": "Fedora 19 · KDE",
+    "credit": "Thomei08 · CC BY-SA 3.0",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "fedora-20-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_20_KDE.png",
+    "file": "assets/editions/fedora-20-kde.webp",
+    "caption": "Fedora 20 · KDE",
+    "credit": "Funkruf · CC BY 3.0",
+    "license": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "fedora-22-kde-plasma": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_22_KDE_Plasma_Desktop.png",
+    "file": "assets/editions/fedora-22-kde-plasma.webp",
+    "caption": "Fedora 22 · KDE Plasma",
+    "credit": "Neukrate · CC BY 3.0",
+    "license": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "fedora-22-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Xfce_4.12_on_Fedora_22.png",
+    "file": "assets/editions/fedora-22-xfce.webp",
+    "caption": "Fedora 22 · Xfce",
+    "credit": "Fedora Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "fedora-25-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_25.jpg",
+    "file": "assets/editions/fedora-25-gnome.webp",
+    "caption": "Fedora 25 · GNOME",
+    "credit": "Funkruf · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "fedora-33-kde-plasma": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_33_KDE_Desktop_en.png",
+    "file": "assets/editions/fedora-33-kde-plasma.webp",
+    "caption": "Fedora 33 · KDE Plasma",
+    "credit": "Diego Carvalho · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "fedora-33-lxde": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_33_LXDE_Desktop_en.png",
+    "file": "assets/editions/fedora-33-lxde.webp",
+    "caption": "Fedora 33 · LXDE",
+    "credit": "Fedora Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "fedora-33-lxqt": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_33_LXQt_Desktop_en.png",
+    "file": "assets/editions/fedora-33-lxqt.webp",
+    "caption": "Fedora 33 · LXQt",
+    "credit": "Diego Carvalho · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "fedora-33-mate": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_33_MATE_Desktop_en.png",
+    "file": "assets/editions/fedora-33-mate.webp",
+    "caption": "Fedora 33 · MATE",
+    "credit": "Diego Carvalho · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "fedora-33-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_33_Xfce_Desktop_en.png",
+    "file": "assets/editions/fedora-33-xfce.webp",
+    "caption": "Fedora 33 · Xfce",
+    "credit": "Fedora Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "fedora-34-gnome-classic": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_34_GNOME_Classic_Desktop_Day_en.png",
+    "file": "assets/editions/fedora-34-gnome-classic.webp",
+    "caption": "Fedora 34 · GNOME Classic",
+    "credit": "Diego Carvalho · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "fedora-41-silverblue": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_SilverBlue_41_desktop.png",
+    "file": "assets/editions/fedora-41-silverblue.webp",
+    "caption": "Fedora 41 · Silverblue",
+    "credit": "OS:screenshot: user:Paowee software: The GNOME Project and The Fedora Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "mint-4-0-kde": {
+    "url": "commons.wikimedia.org/wiki/File:Linux-Mint_4.0_Daryna-KDE-Community-Edition.png",
+    "file": "assets/editions/mint-4-0-kde.webp",
+    "caption": "Linux Mint 4.0 · KDE Community Edition",
+    "credit": "V A R G U X · CC BY 3.0",
+    "license": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "debian-10-0-cinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_10.0.0_Cinnamon_default_desktop_-_English.png",
+    "file": "assets/editions/debian-10-0-cinnamon.webp",
+    "caption": "Debian 10.0 · Cinnamon",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-10-0-kde-plasma": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_10.0.0_KDE_default_desktop_-_English.png",
+    "file": "assets/editions/debian-10-0-kde-plasma.webp",
+    "caption": "Debian 10.0 · KDE Plasma",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-10-0-lxde": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_10.0.0_LXDE_default_desktop_-_English.png",
+    "file": "assets/editions/debian-10-0-lxde.webp",
+    "caption": "Debian 10.0 · LXDE",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-10-0-lxqt": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_10.0.0_LXQt_default_desktop_-_English.png",
+    "file": "assets/editions/debian-10-0-lxqt.webp",
+    "caption": "Debian 10.0 · LXQt",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-10-0-mate": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_10.0.0_MATE_default_desktop_-_English.png",
+    "file": "assets/editions/debian-10-0-mate.webp",
+    "caption": "Debian 10.0 · MATE",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-10-0-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_10.0.0_Xfce_default_desktop_-_English.png",
+    "file": "assets/editions/debian-10-0-xfce.webp",
+    "caption": "Debian 10.0 · Xfce",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-10-13-cinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_10.13.0_Cinnamon_default_desktop_-_English.png",
+    "file": "assets/editions/debian-10-13-cinnamon.webp",
+    "caption": "Debian 10.13 · Cinnamon",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-10-13-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_10.13.0_GNOME_default_desktop_-_English.png",
+    "file": "assets/editions/debian-10-13-gnome.webp",
+    "caption": "Debian 10.13 · GNOME",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-10-13-kde-plasma": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_10.13.0_KDE_default_desktop_-_English.png",
+    "file": "assets/editions/debian-10-13-kde-plasma.webp",
+    "caption": "Debian 10.13 · KDE Plasma",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-10-13-lxde": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_10.13.0_LXDE_default_desktop_-_English.png",
+    "file": "assets/editions/debian-10-13-lxde.webp",
+    "caption": "Debian 10.13 · LXDE",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-10-13-lxqt": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_10.13.0_LXQt_default_desktop_-_English.png",
+    "file": "assets/editions/debian-10-13-lxqt.webp",
+    "caption": "Debian 10.13 · LXQt",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-10-13-mate": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_10.13.0_MATE_default_desktop_-_English.png",
+    "file": "assets/editions/debian-10-13-mate.webp",
+    "caption": "Debian 10.13 · MATE",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-10-13-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_10.13.0_Xfce_default_desktop_-_English.png",
+    "file": "assets/editions/debian-10-13-xfce.webp",
+    "caption": "Debian 10.13 · Xfce",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-11-0-cinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_11.0.0_Cinnamon_default_desktop_-_English.png",
+    "file": "assets/editions/debian-11-0-cinnamon.webp",
+    "caption": "Debian 11.0 · Cinnamon",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-11-0-kde-plasma": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_11.0.0_KDE_default_desktop_-_English.png",
+    "file": "assets/editions/debian-11-0-kde-plasma.webp",
+    "caption": "Debian 11.0 · KDE Plasma",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-11-0-lxde": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_11.0.0_LXDE_default_desktop_-_English.png",
+    "file": "assets/editions/debian-11-0-lxde.webp",
+    "caption": "Debian 11.0 · LXDE",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-11-0-lxqt": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_11.0.0_LXQt_default_desktop_-_English.png",
+    "file": "assets/editions/debian-11-0-lxqt.webp",
+    "caption": "Debian 11.0 · LXQt",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-11-0-mate": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_11.0.0_MATE_default_desktop_-_English.png",
+    "file": "assets/editions/debian-11-0-mate.webp",
+    "caption": "Debian 11.0 · MATE",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-11-0-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_11.0.0_Xfce_default_desktop_-_English.png",
+    "file": "assets/editions/debian-11-0-xfce.webp",
+    "caption": "Debian 11.0 · Xfce",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-11-9-cinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_11.9.0_Cinnamon_default_desktop_-_English.png",
+    "file": "assets/editions/debian-11-9-cinnamon.webp",
+    "caption": "Debian 11.9 · Cinnamon",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-11-9-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_11.9.0_GNOME_default_desktop_-_English.png",
+    "file": "assets/editions/debian-11-9-gnome.webp",
+    "caption": "Debian 11.9 · GNOME",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-11-9-kde-plasma": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_11.9.0_KDE_default_desktop_-_English.png",
+    "file": "assets/editions/debian-11-9-kde-plasma.webp",
+    "caption": "Debian 11.9 · KDE Plasma",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-11-9-lxde": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_11.9.0_LXDE_default_desktop_-_English.png",
+    "file": "assets/editions/debian-11-9-lxde.webp",
+    "caption": "Debian 11.9 · LXDE",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-11-9-lxqt": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_11.9.0_LXQt_default_desktop_-_English.png",
+    "file": "assets/editions/debian-11-9-lxqt.webp",
+    "caption": "Debian 11.9 · LXQt",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-11-9-mate": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_11.9.0_MATE_default_desktop_-_English.png",
+    "file": "assets/editions/debian-11-9-mate.webp",
+    "caption": "Debian 11.9 · MATE",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-11-9-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_11.9.0_Xfce_default_desktop_-_English.png",
+    "file": "assets/editions/debian-11-9-xfce.webp",
+    "caption": "Debian 11.9 · Xfce",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-12-0-cinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_12.0.0_Cinnamon_default_desktop_-_English.png",
+    "file": "assets/editions/debian-12-0-cinnamon.webp",
+    "caption": "Debian 12.0 · Cinnamon",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-12-0-kde-plasma": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_12.0.0_KDE_default_desktop_-_English.png",
+    "file": "assets/editions/debian-12-0-kde-plasma.webp",
+    "caption": "Debian 12.0 · KDE Plasma",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-12-0-lxde": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_12.0.0_LXDE_default_desktop_-_English.png",
+    "file": "assets/editions/debian-12-0-lxde.webp",
+    "caption": "Debian 12.0 · LXDE",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-12-0-lxqt": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_12.0.0_LXQt_default_desktop_-_English.png",
+    "file": "assets/editions/debian-12-0-lxqt.webp",
+    "caption": "Debian 12.0 · LXQt",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-12-0-mate": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_12.0.0_MATE_default_desktop_-_English.png",
+    "file": "assets/editions/debian-12-0-mate.webp",
+    "caption": "Debian 12.0 · MATE",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-12-0-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_12.0.0_Xfce_default_desktop_-_English.png",
+    "file": "assets/editions/debian-12-0-xfce.webp",
+    "caption": "Debian 12.0 · Xfce",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-12-10-cinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_12.10.0_Cinnamon_default_desktop_-_English.png",
+    "file": "assets/editions/debian-12-10-cinnamon.webp",
+    "caption": "Debian 12.10 · Cinnamon",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-12-10-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_12.10.0_GNOME_default_desktop_-_English.png",
+    "file": "assets/editions/debian-12-10-gnome.webp",
+    "caption": "Debian 12.10 · GNOME",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-12-10-kde-plasma": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_12.10.0_KDE_default_desktop_-_English.png",
+    "file": "assets/editions/debian-12-10-kde-plasma.webp",
+    "caption": "Debian 12.10 · KDE Plasma",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-12-10-lxde": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_12.10.0_LXDE_default_desktop_-_English.png",
+    "file": "assets/editions/debian-12-10-lxde.webp",
+    "caption": "Debian 12.10 · LXDE",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-12-10-lxqt": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_12.10.0_LXQt_default_desktop_-_English.png",
+    "file": "assets/editions/debian-12-10-lxqt.webp",
+    "caption": "Debian 12.10 · LXQt",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-12-10-mate": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_12.10.0_MATE_default_desktop_-_English.png",
+    "file": "assets/editions/debian-12-10-mate.webp",
+    "caption": "Debian 12.10 · MATE",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-12-10-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_12.10.0_Xfce_default_desktop_-_English.png",
+    "file": "assets/editions/debian-12-10-xfce.webp",
+    "caption": "Debian 12.10 · Xfce",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-12-5-cinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_12.5.0_Cinnamon_default_desktop_-_English.png",
+    "file": "assets/editions/debian-12-5-cinnamon.webp",
+    "caption": "Debian 12.5 · Cinnamon",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-13-0-cinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_13.0.0_Cinnamon_default_desktop_-_English.png",
+    "file": "assets/editions/debian-13-0-cinnamon.webp",
+    "caption": "Debian 13.0 · Cinnamon",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-13-0-lxqt": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_13.0.0_LXQt_default_desktop_-_English.png",
+    "file": "assets/editions/debian-13-0-lxqt.webp",
+    "caption": "Debian 13.0 · LXQt",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-13-0-mate": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_13.0.0_MATE_default_desktop_-_English.png",
+    "file": "assets/editions/debian-13-0-mate.webp",
+    "caption": "Debian 13.0 · MATE",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-13-0-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_13.0.0_Xfce_default_desktop_-_English.png",
+    "file": "assets/editions/debian-13-0-xfce.webp",
+    "caption": "Debian 13.0 · Xfce",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "stream-10-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:CentOS_Stream_10_GNOME_default_desktop_-_English.png",
+    "file": "assets/editions/stream-10-gnome.webp",
+    "caption": "CentOS Stream 10 · GNOME",
+    "credit": "The CentOS Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "stream-10-kde-plasma": {
+    "url": "commons.wikimedia.org/wiki/File:CentOS_Stream_10_KDE_default_desktop_-_English.png",
+    "file": "assets/editions/stream-10-kde-plasma.webp",
+    "caption": "CentOS Stream 10 · KDE Plasma",
+    "credit": "The CentOS Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "stream-9-cinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:CentOS_Stream_9_Cinnamon_default_desktop_-_English.png",
+    "file": "assets/editions/stream-9-cinnamon.webp",
+    "caption": "CentOS Stream 9 · Cinnamon",
+    "credit": "The CentOS Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "stream-9-gnome": {
+    "url": "commons.wikimedia.org/wiki/File:CentOS_Stream_9_GNOME_default_desktop_-_English.png",
+    "file": "assets/editions/stream-9-gnome.webp",
+    "caption": "CentOS Stream 9 · GNOME",
+    "credit": "The CentOS Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "stream-9-kde-plasma": {
+    "url": "commons.wikimedia.org/wiki/File:CentOS_Stream_9_KDE_default_desktop_-_English.png",
+    "file": "assets/editions/stream-9-kde-plasma.webp",
+    "caption": "CentOS Stream 9 · KDE Plasma",
+    "credit": "The CentOS Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "stream-9-mate": {
+    "url": "commons.wikimedia.org/wiki/File:CentOS_Stream_9_MATE_default_desktop_-_English.png",
+    "file": "assets/editions/stream-9-mate.webp",
+    "caption": "CentOS Stream 9 · MATE",
+    "credit": "The CentOS Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "stream-9-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:CentOS_Stream_9_Xfce_default_desktop_-_English.png",
+    "file": "assets/editions/stream-9-xfce.webp",
+    "caption": "CentOS Stream 9 · Xfce",
+    "credit": "The CentOS Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "fedora-38-cinnamon": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_Linux_38_Cinnamon_default_desktop_-_English.png",
+    "file": "assets/editions/fedora-38-cinnamon.webp",
+    "caption": "Fedora 38 · Cinnamon",
+    "credit": "The Fedora Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-12-5-lxde": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_12.5.0_LXDE_default_desktop_-_English.png",
+    "file": "assets/editions/debian-12-5-lxde.webp",
+    "caption": "Debian 12.5 · LXDE",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "debian-12-5-mate": {
+    "url": "commons.wikimedia.org/wiki/File:Debian_12.5.0_MATE_default_desktop_-_English.png",
+    "file": "assets/editions/debian-12-5-mate.webp",
+    "caption": "Debian 12.5 · MATE",
+    "credit": "The Debian Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "fedora-38-budgie": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_Linux_38_Budgie_default_desktop_-_English.png",
+    "file": "assets/editions/fedora-38-budgie.webp",
+    "caption": "Fedora 38 · Budgie",
+    "credit": "The Fedora Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "fedora-38-kde-plasma": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_Linux_38_KDE_light_default_desktop_-_English.png",
+    "file": "assets/editions/fedora-38-kde-plasma.webp",
+    "caption": "Fedora 38 · KDE Plasma",
+    "credit": "The Fedora Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "fedora-38-lxde": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_Linux_38_LXDE_default_desktop_-_English.png",
+    "file": "assets/editions/fedora-38-lxde.webp",
+    "caption": "Fedora 38 · LXDE",
+    "credit": "The Fedora Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "fedora-38-lxqt": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_Linux_38_LXQt_default_desktop_-_English.png",
+    "file": "assets/editions/fedora-38-lxqt.webp",
+    "caption": "Fedora 38 · LXQt",
+    "credit": "The Fedora Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "fedora-38-mate": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_Linux_38_MATE_default_desktop_-_English.png",
+    "file": "assets/editions/fedora-38-mate.webp",
+    "caption": "Fedora 38 · MATE",
+    "credit": "The Fedora Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "fedora-38-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_Linux_38_Xfce_default_desktop_-_English.png",
+    "file": "assets/editions/fedora-38-xfce.webp",
+    "caption": "Fedora 38 · Xfce",
+    "credit": "The Fedora Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "fedora-39-kde-plasma": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_Linux_39_KDE_default_desktop_-_English.png",
+    "file": "assets/editions/fedora-39-kde-plasma.webp",
+    "caption": "Fedora 39 · KDE Plasma",
+    "credit": "The Fedora Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "fedora-39-lxde": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_Linux_39_LXDE_default_desktop_-_English.png",
+    "file": "assets/editions/fedora-39-lxde.webp",
+    "caption": "Fedora 39 · LXDE",
+    "credit": "The Fedora Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "fedora-39-lxqt": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_Linux_39_LXQt_default_desktop_-_English.png",
+    "file": "assets/editions/fedora-39-lxqt.webp",
+    "caption": "Fedora 39 · LXQt",
+    "credit": "The Fedora Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "fedora-39-mate": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_Linux_39_MATE_default_desktop_-_English.png",
+    "file": "assets/editions/fedora-39-mate.webp",
+    "caption": "Fedora 39 · MATE",
+    "credit": "The Fedora Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
+  },
+  "fedora-39-xfce": {
+    "url": "commons.wikimedia.org/wiki/File:Fedora_Linux_39_Xfce_default_desktop_-_English.png",
+    "file": "assets/editions/fedora-39-xfce.webp",
+    "caption": "Fedora 39 · Xfce",
+    "credit": "The Fedora Project · GPL",
+    "license": "https://www.gnu.org/licenses/gpl.html"
   }
 }

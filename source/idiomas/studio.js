@@ -44,6 +44,15 @@ const studio=(()=>{
  }
  function setOS(id){if(systems.includes(id))os=id}
  function applyLink(){
+  const [view,...raw]=location.hash.slice(1).split('/');
+  if(view==='screens'||view==='release'){
+   let parts;
+   try{parts=raw.map(decodeURIComponent)}catch{return false}
+   const screens=view==='screens';
+   if(!(screens?screenPair:releaseAtlas).restore(parts))return false;
+   page=screens?'museum':'releases';
+   return true;
+  }
   const m=location.hash.match(/^#(linux|windows|mac|ios|android)-(2d|3d|anatomy)$/);
   if(!m)return false;
   os=m[1];space=m[2]==='3d';welcome=false;
@@ -57,7 +66,8 @@ const studio=(()=>{
  const isTree=()=>page==='tree'&&special();
  // Keep direct links, Back and Forward usable for the 3D and anatomy tours.
  function updateLink(push=false){
-  const hash=page==='anatomy'?'#'+os+'-anatomy':page==='tree'&&!welcome?'#'+os+(space?'-3d':'-2d'):'';
+  const hash=page==='museum'&&editionAtlas.comparing?screenPair.route():page==='releases'?releaseAtlas.route():
+    page==='anatomy'?'#'+os+'-anatomy':page==='tree'&&!welcome?'#'+os+(space?'-3d':'-2d'):'';
   if(hash===location.hash)return;
   try{
    history[push?'pushState':'replaceState'](null,'',hash||location.href.split('#')[0]);

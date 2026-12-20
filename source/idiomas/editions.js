@@ -153,7 +153,7 @@ const editionAtlas = (() => {
  }
  function captureButton(photo){
   const label=L('Ampliar captura','Enlarge screenshot','Agrandir la capture','Amplia la captura','画像を拡大','Shuyuta hatunyachiy');
-  return `<button type="button" class="photo-zoom" aria-haspopup="dialog" aria-label="${label} · ${esc(photo.caption)}"><img src="${photo.src}" alt="${esc(photo.caption)}"></button>`;
+  return `<button type="button" class="photo-zoom" aria-haspopup="dialog" aria-label="${label} · ${esc(photo.caption)}"><img referrerpolicy="no-referrer" src="${photo.src}" alt="${esc(photo.caption)}"></button>`;
  }
  document.addEventListener('click',event=>{
   const trigger=event.target.closest('.photo-zoom');
@@ -188,7 +188,7 @@ const editionAtlas = (() => {
     <p class="ed-kind">${kinds()[row.kind]} · ${envName(row)}</p>
     <div class="ed-source">${link(row.source,L('Documentación de la edición','Edition documentation','Documentation de l’édition','Documentació de l’edició','エディションの資料','Rikchaypa killkakuna'))}</div>
     ${requirements(row)}
-    <div class="ed-links">${action('releaseEdition:'+ri(row),I('file-text',15)+L('Ficha de esta versión','This release profile','Fiche de cette version','Fitxa d’aquesta versió','このリリースの詳細','Kay rikchaypa willay'),'btn')}${action(releaseProfile(row.system),L('Ficha general del sistema','System overview','Fiche générale du système','Fitxa general del sistema','システム概要','Llikapa tukuy willay'),'btn')}</div>
+    <div class="ed-links">${screenPair.button(row)}${action('releaseEdition:'+ri(row),I('file-text',15)+L('Ficha de esta versión','This release profile','Fiche de cette version','Fitxa d’aquesta versió','このリリースの詳細','Kay rikchaypa willay'),'btn')}${action(releaseProfile(row.system),L('Ficha general del sistema','System overview','Fiche générale du système','Fitxa general del sistema','システム概要','Llikapa tukuy willay'),'btn')}</div>
    </div></article>`;
  }
  function button(key,value,body,isActive) {
@@ -236,17 +236,28 @@ const editionAtlas = (() => {
   const desktopHistory = L('Historia de los escritorios','Desktop history','Histoire des bureaux','Història dels escriptoris','デスクトップの歴史','Hampatakunapa wiñaykawsay');
   return `<div class="ed-mode" role="group" aria-label="${title()}">
    ${button('mode','editions',I('layers-3',17)+title(),state.mode==='editions')}
+   ${button('mode','screens',I('columns-2',17)+screenPair.label(),state.mode==='screens')}
    ${button('mode','history',I('history',17)+desktopHistory,state.mode==='history')}
    </div>
-   ${state.mode==='editions'?platformRail(state.system,'editions')+editionPanel():atlasExhibits.museum()+hardwareHistory()}`;
+   ${state.mode==='screens'?screenPair.render():state.mode==='editions'?platformRail(state.system,'editions')+editionPanel():atlasExhibits.museum()+hardwareHistory()}`;
  }
  function render() {
   const title = L('Máquina del tiempo de escritorios','Desktop Time Machine','Voyage dans le temps des bureaux','Màquina del temps dels escriptoris','デスクトップのタイムマシン','Hampatakunapa pacha purina');
   const intro = L('Explora cómo se veía cada edición y qué equipo necesitaba.','See what each edition looked like and what hardware it required.','Découvrez l’interface de chaque édition et ses besoins matériels.','Explora l’aspecte de cada edició i quin maquinari necessitava.','各エディションの画面と必要な機器を調べましょう。','Sapan rikchaypa shuyuta, mutsushka hillayta rikuy.');
-  return heading(title,intro,releaseAtlas.launchLink(state.system))+`<div id="editionMuseum">${content()}</div>`;
+  return heading(title,state.mode==='screens'?screenPair.intro():intro,releaseAtlas.launchLink(state.system))+`<div id="editionMuseum">${content()}</div>`;
  }
  function update(control,value){
   const key = control.dataset.edControl;
+  if(key==='mode'){
+   if(value==='screens'){
+    screenPair.start(data[state.edition],state.system);
+    return;
+   }
+   state.mode=value;
+   navigate('museum',!!location.hash);
+   $('[data-ed-value="'+value+'"]')?.focus({preventScroll:true});
+   return;
+  }
   if(key==='system') setSystem(value);
   else state[key]=value;
   const root = control.closest('#editionMuseum');
@@ -265,5 +276,12 @@ const editionAtlas = (() => {
   const control = event.target.closest('button[data-ed-control]');
   if(control && control.getAttribute('aria-pressed')==='false') update(control,control.dataset.edValue);
  });
- return {render, launch, panelLink, openEdition, envName, requirements, photoFor, captureButton};
+ function showScreens(row){
+  state.mode='screens';
+  setSystem(row.system);
+  state.type=row.type;state.release=row.release;state.edition=ri(row);
+ }
+ return {render,launch,panelLink,openEdition,envName,requirements,photoFor,captureButton,showScreens,
+  get comparing(){return state.mode==='screens'}};
+
 })();

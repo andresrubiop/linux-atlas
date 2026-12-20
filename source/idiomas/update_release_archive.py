@@ -273,6 +273,10 @@ def notices(fetch, pool, snapshot, by_name):
                 continue
             if not re.search(r"\d", version) or re.search(r"\b(?:preview|nightly|alpha|beta|rc)\d*\b", version, re.I):
                 continue
+            # OS.Watch also lists Debian-based editions under Linux Mint.
+            # The main series reached 6 and 7 in 2008–09. Later numbers belong to LMDE.
+            if system == "mint" and re.fullmatch(r"[1-9]", version) and day >= "2014-01-01":
+                continue
             if version.endswith(" LTS"):
                 version = version.removesuffix(" LTS")
             compact = re.fullmatch(r"20\d{6}", version)

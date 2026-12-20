@@ -97,6 +97,7 @@ module.exports = async function checkExperiences(page) {
   assert.match(await requirements(), /512 MB/);
   await edPick('type', 'desktop').click();
   await edSelect('system', 'mint');
+  await edSelect('release', '22.2 Zara');
   await edSelect('edition', { label: 'MATE' });
   await page.waitForFunction(() => document.querySelector('.ed-stage img')?.naturalWidth > 0);
   const mintImage = await page.locator('.ed-stage img').getAttribute('alt');

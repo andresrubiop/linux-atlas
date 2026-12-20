@@ -46,7 +46,7 @@ for id in [r[0] for r in systems]+['windows','mac','ios']:
             svg=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="{c}"/><text x="24" y="{30 if len(txt)>1 else 34}" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="{18 if len(txt)>1 else 28}" fill="white">{txt}</text></svg>'
     logos[id]=data(svg,'image/svg+xml')
 ico={}
-for key in "activity palette grid-3x3 git-compare square-terminal terminal pause play skip-forward skip-back circle-arrow-right arrow-down-to-line download chevron-left chevron-right chevrons-right list-tree chart-column chart-bar-big earth map-pin graduation-cap route sparkles network printer book flag merge unplug calendar-range git-merge git-fork git-branch history cpu columns-3 panels-top-left network clock-3 search globe globe-2 chevron-down moon sun book-open info layers-3 layout-grid list-filter arrow-up-right arrow-right arrow-left x calendar calendar-days code-xml package boxes circle-check building-2 user-round users round display circle-dot circle-help minus plus maximize minimize scan focus mouse-pointer-2 hand move check link-2 external-link binary workflow calendar-range panel-right-open panel-right-close list chevron-right tablet-smartphone server monitor book-open-text puzzle command share-2 refresh-ccw icons chart-no-axes-gantt file-text waypoints scale".split():
+for key in "activity palette grid-3x3 git-compare square-terminal terminal pause play skip-forward skip-back circle-arrow-right arrow-down-to-line download chevron-left chevron-right chevrons-right list-tree chart-column chart-bar-big earth map-pin graduation-cap route sparkles network printer book flag merge unplug calendar-range git-merge git-fork git-branch history cpu columns-3 panels-top-left network clock-3 search globe globe-2 chevron-down moon sun book-open info layers-3 layout-grid list-filter arrow-up-right arrow-right arrow-left x calendar calendar-days code-xml package boxes circle-check building-2 user-round users round display circle-dot circle-help minus plus maximize minimize scan focus mouse-pointer-2 hand move check link-2 external-link binary workflow calendar-range panel-right-open panel-right-close list chevron-right tablet-smartphone server monitor book-open-text puzzle command share-2 refresh-ccw icons chart-no-axes-gantt file-text waypoints scale columns-2 images arrow-left-right split-square-horizontal".split():
     p=N/'lucide-static/icons'/(key+'.svg')
     if p.exists(): ico[key]=re.sub(r'\s+',' ',p.read_text().split('<svg')[1].split('>',1)[1].split('</svg>')[0])
 dumps=lambda x:json.dumps(x,ensure_ascii=False,separators=(',',':'))
@@ -72,6 +72,13 @@ if stage >= 4:
     known_ids = {row[0] for row in systems} | set(json.loads(extra('data/archive.json')))
     from platform_data import integrate_platforms
     releases = json.loads(extra('data/release-index.json'))
+    # First-party release announcements take precedence over support calendars.
+    for system, history in json.loads(extra('data/mint-releases.json')).items():
+        target = releases['systems'].setdefault(system, {})
+        for version, record in history.items():
+            assert record['label'] == version and record['date'] and record['codename']
+            assert not record.get('kernel') or record['components'].startswith('https://www.linuxmint.com/')
+            target[version] = record
     known_ids.update(integrate_platforms(releases,edition_data,photos))
     keys = set()
     gallery = json.loads(extra('data/gallery.json'))
@@ -132,7 +139,7 @@ if stage >= 4:
             assert counts.keys() <= update_areas[system], entry
             assert all(type(value) is int and value > 0 for value in counts.values()), entry
     edition_script += 'const RELEASE_UPDATES=' + dumps(updates).replace('<', r'\u003c') + ';\n'
-    for module in ('explore', 'globe', 'museum', 'insights', 'ecosystems', 'editions', 'releases'):
+    for module in ('explore', 'globe', 'museum', 'insights', 'ecosystems', 'editions', 'releases', 'screens'):
         scripts += '\n' + extra(module + '.js')
         styles += '\n' + extra(module + '.css')
     scripts += '\nconst LAB_ART='+dumps([extra('figure/desktop.svg'),extra('figure/touch.svg')])+';\n'+extra('lab.js')
