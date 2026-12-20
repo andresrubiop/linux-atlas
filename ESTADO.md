@@ -2,7 +2,7 @@
 
 El sitio se publica en GitHub Pages a partir del archivo `index.html` en la raíz de `main`. El HTML integra los datos, las imágenes y las fuentes tipográficas para abrirlo directamente en el navegador sin conexión. [Sitio público](https://andresrubiop.github.io/linux-atlas/)
 
-El atlas ofrece seis idiomas y conserva la genealogía, la cronología, el explorador de núcleos, las comparativas con Windows y macOS, el mapa y las actividades. Incluye 54 fichas detalladas, 402 registros históricos y la ficha del núcleo Linux. La revisión lingüística del kichwa por hablantes sigue pendiente.
+El atlas ofrece seis idiomas y conserva la genealogía, la cronología, el explorador de núcleos, las comparativas con Windows y macOS, el mapa y las actividades. Incluye 54 fichas detalladas, 402 registros históricos y la ficha del núcleo Linux. La [revisión editorial del kichwa](KICHWA.md) se completó el 20 de diciembre de 2026. La validación por hablantes sigue pendiente.
 
 ## Portada, genealogías y anatomía
 
@@ -14,6 +14,12 @@ El atlas ofrece seis idiomas y conserva la genealogía, la cronología, el explo
 - El núcleo aparece seleccionado al entrar. Se puede tocar el dibujo o su etiqueta, usar las flechas verticales, Inicio y Fin y cambiar de sistema sin perder la selección. Las rutas admiten `/hardware`, `/kernel`, `/libraries`, `/services`, `/interface` y `/apps`. Ejemplo de acceso directo a [servicios de Android](https://andresrubiop.github.io/linux-atlas/#android-anatomy/services). Cambiar de capa actualiza el enlace. Cambiar de plataforma añade una entrada al historial.
 - [El modelo isométrico](source/idiomas/figure/README.md) contiene seis módulos y 52 sólidos. Para regenerarlo con la skill Anatomy, ejecuta `node source/idiomas/figure/build.mjs --audit`. La compilación normal incorpora los SVG, el CSS y la licencia MIT ya guardados. El HTML funciona sin conexión.
 - `npm --prefix source test` incluye `studio-check.cjs`. Comprueba el giro de los emblemas, la cámara, el filtro de familias, las rutas, la vuelta desde una ficha y la comparación de las cinco plataformas. Tras cambiar glifos japoneses, actualiza la fuente antes de compilar. Las nuevas capturas de referencia son [Genealogía 3D](docs/holograma.png) y [Anatomía](docs/anatomia.png).
+
+## Kichwa unificado del Ecuador
+
+- Se revisaron 858 entradas y se modificaron 462 en los archivos de traducción, las llamadas a `L` y `many` y los resúmenes de versión. Se cotejaron términos, cifras, fechas y variables. [KICHWA.md](KICHWA.md) detalla el alcance, las fuentes y los casos para revisar con hablantes.
+- El [acceso directo en kichwa](https://andresrubiop.github.io/linux-atlas/?lang=qu-EC) admite las mismas rutas del atlas. `base.js` valida el parámetro `lang` con los seis códigos disponibles. El enlace conserva la preferencia guardada hasta que se elige otro idioma en el menú.
+- `releases.js` usa los doce meses del diccionario del Ministerio de Educación para las fechas completas en kichwa. `kichwa-check.cjs` verifica la localización en el HTML compilado y forma parte de las pruebas generales.
 
 ## Edición
 

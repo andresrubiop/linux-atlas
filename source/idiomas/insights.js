@@ -105,7 +105,7 @@ const atlasInsights = (() => {
     const panel = (icon, title, body, note = '', size = '') => `<section class="panel ix-panel ${size}">
       <h2>${I(icon, 19)}${title}</h2>${note ? `<p>${note}</p>` : ''}${body}</section>`;
     const scope = statFamily ? famName(statFamily) : T('Todas las familias','All families');
-    const kernelTitle = L('Evolución del kernel','Kernel evolution','Évolution du noyau','Evolució del nucli','カーネルの変化','Shunkupa shukyay');
+    const kernelTitle = L('Evolución del kernel','Kernel evolution','Évolution du noyau','Evolució del nucli','カーネルの変化','Shunkupa wiñay');
     const events = `<div class="ix-steps" role="radiogroup" aria-label="${kernelTitle}">
       ${KERNELS.map((k, i) => `<label><input type="radio" name="ix-kernel" value="${i}" ${i === 0 ? 'checked' : ''}
           aria-label="${esc(k[0] + ' · Linux ' + k[1] + ' · ' + val(k, 2))}">
@@ -114,12 +114,12 @@ const atlasInsights = (() => {
     return `<div class="ix-stats">
       ${panel('calendar-range', L('Inicios por década','Starts by decade','Débuts par décennie','Inicis per dècada','年代別の開始数','Chunka watakunapi kallarishkakuna'), chart([...decades.values()], 'years'), scope + ' · ' + items.length, 'ix-half')}
       ${panel('history', L('Cierres en el catálogo','Recorded closures','Fins de projet recensées','Tancaments al catàleg','終了年の記録','Killkashka tukuriykuna'), chart(status, 'status'),
-        L('La falta de una fecha de cierre no confirma que un proyecto siga activo.','A missing end date does not confirm that a project is still active.','Une date de fin absente ne confirme pas que le projet est encore actif.','L’absència de data de tancament no confirma que el projecte continuï actiu.','終了年の記録がなくても、現在の活動は確認できません。','Tukuri wata mana tiyashpapash kunan llamkakukta mana yachanchikchu.'), 'ix-half')}
+        L('La falta de una fecha de cierre no confirma que un proyecto siga activo.','A missing end date does not confirm that a project is still active.','Une date de fin absente ne confirme pas que le projet est encore actif.','L’absència de data de tancament no confirma que el projecte continuï actiu.','終了年の記録がなくても、現在の活動は確認できません。','Tukurishka wata mana killkashka kakpipash kunan llamkakunrachu, mana yachanchikchu.'), 'ix-half')}
       ${panel('layers-3', L('Registros por familia','Entries by family','Fiches par famille','Registres per família','系統別の記録','Ayllukunapi killkashkakuna'), chart(byFamily, 'family'), scope + ' · ' + items.length)}
       ${panel('git-fork', L('Descendientes por distribución','Descendants by distribution','Descendants par distribution','Descendents per distribució','派生版の数','Sapan rakiypa miraykuna'), branches(items),
         L('Ramas directas e indirectas dentro de la selección.','Direct and indirect branches in this selection.','Branches directes et indirectes de la sélection.','Branques directes i indirectes de la selecció.','選択内の直接・間接の派生を含みます。','Akllashka ukupi tukuy mirashka mallkikuna.'))}
-      ${panel('package', L('Gestores de paquetes','Package managers','Gestionnaires de paquets','Gestors de paquets','パッケージ管理ツール','Kipukunata kamachikkuna'), chart(packages(profiles), 'pkg'),
-        L(`${profiles.length} fichas detalladas. Una ficha puede citar varios gestores.`,`${profiles.length} detailed profiles. A profile can list several managers.`,`${profiles.length} fiches détaillées. Une fiche peut citer plusieurs gestionnaires.`,`${profiles.length} fitxes detallades. Una fitxa pot citar diversos gestors.`,`詳細情報 ${profiles.length} 件。複数の管理ツールを含む場合があります。`,`${profiles.length} shuk shuk willaykuna. Shuk willaypi tawka kamachikkuna tiyayta ushankuna.`))}
+      ${panel('package', L('Gestores de paquetes','Package managers','Gestionnaires de paquets','Gestors de paquets','パッケージ管理ツール','Kipikunata kamachikkuna'), chart(packages(profiles), 'pkg'),
+        L(`${profiles.length} fichas detalladas. Una ficha puede citar varios gestores.`,`${profiles.length} detailed profiles. A profile can list several managers.`,`${profiles.length} fiches détaillées. Une fiche peut citer plusieurs gestionnaires.`,`${profiles.length} fitxes detallades. Una fitxa pot citar diversos gestors.`,`詳細情報 ${profiles.length} 件。複数の管理ツールを含む場合があります。`,`${profiles.length} huntashka willay. Shuk willaypi tawka kipi kamachik tiyayta ushan.`))}
       ${panel('cpu', kernelTitle, events, T('Hitos','Milestones') + ' · ' + KERNELS.length + ' · ' + T('Todas las familias','All families'), 'ix-wide')}
     </div>`;
   }
@@ -153,7 +153,7 @@ const atlasInsights = (() => {
         any: L('Sin especificar','Unspecified','Non précisé','Sense especificar','指定なし','Mana akllashka'),
         light: T('Equipo modesto','Older hardware'), 'x86-64': 'x86-64', ARM64: 'ARM64'
       }],
-      [L('Experiencia con Linux','Linux experience','Expérience avec Linux','Experiència amb Linux','Linux の経験','Linux yachay'), {
+      [L('Experiencia con Linux','Linux experience','Expérience avec Linux','Experiència amb Linux','Linux の経験','Linuxmanta yachay'), {
         new: L('Estoy empezando','Beginner','Je débute','Començo','初めて','Kallarikuni'),
         familiar: L('Intermedia','Intermediate','Intermédiaire','Intermèdia','中級','Chawpi'),
         expert: L('Avanzada','Advanced','Avancée','Avançada','上級','Alli yachani')
@@ -163,7 +163,7 @@ const atlasInsights = (() => {
         dev: L('Desarrollo','Development','Développement','Desenvolupament','開発','Llika ruray'),
         server: T('Servidor','Server'), games: T('Juegos','Gaming')
       }],
-      [L('Qué prefieres','Your preference','Préférence','Què prefereixes','重視する点','Imata munanki'), {
+      [L('Qué prefieres','Your preference','Préférence','Què prefereixes','重視する点','¿Imatatak munanki?'), {
         gui: L('Herramientas gráficas','Graphical tools','Outils graphiques','Eines gràfiques','画面での操作','Shuyuyuk hillaykuna'),
         fixed: T('Por versiones','Versioned'), rolling: T('Continua','Rolling'), manual: T('Configuración manual','Hands-on setup')
       }]
@@ -189,7 +189,7 @@ const atlasInsights = (() => {
       ranked.push({o, t, score, reasons, direct});
     }
     const best = ranked.sort((a, b) => b.score - a.score).slice(0, 3);
-    const alternative = L('Escritorio sin datos sobre juegos','Desktop with no gaming data','Bureau sans données sur les jeux','Escriptori sense dades sobre jocs','ゲームの情報がないデスクトップ','Pukllaymanta willay illak hampata');
+    const alternative = L('Escritorio sin datos sobre juegos','Desktop with no gaming data','Bureau sans données sur les jeux','Escriptori sense dades sobre jocs','ゲームの情報がないデスクトップ','Pukllaymanta willay illak pataku');
     const profileLabel = T('Ver ficha','View profile'), compareLabel = T('Comparar','Compare');
     const cards = best.map(({o, t, reasons, direct}, i) => {
       const details = t ? val(t, 6) : profileText(o);
@@ -225,7 +225,7 @@ const atlasInsights = (() => {
         'Les étiquettes indiquent les critères retenus. Vérifiez les prérequis, les pilotes et les applications pour votre modèle sur le site officiel.',
         'Les etiquetes indiquen els criteris que coincideixen. Comprova els requisits, els controladors i les aplicacions per al teu model al web oficial.',
         'タグは選択と一致する項目です。公式サイトで機種ごとの要件、ドライバー、アプリを確認してください。',
-        'Unanchakuna kanpa akllaykunawan paktashkata rikuchin. Kikinpak antanikichikpa mutsurishkakunata, controladorkunata, llamkanakunata ima kikin llika pankapi rikuy.')}</p>
+        'Unanchakunaka imatak kan akllashkawan paktashkata rikuchinkuna. Kikin web pankapi kanpa antanikichikpak mutsurishkakunata, pushak programakunata, shuktak programakunatapash rikuy.')}</p>
       <div class="ix-cards" aria-live="polite">${suggestions(questions)}</div></section></div>`;
   }
 

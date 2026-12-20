@@ -8,7 +8,7 @@
         "Cette version introduit Linux 6.8. Ubuntu Desktop adopte GNOME 46 et met à jour son installateur pour proposer l’accessibilité dès le début.",
         "Va estrenar Linux 6.8. L’Ubuntu Desktop va incorporar el GNOME 46 i va renovar l’instal·lador per oferir les opcions d’accessibilitat al principi.",
         "Linux 6.8 を導入しました。Ubuntu Desktop は GNOME 46 を採用し、インストーラーの序盤でアクセシビリティを設定できるようになりました。",
-        "Linux 6.8 chayarka. Ubuntu Desktop GNOME 46ta chaskirka. Mushuk churana kallaripimi yaykuy akllaykunata rikuchin."
+        "Linux 6.8wan llukshirka. Ubuntu Desktopka GNOME 46ta chaskirka. Mushuk churana programaka kallarimantami tukuy runa llamkachiyta ushachun yanapak akllanakunata rikuchin."
       ],
       "values": {
         "kernel": "6.8"
@@ -22,7 +22,7 @@
         "Première mise à jour de Noble Numbat. Les images d’installation intègrent les correctifs de sécurité et les autres corrections publiés depuis avril.",
         "Primera actualització puntual de Noble Numbat. Les imatges d’instal·lació incorporen correccions de seguretat i d’altres errors publicades des de l’abril.",
         "Noble Numbat の初のポイントリリースです。4月以降のセキュリティ修正や不具合修正をインストールイメージに取り込んでいます。",
-        "Noble Numbatpa kallari mushukyachiy. Ayriwa killamanta wakaychiy allichiykunata shuk allichiykunatapash churana shuyukunaman yaparka."
+        "Noble Numbatpa kallari mushukyachiy. Churana shuyukunapi ayriwa killamanta llukshishka wakaychiy allichiykunata, shuktak allichiykunatapash yaparkakuna."
       ],
       "date": "2024-08-29"
     },
@@ -34,7 +34,7 @@
         "Cette version à support prolongé est livrée avec Linux 7.0. Ubuntu Desktop passe à GNOME 50 et améliore la mise à l’échelle fractionnaire.",
         "Aquesta versió de suport prolongat es va distribuir amb Linux 7.0. L’Ubuntu Desktop va adoptar el GNOME 50 i va millorar l’escalat fraccionari.",
         "長期サポート版で、Linux 7.0 を搭載しています。Ubuntu Desktop は GNOME 50 に移行し、画面の分数スケーリングを改善しました。",
-        "Kay unay yanapay rikchayka Linux 7.0wan llukshirka. Ubuntu Desktop GNOME 50man yallirka, rikuchikpa tupukunata ashtawan alliyachirka."
+        "Unay yanapayta charik kay layaka Linux 7.0wan llukshirka. Ubuntu Desktopka GNOME 50man yallirka. Pantallapi shuyuta asha asha hatunyachina ñantapash alliyachirka."
       ],
       "values": {
         "kernel": "7.0"
@@ -48,7 +48,7 @@
         "L’édition de bureau adopte GNOME 51. L’installateur Subiquity passe à la version 26.10.",
         "L’edició d’escriptori s’actualitza al GNOME 51. L’instal·lador Subiquity passa a la versió 26.10.",
         "デスクトップ版は GNOME 51 を採用し、Subiquity インストーラーは 26.10 に更新されました。",
-        "Hampata rikchay GNOME 51man mushukyan. Subiquity churana 26.10man mushukyan."
+        "Pataku layaka GNOME 51man mushukyan. Subiquity churana programaka 26.10 rikchayman mushukyan."
       ]
     },
     "22.04": {
@@ -59,7 +59,7 @@
         "Sur le bureau, Jammy adopte GNOME 42 et garde le thème Yaru. L’image serveur part du noyau 5.15.",
         "A l’escriptori, Jammy va incorporar el GNOME 42 i va mantenir el tema Yaru. La imatge de servidor va partir del nucli 5.15.",
         "Jammy のデスクトップ版は GNOME 42 を採用し、Yaru テーマを継続。サーバー用イメージはカーネル 5.15 を基盤にしました。",
-        "Jammy hampataka GNOME 42ta chaskishpa Yaru rikurita charirka. Karakpa shuyuka 5.15 shunkuwan kallarirka."
+        "Jammypa patakuka GNOME 42ta chaskishpa Yaru tullpukunata wakaychirka. Karakpa shuyuka 5.15 shunkuwan kallarirka."
       ]
     }
   },
@@ -72,7 +72,7 @@
         "Bookworm place le micrologiciel non libre dans le composant non-free-firmware. GNOME 43, Plasma 5.27 et Xfce 4.18 font partie des bureaux proposés.",
         "Bookworm va separar el microprogramari no lliure al component non-free-firmware. Els escriptoris inclosos són, entre d’altres, el GNOME 43, el Plasma 5.27 i l’Xfce 4.18.",
         "Bookworm は非フリーのファームウェアを non-free-firmware コンポーネントに分離しました。GNOME 43、Plasma 5.27、Xfce 4.18 などを含みます。",
-        "Bookworm mana kishpi firmwareta non-free-firmware rakiman churarka. GNOME 43, Plasma 5.27, Xfce 4.18 hampatakunata charin."
+        "Bookwormka mana kishpi firmwareta non-free-firmware rakiman churarka. GNOME 43, Plasma 5.27, Xfce 4.18 patakukunatapash charin."
       ],
       "values": {
         "kernel": "6.1"
@@ -86,7 +86,7 @@
         "Trixie ajoute riscv64 aux architectures officielles. Ses images de bureau proposent notamment GNOME 48, Plasma 6.3 et Xfce 4.20.",
         "Trixie va incorporar riscv64 com a arquitectura oficial. Les seves imatges d’escriptori ofereixen, entre d’altres, el GNOME 48, el Plasma 6.3 i l’Xfce 4.20.",
         "Trixie で riscv64 が公式対応になりました。デスクトップ版では GNOME 48、Plasma 6.3、Xfce 4.20 などを選べます。",
-        "Trixie riscv64 rikchayta kikin nishpa chaskirka. Hampata shuyukunapi GNOME 48, Plasma 6.3, Xfce 4.20ta akllay usharin."
+        "Trixieka riscv64 nishkata kikin CPU laya shina chaskirka. Pataku shuyukunapi GNOME 48, Plasma 6.3, Xfce 4.20 shinallatak shuktak patakukunatapash akllayta ushanki."
       ],
       "values": {
         "kernel": "6.12"
@@ -100,7 +100,7 @@
         "Huitième mise à jour de Debian 13. Elle regroupe les correctifs publiés et reconstruit l’installateur avec une ABI actualisée du noyau 6.12.",
         "Vuitena actualització puntual de Debian 13. Agrupa correccions publicades i reconstrueix l’instal·lador amb una ABI actualitzada del nucli 6.12.",
         "Debian 13 の第8回ポイントリリースです。公開済みの修正をまとめ、カーネル 6.12 の新しい ABI に合わせてインストーラーを再構築しました。",
-        "Debian 13pa pusakniki mushukyachiy. Llukshishka allichiykunata tantachin. Churanata 6.12 shunkupa mushuk ABIwan kutin ruranka."
+        "Debian 13pa pusakniki mushukyachiy. Ña llukshishka allichiykunata tantachin. Churana programata 6.12 shunkupa mushukyachishka ABIwan kutin rurarkakuna."
       ],
       "date": "2026-11-21"
     }
@@ -114,7 +114,7 @@
         "Fedora KDE Plasma Desktop devient une édition phare avec Fedora 42. Workstation adopte GNOME 48.",
         "Fedora KDE Plasma Desktop va esdevenir una edició principal a Fedora 42. Workstation va adoptar el GNOME 48.",
         "Fedora 42 から KDE Plasma Desktop が主要エディションになりました。Workstation は GNOME 48 を採用しました。",
-        "Fedora 42pi KDE Plasma Desktop hatun rikchay tukun. Workstation GNOME 48ta chaskirka."
+        "Fedora 42pi KDE Plasma Desktopka hatun laya tukurka. Workstationka GNOME 48ta chaskirka."
       ]
     },
     "45": {
@@ -125,7 +125,7 @@
         "Fedora Workstation 45 repose sur GNOME 51. Ses notes soulignent la réactivité et l’évolution de l’intégration graphique avec Wayland.",
         "Fedora Workstation 45 es basa en el GNOME 51. Les notes en destaquen la resposta i els canvis en la integració gràfica amb Wayland.",
         "Fedora Workstation 45 は GNOME 51 が基盤です。リリースノートでは応答性の向上と Wayland の描画に関する変更が紹介されています。",
-        "Fedora Workstation 45 GNOME 51manta shamun. Kutin willay utkayta Wayland shuyupi shukmanyaykunata rikuchin."
+        "Fedora Workstation 45pa sapika GNOME 51mi kan. Willaykunapi ashtawan utkalla kutichishkata, Waylandwan shuyuta rikuchina ñan tikrashkatapash riksichin."
       ]
     }
   },
@@ -138,7 +138,7 @@
         "Zara introduit Fingwit pour l’authentification par empreinte et améliore le rendu des thèmes Mint dans les applications libadwaita.",
         "Zara va introduir Fingwit per a l’autenticació per empremta i va millorar els temes de Mint en aplicacions libadwaita.",
         "Zara は指紋認証の Fingwit を導入し、libadwaita アプリでの Mint テーマの表示を改善しました。",
-        "Zara Fingwitta rikuchirka maki riksikunata llamkachinkapak. libadwaita programakunapi Mintpa rikurita alliyachirka."
+        "Zaraka rukapa yupiwan yaykunkapak Fingwitta riksichirka. libadwaita programakunapi Mintpa tullpukuna alli rikurichun allichirka."
       ],
       "values": {
         "kernel": "6.14"
@@ -152,7 +152,7 @@
         "Zena repense le menu d’applications de Cinnamon et améliore la compatibilité de Muffin avec Wayland.",
         "Zena va redissenyar el menú d’aplicacions del Cinnamon i va millorar la compatibilitat de Muffin amb Wayland.",
         "Zena は Cinnamon のアプリメニューを刷新し、Muffin の Wayland 対応を改善しました。",
-        "Zena Cinnamon programakunapa akllanata mushukyachirka. Muffin Waylandwan ashtawan alli llamkan."
+        "Zenaka Cinnamonpa programakunata akllana kuskata mushukyachirka. Tukukunata kamachik Muffinka Waylandwan ashtawan alli llamkan."
       ],
       "values": {
         "kernel": "6.14"
@@ -166,7 +166,7 @@
         "Adrien intègre Cinnamon 6.8 et le calendrier Clockenstein, compatible avec les calendriers locaux et les services CalDAV.",
         "Adrien incorpora Cinnamon 6.8 i el calendari Clockenstein, compatible amb calendaris locals i serveis CalDAV.",
         "Adrien は Cinnamon 6.8 と、ローカルの予定表や CalDAV に対応するカレンダーアプリ Clockenstein を搭載しています。",
-        "Adrien Cinnamon 6.8, Clockenstein watawatana programatapash charin. Kay programa antanikichipi, CalDAV yanapaykunapipash punchakunata allichin."
+        "Adrienka Cinnamon 6.8ta, Clockenstein watapachatapash charin. Kay programawan antanikichikpi rurana punchakunata killkayta, CalDAV yanapaykunawan chay willayta paktachiytapash ushanki."
       ]
     }
   },
@@ -179,7 +179,7 @@
         "Cette édition LTS intègre KDE Plasma 5.27, KDE Frameworks 5.115 et les applications de KDE Gear 23.08.",
         "Aquesta edició LTS inclou el KDE Plasma 5.27, el KDE Frameworks 5.115 i les aplicacions del KDE Gear 23.08.",
         "この LTS 版には KDE Plasma 5.27、KDE Frameworks 5.115、KDE Gear 23.08 が含まれます。",
-        "Kay LTS rikchay KDE Plasma 5.27wan, KDE Frameworks 5.115wan, KDE Gear 23.08 programakunawan llukshirka."
+        "Kay LTS layaka KDE Plasma 5.27wan, KDE Frameworks 5.115wan, KDE Gear 23.08 programakunawanpash llukshirka."
       ],
       "values": {
         "kernel": "6.8"
@@ -195,7 +195,7 @@
         "Cette version conserve Xfce 4.18 et améliore l’outil de capture d’écran sur les écrans HiDPI.",
         "La versió manté l’Xfce 4.18 i millora l’eina de captures en pantalles HiDPI.",
         "Xfce 4.18 を継続採用し、HiDPI 画面でのスクリーンショット機能を改善しました。",
-        "Kay rikchay Xfce 4.18ta charin. HiDPI rikuchikpi shuyuta hapina hillayta alliyachin."
+        "Kay rikchayka Xfce 4.18wan katin. HiDPI pantallapi shuyuta hapina hillayta alliyachin."
       ]
     }
   },
@@ -208,7 +208,7 @@
         "Android 15 élargit la prise en charge du suivi de la tête pour les appareils audio Bluetooth LE.",
         "Android 15 va ampliar la compatibilitat amb el seguiment del cap en dispositius d’àudio Bluetooth LE.",
         "Android 15 は Bluetooth LE オーディオ機器でのヘッドトラッキング対応を拡張しました。",
-        "Android 15 Bluetooth LE uyay hillaykunapi uma kuyuyta riksinata ashtawan tukuchin."
+        "Android 15ka uma kuyuyta riksik Bluetooth LE uyay hillaykunawan ashtawan alli llamkan."
       ]
     }
   }

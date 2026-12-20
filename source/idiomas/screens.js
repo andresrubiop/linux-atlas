@@ -5,11 +5,11 @@ const screenPair=(()=>{
  const systems=[...new Set(entries.map(row=>row.system))];
  const presets=['mint','ubuntu','debian','fedora','android'];
  const systemName=id=>releaseSystems[id].name;
- const label=()=>L('Comparar capturas','Compare screenshots','Comparer les captures','Compara captures','画像を比較','Shuyukunata chimpapuray');
- const intro=()=>L('Elige dos capturas reales. Abre cada ficha para consultar su versión y sus requisitos.','Choose two actual screenshots. Open each profile for its release and requirements.','Choisissez deux captures réelles. Chaque fiche indique la version et les prérequis.','Tria dues captures reals. Obre cada fitxa per veure la versió i els requisits.','実際の画面を2枚選び、各詳細からバージョンと動作要件を確認できます。','Ishkay kikin shuyuta akllay. Sapan willaypi rikchayta, mutsushkakunatapash rikuy.');
+ const label=()=>L('Comparar capturas','Compare screenshots','Comparer les captures','Compara captures','画像を比較','Shuyukunata chimpapurachiy');
+ const intro=()=>L('Elige dos capturas reales. Abre cada ficha para consultar su versión y sus requisitos.','Choose two actual screenshots. Open each profile for its release and requirements.','Choisissez deux captures réelles. Chaque fiche indique la version et les prérequis.','Tria dues captures reals. Obre cada fitxa per veure la versió i els requisits.','実際の画面を2枚選び、各詳細からバージョンと動作要件を確認できます。','Ishkay kikin shuyuta akllay. Sapan willayta paskashpa rikchayta, mutsurishkakunatapash rikuy.');
  const side=()=>L('En paralelo','Side by side','Côte à côte','En paral·lel','並べる','Kuchulla');
  const overlay=()=>L('Deslizar','Slider','Curseur','Llisca','スライダー','Kuyuchiy');
- const swap=()=>L('Intercambiar','Swap','Inverser','Intercanvia','入れ替え','Tikrachiy');
+ const swap=()=>L('Intercambiar','Swap','Inverser','Intercanvia','入れ替え','Kuskata tikrachiy');
  const choices=new Map();
  let pair=[],wipe=false,cut=50;
  function options(system){
@@ -67,7 +67,7 @@ const screenPair=(()=>{
   const letter='AB'[i],sys=row.system;
   const opt=(id,name,active)=>`<option value="${esc(id)}" ${id===active?'selected':''}>${esc(name)}</option>`;
   const prev=T('Anterior','Previous'),next=T('Siguiente','Next');
-  const version=L('Versión y escritorio','Release and desktop','Version et bureau','Versió i escriptori','バージョンと環境','Rikchay, hampatapash');
+  const version=L('Versión y escritorio','Release and desktop','Version et bureau','Versió i escriptori','バージョンと環境','Rikchay, patakupash');
   const list=options(sys);
   const pos=list.findIndex(o=>o.row===row);
   return `<div class="shot-picker">
@@ -99,8 +99,8 @@ const screenPair=(()=>{
   </div>`;
  }
  function render(){
-  const count=L('capturas','screenshots','captures','captures','枚','shuyukuna');
-  const equal=L('Elegiste la misma captura dos veces. Cambia una versión para ver las diferencias.','Both sides show the same image. Pick a different release to see the changes.','Les deux captures sont identiques. Choisissez une autre version.','Les dues captures són iguals. Tria una altra versió.','同じ画像です。比較するには別の版を選んでください。','Shuklla shuyuta ishkay kuti akllarkanki. Shuk rikchayta akllay.');
+  const count=L('capturas','screenshots','captures','captures','枚','shuyu');
+  const equal=L('Elegiste la misma captura dos veces. Cambia una versión para ver las diferencias.','Both sides show the same image. Pick a different release to see the changes.','Les deux captures sont identiques. Choisissez une autre version.','Les dues captures són iguals. Tria una altra versió.','同じ画像です。比較するには別の版を選んでください。','Shuk shuyullata ishkay kuti akllarkanki. Shuk rikchayta akllay.');
   return `<section id="shots" aria-label="${label()}">
    <div class="shot-toolbar"><div class="shot-examples">
     <span>${I('images',16)} ${entries.length} ${count}</span>

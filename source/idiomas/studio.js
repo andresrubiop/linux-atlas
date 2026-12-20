@@ -5,8 +5,8 @@ const studio=(()=>{
  const historyKeys={};
  let os='linux', space=false, welcome=getPref('welcome','1')==='1';
  let scene=null, graph=null;
- const anatomyLabel=()=>L('Anatomía','Anatomy','Anatomie','Anatomia','しくみ','Rakinakuna');
- const introLabel=()=>L('Introducción','Introduction','Introduction','Introducció','はじめに','Kallari');
+ const anatomyLabel=()=>L('Anatomía','Anatomy','Anatomie','Anatomia','しくみ','Rakikuna');
+ const introLabel=()=>L('Introducción','Introduction','Introduction','Introducció','はじめに','Kallariy');
  const selectedName=()=>title(os);
  const treeLabel=()=>T('Genealogía','Genealogy');
  const back=()=>action('treeBack',I('arrow-left',15)+treeLabel(),'btn');
@@ -17,16 +17,16 @@ const studio=(()=>{
    'Quel est le point commun entre un serveur, un portable sous Ubuntu et un téléphone Android ? Tous trois peuvent utiliser Linux. Depuis 1991, des communautés et des entreprises adaptent son noyau ouvert à des appareils et des besoins très différents.',
    'Què tenen en comú un servidor, un portàtil amb Ubuntu i un telèfon Android? Tots tres poden fer servir Linux. Des del 1991, comunitats i empreses han adaptat el seu nucli obert a equips i necessitats molt diferents.',
    'サーバー、Ubuntu のノートパソコン、Android スマートフォンの共通点は何でしょう。どれも Linux で動きます。1991 年以来、世界中の開発者や企業が公開されたカーネルをさまざまな機器や用途に合わせてきました。',
-   '¿Imatatak shuk karak, Ubuntuwan purik antanikichi, Android karuyarikpash pakta charinkuna? Kimsantin Linuxwan llamkayta ushankuna. 1991 watamanta ayllukuna, llamkay wasikunapash Linux kichashka shunkuta shuk shuk hillaykunapak allichishka kankuna.');
+   '¿Imatatak shuk karak, Ubuntuwan llamkak apana antanikichik, Android karuyaripash paktalla charinkuna? Kimsantinmi Linuxwan llamkayta ushankuna. 1991 watamantami ayllukuna, llamkana wasikunapash Linuxpa paskashka shunkuta imaymana hillaykunapi llamkachun allichishkakuna.');
   const second=L('Windows popularizó el PC y macOS llevó Unix al escritorio del Mac. Android acercó Linux a los móviles de muchos fabricantes. Con iOS, la App Store cambió cómo descubrimos e instalamos aplicaciones en el teléfono.',
    'Windows helped popularize the PC and macOS brought Unix to the Mac desktop. Android brought Linux to phones from many manufacturers. On iOS, the App Store changed how people discover and install mobile apps.',
    'Windows a popularisé le PC et macOS a apporté Unix au Mac. Android a étendu Linux aux téléphones de nombreux fabricants. Sur iOS, l’App Store a changé notre façon de découvrir et d’installer des applications mobiles.',
    'Windows va popularitzar el PC i macOS va dur Unix a l’escriptori del Mac. Android va acostar Linux als mòbils de molts fabricants. Amb iOS, l’App Store va canviar com descobrim i instal·lem aplicacions al telèfon.',
    'Windows は PC の普及を支え、macOS は Mac に Unix の基盤をもたらしました。Android は多くのメーカーの携帯電話に Linux を広め、iOS の App Store はアプリの探し方や入手方法を変えました。',
-   'Windows antanikichita mirachirka. macOS Unix sapita Macman apamurka. Android achka rurakkunapa karuyarikkunaman Linuxta apamurka. iOSpi App Store karuyarikpak llamkanakunata maskana, churana ñantapash shukmanyachirka.');
+   'Windowswanmi achka runakuna kikin antanikichikta llamkachiyta kallarirkakuna. macOSka Unixpa sapita Macpa patakuman apamurka. Androidka tawka rurakkunapa karuyarikunaman Linuxta chayachirka. iOSpi App Storeka programakunata maskana, churana ñanta tikrachirka.');
   return `<section class="panel welcome">
    <div><h2>Linux <b>Atlas</b></h2><p>${first}</p><p>${second}</p>
-   <div class="welcome-actions">${action('dimension:3d',I('boxes',18)+L('Explorar en 3D','Explore in 3D','Explorer en 3D','Explora en 3D','3D で探索','3Dpi maskay'),'btn primary')}
+   <div class="welcome-actions">${action('dimension:3d',I('boxes',18)+L('Explorar en 3D','Explore in 3D','Explorer en 3D','Explora en 3D','3D で探索','3Dpi rikuy'),'btn primary')}
     ${action('welcome',I('git-fork',17)+treeLabel(),'btn')}</div></div>
    ${holograms.markup('linux')}${action('welcome',I('x',16),'close',introLabel())}
   </section>`;
@@ -167,7 +167,7 @@ const studio=(()=>{
   if(!n.version)return holograms.markup(n.icon)+platformDetails(n.id);
   const row=n.record;
   const parent=graph.lookup.get(n.parent);
-  const role=row.types.has('mobile')?mobileLabel():row.types.has('server')?T('Servidor','Server'):L('Escritorio','Desktop','Bureau','Escriptori','デスクトップ','Hampata');
+  const role=row.types.has('mobile')?mobileLabel():row.types.has('server')?T('Servidor','Server'):L('Escritorio','Desktop','Bureau','Escriptori','デスクトップ','Pataku');
   return holograms.markup(os)+`<div class="desc"><div class="pTitle"><h2>${esc(row.product||title(os))} ${esc(row.label)}</h2></div>
    <p>${esc([row.codename,role].filter(Boolean).join(' · '))}</p>
    <dl>${[[T('Registro','Record'),row.date||row.year],[coreTitle(),row.kernel],[T('Interfaz','Interface'),row.interface],[T('Arquitecturas¹','Architectures¹').replace('¹',''),row.architectures?.join(' · ')]].filter(([,v])=>v).map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
@@ -183,7 +183,7 @@ const studio=(()=>{
   const count=graph.nodes.length;
   const options=names.map(n=>`<option value="${n.id}" ${n.id===graph.active?'selected':''}>${esc(n.name)}${n.year?' · '+n.year:''}</option>`).join('');
   const caption=space?holograms.hint():T('Arrastra para mover el árbol','Drag to pan');
-  const help=L('Selecciona un nodo o búscalo en la lista.','Pick a node or find it in the list.','Choisissez un nœud ou cherchez-le dans la liste.','Tria un node o cerca’l a la llista.','ノードを選択するか一覧から探してください。','Shuk tinki akllay uta shutikunapi maskay.');
+  const help=L('Selecciona un nodo o búscalo en la lista.','Pick a node or find it in the list.','Choisissez un nœud ou cherchez-le dans la liste.','Tria un node o cerca’l a la llista.','ノードを選択するか一覧から探してください。','Shuk iñuta akllay uta shutikunapi maskay.');
   const tools=linux?familyMenu()+action('catalog',I('layout-grid',16)+T('Catálogo','Catalog'),'btn'):releaseAtlas.launchLink(os)+editionAtlas.panelLink(os);
   const header=heading(linux?T('Genealogía de Linux','Linux genealogy'):treeLabel()+' · '+title(os),help+' '+wheelHint(),tools);
   const legend=linux?(fam?['',...famList]:famList).map(f=>action('family:'+f,f?dot(f)+famName(f):I('arrow-left',14)+T('Todas','All'),active(f===fam))).join(''):

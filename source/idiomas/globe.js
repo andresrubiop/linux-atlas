@@ -14,8 +14,8 @@ function globeView(){
   'Faites glisser ou utilisez les flèches pour tourner. Sélectionnez un point ou appuyez sur Entrée pour choisir le plus proche du centre.',
   'Arrossega o usa les fletxes per girar. Tria un punt o prem Retorn per escollir el més proper al centre.',
   'ドラッグか方向キーで回転。点を選ぶか、Enter キーで中央に最も近い点を選びます。',
-  'Muyuchinkapak aysay uta rikuchik ñitikunata ñitiy. Shuk puntuta akllay uta chawpiman ashtawan kuchullapi kakta akllankapak Enter nisqata ñitiy.');
- const paths=L('Linajes','Lineages','Lignées','Llinatges','系統','Aylluyurakuna');
+  'Muyuchinkapak aysay uta wachikunata ñitiy. Shuk iñuta ñitiy. Chawpiman ashtawan kuchulla kak iñuta akllankapakka Enter nishkata ñitiy.');
+ const paths=L('Linajes','Lineages','Lignées','Llinatges','系統','Ayllukuna');
  const control=(key,icon,title)=>`<button type="button" data-globe-do="${key}" title="${title}" aria-label="${title}">${I(icon,17)}</button>`;
  return `<div class="atlasGlobe">
  <section class="panel agMap">
@@ -39,7 +39,7 @@ function globeView(){
   <div class="agKey">
    <span><i></i>${T('País','Country')}</span>
    <span><i></i>${L('Selección','Selection','Sélection','Selecció','選択','Akllashka')}</span>
-   <span><i></i>${L('Antepasado y derivada','Ancestor and derivative','Ancêtre et dérivé','Avantpassat i derivada','祖先と派生版','Ñawpa sapiwan miraywan')}</span>
+   <span><i></i>${L('Antepasado y derivada','Ancestor and derivative','Ancêtre et dérivé','Avantpassat i derivada','祖先と派生版','Ñawpa sapi, chaymanta mirashkapash')}</span>
   </div>
   <p id="agHelp">${help} ${wheelHint()} (+ / −).</p>
  </section>
@@ -156,7 +156,7 @@ function mountGlobe(){
   rows.innerHTML=showRoutes?related.map(({from,to,base,child})=>{
    const other=from===chosen?to:from;
    return `<button type="button" data-globe-country="${other}"><b>${other}</b><span>${esc(countryName(other))}<small>${esc(base.name)} → ${esc(child.name)}</small></span>${I('arrow-right',16)}</button>`;
-  }).join('')||`<p>${L('Sin linajes entre países para esta selección.','No cross-country lineages for this selection.','Aucune lignée entre pays pour cette sélection.','Cap llinatge entre països per a aquesta selecció.','この選択に国をまたぐ系統はありません。','Kay akllaypi llaktapura aylluyurakuna mana tiyanchu.')}</p>`:
+  }).join('')||`<p>${L('Sin linajes entre países para esta selección.','No cross-country lineages for this selection.','Aucune lignée entre pays pour cette sélection.','Cap llinatge entre països per a aquesta selecció.','この選択に国をまたぐ系統はありません。','Kay akllaypi mamallaktapura ayllukuna mana tiyanchu.')}</p>`:
    items.map(o=>action('profile:'+o.id,logo(o.id,29)+`<span>${esc(o.name)}<small>${esc(S[o.p].name)} → ${o.year}</small></span>${I('chevron-right',16)}`)).join('');
   rows.scrollTop=0;
  }

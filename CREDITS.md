@@ -24,6 +24,8 @@ The atlas includes references in profiles and under **Sources and methodology**.
 ## Kichwa unificado del Ecuador
 
 - Ministerio de Educación del Ecuador. [Kichwa Yachakukkunapa Shimiyuk Kamu](https://www.educacion.gob.ec/wp-content/uploads/downloads/2013/03/RK_diccionario_kichwa_castellano.pdf) y [Gramática pedagógica kichwa](https://educacion.gob.ec/wp-content/uploads/downloads/2013/03/RK_gramatica_kichwa.pdf).
+- Kichwa.net. [Mushuk kichwa shimikuna, DINEIB](https://www.kichwa.net/mushuk-shimikuna-nuevas-palabras-kichwas/mushuk-kichwa-shimikuna-dineib/) y [Ciencias aplicadas](https://www.kichwa.net/mushuk-shimikuna-nuevas-palabras-kichwas/ciencias-aplicadas/).
+- [Criterios de la revisión editorial](KICHWA.md). Las equivalencias de informática adaptadas para el atlas están abiertas a revisión por hablantes.
 
 ## Capturas · Screenshots
 

@@ -1,30 +1,30 @@
 Noyau|Nucli|カーネル|Shunku
-Composant qui gère le processeur, la mémoire et les périphériques.|Part que gestiona el processador, la memòria i els dispositius.|CPU、メモリ、機器を管理する部分。|Procesadorta, yuyayta, hillaykunata kamachik raki.
+Composant qui gère le processeur, la mémoire et les périphériques.|Part que gestiona el processador, la memòria i els dispositius.|CPU、メモリ、機器を管理する部分。|CPUta, yuyayta, hillaykunatapash kamachik raki.
 Distribution|Distribució|ディストリビューション|Rakiy
-Noyau, bibliothèques, outils et applications publiés et maintenus ensemble.|Nucli, biblioteques, eines i aplicacions que es publiquen i es mantenen en conjunt.|カーネル、ライブラリ、ツール、アプリをまとめて配布・保守するもの。|Shunkuta, kamukunata, hillaykunata, programakunata tantachishpa rakishka llika.
-Bifurcation|Bifurcació|フォーク|Ishkayyariy
-Projet qui reprend le code d’un autre et évolue ensuite indépendamment.|Projecte que parteix del codi d’un altre i es desenvolupa pel seu compte.|既存のコードを基に独自に開発する新しいプロジェクト。|Shukpa códigomanta kallarishpa kikin ñanta katik llamkay.
-Dépôt|Repositori|リポジトリ|Wakaychik
-Collection où le gestionnaire trouve les logiciels à installer ou à mettre à jour.|Col·lecció on el gestor troba el programari per instal·lar o actualitzar.|パッケージ管理ツールが導入や更新に使うソフトウェアの保管場所。|Kipi kamachik programakunata churankapak mushukyachinkapak tarina kuska.
+Noyau, bibliothèques, outils et applications publiés et maintenus ensemble.|Nucli, biblioteques, eines i aplicacions que es publiquen i es mantenen en conjunt.|カーネル、ライブラリ、ツール、アプリをまとめて配布・保守するもの。|Shunkuta, programa kamukunata, hillaykunata, programakunatapash tantachishpa rakishka llika.
+Bifurcation|Bifurcació|フォーク|Mallki rakiriy
+Projet qui reprend le code d’un autre et évolue ensuite indépendamment.|Projecte que parteix del codi d’un altre i es desenvolupa pel seu compte.|既存のコードを基に独自に開発する新しいプロジェクト。|Shuktak llamkaypa códigomanta kallarishpa kikin ñanta katik mushuk llamkay.
+Dépôt|Repositori|リポジトリ|Kipi wakaychik
+Collection où le gestionnaire trouve les logiciels à installer ou à mettre à jour.|Col·lecció on el gestor troba el programari per instal·lar o actualitzar.|パッケージ管理ツールが導入や更新に使うソフトウェアの保管場所。|Kipi kamachik chaymanta programakunata hapishpa churana, mushukyachina kuska.
 Paquet|Paquet|パッケージ|Kipi
-Fichier contenant des programmes, des métadonnées et leurs dépendances.|Fitxer amb programes, metadades i informació sobre dependències.|プログラム、メタデータ、依存関係の情報をまとめたファイル。|Programakunata, paykunapa willayta, mutsurishkakunata tantachik killka.
+Fichier contenant des programmes, des métadonnées et leurs dépendances.|Fitxer amb programes, metadades i informació sobre dependències.|プログラム、メタデータ、依存関係の情報をまとめたファイル。|Programata, paypa willaykunata, mutsurishkakunatapash tantachik kipu.
 Gestionnaire de paquets|Gestor de paquets|パッケージマネージャー|Kipi kamachik
-Outil comme APT ou Pacman qui installe, supprime et met à jour les logiciels et résout leurs dépendances.|Eina com APT o Pacman que instal·la, elimina i actualitza programes i resol dependències.|APT や Pacman など、導入、削除、更新、依存関係の解決を行うツール。|APT, Pacman shina hillay. Programakunata churan, kichun, mushukyachin, mutsurishkakunata mashkan.
+Outil comme APT ou Pacman qui installe, supprime et met à jour les logiciels et résout leurs dépendances.|Eina com APT o Pacman que instal·la, elimina i actualitza programes i resol dependències.|APT や Pacman など、導入、削除、更新、依存関係の解決を行うツール。|APT, Pacman shina hillay. Programakunata churan, anchuchin, mushukyachin. Ima mutsurishkatapash maskan.
 Mise à jour continue|Actualització contínua|ローリングリリース|Katinlla mushukyachiy
-Modèle intégrant peu à peu les nouveautés sur un même système.|Model que incorpora els canvis progressivament en un sol sistema.|単一のシステムに変更を順次取り込む方式。|Shuk llikapi mushukkunata ashalla ashalla yapana ñan.
+Modèle intégrant peu à peu les nouveautés sur un même système.|Model que incorpora els canvis progressivament en un sol sistema.|単一のシステムに変更を順次取り込む方式。|Shuk llikapi mushukkunata asha asha yapana ñan.
 Support à long terme|Suport prolongat|長期サポート|Unay yanapay
 Une branche LTS reçoit un suivi prolongé. La durée varie selon le projet.|Una branca LTS rep manteniment durant un període llarg que depèn del projecte.|LTS は長く保守される系列。期間はプロジェクトによります。|LTS mallkika unay yanapayta chaskin. Pachaka llamkayman shina kan.
-Espace utilisateur|Espai d’usuari|ユーザー空間|Mutsukpa kuska
-Espace distinct du noyau où fonctionnent la plupart des applications.|Entorn separat del nucli on s’executen la majoria d’aplicacions.|大部分のアプリが動く、カーネルとは別の領域。|Shunkumanta karupi achka programakuna llamkana kuska.
-Pilote|Controlador|ドライバー|Pushak
+Espace utilisateur|Espai d’usuari|ユーザー空間|Llamkachikpa kuska
+Espace distinct du noyau où fonctionnent la plupart des applications.|Entorn separat del nucli on s’executen la majoria d’aplicacions.|大部分のアプリが動く、カーネルとは別の領域。|Shunkupa kanchapi achka programa llamkana kuska.
+Pilote|Controlador|ドライバー|Pushak programa
 Logiciel qui permet au système de communiquer avec un appareil.|Programari que permet al sistema comunicar-se amb un dispositiu.|システムが機器と通信するためのソフトウェア。|Llikata hillaywan tinkichik programa.
 Appel système|Crida al sistema|システムコール|Llikaman kayay
-Demande d’un programme au noyau pour une opération telle que l’ouverture d’un fichier.|Petició d’un programa al nucli per fer una operació, com ara obrir un fitxer.|ファイルを開くなどの処理をアプリがカーネルに依頼する仕組み。|Programa shunkuman rurayta mañan, killkata paskana shina.
-Environnement de bureau|Entorn d’escriptori|デスクトップ環境|Hampata
-Panneaux, fenêtres, menus et réglages réunis dans une interface comme GNOME ou KDE Plasma.|Plafons, finestres, menús i preferències gràfiques, com al GNOME o al KDE Plasma.|GNOME や KDE Plasma のように、パネル、ウィンドウ、メニュー、設定をまとめた画面環境。|GNOME, KDE Plasma shina shuyuyuk hillaykuna. Punkukunata, akllaykunata, allichiykunata tantachin.
+Demande d’un programme au noyau pour une opération telle que l’ouverture d’un fichier.|Petició d’un programa al nucli per fer una operació, com ara obrir un fitxer.|ファイルを開くなどの処理をアプリがカーネルに依頼する仕組み。|Shunkuman shuk rurayta mañana ñan. Shina, kiputa paskachun mañay.
+Environnement de bureau|Entorn d’escriptori|デスクトップ環境|Pataku
+Panneaux, fenêtres, menus et réglages réunis dans une interface comme GNOME ou KDE Plasma.|Plafons, finestres, menús i preferències gràfiques, com al GNOME o al KDE Plasma.|GNOME や KDE Plasma のように、パネル、ウィンドウ、メニュー、設定をまとめた画面環境。|GNOME uta KDE Plasma shina shuyuwan llamkana kuska. Tukukunata, akllanakunata, allichiykunatapash tantachin.
 Machine virtuelle|Màquina virtual|仮想マシン|Virtual antanikichik
-Environnement qui fournit du matériel virtuel à un système invité.|Entorn que ofereix maquinari virtual a un sistema convidat.|ゲスト OS に仮想的なハードウェアを提供する環境。|Yaykuk llikaman virtual hillaykunata kuk kuska.
+Environnement qui fournit du matériel virtuel à un système invité.|Entorn que ofereix maquinari virtual a un sistema convidat.|ゲスト OS に仮想的なハードウェアを提供する環境。|Shuk llika chaypi llamkachun antanikichikpa hillaykunata yachapachik kuska.
 Conteneur|Contenidor|コンテナ|Wakichik
-Groupe de processus isolés partageant le noyau de l’hôte.|Grup aïllat de processos que comparteix el nucli de l’amfitrió.|ホストのカーネルを共有しつつ隔離されたプロセス群。|Chaskikpa shunkuta mutsuk, sapalla llamkak ruraykunapa tanta.
-Ordonnanceur|Planificador|スケジューラ|Rakik
-Composant qui décide quand chaque tâche s’exécute sur les cœurs du processeur.|Component que decideix quan s’executa cada tasca als nuclis del processador.|CPU の各コアでタスクをいつ実行するか決める部分。|Procesadorpa shunkukunapi ima pacha sapan rurayta rurana kashkata akllak raki.
+Groupe de processus isolés partageant le noyau de l’hôte.|Grup aïllat de processos que comparteix el nucli de l’amfitrió.|ホストのカーネルを共有しつつ隔離されたプロセス群。|Chikan llamkashpapash chaskik llikapa shunkullata llamkachik ruraykuna.
+Ordonnanceur|Planificador|スケジューラ|Llamkayta rakik
+Composant qui décide quand chaque tâche s’exécute sur les cœurs du processeur.|Component que decideix quan s’executa cada tasca als nuclis del processador.|CPU の各コアでタスクをいつ実行するか決める部分。|CPU shunkukunapi sapan llamkay ima pacha kallarina kashkata akllak raki.

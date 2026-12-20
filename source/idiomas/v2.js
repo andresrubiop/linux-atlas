@@ -74,7 +74,7 @@ function linuxTree(){
  if(mode==='overview'&&!fam&&matchMedia('(max-width:680px)').matches&&!'linux debian ubuntu mint redhat fedora stream rhel rocky slack suse opensuse arch manjaro gentoo chromium chrome'.split(' ').includes(selected)){mode='branches';setFocus(selected)}
  const total=available(fam).length;
  return heading(fam?famName(fam):T('Genealogía de Linux','Linux genealogy'),
- isolated?T('Linaje de','Lineage of')+' '+S[selected].name:mode==='overview'?T('Elige una familia o abre «Ramas» para recorrer el catálogo completo.','Explore the main lines or open Branches to browse the full catalog.'):(many(`${total} entrées dans la sélection.`,`${total} registres en aquesta selecció.`,`選択範囲には${total}件あります。`,`Kaypi ${total} willaykuna tiyan.`)||T(`${total} registros en esta selección.`,`${total} records in this selection.`)),
+ isolated?T('Linaje de','Lineage of')+' '+S[selected].name:mode==='overview'?T('Elige una familia o abre «Ramas» para recorrer el catálogo completo.','Explore the main lines or open Branches to browse the full catalog.'):(many(`${total} entrées dans la sélection.`,`${total} registres en aquesta selecció.`,`選択範囲には${total}件あります。`,`Akllashkapi ${total} willay tiyan.`)||T(`${total} registros en esta selección.`,`${total} records in this selection.`)),
  familyMenu()+action('catalog',I('layout-grid',17)+T('Catálogo','Catalog')+`<small>${all.length-1}</small>`,'btn'))+(PHASE>=4?studio.bar():'')+oldTree()+(PHASE>=4&&!full?shortcuts():'');
 }
 function launchHistory(){

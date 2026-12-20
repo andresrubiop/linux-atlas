@@ -6,7 +6,10 @@ const setPref=(k,v)=>{try{localStorage.setItem('atlas-'+k,v)}catch{}};
 
 const languages=[['es','Español'],['en','English'],['fr','Français'],['ca','Català'],['ja','日本語'],['qu-EC','Kichwa (Ecuador)']];
 const slots=new Map(languages.map(([code],idx)=>[code,idx-2]));
-let lang=getPref('lang','es'), dark=getPref('theme','dark')==='dark';
+// A shared link can preview a translation without changing a saved preference.
+const linkedLanguage=new URLSearchParams(location.search).get('lang');
+let lang=slots.has(linkedLanguage)?linkedLanguage:getPref('lang','es');
+let dark=getPref('theme','dark')==='dark';
 if(!slots.has(lang))lang='es';
 function T(es,en){
  if(lang==='es')return es;
@@ -24,11 +27,11 @@ function profileText(o,second=false){
  if(lang==='es'||lang==='en'||!o.archived)return T(es,en);
  const y=o.year,p=S[o.p].name,n=o.name,z=o.end,a=o.aka;
  if(second){
-  const closing=z?many(`La période documentée se termine en ${z}.`,`El període documentat acaba el ${z}.`,`記録は${z}年までです。`,`Killkashka pachaka ${z} watapi tukurin.`):many('La source ne précise pas de date de fin. L’activité actuelle reste à confirmer.','La font no indica cap data de tancament. L’activitat actual resta per confirmar.','出典に終了日の記載はなく、現在の活動状況は未確認です。','Pukyupi tukuri wata mana tiyanchu. Kunan llamkakukta mana yachanchikchu.');
-  return closing+(a?many(` Autres noms dans les archives · ${a}.`,` Altres noms a l’arxiu · ${a}.`,`記録上の別名は ${a} です。`,` Shuk shutikuna · ${a}.`):'');
+  const closing=z?many(`La période documentée se termine en ${z}.`,`El període documentat acaba el ${z}.`,`記録は${z}年までです。`,`Killkashka pachaka ${z} watapi tukurin.`):many('La source ne précise pas de date de fin. L’activité actuelle reste à confirmer.','La font no indica cap data de tancament. L’activitat actual resta per confirmar.','出典に終了日の記載はなく、現在の活動状況は未確認です。','Pukyupi tukurishka wata mana tiyanchu. Kunan llamkakunrachu, mana yachanchikchu.');
+  return closing+(a?many(` Autres noms dans les archives · ${a}.`,` Altres noms a l’arxiu · ${a}.`,`記録上の別名は ${a} です。`,` Shuktak shutikuna · ${a}.`):'');
  }
- if(o===qubes)return many('Qubes OS repose sur l’hyperviseur Xen. Fedora correspond au domaine d’administration. Les machines virtuelles peuvent utiliser d’autres distributions.','Qubes OS fa servir l’hipervisor Xen. Fedora correspon al domini d’administració. Les màquines virtuals poden executar altres distribucions.','Qubes OS は Xen ハイパーバイザーを使います。Fedora 系なのは管理ドメインで、仮想マシンは別の配布版も実行できます。','Qubes OS Xen hipervisorta mutsun. Kamachik rakika Fedoramanta shamun. Virtual antanikichikkunaka shuk rakiykunatapash llamkachiyta ushan.');
- return o.p==='linux'?many(`La chronologie situe ${n} sur une branche indépendante de Linux à partir de ${y}.`,`La cronologia situa ${n} en una branca pròpia de Linux a partir del ${y}.`,`年表では ${n} は${y}年に始まった Linux の独立した系統です。`,`Killkashkaman shina ${n} ${y} watapi Linuxpa kikin mallki shina kallarirka.`):many(`La chronologie fait remonter cette branche à ${y} et indique ${p} comme base d’origine.`,`La cronologia situa l’inici d’aquesta branca el ${y} i indica ${p} com a base original.`,`年表によると、この系統は ${p} を基盤として${y}年に始まりました。`,`Killkashkaman shina kay mallkika ${y} watapi kallarirka. Ñawpa sapika ${p} karka.`);
+ if(o===qubes)return many('Qubes OS repose sur l’hyperviseur Xen. Fedora correspond au domaine d’administration. Les machines virtuelles peuvent utiliser d’autres distributions.','Qubes OS fa servir l’hipervisor Xen. Fedora correspon al domini d’administració. Les màquines virtuals poden executar altres distribucions.','Qubes OS は Xen ハイパーバイザーを使います。Fedora 系なのは管理ドメインで、仮想マシンは別の配布版も実行できます。','Qubes OSka Xen nishka hipervisorpi llamkan. Kamachina rakika Fedoramanta shamun. Virtual antanikichikkunaka shuktak rakiykunatapash llamkachiyta ushankuna.');
+ return o.p==='linux'?many(`La chronologie situe ${n} sur une branche indépendante de Linux à partir de ${y}.`,`La cronologia situa ${n} en una branca pròpia de Linux a partir del ${y}.`,`年表では ${n} は${y}年に始まった Linux の独立した系統です。`,`Killkashkaman shinaka ${n} ${y} watapi Linuxpa kikin mallki shina kallarirka.`):many(`La chronologie fait remonter cette branche à ${y} et indique ${p} comme base d’origine.`,`La cronologia situa l’inici d’aquesta branca el ${y} i indica ${p} com a base original.`,`年表によると、この系統は ${p} を基盤として${y}年に始まりました。`,`Killkashkaman shinaka kay mallkika ${y} watapi kallarirka. Kallari sapika ${p} karka.`);
 }
 
 const S=Object.fromEntries(RECORDS.map(([id,name,year,p,f,author,pkg,es,en,es2,en2,url])=>[id,{id,name,year:+year,p,f,author,pkg,es,en,es2,en2,url}]));
@@ -264,7 +267,7 @@ const refs=[
 ];
 function sources(){
  return `<div class="padded"><h2>${T('Fuentes y metodología','Sources and methodology')}</h2>
- <p>${many(`Sélection de ${all.length-1} systèmes, éditions et projets utilisant Linux. Choisissez une famille dans l’arbre ou parcourez le catalogue complet.`,`Selecció de ${all.length-1} sistemes, edicions i projectes amb Linux. Tria una família a l’arbre o obre tot el catàleg.`,`Linux を使うシステム、エディション、プロジェクトを${all.length-1}件収録。概要で主な系統を選ぶか、一覧を開いてください。`,`Linuxta mutsuk ${all.length-1} llikakunata, rikchaykunata, llamkaykunata akllashkanchik. Shuk aylluta akllay uta tukuy shutikunata rikuy.`)||T(`Selección histórica de ${all.length-1} sistemas, ediciones y proyectos que usan Linux. El árbol general resume las ramas principales. Elige una familia para ver sus integrantes o abre el catálogo completo.`,`A historical selection of ${all.length-1} systems, editions and projects using Linux. The overview summarizes the main branches. Choose a family to see its members or open the full catalog.`)}</p>
+ <p>${many(`Sélection de ${all.length-1} systèmes, éditions et projets utilisant Linux. Choisissez une famille dans l’arbre ou parcourez le catalogue complet.`,`Selecció de ${all.length-1} sistemes, edicions i projectes amb Linux. Tria una família a l’arbre o obre tot el catàleg.`,`Linux を使うシステム、エディション、プロジェクトを${all.length-1}件収録。概要で主な系統を選ぶか、一覧を開いてください。`,`Linuxwan llamkak ${all.length-1} llikata, layata, llamkaytapash akllashkanchik. Yurapi shuk aylluta akllay uta tukuy shutikunata rikuy.`)||T(`Selección histórica de ${all.length-1} sistemas, ediciones y proyectos que usan Linux. El árbol general resume las ramas principales. Elige una familia para ver sus integrantes o abre el catálogo completo.`,`A historical selection of ${all.length-1} systems, editions and projects using Linux. The overview summarizes the main branches. Choose a family to see its members or open the full catalog.`)}</p>
  <p>${T('Lee el árbol de izquierda a derecha. Las líneas desde Linux indican el núcleo compartido. Las demás señalan una base, una derivación o una continuidad histórica. La posición horizontal no mide el tiempo. Las fichas explican los cambios de base y los años de referencia, que pueden señalar el inicio del proyecto o una primera edición.','Read the tree from left to right. Lines from Linux indicate a shared kernel. Other lines represent a base, a derivative or historical continuity. Horizontal position does not measure time. Profiles explain changes of base and reference years, which can mark the start of a project or a first release.')}</p>
  <p>${T('«Otras ramas» agrupa sistemas de orígenes diferentes. Las etiquetas de actividad se refieren al proyecto o a la edición, no al soporte de versiones individuales. La selección llega hasta diciembre de 2026. Cada ficha incluye una referencia.','“Other branches” groups systems of different origins. Activity labels refer to the project or edition, not support for individual releases. The selection runs through December 2026. Each profile includes a reference.')}</p>
  <h3>${T('Bibliografía y documentación','References and documentation')}</h3><div class="refs">${refs.map(r=>link(...r)).join('')}</div>
@@ -408,7 +411,17 @@ document.addEventListener('click',e=>{
  if(extendedActions(a,id,b))return;
  switch(a){
  case 'theme': dark=!dark;setPref('theme',dark?'dark':'light');render();break;
- case 'lang':if(!slots.has(id))break;lang=id;setPref('lang',lang);render();break;
+ case 'lang':{
+  if(!slots.has(id))break;
+  lang=id;
+  setPref('lang',lang);
+  const url=new URL(location.href);
+  if(url.searchParams.has('lang')){
+   url.searchParams.set('lang',lang);
+   try{history.replaceState(history.state,'',url)}catch{} // Some local file viewers disable history writes.
+  }
+  render();break;
+ }
  case 'language':case 'families': b.nextElementSibling.hidden=!b.nextElementSibling.hidden;break;
  case 'tab':if(PHASE>=4&&id==='tree'&&page==='tree'&&$('.welcome')){studio.change('welcome');break}navigate(id);break;
  case 'overview':if(PHASE>=4 && ['windows','mac','ios'].includes(id))openLayer('overview',id);break;

@@ -6,7 +6,7 @@
 
 ## Español
 
-Explora la historia de Linux desde sus raíces en Unix y GNU hasta sus ramas para escritorio, servidores y dispositivos móviles. El selector de idioma conserva la vista y la selección. Puedes usar el atlas en español, inglés, francés, catalán, japonés y kichwa unificado del Ecuador. La traducción al kichwa está abierta a revisión lingüística.
+Explora la historia de Linux desde sus raíces en Unix y GNU hasta sus ramas para escritorio, servidores y dispositivos móviles. El selector de idioma conserva la vista y la selección. Puedes usar el atlas en español, inglés, francés, catalán, japonés y kichwa unificado del Ecuador. [Abrir en kichwa](https://andresrubiop.github.io/linux-atlas/?lang=qu-EC). La [revisión editorial](KICHWA.md) incluye vocabulario y fuentes. Queda pendiente la validación por hablantes.
 
 - Arrastra el **holograma de Tux** en la portada para girarlo. También puedes girar los emblemas de las fichas. Si cierras la introducción, pulsa **Linux Atlas** para verla de nuevo.
 - En [**Genealogía 3D**](https://andresrubiop.github.io/linux-atlas/#linux-3d), elige Linux, Windows, macOS, Android o iOS. Arrastra para girar, mantén Mayús al arrastrar para desplazar la vista y usa dos dedos para ampliar. Selecciona un nodo en el árbol o en la lista y pulsa **Ver ficha**. El selector **2D** conserva el sistema.
@@ -38,7 +38,7 @@ Para usarlo sin conexión, guarda `index.html` y ábrelo en un navegador. No req
 
 ## English
 
-Explore Linux history from its Unix and GNU roots to desktop, server and mobile branches. The language menu preserves your current view and selection. The atlas is available in Spanish, English, French, Catalan, Japanese and Ecuadorian Unified Kichwa. The Kichwa translation is open for linguistic review.
+Explore Linux history from its Unix and GNU roots to desktop, server and mobile branches. The language menu preserves your current view and selection. The atlas is available in Spanish, English, French, Catalan, Japanese and Ecuadorian Unified Kichwa. [Open in Kichwa](https://andresrubiop.github.io/linux-atlas/?lang=qu-EC). The [editorial review](KICHWA.md) documents terminology and sources. Speaker validation is pending.
 
 - Drag the **Tux hologram** on the welcome screen to rotate it. The emblems on profiles rotate too. Select **Linux Atlas** to reopen the introduction.
 - In [**3D Genealogy**](https://andresrubiop.github.io/linux-atlas/#linux-3d), choose Linux, Windows, macOS, Android or iOS. Drag to orbit, Shift-drag to pan and pinch to zoom. Select a node on the tree or in the list and choose **View profile**. Switching to **2D** keeps your chosen system.

@@ -251,6 +251,7 @@ async function verify() {
       return problems;
     });
     assert.deepEqual(badProfiles, []);
+    await require('./kichwa-check.cjs')(page);
     assert.deepEqual([...new Set(errors)], []);
     if (!remote) assert.deepEqual(requests, []);
     console.log('Verified interactive views, the release browser, six languages, 456 catalog entries, editions and their sources, seven widths and Japanese SVG/PNG exports.');

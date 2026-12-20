@@ -24,7 +24,7 @@ function releaseIntro(id){
  const describe=k=>T(platforms[k][3],platforms[k][4]);
  return id==='windows'?describe('win1')+' '+describe('wsl'):describe(id)+' '+describe('darwin');
 }
-const mobileLabel=()=>L('Móvil','Mobile','Mobile','Mòbil','モバイル','Kuyurina');
+const mobileLabel=()=>L('Móvil','Mobile','Mobile','Mòbil','モバイル','Apana hillay');
 const externalShot=row=>row.external?.startsWith('www.linuxmint.com/')?
  link(esc(row.external),L('Ver captura oficial','View official screenshot','Voir la capture officielle','Veure la captura oficial','公式の画面を見る','Kikin shuyuta rikuy')):
  row.external?link(esc(row.external),L('Ver captura en Wikipedia','View screenshot on Wikipedia','Voir la capture sur Wikipédia','Veure la captura a la Viquipèdia','Wikipedia で画像を見る','Wikipediapi shuyuta rikuy')):'';

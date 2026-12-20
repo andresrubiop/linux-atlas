@@ -3,13 +3,13 @@ const L=(es,en,fr,ca,ja,qu)=>[es,en,fr,ca,ja,qu][slots.get(lang)+2];
 const wheelHint=()=>L('Zoom con Alt + rueda','Alt + scroll to zoom','Zoom avec Alt + molette','Zoom amb Alt + roda','Alt + ホイールで拡大・縮小','Alt + ruedawan hatunyachiy');
 const globeLabel=()=>L('Globo 3D','3D globe','Globe 3D','Globus 3D','3D地球儀','3D Allpa');
 const lineageLabel=()=>L('Linajes','Lineages','Lignées','Llinatges','系統比較','Ayllukuna');
-const exploreLabel=()=>L('Explorar','Explore','Explorer','Explora','探索','Maskay');
-const studioLabel=()=>L('Temas y arranque','Themes and startup','Thèmes et démarrage','Temes i inici','テーマと起動','Rikchaykunapash kallariypash');
+const exploreLabel=()=>L('Explorar','Explore','Explorer','Explora','探索','Rikuy');
+const studioLabel=()=>L('Temas y arranque','Themes and startup','Thèmes et démarrage','Temes i inici','テーマと起動','Tullpukuna, kallariypash');
 const experiences=()=>({
  globe:['earth',globeLabel(),Object.keys(regions).length+' '+T('países','countries')],
  terminal:['square-terminal','Terminal','~/atlas'],
  lineage:['git-compare',lineageLabel(),T('Comparar','Compare')],
- museum:['monitor',L('Escritorios','Desktops','Bureaux','Escriptoris','デスクトップ','Llamkana pampakuna'),L('Escritorio · servidor','Desktop · server','Bureau · serveur','Escriptori · servidor','デスクトップ・サーバー','Hampata · karak')],
+ museum:['monitor',L('Escritorios','Desktops','Bureaux','Escriptoris','デスクトップ','Patakukuna'),L('Escritorio · servidor','Desktop · server','Bureau · serveur','Escriptori · servidor','デスクトップ・サーバー','Pataku · karak')],
  releases:['list',releaseAtlas.title(),L('Historial por sistema','History by system','Historique par système','Historial per sistema','システム別履歴','Llikapa wiñaykawsay')],
  anatomy:['cpu',studio.anatomyLabel(),studio.selectedName()],
  finder:['sparkles',T('Recomendador','Distro finder'),T('Sistemas','Systems')],
@@ -37,7 +37,7 @@ function appearanceMenu(){
  const checked=dark?palette:'light';
  return `<h2>${studioLabel()}</h2><div class="allTools">
  ${Object.entries(labels).map(([id,label])=>action('palette:'+id,`<i style="--tone:${paletteColors[id]||'#ecf2f3'}"></i>${label}${id===checked?I('check'):''}`,'swatch'+active(id===checked))).join('')}</div>
- <label class="bootOption"><input type="checkbox" id="bootChoice" ${getPref('boot','0')==='1'?'checked':''}>${L('Mostrar el arranque al abrir el atlas','Show startup on launch','Afficher le démarrage à l’ouverture','Mostra l’arrencada en obrir','起動時に演出を表示','Kallarishpa rikuchiy')}</label>
+ <label class="bootOption"><input type="checkbox" id="bootChoice" ${getPref('boot','0')==='1'?'checked':''}>${L('Mostrar el arranque al abrir el atlas','Show startup on launch','Afficher le démarrage à l’ouverture','Mostra l’arrencada en obrir','起動時に演出を表示','Atlasta paskakpi kallariyta rikuchiy')}</label>
  ${action('previewBoot',I('play',15)+L('Vista previa','Preview','Aperçu','Previsualitza','プレビュー','Ñawpa rikuy'),'btn')}`;
 }
 function bootScreen(){
@@ -90,7 +90,7 @@ function lineagePanel(){
  const route=ids=>ids.map(id=>action('profile:'+id,logo(id,28)+`<span>${esc(S[id].name)}</span><small>${S[id].year}</small>`,'pathNode')).join('');
  return `<section class="panel ancestry">
  <div class="pairPicks">${pairIDs.map((id,i)=>`<label>${logo(id,32)}<select class="picker" data-pair="${i}" aria-label="${lineageLabel()} ${i+1}">${options.map(o=>`<option value="${o.id}" ${o.id===id?'selected':''} ${o.id===pairIDs[1-i]?'disabled':''}>${esc(o.name)} · ${o.year}</option>`).join('')}</select></label>`).join('')}</div>
- <h2>${L('Último antepasado común','Last common ancestor','Dernier ancêtre commun','Darrer avantpassat comú','直近の共通祖先','Tukuri shuklla sapika')} · ${esc(S[common].name)}</h2>
+ <h2>${L('Último antepasado común','Last common ancestor','Dernier ancêtre commun','Darrer avantpassat comú','直近の共通祖先','Ishkantinpa puchukay sapi')} · ${esc(S[common].name)}</h2>
  <div class="trunk">${route(shared)}</div>
  <div class="forked">${branches.map((ids,i)=>`<div style="--route:${families[S[pairIDs[i]].f]?.[1]||'var(--blue)'}">${route(ids.slice(shared.length))||chip(common)}
  ${action('focus:'+pairIDs[i],I('git-branch',15)+T('Linaje','Lineage'),'btn')}</div>`).join('')}</div></section>`;
@@ -109,7 +109,7 @@ function updateMiniMap(plane){
  if(!map){
   map=document.createElement('button');
   map.className='miniMap';
-  map.setAttribute('aria-label',L('Centrar el árbol','Center tree','Centrer l’arbre','Centra l’arbre','ツリーを中央へ','Chawpipi churay'));
+  map.setAttribute('aria-label',L('Centrar el árbol','Center tree','Centrer l’arbre','Centra l’arbre','ツリーを中央へ','Yurata chawpipi churay'));
   const nodes=$$('.node',plane).map(el=>`<circle cx="${parseFloat(el.style.left)*10}" cy="${parseFloat(el.style.top)*7}" r="17" fill="${el.style.getPropertyValue('--tint')}"/>`);
   map.innerHTML=`<svg viewBox="0 0 1000 700" fill="none" aria-hidden="true">${$('.lines',plane).innerHTML.replaceAll('data-branch=','data-mini=').replaceAll('traced','')}${nodes.join('')}<rect/></svg>`;
   map.onclick=e=>{
@@ -157,11 +157,11 @@ function commandOutput(raw){
   if(cmd==='tree')return `<p>${esc(o.name)} · ${kids(o.id).length} ${T('Ramas directas','Direct branches')}</p><div class="chips">${kids(o.id).map(k=>chip(k.id)).join('')}</div>${action('focus:'+o.id,I('list-tree')+T('Ramas','Branches'),'btn')}`;
  }
  const results=args.length?all.filter(item=>norm(item.name).includes(norm(args.join(' ')))).slice(0,5):[];
- return `<p class="cmdError">${L('Revisa el comando o el nombre. Prueba con','Check the command or name. Try','Vérifiez la commande ou le nom. Essayez','Revisa l’ordre o el nom. Prova','コマンドまたは名前を確認してください','Kamachitash shutitash rikuy')} <b>help</b></p>${results.map(d=>chip(d.id)).join('')}`;
+ return `<p class="cmdError">${L('Revisa el comando o el nombre. Prueba con','Check the command or name. Try','Vérifiez la commande ou le nom. Essayez','Revisa l’ordre o el nom. Prova','コマンドまたは名前を確認してください','Kamachiyta uta shutita rikuy. Kaywan malliy')} <b>help</b></p>${results.map(d=>chip(d.id)).join('')}`;
 }
 const commandBlock=raw=>`<section><div>${promptLabel} ${esc(raw)}</div>${commandOutput(raw)}</section>`;
 function terminalPage(){
- const subtitle=L('Simulador del atlas. Solo consulta el catálogo local.','Atlas simulator. Queries only the local catalog.','Simulateur limité au catalogue local.','Simulador que només consulta el catàleg local.','ローカルのカタログだけを検索するシミュレーターです。','Kay rikuchika kay antanikikpi killkashkallata maskan.');
+ const subtitle=L('Simulador del atlas. Solo consulta el catálogo local.','Atlas simulator. Queries only the local catalog.','Simulateur limité au catalogue local.','Simulador que només consulta el catàleg local.','ローカルのカタログだけを検索するシミュレーターです。','Atlaspa yachana terminal. Antanikichikpi wakaychishka shutikunallata maskan.');
  const labels=[T('Resumen','Overview'),T('Ficha','Profile'),T('Linaje','Lineage'),T('Comparar','Compare'),T('Ramas','Branches'),L('Ayuda','Help','Aide','Ajuda','使い方','Yanapay'),L('Limpiar','Clear','Effacer','Neteja','消去','Pichay')];
  return heading('Terminal',subtitle,experienceLink('appearance'))+`<div class="consoleGrid">
   <section class="panel shellPanel">
@@ -169,7 +169,7 @@ function terminalPage(){
    <div id="cmdOutput" role="log" tabindex="0">${sessionLines.map(commandBlock).join('')}</div>
    <form id="shellForm"><label for="cmdLine">${promptLabel}</label><input id="cmdLine" maxlength="128" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="help"><button aria-label="Enter">${I('arrow-right')}</button></form>
   </section>
-  <section class="panel commandGuide"><h2>${L('Comandos','Commands','Commandes','Ordres','コマンド','Kamachikuna')}</h2>
+  <section class="panel commandGuide"><h2>${L('Comandos','Commands','Commandes','Ordres','コマンド','Kamachiykuna')}</h2>
    ${exampleCommands.map((c,i)=>`<button data-example="${i}"><small>${labels[i]}</small>${c} ${I('chevron-right',15)}</button>`).join('')}
   </section></div>`;
 }
@@ -204,15 +204,15 @@ document.addEventListener('keydown',e=>{
 // Ubuntu Desktop requirements at specific releases, independent of the desktop exhibits.
 function hardwareHistory(){
  const rows=[['12.04 LTS · 2012','512 MB',.5,5],['14.04 LTS · 2014','1 GB',1,5],['18.04 LTS · 2019*','4 GB',4,25],['26.04 LTS · 2026','6 GB',6,25]];
- const title=L('Requisitos de Ubuntu Desktop','Ubuntu Desktop requirements','Configuration requise pour Ubuntu Desktop','Requisits de l’Ubuntu Desktop','Ubuntu Desktop のシステム要件','Ubuntu Desktop mutsushkakuna');
+ const title=L('Requisitos de Ubuntu Desktop','Ubuntu Desktop requirements','Configuration requise pour Ubuntu Desktop','Requisits de l’Ubuntu Desktop','Ubuntu Desktop のシステム要件','Ubuntu Desktoppa mutsurishkakuna');
  const note=L('Cifras orientativas para 64 bits. *En 2019, Ubuntu revisó la recomendación de 18.04 de 2 a 4 GB de RAM.',
  'Figures for 64-bit computers. *In 2019, Ubuntu revised its 18.04 RAM recommendation from 2 to 4 GB.',
  'Valeurs indicatives pour 64 bits. *En 2019, Ubuntu a relevé la recommandation de mémoire pour la 18.04 de 2 à 4 Go.',
  'Valors orientatius per a 64 bits. *El 2019, Ubuntu va revisar la recomanació de RAM de la 18.04 de 2 a 4 GB.',
  '64ビット版の目安です。*2019年に Ubuntu 18.04 の推奨メモリが 2 GB から 4 GB に変わりました。',
- '64 bits antanikikpak. *2019 watapi, Ubuntu 18.04 RAM mutsushkata 2 GB manta 4 GB kama tikrachirka.');
+ '64 bits antanikichikpak tupukuna. *2019 watapi Ubuntu 18.04pak mutsurishka RAMta 2 GBmanta 4 GBkama yaparkakuna.');
  return `<section class="panel hardwareHistory"><h2>${title}</h2>
- <table><thead><tr><th>Ubuntu</th><th>RAM</th><th>${L('Disco','Disk','Disque','Disc','ディスク','Muyu')}</th></tr></thead>
+ <table><thead><tr><th>Ubuntu</th><th>RAM</th><th>${L('Disco','Disk','Disque','Disc','ディスク','Disco')}</th></tr></thead>
  <tbody>${rows.map(([v,ram,n,disk])=>`<tr><th scope="row">${v}</th>
  <td style="--level:${100*n/6}%">${ram}</td><td style="--level:${100*disk/25}%">${disk} GB</td></tr>`).join('')}</tbody></table>
  <p>${note}</p><div class="chips">${link('www.omgubuntu.co.uk/2026/04/ubuntu-2604-system-requriments','OMG! Ubuntu!')} ${link('documentation.ubuntu.com/release-notes/26.04/','Ubuntu 26.04 LTS')}</div></section>`;

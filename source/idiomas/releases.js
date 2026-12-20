@@ -6,18 +6,18 @@ const releaseAtlas = (() => {
  const allLabel = () => L('Todos los tipos','All types','Tous les types','Tots els tipus','すべての種類','Tukuy layakuna');
  const title = () => L('Versiones','Releases','Versions','Versions','リリース','Rikchaykuna');
  const category = id => ({
-  desktop:L('Escritorio','Desktop','Bureau','Escriptori','デスクトップ','Hampata'),
+  desktop:L('Escritorio','Desktop','Bureau','Escriptori','デスクトップ','Pataku'),
   server:L('Servidor','Server','Serveur','Servidor','サーバー','Karak'),
   mobile:mobileLabel(),
-  other:L('Otras','Other','Autres','Altres','その他','Shukkuna'),
+  other:L('Otras','Other','Autres','Altres','その他','Shuktakkuna'),
   unknown:L('Sin clasificar','Unclassified','Non classé','Sense classificar','未分類','Mana rakishka')
  })[id];
  const kindLabel = id => ({
   setup:L('Configuración documentada','Documented setup','Configuration documentée','Configuració documentada','文書化された構成','Killkashka allichiy'),
-  series:L('Serie','Series','Série','Sèrie','系列','Tanta'),
+  series:L('Serie','Series','Série','Sèrie','系列','Rikchay tantachishka'),
   snapshot:L('Imagen fechada','Dated image','Image datée','Imatge datada','日付付きイメージ','Punchayuk shuyu'),
   point:L('Actualización puntual','Point release','Version intermédiaire','Actualització puntual','ポイントリリース','Rikchaypa mushukyachiy'),
-  release:L('Lanzamiento','Release','Publication','Llançament','リリース','Llukshishka')
+  release:L('Lanzamiento','Release','Publication','Llançament','リリース','Llukshishka rikchay')
  })[id];
 
  // Base releases and point releases are different keys. Only verified aliases share a key.
@@ -137,14 +137,20 @@ const releaseAtlas = (() => {
  }
  const formatted=n=>new Intl.NumberFormat(lang).format(n);
  const selectedSystem=()=>releaseSystems[state.system];
+ // The browser's generic Quechua fallback can return Spanish months for Ecuador.
+ const kichwaMonths=['kamay','panchiy','pawkar','ayriwa','aymuray','inti','purun','chakmay','kuya','yaku','ayar','kapak'];
  function rowDate(row,day=row.date || row.imageDate) {
+  if(lang==='qu-EC'&&day){
+   const [year,month,date]=day.split('-');
+   if(date&&kichwaMonths[+month-1])return [+date,kichwaMonths[+month-1],year].join(' ');
+  }
   const opts={year:'numeric',month:'short',day:'numeric',timeZone:'UTC'};
   return day ? new Intl.DateTimeFormat(lang,opts).format(new Date(day+'T00:00:00Z')) : row.year || '';
  }
  function hasCapture(row){
   return row.editions.some(e=>(!state.types.size||state.types.has(e.type)) && editionAtlas.photoFor(e));
  }
- const updateText=()=>L('Actualizaciones y compilaciones','Updates and builds','Mises à jour et builds','Actualitzacions i compilacions','更新とビルド','Mushukyachiykuna');
+ const updateText=()=>L('Actualizaciones y compilaciones','Updates and builds','Mises à jour et builds','Actualitzacions i compilacions','更新とビルド','Mushukyachiykuna, hatarichishkakunapash');
  function hasExternal(row){
   return !!row.external||row.editions.some(e=>e.external&&(!state.types.size||state.types.has(e.type)));
  }
@@ -176,7 +182,7 @@ const releaseAtlas = (() => {
   const source=records(state.system);
   const updates=source.filter(row=>row.base).length;
   const external=source.filter(row=>hasExternal(row)&&(!state.types.size||[...state.types].some(t=>row.types.has(t)))).length;
-  const webLabel=L('Captura externa','External screenshot','Capture externe','Captura externa','外部の画像','Hawa shuyu');
+  const webLabel=L('Captura externa','External screenshot','Capture externe','Captura externa','外部の画像','Kancha shuyu');
   const captures=source.filter(hasCapture).length;
   const photoLabel=L('Con captura','With screenshot','Avec capture','Amb captura','画像あり','Shuyuyuk');
   const totals = {};
@@ -223,7 +229,7 @@ const releaseAtlas = (() => {
  function contextLinks(){
   const o=selectedSystem();
   const refs=Object.entries({...RELEASE_ARCHIVE.indexes[o.id],...RELEASE_INDEX.indexes[o.id]});
-  const heading=L('Archivos consultados','Indexes consulted','Archives consultées','Arxius consultats','参照した公開履歴','Maskashka wakaychikkuna');
+  const heading=L('Archivos consultados','Indexes consulted','Archives consultées','Arxius consultats','参照した公開履歴','Rikushka willay wakaychikuna');
   if(!refs.length) return `<div class="rel-index-links rel-ref">
    ${o.url?link(esc(o.url),T('Referencia','Reference')):''}
    ${o.ref&&o.ref!==o.url?link(esc(o.ref),L('Fuente complementaria','Supplementary source','Source complémentaire','Font complementària','補助資料','Yapashka pukyu')):''}
@@ -260,13 +266,13 @@ const releaseAtlas = (() => {
    $('button',figure).focus({preventScroll:true});
   }catch{
    button.disabled=false;
-   status.textContent=L('No se pudo cargar. Prueba el enlace oficial.','Could not load. Try the official link.','Échec du chargement. Essayez le lien officiel.','No s’ha pogut carregar. Prova l’enllaç oficial.','読み込めません。公式リンクをお試しください。','Mana apamuy usharirkachu. Kikin tinkita rikuy.');
+   status.textContent=L('No se pudo cargar. Prueba el enlace oficial.','Could not load. Try the official link.','Échec du chargement. Essayez le lien officiel.','No s’ha pogut carregar. Prova l’enllaç oficial.','読み込めません。公式リンクをお試しください。','Mana apamuyta usharkachu. Kikin tinkiyta rikuy.');
   }
  });
  function photo(edition,row){
   const capture = edition && editionAtlas.photoFor(edition);
   if (capture) {
-   const label=L('Captura de esta edición','Screenshot of this edition','Capture de cette édition','Captura d’aquesta edició','この版のスクリーンショット','Kay rikchaypa shuyu');
+   const label=L('Captura de esta edición','Screenshot of this edition','Capture de cette édition','Captura d’aquesta edició','この版のスクリーンショット','Kay layapa shuyu');
    return `<figure class="rel-capture">${editionAtlas.captureButton(capture)}
     <figcaption>${label} · ${link(capture.url,esc(capture.credit))}</figcaption></figure>`;
   }
@@ -276,7 +282,7 @@ const releaseAtlas = (() => {
   const search=L('Buscar en Wikimedia Commons','Search Wikimedia Commons','Chercher sur Wikimedia Commons','Cerca a Wikimedia Commons','ウィキメディア・コモンズで検索','Wikimedia Commonspi maskay');
   const term=[selectedSystem().name,'"'+row.key+'"',edition?.environment||edition?.edition||'', 'screenshot'].join(' ');
   const dest='commons.wikimedia.org/wiki/Special:MediaSearch?type=image&amp;search='+encodeURIComponent(term);
-  return `<div class="rel-no-photo">${I('monitor',16)} ${L('Sin captura en el atlas para esta versión y edición.','No screenshot in the atlas for this release and edition.','Aucune capture dans l’atlas pour cette version et cette édition.','Cap captura a l’atles per a aquesta versió i edició.','このリリースと版の画像は未収録です。','Kay rikchaypa shuyu atlaspi mana tiyan.')} ${link(dest,search)}</div>`;
+  return `<div class="rel-no-photo">${I('monitor',16)} ${L('Sin captura en el atlas para esta versión y edición.','No screenshot in the atlas for this release and edition.','Aucune capture dans l’atlas pour cette version et cette édition.','Cap captura a l’atles per a aquesta versió i edició.','このリリースと版の画像は未収録です。','Kay rikchaypa kay layapa shuyuka atlaspi mana tiyanchu.')} ${link(dest,search)}</div>`;
  }
  function releaseInfo(system,row) {
   const note=RELEASE_NOTES[system]?.[row.key];
@@ -302,11 +308,11 @@ const releaseAtlas = (() => {
    [L('Año documentado','Recorded year','Année documentée','Any documentat','記録年','Killkashka wata'),!exactDate&&!row.imageDate&&row.year],
    [L('Nombre en clave','Codename','Nom de code','Nom en clau','コードネーム','Pakashka shuti'),row.codename],
    [L('Tipo de registro','Record type','Type de fiche','Tipus de registre','収録区分','Killkashka laya'),kindLabel(row.kind)],
-   [L('Núcleo de publicación','Release kernel','Noyau de la version','Nucli de la versió','公開時のカーネル','Llukshishka shunku'),values.kernel],
+   [L('Núcleo de publicación','Release kernel','Noyau de la version','Nucli de la versió','公開時のカーネル','Llukshikpi charishka shunku'),values.kernel],
    [L('Nivel de API','API level','Niveau d’API','Nivell d’API','API レベル','API pata'),values.api],
-   [L('Edición','Edition','Édition','Edició','エディション','Rikchay'),selected?.edition!==row.codename&&selected?.edition!==selected?.environment?selected?.edition:null],
-   [L('Entorno o interfaz','Environment or interface','Bureau ou interface','Entorn o interfície','環境・インターフェース','Hampata uta tinkichik'),selected?editionAtlas.envName(selected):values.desktop||row.desktops?.join(' · ')],
-   [L('Arquitecturas documentadas','Documented architectures','Architectures documentées','Arquitectures documentades','収録アーキテクチャ','Killkashka ruraykuna'),row.architectures?.join(' · ')]
+   [L('Edición','Edition','Édition','Edició','エディション','Laya'),selected?.edition!==row.codename&&selected?.edition!==selected?.environment?selected?.edition:null],
+   [L('Entorno o interfaz','Environment or interface','Bureau ou interface','Entorn o interfície','環境・インターフェース','Pataku uta tinkichik'),selected?editionAtlas.envName(selected):values.desktop||row.desktops?.join(' · ')],
+   [L('Arquitecturas documentadas','Documented architectures','Architectures documentées','Arquitectures documentades','収録アーキテクチャ','Killkashka CPU layakuna'),row.architectures?.join(' · ')]
   ];
   return `<dl class="rel-facts">${facts.filter(([,value])=>value).map(([label,value])=>
    `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>`;
@@ -314,7 +320,7 @@ const releaseAtlas = (() => {
  function updateDetails(update) {
   if(!update)return '';
   const heading=L('Cambios documentados','Documented changes','Changements documentés','Canvis documentats','収録された変更点','Killkashka tikraykuna');
-  const method=L('Incidencias distintas por sección de las notas oficiales.','Distinct issues per section of the official release notes.','Incidents distincts par section des notes officielles.','Incidències diferents per secció de les notes oficials.','公式リリースノートの各項目で重複を除いた件数です。','Kikin killkaypa sapan rakipi chikan pantaykuna.');
+  const method=L('Incidencias distintas por sección de las notas oficiales.','Distinct issues per section of the official release notes.','Incidents distincts par section des notes officielles.','Incidències diferents per secció de les notes oficials.','公式リリースノートの各項目で重複を除いた件数です。','Kikin killkakunapa sapan rakipi chikan chikan pantaykuna.');
   const examples=L('Algunos paquetes con cambios','Selected packages with changes','Exemples de paquets modifiés','Alguns paquets amb canvis','変更されたパッケージの例','Wakin tikrashka kipikuna');
   const notes=L('Notas oficiales de esta versión','Official notes for this release','Notes officielles de cette version','Notes oficials d’aquesta versió','この版の公式リリースノート','Kay rikchaypa kikin killkay');
   const announcement=L('Anuncio de publicación','Release announcement','Annonce de publication','Anunci del llançament','リリース告知','Llukshishkapa willay');
@@ -328,7 +334,7 @@ const releaseAtlas = (() => {
    desktop:category('desktop'),
    server:L('Servidor y nube','Server and cloud','Serveur et cloud','Servidor i núvol','サーバーとクラウド','Karakwan puyu'),
    platform:L('Sistema base','Base system','Système de base','Sistema base','基本システム','Sapi llika'),
-   hardware:L('Núcleo y hardware','Kernel and hardware','Noyau et matériel','Nucli i maquinari','カーネルとハードウェア','Shunku hillaypash'),
+   hardware:L('Núcleo y hardware','Kernel and hardware','Noyau et matériel','Nucli i maquinari','カーネルとハードウェア','Shunku, hillaykunapash'),
    otherChanges:L('Otros cambios','Other changes','Autres changements','Altres canvis','その他の変更','Shuk tikraykuna')
   };
   const counts=Object.keys(areas).filter(id=>update.counts?.[id]);
@@ -349,11 +355,11 @@ const releaseAtlas = (() => {
   const {items,selected}=chooseEdition(row);
   const info=releaseInfo(system.id,row);
   const update=RELEASE_UPDATES[system.id]?.[row.key];
-  const more=L('Elegir edición de esta versión','Choose an edition of this release','Choisir une édition de cette version','Tria una edició d’aquesta versió','このリリースの版を選択','Kay rikchaypa rakinata akllay');
+  const more=L('Elegir edición de esta versión','Choose an edition of this release','Choisir une édition de cette version','Tria una edició d’aquesta versió','このリリースの版を選択','Kay rikchaypa layata akllay');
   const notesTitle=L('Novedades de esta versión','What changed in this release','Nouveautés de cette version','Novetats d’aquesta versió','このリリースの変更点','Kay rikchaypa mushukkuna');
   const sourceLabel=L('Fuente de la versión','Release source','Source de la version','Font de la versió','リリースの出典','Rikchaypa pukyu');
   const technicalSource=L('Fuente de los datos técnicos','Technical data source','Source des données techniques','Font de les dades tècniques','技術情報の出典','Hillay willaypa pukyu');
-  const noNotes=L('Notas de versión pendientes de documentar.','Release notes are awaiting documentation.','Notes de version à documenter.','Notes de versió pendents de documentar.','リリースノートは未収録です。','Rikchaypa killkay chayrak mana tiyan.');
+  const noNotes=L('Notas de versión pendientes de documentar.','Release notes are awaiting documentation.','Notes de version à documenter.','Notes de versió pendents de documentar.','リリースノートは未収録です。','Kay rikchaypa willaykuna manarak killkashkachu.');
   const cardLabel=L('Ficha de versión','Release profile','Fiche de version','Fitxa de versió','リリース詳細','Rikchaypa willay');
   const systemLabel=L('Ficha general del sistema','System overview','Fiche générale du système','Fitxa general del sistema','システム概要','Llikapa tukuy willay');
   const back=L('Volver a la lista','Back to the list','Retour à la liste','Torna a la llista','リリース一覧に戻る','Rikchaykunaman kutiy');
@@ -393,10 +399,10 @@ const releaseAtlas = (() => {
    </details>`:''}
    ${system.id!=='linux'&&!official(selected)&&(!selected||!editionAtlas.photoFor(selected))?photo(selected,row):''}
    ${selected?editionAtlas.requirements(selected):!row.base&&system.id!=='linux'?`<p class="rel-summary">
-    ${L('Requisitos de esta versión pendientes de documentar.','Requirements for this release are awaiting documentation.','Configuration requise pour cette version à documenter.','Requisits d’aquesta versió pendents de documentar.','この版の動作要件は未収録です。','Kay rikchaypa mutsurishkakuna chayrak mana killkarinchu.')}</p>`:''}
+    ${L('Requisitos de esta versión pendientes de documentar.','Requirements for this release are awaiting documentation.','Configuration requise pour cette version à documenter.','Requisits d’aquesta versió pendents de documentar.','この版の動作要件は未収録です。','Kay rikchaypa mutsurishkakuna manarak killkashkachu.')}</p>`:''}
    <div class="rel-ref rel-secondary">
     ${selected?screenPair.button(selected):''}
-    ${selected?action('museumEdition:'+exactId,I('monitor',16)+L('Ver en Desktop Time Machine','View in Desktop Time Machine','Voir dans le musée des bureaux','Mostra a la màquina del temps dels escriptoris','デスクトップのタイムマシンで開く','Hampata pacha purinapi rikuy'),'btn'):''}
+    ${selected?action('museumEdition:'+exactId,I('monitor',16)+L('Ver en Desktop Time Machine','View in Desktop Time Machine','Voir dans le musée des bureaux','Mostra a la màquina del temps dels escriptoris','デスクトップのタイムマシンで開く','Patakukunapa pacha ñanpi rikuy'),'btn'):''}
     ${action(releaseProfile(system.id),I('external-link',15)+systemLabel,'btn')}
    </div>
    ${contextLinks()}
@@ -408,14 +414,14 @@ const releaseAtlas = (() => {
   const range=[system.year,system.end].filter(Boolean).join(' – ');
   const parent=releaseSystems[system.p];
   const info=RELEASE_ARCHIVE.projects[system.id];
-  const scope=L('Datos del proyecto','Project context','Données du projet','Dades del projecte','プロジェクトの概要','Ruraypa willay');
+  const scope=L('Datos del proyecto','Project context','Données du projet','Dades del projecte','プロジェクトの概要','Llamkaypa willaykuna');
   const facts=[
    [T('Registro','Record'),range],
    [T('Familia','Family'),releaseFamily(system.f)],
    [T('Origen','Origin'),parent?.name],
-   [L('Otros nombres','Other names','Autres noms','Altres noms','別名','Shuk shutikuna'),system.aka],
-   [L('Escritorios del proyecto','Project desktops','Bureaux du projet','Escriptoris del projecte','プロジェクトのデスクトップ','Ruraypa hampatakuna'),info?.desktops?.join(' · ')],
-   [L('Arquitecturas del proyecto','Project architectures','Architectures du projet','Arquitectures del projecte','プロジェクトのアーキテクチャ','Ruraypa ruraykuna'),info?.architectures?.join(' · ')]
+   [L('Otros nombres','Other names','Autres noms','Altres noms','別名','Shuktak shutikuna'),system.aka],
+   [L('Escritorios del proyecto','Project desktops','Bureaux du projet','Escriptoris del projecte','プロジェクトのデスクトップ','Llamkaypa patakukuna'),info?.desktops?.join(' · ')],
+   [L('Arquitecturas del proyecto','Project architectures','Architectures du projet','Arquitectures del projecte','プロジェクトのアーキテクチャ','Llamkaypa CPU layakuna'),info?.architectures?.join(' · ')]
   ];
   const content=`<dl class="rel-project-facts">${facts.filter(([,value])=>value).map(([label,value])=>
    `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>
@@ -427,7 +433,7 @@ const releaseAtlas = (() => {
   const system = selectedSystem();
   const hasHistory=records(state.system).length>0;
   const note=hasHistory?L('No hay versiones que coincidan con estos filtros.','No releases match these filters.','Aucune version ne correspond à ces filtres.','Cap versió coincideix amb aquests filtres.','条件に一致するリリースがありません。','Kay akllaywan rikchay mana taririnchu.') :
-   L('Historial de versiones pendiente de documentar.','Release history is awaiting documentation.','Historique des versions à documenter.','Historial de versions pendent de documentar.','リリース履歴は調査中です。','Rikchaykunapa killkay chayrak rurakun.');
+   L('Historial de versiones pendiente de documentar.','Release history is awaiting documentation.','Historique des versions à documenter.','Historial de versions pendent de documentar.','リリース履歴は調査中です。','Rikchaykunapa wiñaykawsay manarak killkashkachu.');
   const context=hasHistory?'':projectDetails(system);
   return `<article class="rel-empty" aria-labelledby="rel-project-title">
     <div class="rel-name">${logo(system.id,36)}<h2 id="rel-project-title">${esc(system.name)}</h2></div>
@@ -445,8 +451,8 @@ const releaseAtlas = (() => {
   const item=chooseEdition(current).selected;
   state.edition=item?EDITIONS.editions.indexOf(item):null;
   studio.updateLink();
-  const label=L('Lista de versiones','Release list','Liste des versions','Llista de versions','リリース一覧','Rikchaypa shutikuna');
-  const countLabel=rows.length===1?L('versión','release','version','versió','件','rikchay'):title().toLocaleLowerCase(lang);
+  const label=L('Lista de versiones','Release list','Liste des versions','Llista de versions','リリース一覧','Rikchaykunapa shutikuna');
+  const countLabel=(lang==='qu-EC'||rows.length===1)?L('versión','release','version','versió','件','rikchay'):title().toLocaleLowerCase(lang);
   const pagination=(rows.length>pageSize)?`<div class="rel-pages">
    <button type="button" data-rel-control="page" data-rel-value="-1" ${state.page===0?'disabled':''} aria-label="${T('Anterior','Previous')}">${I('chevron-left',18)}</button>
    <span>${state.page+1} / ${Math.ceil(rows.length/pageSize)}</span>
@@ -460,12 +466,12 @@ const releaseAtlas = (() => {
    ${detail(current)}</div>`;
  }
  function pageMarkup(){
-  const headingText=L('Visor de versiones','Release browser','Explorateur de versions','Visualitzador de versions','リリース一覧','Rikchaykuna rikuna');
+  const headingText=L('Visor de versiones','Release browser','Explorateur de versions','Visualitzador de versions','リリース一覧','Rikchaykunata rikuna');
   const description=L('Consulta lanzamientos, actualizaciones puntuales e imágenes fechadas por sistema.','Browse releases, point updates and dated images by system.','Parcourez les versions, les mises à jour et les images datées par système.','Consulta llançaments, actualitzacions puntuals i imatges datades per sistema.','システムごとにリリース、ポイント更新、日付付きイメージを確認できます。','Sapan llikapa rikchaykunata, mushukyachiykunata, punchayuk shuyukunata rikuy.');
-  const terms=L('Buscar versión, año o entorno','Find a release, year or desktop','Chercher une version, une année ou un bureau','Cerca una versió, any o escriptori','版・年・デスクトップを検索','Rikchayta, watata uta hampatata mashkay');
-  const coverage=L('Índice de fuentes consultadas hasta','Sources indexed through','Sources indexées jusqu’au','Fonts indexades fins al','資料の確認日','Pukyukuna rikushka pacha');
+  const terms=L('Buscar versión, año o entorno','Find a release, year or desktop','Chercher une version, une année ou un bureau','Cerca una versió, any o escriptori','版・年・デスクトップを検索','Rikchayta, watata uta patakuta maskay');
+  const coverage=L('Índice de fuentes consultadas hasta','Sources indexed through','Sources indexées jusqu’au','Fonts indexades fins al','資料の確認日','Pukyukunata kay punchakama rikushkanchik');
   return heading(headingText,description,studio.back()+(state.system==='linux'?action('tab:kernel',I('cpu',16)+coreMenu(),'btn'):
-    action('editions:'+state.system,I('monitor',16)+'Desktop Time Machine','btn')))+
+    action('editions:'+state.system,I('monitor',16)+(lang==='qu-EC'?experiences().museum[1]:'Desktop Time Machine'),'btn')))+
     platformRail(state.system)+`<section class="panel rel-browser"><div class="rel-controls">${familySelector()}${selector()}
     <label class="rel-field"><span>${terms}</span><input type="search" id="rel-query" value="${esc(state.query)}" autocomplete="off"></label>
     </div><div id="rel-filters">${filters()}</div><div id="rel-results">${resultPanel()}</div>
