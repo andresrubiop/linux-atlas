@@ -2,17 +2,6 @@
 .platform-rail button{display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(124deg,var(--soft),var(--paper));color:var(--muted);border:1px solid var(--line);border-radius:3px 12px;padding:11px 3px;font:680 15px var(--display)}
 .platform-rail button:is(:hover,[aria-pressed=true]){color:var(--blue);border-color:var(--edge);background:linear-gradient(120deg,var(--pale),var(--soft));box-shadow:inset 0 -2px var(--blue)}
 .platform-links{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.ed-aqua{background:linear-gradient(143deg,#071a50,#3fa6fc 42%,#d5ecff 45%,#2c66c5 76%)}
-.ed-aqua .ed-panel,.ed-aqua .ed-window-head{background:#f2f4ffdb;color:#29313b}
-.ed-aqua .ed-files{border-radius:9px;overflow:hidden;box-shadow:0 12px 30px #00285b77}
-.ed-win{background:linear-gradient(120deg,#04226b,#0ea0eb 75%,#002397)}
-.ed-win .ed-panel{inset:auto 0 0}
-.ed-classic{background:#008080}
-.ed-classic .ed-panel,.ed-classic .ed-files{background:#c0c0c0;color:black;border:3px outset #eee}
-.ed-classic .ed-window-head{background:#000080;border-radius:0}
-.ed-illustration[data-os=ios] .ed-phone{background:linear-gradient(145deg,#0e296c,#9742c9,#ed8242)}
-.ed-illustration[data-os=windows] .ed-phone{background:#050513;border-radius:2px}
-.ed-illustration[data-os=windows] .ed-apps svg{background:#145aaa;border-radius:0}
 .rel-filter [data-rel-control=updates]{margin-inline-start:auto}
 .rel-detail .rel-parent{display:flex;gap:8px;align-items:center;margin:12px 0;flex-wrap:wrap}
 .rel-parent button{border:1px solid var(--edge);border-radius:3px 10px;padding:7px 12px;color:var(--blue);background:var(--pale);font:650 14px var(--display)}

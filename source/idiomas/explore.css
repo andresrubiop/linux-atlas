@@ -134,15 +134,7 @@ dialog:is(.explore,.appearance) h2 {margin:0 25px 20px 0;font-size:21px}
 @media(max-width:1420px) and (min-width:901px), (max-width:560px){.exploreBtn span{display:none}}
 @media(min-width:1351px) and (max-width:1490px){.topbar .search{width:195px}}
 @media(min-width:1351px) and (max-width:1550px){.topbar{gap:1.25vw}.topbar nav{gap:1.1vw}}
-.hardwareHistory {margin-top:18px;padding:clamp(14px,2vw,26px)}
-.hardwareHistory h2 {font-size:18px}
-.hardwareHistory table {width:100%;table-layout:fixed;border-spacing:0 8px;font-size:14px}
-.hardwareHistory :is(th,td) {padding:10px 8px;text-align:left;color:var(--ink);font-weight:500}
-.hardwareHistory td {background:linear-gradient(90deg,var(--blue) var(--level),var(--line) var(--level)) left bottom / 96% 3px no-repeat}
-.hardwareHistory td:last-child {background-image:linear-gradient(90deg,#ffac5f var(--level),var(--line) var(--level))}
-.hardwareHistory :is(p,.chips) {font-size:13px;color:var(--muted);line-height:1.6}
-.hardwareHistory .chips {margin-top:14px;gap:15px}
-@media(max-width:550px){.hardwareHistory table{font-size:11px}.hardwareHistory :is(th,td){padding:8px 3px}}
+
 
 @media(max-width:680px) {
  .terminal .intro p {display:block;font-size:12px}

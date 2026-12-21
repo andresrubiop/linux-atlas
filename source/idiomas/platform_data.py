@@ -59,7 +59,7 @@ def integrate_platforms(index, data, photos):
                 edition['requirements'] = guide
             if row.get('external'):
                 assert row['external'].startswith('en.wikipedia.org/wiki/File:')
-                edition['external'] = row['external']
+                edition['external'] = row.pop('external')
             if system+'-'+key in photos:
                 edition['image'] = system+'-'+key
         for key, item in updates[system].items():

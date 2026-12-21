@@ -91,7 +91,7 @@ module.exports = async function checkExperiences(page) {
   assert.doesNotMatch(await requirements(), /6 GB/);
   await edPick('type', 'server').click();
   assert.match(await requirements(), /1\.5 GB/);
-  assert.equal(await page.locator('.ed-console').count(), 1);
+  assert.equal(await page.locator('.ed-console,.ed-stage,.ed-illustration').count(), 0);
   await edPick('type', 'other').click();
   await edSelect('edition', { label: 'Ubuntu Core 24' });
   assert.match(await requirements(), /512 MB/);

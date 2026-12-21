@@ -2086,7 +2086,7 @@
       "system": "a165",
       "release": "24.04 LTS",
       "edition": "Edubuntu",
-      "type": "other",
+      "type": "desktop",
       "view": "gnome",
       "environment": "GNOME",
       "kind": "flavor",

@@ -3,10 +3,10 @@ const screenPair=(()=>{
  const entries=EDITIONS.editions.filter(row=>row.image);
  const byImage=new Map(entries.map(row=>[row.image,row]));
  const systems=[...new Set(entries.map(row=>row.system))];
- const presets=['mint','ubuntu','debian','fedora','android'];
+ const presets=['mint','ubuntu','debian','fedora','xubuntu'];
  const systemName=id=>releaseSystems[id].name;
  const label=()=>L('Comparar capturas','Compare screenshots','Comparer les captures','Compara captures','画像を比較','Shuyukunata chimpapurachiy');
- const intro=()=>L('Elige dos capturas reales. Abre cada ficha para consultar su versión y sus requisitos.','Choose two actual screenshots. Open each profile for its release and requirements.','Choisissez deux captures réelles. Chaque fiche indique la version et les prérequis.','Tria dues captures reals. Obre cada fitxa per veure la versió i els requisits.','実際の画面を2枚選び、各詳細からバージョンと動作要件を確認できます。','Ishkay kikin shuyuta akllay. Sapan willayta paskashpa rikchayta, mutsurishkakunatapash rikuy.');
+ const intro=()=>L('Elige dos capturas de escritorio. Abre cada ficha para consultar su versión y sus requisitos.','Choose two desktop screenshots. Open each profile for its release and requirements.','Choisissez deux captures de bureau. Chaque fiche indique la version et les prérequis.','Tria dues captures de l’escriptori. Obre cada fitxa per veure la versió i els requisits.','デスクトップ画像を2枚選び、各詳細からバージョンと動作要件を確認できます。','Patakupa ishkay shuyuta akllay. Sapan willayta paskashpa rikchayta, mutsurishkakunatapash rikuy.');
  const side=()=>L('En paralelo','Side by side','Côte à côte','En paral·lel','並べる','Kuchulla');
  const overlay=()=>L('Deslizar','Slider','Curseur','Llisca','スライダー','Kuyuchiy');
  const swap=()=>L('Intercambiar','Swap','Inverser','Intercanvia','入れ替え','Kuskata tikrachiy');
@@ -129,6 +129,7 @@ const screenPair=(()=>{
   studio.updateLink();
   $('#shots').outerHTML=render();
   $('.intro [data-a^="releases:"]').dataset.a='releases:'+pair[0].system;
+  $('.intro .hw-link').dataset.a='hardware:'+pair[0].system;
   const focus=$(`[data-shot="${key}"][data-value="${value}"]`);
   (focus?.disabled?$(`[data-shot=image][data-value="${i}"]`):focus)?.focus({preventScroll:true});
  }

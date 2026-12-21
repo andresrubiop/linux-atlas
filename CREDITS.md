@@ -27,7 +27,17 @@ The atlas includes references in profiles and under **Sources and methodology**.
 - Kichwa.net. [Mushuk kichwa shimikuna, DINEIB](https://www.kichwa.net/mushuk-shimikuna-nuevas-palabras-kichwas/mushuk-kichwa-shimikuna-dineib/) y [Ciencias aplicadas](https://www.kichwa.net/mushuk-shimikuna-nuevas-palabras-kichwas/ciencias-aplicadas/).
 - [Criterios de la revisión editorial](KICHWA.md). Las equivalencias de informática adaptadas para el atlas están abiertas a revisión por hablantes.
 
+## Requisitos · Hardware requirements
+
+Las fichas enlazan las fuentes utilizadas para cada configuración. Las referencias históricas se mantienen en [hardware.py](source/idiomas/hardware.py) y [editions.json](source/idiomas/data/editions.json). El [informe](COBERTURA.md#evolución-de-requisitos) distingue versiones documentadas y series comparables.
+
+Each hardware profile links to its sources. The [coverage report](COBERTURA.md#evolución-de-requisitos) distinguishes documented releases from series with multiple observations.
+
 ## Capturas · Screenshots
+
+Se conservan los créditos de todo el archivo de origen. El [registro de revisión](source/idiomas/data/desktop-review.json) determina qué escritorios se publican en el atlas. Las pantallas de móvil, consolas e imágenes centradas en aplicaciones se excluyen del HTML.
+
+Credits cover the source archive. Only reviewed desktop screenshots are published in the atlas. The HTML excludes phone screens, consoles and application showcases.
 
 - [Ubuntu 8.04](https://commons.wikimedia.org/wiki/File:Ubuntu_8.04.png) · Various · GPL / [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/)
 - [Debian Etch](https://commons.wikimedia.org/wiki/File:DebianEtch.png) · Debian Project · GPL

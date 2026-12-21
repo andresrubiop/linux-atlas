@@ -80,6 +80,8 @@ if stage >= 4:
             assert not record.get('kernel') or record['components'].startswith('https://www.linuxmint.com/')
             target[version] = record
     known_ids.update(integrate_platforms(releases,edition_data,photos))
+    from hardware import integrate_hardware
+    integrate_hardware(releases, edition_data)
     keys = set()
     gallery = json.loads(extra('data/gallery.json'))
     for row in edition_data['editions']:
@@ -91,6 +93,9 @@ if stage >= 4:
         assert not row.get('requirements') or row['requirements'] in edition_data['requirements'], row
         photo = row.get('image')
         assert not photo or photo in photos or (photo.startswith('gallery:') and photo[8:] in gallery), row
+    from desktop_review import filter_desktops
+    photos = filter_desktops(root, json.loads(extra('data/desktop-review.json')),
+                             edition_data['editions'], gallery, photos)
     for photo in photos.values():
         photo['src'] = data(root/photo.pop('file'), 'image/webp')
     edition_script = 'const EDITIONS='+dumps(edition_data)+', EDITION_IMAGES='+dumps(photos).replace('<',r'\u003c')+';\n'
@@ -139,7 +144,7 @@ if stage >= 4:
             assert counts.keys() <= update_areas[system], entry
             assert all(type(value) is int and value > 0 for value in counts.values()), entry
     edition_script += 'const RELEASE_UPDATES=' + dumps(updates).replace('<', r'\u003c') + ';\n'
-    for module in ('explore', 'globe', 'museum', 'insights', 'ecosystems', 'editions', 'releases', 'screens'):
+    for module in ('explore', 'globe', 'museum', 'insights', 'ecosystems', 'editions', 'releases', 'screens', 'requirements'):
         scripts += '\n' + extra(module + '.js')
         styles += '\n' + extra(module + '.css')
     layer_art={key:extra('figure/'+key+'.svg') for key in ('hardware','kernel','libraries','services','interface','apps')}

@@ -18,7 +18,8 @@ module.exports=async function checkScreens(page){
   return failed;
  });
  assert.deepEqual(failures,[]);
- assert.ok(await page.locator('[data-shot=image]').first().locator('option').count()>=81);
+ assert.equal(await page.locator('[data-shot=image]').first().locator('option').count(),await page.evaluate(()=>EDITIONS.editions.filter(e=>e.system==='mint'&&e.image).length));
+ assert.equal(await page.locator('[data-shot=example][data-value=android]').count(),0);
  await page.locator('[data-shot=example][data-value=debian]').click();
  await choose(0,'debian-12-10-gnome');
  await choose(1,'debian-12-10-xfce');

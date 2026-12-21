@@ -10,6 +10,7 @@ const experiences=()=>({
  terminal:['square-terminal','Terminal','~/atlas'],
  lineage:['git-compare',lineageLabel(),T('Comparar','Compare')],
  museum:['monitor',L('Escritorios','Desktops','Bureaux','Escriptoris','デスクトップ','Patakukuna'),L('Escritorio · servidor','Desktop · server','Bureau · serveur','Escriptori · servidor','デスクトップ・サーバー','Pataku · karak')],
+ requirements:['chart-column',hardwareAtlas.title(),hardwareAtlas.subtitle()],
  releases:['list',releaseAtlas.title(),L('Historial por sistema','History by system','Historique par système','Historial per sistema','システム別履歴','Llikapa wiñaykawsay')],
  anatomy:['cpu',studio.anatomyLabel(),studio.selectedName()],
  finder:['sparkles',T('Recomendador','Distro finder'),T('Sistemas','Systems')],
@@ -61,6 +62,7 @@ if(getPref('boot','0')==='1'&&!matchMedia('(prefers-reduced-motion: reduce)').ma
 
 function exploreAction(a,id){
  switch(a){
+ case 'hardware':hardwareAtlas.open(id);break;
  case 'explore':openLayer('explore');break;
  case 'palette':
   dark=id!=='light';
@@ -70,6 +72,7 @@ function exploreAction(a,id){
  case 'cmdCompare':pairIDs=id.split(',');compView='lineage';navigate('compare');break;
  case 'previewBoot':bootScreen();break;
  case 'experience':
+  if(id==='requirements'){hardwareAtlas.open();break}
   if(id==='appearance'){openLayer(id);break}
   if(id==='lineage'){compView=id;pairIDs=[selected,selected==='mint'?'ubuntu':'mint'];navigate('compare');break}
   if(id==='stats'||id==='globe'){worldView=id;navigate('world');break}
@@ -200,20 +203,3 @@ document.addEventListener('keydown',e=>{
  e.preventDefault();historyIndex=Math.max(0,Math.min(commandHistory.length,historyIndex+(e.key==='ArrowUp'?-1:1)));
  e.target.value=commandHistory[historyIndex]||'';
 });
-
-// Ubuntu Desktop requirements at specific releases, independent of the desktop exhibits.
-function hardwareHistory(){
- const rows=[['12.04 LTS · 2012','512 MB',.5,5],['14.04 LTS · 2014','1 GB',1,5],['18.04 LTS · 2019*','4 GB',4,25],['26.04 LTS · 2026','6 GB',6,25]];
- const title=L('Requisitos de Ubuntu Desktop','Ubuntu Desktop requirements','Configuration requise pour Ubuntu Desktop','Requisits de l’Ubuntu Desktop','Ubuntu Desktop のシステム要件','Ubuntu Desktoppa mutsurishkakuna');
- const note=L('Cifras orientativas para 64 bits. *En 2019, Ubuntu revisó la recomendación de 18.04 de 2 a 4 GB de RAM.',
- 'Figures for 64-bit computers. *In 2019, Ubuntu revised its 18.04 RAM recommendation from 2 to 4 GB.',
- 'Valeurs indicatives pour 64 bits. *En 2019, Ubuntu a relevé la recommandation de mémoire pour la 18.04 de 2 à 4 Go.',
- 'Valors orientatius per a 64 bits. *El 2019, Ubuntu va revisar la recomanació de RAM de la 18.04 de 2 a 4 GB.',
- '64ビット版の目安です。*2019年に Ubuntu 18.04 の推奨メモリが 2 GB から 4 GB に変わりました。',
- '64 bits antanikichikpak tupukuna. *2019 watapi Ubuntu 18.04pak mutsurishka RAMta 2 GBmanta 4 GBkama yaparkakuna.');
- return `<section class="panel hardwareHistory"><h2>${title}</h2>
- <table><thead><tr><th>Ubuntu</th><th>RAM</th><th>${L('Disco','Disk','Disque','Disc','ディスク','Disco')}</th></tr></thead>
- <tbody>${rows.map(([v,ram,n,disk])=>`<tr><th scope="row">${v}</th>
- <td style="--level:${100*n/6}%">${ram}</td><td style="--level:${100*disk/25}%">${disk} GB</td></tr>`).join('')}</tbody></table>
- <p>${note}</p><div class="chips">${link('www.omgubuntu.co.uk/2026/04/ubuntu-2604-system-requriments','OMG! Ubuntu!')} ${link('documentation.ubuntu.com/release-notes/26.04/','Ubuntu 26.04 LTS')}</div></section>`;
-}

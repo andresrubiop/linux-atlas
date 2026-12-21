@@ -333,9 +333,10 @@ function traceBranch(viewport, target){
 function render(){
  nav();document.body.classList.toggle('fullscreen',full);
  $('main').className='shell '+page;
- $('main').innerHTML=({tree,time:timeline,kernel:kernels,compare:comparison,...(PHASE>=4?{world,study,museum:desktopMuseum,releases:releaseAtlas.render,anatomy:layerAtlas.render,terminal:terminalPage}:{})})[page]();
+ $('main').innerHTML=({tree,time:timeline,kernel:kernels,compare:comparison,...(PHASE>=4?{world,study,museum:desktopMuseum,releases:releaseAtlas.render,requirements:hardwareAtlas.render,anatomy:layerAtlas.render,terminal:terminalPage}:{})})[page]();
  position();afterPaint();
  if(PHASE>=4)studio.mount();
+ if(page==="requirements")hardwareAtlas.align();
  if(PHASE>=4 && page==='world' && worldView==='globe')mountGlobe();
  if(page==='terminal'){
   const out=$('#cmdOutput');out.scrollTop=out.scrollHeight;

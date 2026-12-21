@@ -45,6 +45,11 @@ const studio=(()=>{
  function setOS(id){if(systems.includes(id))os=id}
  function applyLink(){
   const [view,...raw]=location.hash.slice(1).split('/');
+  if(view==='requirements'){
+   try{if(!hardwareAtlas.restore(raw.map(decodeURIComponent)))return false}catch{return false}
+   page='requirements';
+   return true;
+  }
   if(view==='screens'||view==='release'){
    let parts;
    try{parts=raw.map(decodeURIComponent)}catch{return false}
@@ -69,7 +74,7 @@ const studio=(()=>{
  const isTree=()=>page==='tree'&&special();
  // Keep direct links, Back and Forward usable for the 3D and anatomy views.
  function updateLink(push=false){
-  const hash=page==='museum'&&editionAtlas.comparing?screenPair.route():page==='releases'?releaseAtlas.route():
+  const hash=page==='requirements'?hardwareAtlas.route():page==='museum'&&editionAtlas.comparing?screenPair.route():page==='releases'?releaseAtlas.route():
     page==='anatomy'?layerAtlas.route():page==='tree'&&!welcome?'#'+os+(space?'-3d':'-2d'):'';
   if(hash===location.hash)return;
   try{

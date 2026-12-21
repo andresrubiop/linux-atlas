@@ -152,7 +152,7 @@ const releaseAtlas = (() => {
  }
  const updateText=()=>L('Actualizaciones y compilaciones','Updates and builds','Mises à jour et builds','Actualitzacions i compilacions','更新とビルド','Mushukyachiykuna, hatarichishkakunapash');
  function hasExternal(row){
-  return !!row.external||row.editions.some(e=>e.external&&(!state.types.size||state.types.has(e.type)));
+  return row.editions.some(e=>e.external&&(!state.types.size||state.types.has(e.type)));
  }
  function inScope(row){
   if(state.updates)return !!row.base&&(!state.parent||row.base===state.parent);
@@ -184,7 +184,7 @@ const releaseAtlas = (() => {
   const external=source.filter(row=>hasExternal(row)&&(!state.types.size||[...state.types].some(t=>row.types.has(t)))).length;
   const webLabel=L('Captura externa','External screenshot','Capture externe','Captura externa','外部の画像','Kancha shuyu');
   const captures=source.filter(hasCapture).length;
-  const photoLabel=L('Con captura','With screenshot','Avec capture','Amb captura','画像あり','Shuyuyuk');
+  const photoLabel=L('Con captura de escritorio','With desktop screenshot','Avec capture du bureau','Amb captura de l’escriptori','デスクトップ画像あり','Pataku shuyuyuk');
   const totals = {};
   for(const row of source.filter(inScope)) for(const id of row.types) totals[id]=(totals[id]||0)+1;
   return `<div class="rel-filter" role="group" aria-label="${name}">
@@ -277,12 +277,8 @@ const releaseAtlas = (() => {
     <figcaption>${label} · ${link(capture.url,esc(capture.credit))}</figcaption></figure>`;
   }
   if(official(edition))return remotePhoto(edition);
-  if(edition?.external||row.external)return `<div class="rel-no-photo">${I('monitor',16)} ${externalShot(edition?.external?edition:row)}</div>`;
-  if(row.base)return '';
-  const search=L('Buscar en Wikimedia Commons','Search Wikimedia Commons','Chercher sur Wikimedia Commons','Cerca a Wikimedia Commons','ウィキメディア・コモンズで検索','Wikimedia Commonspi maskay');
-  const term=[selectedSystem().name,'"'+row.key+'"',edition?.environment||edition?.edition||'', 'screenshot'].join(' ');
-  const dest='commons.wikimedia.org/wiki/Special:MediaSearch?type=image&amp;search='+encodeURIComponent(term);
-  return `<div class="rel-no-photo">${I('monitor',16)} ${L('Sin captura en el atlas para esta versión y edición.','No screenshot in the atlas for this release and edition.','Aucune capture dans l’atlas pour cette version et cette édition.','Cap captura a l’atles per a aquesta versió i edició.','このリリースと版の画像は未収録です。','Kay rikchaypa kay layapa shuyuka atlaspi mana tiyanchu.')} ${link(dest,search)}</div>`;
+  if(row.base || (edition ? edition.type!=='desktop' : !row.types.has('desktop')))return '';
+  return `<div class="rel-no-photo">${I('monitor',16)} ${editionAtlas.missing(edition)}</div>`;
  }
  function releaseInfo(system,row) {
   const note=RELEASE_NOTES[system]?.[row.key];
@@ -373,7 +369,6 @@ const releaseAtlas = (() => {
    </div>
    <div class="rel-name">${logo(system.id,38)}<h2 id="release-card-title">${esc(row.product||system.name)} <span>${esc(row.label)}</span></h2></div>
    <div class="rel-type-tags">${chips(row.types)}</div>
-   ${['windows','mac','ios','android'].includes(system.id)&&!row.base&&!selected?.image?`<div class="rel-mobile-logo">${holograms.markup(system.id)}</div>`:''}
    ${row.base||children?`<div class="rel-parent">${row.base?
     press('parent',row.base,parentText+' · '+esc(row.base),false):
     press('children',row.key,updateText()+' · '+formatted(children),false)}</div>`:''}
@@ -401,6 +396,7 @@ const releaseAtlas = (() => {
    ${selected?editionAtlas.requirements(selected):!row.base&&system.id!=='linux'?`<p class="rel-summary">
     ${L('Requisitos de esta versión pendientes de documentar.','Requirements for this release are awaiting documentation.','Configuration requise pour cette version à documenter.','Requisits d’aquesta versió pendents de documentar.','この版の動作要件は未収録です。','Kay rikchaypa mutsurishkakuna manarak killkashkachu.')}</p>`:''}
    <div class="rel-ref rel-secondary">
+    ${!selected?hardwareAtlas.button(system.id):""}
     ${selected?screenPair.button(selected):''}
     ${selected?action('museumEdition:'+exactId,I('monitor',16)+L('Ver en Desktop Time Machine','View in Desktop Time Machine','Voir dans le musée des bureaux','Mostra a la màquina del temps dels escriptoris','デスクトップのタイムマシンで開く','Patakukunapa pacha ñanpi rikuy'),'btn'):''}
     ${action(releaseProfile(system.id),I('external-link',15)+systemLabel,'btn')}
@@ -470,7 +466,7 @@ const releaseAtlas = (() => {
   const description=L('Consulta lanzamientos, actualizaciones puntuales e imágenes fechadas por sistema.','Browse releases, point updates and dated images by system.','Parcourez les versions, les mises à jour et les images datées par système.','Consulta llançaments, actualitzacions puntuals i imatges datades per sistema.','システムごとにリリース、ポイント更新、日付付きイメージを確認できます。','Sapan llikapa rikchaykunata, mushukyachiykunata, punchayuk shuyukunata rikuy.');
   const terms=L('Buscar versión, año o entorno','Find a release, year or desktop','Chercher une version, une année ou un bureau','Cerca una versió, any o escriptori','版・年・デスクトップを検索','Rikchayta, watata uta patakuta maskay');
   const coverage=L('Índice de fuentes consultadas hasta','Sources indexed through','Sources indexées jusqu’au','Fonts indexades fins al','資料の確認日','Pukyukunata kay punchakama rikushkanchik');
-  return heading(headingText,description,studio.back()+(state.system==='linux'?action('tab:kernel',I('cpu',16)+coreMenu(),'btn'):
+  return heading(headingText,description,studio.back()+hardwareAtlas.button(state.system)+(state.system==='linux'?action('tab:kernel',I('cpu',16)+coreMenu(),'btn'):
     action('editions:'+state.system,I('monitor',16)+(lang==='qu-EC'?experiences().museum[1]:'Desktop Time Machine'),'btn')))+
     platformRail(state.system)+`<section class="panel rel-browser"><div class="rel-controls">${familySelector()}${selector()}
     <label class="rel-field"><span>${terms}</span><input type="search" id="rel-query" value="${esc(state.query)}" autocomplete="off"></label>
@@ -564,5 +560,5 @@ const releaseAtlas = (() => {
   if(['row','edition','children','updates'].includes(key))revealAtlas($('.rel-detail'));
   if((key==='row'||key==='children') && matchMedia('(max-width:700px)').matches) showCard();
  });
- return {title,render:pageMarkup,open,openEdition,launchLink,records,route,restore};
+ return {title,category,render:pageMarkup,open,openEdition,launchLink,records,route,restore};
 })();

@@ -1,20 +1,63 @@
 # Cobertura de Linux Atlas
 
-Corte del 2026-12-19. Los registros incluyen lanzamientos, series, compilaciones, actualizaciones, imágenes fechadas y configuraciones identificadas. Una misma versión puede tener varias ediciones con capturas. La columna de requisitos cuenta ediciones con una referencia de hardware, incluida la orientación general del proyecto o del dispositivo. Un cero indica que el atlas carece de ese dato.
+Corte del índice de versiones del 2026-12-19. Los registros incluyen lanzamientos, series, compilaciones, actualizaciones, imágenes fechadas y configuraciones identificadas. Una misma versión puede tener varias ediciones con capturas de escritorio integradas. Los enlaces externos se cuentan aparte. La columna de requisitos cuenta ediciones con una referencia de hardware, incluida la orientación general del proyecto o del dispositivo. Un cero indica que el atlas carece de ese dato.
 
 | Familia | Registros | Ediciones | Versiones con captura | Capturas | Con requisitos |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Debian | 1296 | 430 | 262 | 352 | 169 |
-| Red Hat | 435 | 136 | 68 | 107 | 12 |
-| Slackware | 110 | 16 | 6 | 6 | 0 |
-| SUSE | 73 | 53 | 25 | 36 | 14 |
-| Arch | 433 | 50 | 21 | 31 | 6 |
-| Gentoo | 188 | 8 | 2 | 2 | 1 |
-| Otras ramas | 2000 | 62 | 32 | 32 | 41 |
-| Microsoft | 2142 | 90 | 0 | 0 | 8 |
-| Apple | 499 | 43 | 0 | 0 | 3 |
+| Debian | 1296 | 441 | 235 | 320 | 216 |
+| Red Hat | 435 | 136 | 60 | 91 | 16 |
+| Slackware | 110 | 16 | 4 | 4 | 0 |
+| SUSE | 73 | 53 | 23 | 30 | 14 |
+| Arch | 433 | 50 | 15 | 25 | 6 |
+| Gentoo | 188 | 8 | 1 | 1 | 1 |
+| Otras ramas | 2000 | 62 | 13 | 13 | 41 |
+| Microsoft | 2142 | 90 | 0 | 0 | 30 |
+| Apple | 499 | 43 | 0 | 0 | 33 |
 | Núcleo Linux | 5269 | 0 | 0 | 0 | 0 |
-| Total | 12445 | 888 | 416 | 566 | 254 |
+| Total | 12445 | 899 | 351 | 484 | 357 |
+
+## Evolución de requisitos
+
+Hay 36 sistemas con referencias de hardware. En 14 de ellos hay al menos dos versiones comparables en una misma serie. Las 259 observaciones corresponden a 194 versiones distintas. Los datos generales de un proyecto y los dispositivos de ejemplo no se proyectan sobre otras versiones. iOS muestra el modelo compatible más antiguo.
+
+| Sistema | Versiones en el panel | Observaciones | Series con dos o más versiones |
+| --- | ---: | ---: | ---: |
+| [Ubuntu](https://andresrubiop.github.io/linux-atlas/#requirements/ubuntu) | 40 | 42 | 2 |
+| [Linux Mint](https://andresrubiop.github.io/linux-atlas/#requirements/mint) | 36 | 84 | 4 |
+| [Windows](https://andresrubiop.github.io/linux-atlas/#requirements/windows) | 24 | 24 | 2 |
+| [iOS](https://andresrubiop.github.io/linux-atlas/#requirements/ios) | 20 | 20 | 1 |
+| [Kubuntu](https://andresrubiop.github.io/linux-atlas/#requirements/kubuntu) | 11 | 11 | 1 |
+| [macOS](https://andresrubiop.github.io/linux-atlas/#requirements/mac) | 11 | 11 | 1 |
+| [Android](https://andresrubiop.github.io/linux-atlas/#requirements/android) | 10 | 10 | 1 |
+| [Debian](https://andresrubiop.github.io/linux-atlas/#requirements/debian) | 10 | 20 | 2 |
+| [LMDE](https://andresrubiop.github.io/linux-atlas/#requirements/lmde) | 6 | 7 | 1 |
+| [Xubuntu](https://andresrubiop.github.io/linux-atlas/#requirements/xubuntu) | 6 | 6 | 1 |
+| [Fedora](https://andresrubiop.github.io/linux-atlas/#requirements/fedora) | 4 | 4 | 1 |
+| [Lubuntu](https://andresrubiop.github.io/linux-atlas/#requirements/lubuntu) | 4 | 4 | 1 |
+| [Edubuntu](https://andresrubiop.github.io/linux-atlas/#requirements/a165) | 2 | 2 | 1 |
+| [Leap](https://andresrubiop.github.io/linux-atlas/#requirements/leap) | 2 | 3 | 1 |
+| [Arch Linux](https://andresrubiop.github.io/linux-atlas/#requirements/arch) | 1 | 1 | 0 |
+| [Kali Linux](https://andresrubiop.github.io/linux-atlas/#requirements/kali) | 1 | 2 | 0 |
+| [Red Hat Linux](https://andresrubiop.github.io/linux-atlas/#requirements/redhat) | 1 | 2 | 0 |
+| [RHEL](https://andresrubiop.github.io/linux-atlas/#requirements/rhel) | 1 | 1 | 0 |
+| [Rocky Linux](https://andresrubiop.github.io/linux-atlas/#requirements/rocky) | 1 | 1 | 0 |
+| [SUSE Linux Enterprise Server](https://andresrubiop.github.io/linux-atlas/#requirements/sles) | 1 | 2 | 0 |
+| [Tiny SliTaz](https://andresrubiop.github.io/linux-atlas/#requirements/a672) | 1 | 1 | 0 |
+| [Void Linux](https://andresrubiop.github.io/linux-atlas/#requirements/void) | 1 | 1 | 0 |
+| [ChromeOS](https://andresrubiop.github.io/linux-atlas/#requirements/chrome) | 0 | 0 | 0 |
+| [elementary OS](https://andresrubiop.github.io/linux-atlas/#requirements/elementary) | 0 | 0 | 0 |
+| [Fedora Asahi Remix](https://andresrubiop.github.io/linux-atlas/#requirements/asahi) | 0 | 0 | 0 |
+| [Garuda Linux](https://andresrubiop.github.io/linux-atlas/#requirements/garuda) | 0 | 0 | 0 |
+| [LineageOS](https://andresrubiop.github.io/linux-atlas/#requirements/lineage) | 0 | 0 | 0 |
+| [OpenWrt](https://andresrubiop.github.io/linux-atlas/#requirements/a625) | 0 | 0 | 0 |
+| [Pop!_OS](https://andresrubiop.github.io/linux-atlas/#requirements/pop) | 0 | 0 | 0 |
+| [Proxmox VE](https://andresrubiop.github.io/linux-atlas/#requirements/a301) | 0 | 0 | 0 |
+| [Qubes OS](https://andresrubiop.github.io/linux-atlas/#requirements/a446) | 0 | 0 | 0 |
+| [Raspberry Pi OS](https://andresrubiop.github.io/linux-atlas/#requirements/pi) | 0 | 0 | 0 |
+| [SteamOS 3](https://andresrubiop.github.io/linux-atlas/#requirements/steam) | 0 | 0 | 0 |
+| [Tails](https://andresrubiop.github.io/linux-atlas/#requirements/tails) | 0 | 0 | 0 |
+| [Tumbleweed](https://andresrubiop.github.io/linux-atlas/#requirements/tumble) | 0 | 0 | 0 |
+| [Zorin OS](https://andresrubiop.github.io/linux-atlas/#requirements/zorin) | 0 | 0 | 0 |
 
 ## Debian
 
@@ -49,7 +92,7 @@ Corte del 2026-12-19. Los registros incluyen lanzamientos, series, compilaciones
 | Damn Vulnerable Linux | 3 | 0 | 0 | 0 | 0 |
 | Danix | 2 | 0 | 0 | 0 | 0 |
 | DeadCD | 2 | 0 | 0 | 0 | 0 |
-| Debian | 149 | 64 | 16 | 62 | 11 |
+| Debian | 149 | 75 | 12 | 55 | 46 |
 | deepin | 2 | 1 | 1 | 1 | 0 |
 | DEFT | 1 | 0 | 0 | 0 | 0 |
 | DeMuDi | 1 | 0 | 0 | 0 | 0 |
@@ -63,7 +106,7 @@ Corte del 2026-12-19. Los registros incluyen lanzamientos, series, compilaciones
 | Edubuntu | 26 | 4 | 2 | 2 | 2 |
 | Eeebuntu | 2 | 0 | 0 | 0 | 0 |
 | Element | 1 | 0 | 0 | 0 | 0 |
-| elementary OS | 11 | 6 | 6 | 6 | 1 |
+| elementary OS | 11 | 6 | 5 | 5 | 1 |
 | Elive | 5 | 0 | 0 | 0 | 0 |
 | Endless OS | 5 | 0 | 0 | 0 | 0 |
 | Epidemic | 2 | 0 | 0 | 0 | 0 |
@@ -92,19 +135,19 @@ Corte del 2026-12-19. Los registros incluyen lanzamientos, series, compilaciones
 | KDE neon | 6 | 1 | 0 | 0 | 0 |
 | Kiwi | 1 | 0 | 0 | 0 | 0 |
 | KNOPPIX | 1 | 1 | 0 | 0 | 0 |
-| Kubuntu | 55 | 47 | 42 | 42 | 11 |
+| Kubuntu | 55 | 47 | 36 | 36 | 11 |
 | Kurumin | 2 | 0 | 0 | 0 | 0 |
 | Leeenux | 1 | 0 | 0 | 0 | 0 |
 | Libranet | 1 | 0 | 0 | 0 | 0 |
 | Lihuen | 1 | 0 | 0 | 0 | 0 |
 | Lindows | 5 | 0 | 0 | 0 | 0 |
 | Linux Lite | 10 | 0 | 0 | 0 | 0 |
-| Linux Mint | 44 | 111 | 40 | 81 | 84 |
+| Linux Mint | 44 | 111 | 37 | 77 | 84 |
 | LinuxBBQ | 1 | 0 | 0 | 0 | 0 |
 | Liquid Lemur | 1 | 0 | 0 | 0 | 0 |
 | LliureX | 1 | 0 | 0 | 0 | 0 |
 | LMDE | 6 | 7 | 5 | 6 | 7 |
-| Lubuntu | 36 | 32 | 32 | 32 | 0 |
+| Lubuntu | 36 | 32 | 32 | 32 | 4 |
 | LXLE | 1 | 0 | 0 | 0 | 0 |
 | Madbox | 1 | 0 | 0 | 0 | 0 |
 | Maemo | 1 | 0 | 0 | 0 | 0 |
@@ -121,7 +164,7 @@ Corte del 2026-12-19. Los registros incluyen lanzamientos, series, compilaciones
 | Morphix | 3 | 0 | 0 | 0 | 0 |
 | Musix | 1 | 0 | 0 | 0 | 0 |
 | Muslim Edition | 2 | 0 | 0 | 0 | 0 |
-| MX Linux | 16 | 8 | 5 | 5 | 0 |
+| MX Linux | 16 | 8 | 4 | 4 | 0 |
 | Mythbuntu | 1 | 0 | 0 | 0 | 0 |
 | NepaLinux | 1 | 0 | 0 | 0 | 0 |
 | Netrunner (Debian) | 13 | 1 | 1 | 1 | 0 |
@@ -180,13 +223,13 @@ Corte del 2026-12-19. Los registros incluyen lanzamientos, series, compilaciones
 | TurnKey | 2 | 0 | 0 | 0 | 0 |
 | UberStudent | 2 | 1 | 1 | 1 | 0 |
 | Uberyl | 2 | 0 | 0 | 0 | 0 |
-| Ubuntu | 99 | 59 | 43 | 45 | 40 |
+| Ubuntu | 99 | 59 | 34 | 35 | 43 |
 | Ubuntu eee | 2 | 1 | 1 | 1 | 0 |
-| Ubuntu GNOME | 3 | 1 | 1 | 1 | 0 |
+| Ubuntu GNOME | 3 | 1 | 0 | 0 | 0 |
 | Ubuntu Kylin | 9 | 1 | 1 | 1 | 0 |
 | Ubuntu MATE | 11 | 2 | 1 | 1 | 0 |
 | Ubuntu Rescue Remix | 1 | 0 | 0 | 0 | 0 |
-| Ubuntu Studio | 10 | 2 | 2 | 2 | 0 |
+| Ubuntu Studio | 10 | 2 | 1 | 1 | 0 |
 | Ubuntu Touch | 3 | 0 | 0 | 0 | 0 |
 | Ubuntulite | 1 | 0 | 0 | 0 | 0 |
 | Ultimate Edition | 2 | 0 | 0 | 0 | 0 |
@@ -200,7 +243,7 @@ Corte del 2026-12-19. Los registros incluyen lanzamientos, series, compilaciones
 | wattOS | 2 | 0 | 0 | 0 | 0 |
 | Webconverger | 1 | 0 | 0 | 0 | 0 |
 | XBMC Live | 1 | 0 | 0 | 0 | 0 |
-| Xubuntu | 44 | 41 | 39 | 39 | 2 |
+| Xubuntu | 44 | 41 | 38 | 38 | 7 |
 | Ylmf OS | 2 | 0 | 0 | 0 | 0 |
 | YunoHost | 2 | 0 | 0 | 0 | 0 |
 | Zebuntu | 1 | 0 | 0 | 0 | 0 |
@@ -238,7 +281,7 @@ Corte del 2026-12-19. Los registros incluyen lanzamientos, series, compilaciones
 | Eridani | 1 | 0 | 0 | 0 | 0 |
 | EuroLinux (RHEL) | 4 | 0 | 0 | 0 | 0 |
 | EuroLinux (Scientific Linux) | 3 | 0 | 0 | 0 | 0 |
-| Fedora | 51 | 79 | 40 | 70 | 3 |
+| Fedora | 51 | 79 | 37 | 62 | 7 |
 | Fedora Asahi Remix | 1 | 3 | 0 | 0 | 3 |
 | Fermi | 2 | 0 | 0 | 0 | 0 |
 | Finnix (Red Hat) | 1 | 0 | 0 | 0 | 0 |
@@ -250,13 +293,13 @@ Corte del 2026-12-19. Los registros incluyen lanzamientos, series, compilaciones
 | KRUD | 1 | 0 | 0 | 0 | 0 |
 | Linpus | 1 | 0 | 0 | 0 | 0 |
 | LinuxPPC | 2 | 0 | 0 | 0 | 0 |
-| Mageia | 10 | 9 | 6 | 9 | 0 |
+| Mageia | 10 | 9 | 3 | 3 | 0 |
 | Mandrake Linux | 1 | 2 | 0 | 0 | 0 |
 | Maui OS | 1 | 0 | 0 | 0 | 0 |
 | MeeGo | 2 | 0 | 0 | 0 | 0 |
 | Mer | 1 | 0 | 0 | 0 | 0 |
 | Miracle | 1 | 0 | 0 | 0 | 0 |
-| Moblin 2 | 2 | 1 | 1 | 1 | 0 |
+| Moblin 2 | 2 | 1 | 0 | 0 | 0 |
 | Momonga | 1 | 0 | 0 | 0 | 0 |
 | MythDora | 1 | 0 | 0 | 0 | 0 |
 | NethServer | 3 | 0 | 0 | 0 | 0 |
@@ -270,7 +313,7 @@ Corte del 2026-12-19. Los registros incluyen lanzamientos, series, compilaciones
 | Pingo | 1 | 0 | 0 | 0 | 0 |
 | PLD | 2 | 0 | 0 | 0 | 0 |
 | PUIAS | 2 | 0 | 0 | 0 | 0 |
-| Qubes OS | 18 | 2 | 1 | 1 | 1 |
+| Qubes OS | 18 | 2 | 0 | 0 | 1 |
 | Red Flag | 1 | 0 | 0 | 0 | 0 |
 | Red Hat Linux | 21 | 3 | 1 | 1 | 2 |
 | RHEL | 87 | 2 | 0 | 0 | 2 |
@@ -306,7 +349,7 @@ Corte del 2026-12-19. Los registros incluyen lanzamientos, series, compilaciones
 | GoblinX | 3 | 0 | 0 | 0 | 0 |
 | Kate | 1 | 0 | 0 | 0 | 0 |
 | Kongoni | 1 | 0 | 0 | 0 | 0 |
-| Kwort | 2 | 1 | 1 | 1 | 0 |
+| Kwort | 2 | 1 | 0 | 0 | 0 |
 | Linvo | 1 | 0 | 0 | 0 | 0 |
 | MOPSLinux | 1 | 0 | 0 | 0 | 0 |
 | NimbleX | 1 | 0 | 0 | 0 | 0 |
@@ -319,7 +362,7 @@ Corte del 2026-12-19. Los registros incluyen lanzamientos, series, compilaciones
 | Salix | 2 | 0 | 0 | 0 | 0 |
 | Slackel | 5 | 0 | 0 | 0 | 0 |
 | Slackintosh | 1 | 0 | 0 | 0 | 0 |
-| Slackware | 35 | 3 | 2 | 2 | 0 |
+| Slackware | 35 | 3 | 1 | 1 | 0 |
 | Slamd64 | 1 | 0 | 0 | 0 | 0 |
 | Slax | 7 | 1 | 0 | 0 | 0 |
 | SLS | 3 | 1 | 0 | 0 | 0 |
@@ -340,8 +383,8 @@ Corte del 2026-12-19. Los registros incluyen lanzamientos, series, compilaciones
 | Caixa Mágica | 1 | 1 | 1 | 1 | 0 |
 | EasyNAS | 2 | 0 | 0 | 0 | 0 |
 | GeckoLinux | 2 | 0 | 0 | 0 | 0 |
-| Leap | 11 | 21 | 9 | 12 | 8 |
-| openSUSE | 19 | 21 | 14 | 21 | 0 |
+| Leap | 11 | 21 | 7 | 9 | 8 |
+| openSUSE | 19 | 21 | 14 | 18 | 0 |
 | Rockstor (SUSE) | 2 | 0 | 0 | 0 | 0 |
 | SCO Linux | 1 | 0 | 0 | 0 | 0 |
 | Stresslinux | 2 | 0 | 0 | 0 | 0 |
@@ -360,7 +403,7 @@ Corte del 2026-12-19. Los registros incluyen lanzamientos, series, compilaciones
 | Arch Linux 32 | 27 | 0 | 0 | 0 | 0 |
 | Arch Linux ARM | 1 | 0 | 0 | 0 | 0 |
 | ArchBang | 2 | 0 | 0 | 0 | 0 |
-| ARCHLabs | 5 | 1 | 1 | 1 | 0 |
+| ARCHLabs | 5 | 1 | 0 | 0 | 0 |
 | ArcoLinux | 21 | 0 | 0 | 0 | 0 |
 | Artix Linux | 3 | 4 | 0 | 0 | 0 |
 | AudioPhile Linux | 1 | 0 | 0 | 0 | 0 |
@@ -374,7 +417,7 @@ Corte del 2026-12-19. Los registros incluyen lanzamientos, series, compilaciones
 | Hyperbola | 5 | 0 | 0 | 0 | 0 |
 | KahelOS | 1 | 0 | 0 | 0 | 0 |
 | LinHES | 1 | 0 | 0 | 0 | 0 |
-| Manjaro | 40 | 32 | 19 | 29 | 0 |
+| Manjaro | 40 | 32 | 14 | 24 | 0 |
 | Netrunner Rolling | 9 | 0 | 0 | 0 | 0 |
 | Obarun | 1 | 0 | 0 | 0 | 0 |
 | Parabola | 1 | 0 | 0 | 0 | 0 |
@@ -403,7 +446,7 @@ Corte del 2026-12-19. Los registros incluyen lanzamientos, series, compilaciones
 | Pardus (PiSi) | 1 | 0 | 0 | 0 | 0 |
 | Pentoo | 1 | 0 | 0 | 0 | 0 |
 | Porteus Kiosk | 3 | 0 | 0 | 0 | 0 |
-| Sabayon Linux | 1 | 1 | 1 | 1 | 0 |
+| Sabayon Linux | 1 | 1 | 0 | 0 | 0 |
 | SystemRescueCD | 1 | 0 | 0 | 0 | 0 |
 | Toorox | 1 | 0 | 0 | 0 | 0 |
 | Ututo | 1 | 0 | 0 | 0 | 0 |
@@ -416,7 +459,7 @@ Corte del 2026-12-19. Los registros incluyen lanzamientos, series, compilaciones
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 4MLinux | 20 | 1 | 1 | 1 | 0 |
 | Alpine Linux | 257 | 3 | 0 | 0 | 0 |
-| Android | 850 | 37 | 17 | 17 | 37 |
+| Android | 850 | 37 | 0 | 0 | 37 |
 | Android-x86 | 2 | 0 | 0 | 0 | 0 |
 | Ångström | 1 | 0 | 0 | 0 | 0 |
 | Ark | 1 | 0 | 0 | 0 | 0 |
@@ -439,7 +482,7 @@ Corte del 2026-12-19. Los registros incluyen lanzamientos, series, compilaciones
 | Foresight | 2 | 1 | 1 | 1 | 0 |
 | GeeXboX | 1 | 0 | 0 | 0 | 0 |
 | GNU Guix System | 2 | 0 | 0 | 0 | 0 |
-| GoboLinux | 3 | 1 | 1 | 1 | 0 |
+| GoboLinux | 3 | 1 | 0 | 0 | 0 |
 | GrapheneOS | 462 | 0 | 0 | 0 | 0 |
 | IPCop | 2 | 0 | 0 | 0 | 0 |
 | IPFire | 25 | 0 | 0 | 0 | 0 |
@@ -495,7 +538,7 @@ Corte del 2026-12-19. Los registros incluyen lanzamientos, series, compilaciones
 | TEENpup | 1 | 0 | 0 | 0 | 0 |
 | Thinstation | 10 | 0 | 0 | 0 | 0 |
 | Tinfoil Hat | 1 | 0 | 0 | 0 | 0 |
-| Tiny Core Linux | 4 | 1 | 1 | 1 | 0 |
+| Tiny Core Linux | 4 | 1 | 0 | 0 | 0 |
 | Tiny SliTaz (configuración) | 1 | 1 | 0 | 0 | 1 |
 | tomsrtbt | 1 | 0 | 0 | 0 | 0 |
 | uClinux | 1 | 0 | 0 | 0 | 0 |
@@ -511,14 +554,14 @@ Corte del 2026-12-19. Los registros incluyen lanzamientos, series, compilaciones
 
 | Sistema | Registros | Ediciones | Versiones con captura | Capturas | Con requisitos |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Windows | 2142 | 90 | 0 | 0 | 8 |
+| Windows | 2142 | 90 | 0 | 0 | 30 |
 
 ## Apple
 
 | Sistema | Registros | Ediciones | Versiones con captura | Capturas | Con requisitos |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| iOS | 275 | 20 | 0 | 0 | 1 |
-| macOS | 224 | 23 | 0 | 0 | 2 |
+| iOS | 275 | 20 | 0 | 0 | 20 |
+| macOS | 224 | 23 | 0 | 0 | 13 |
 
 ## Núcleo Linux
 

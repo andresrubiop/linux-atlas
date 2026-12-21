@@ -42,15 +42,3 @@ function platformLinks(id){
  const key=['win1','win9','nt','wsl'].includes(id)?'windows':id;
  return releaseSystems[key]?`<div class="platform-links">${releaseAtlas.launchLink(key)}${editionAtlas.panelLink(key)}</div>`:'';
 }
-function platformScene(row){
- const mac=row.system==='mac';
- if(row.type==='server')return `<div class="ed-console"><div class="ed-window-head">${I('terminal',19)} cmd.exe <span>×</span></div>
-  <div class="ed-console-body">Microsoft Windows ${esc(row.release)}<br><br>C:\\&gt; <i></i></div></div>`;
- const classic=!mac&&row.year<2001;
- return `<div class="ed-desktop ${mac?'ed-aqua':classic?'ed-win ed-classic':'ed-win'}">
-   <div class="ed-panel">${I(mac?'command':'layout-grid',17)}<strong>${esc(row.environment)}</strong><span>10:24</span></div>
-   <div class="ed-files"><div class="ed-window-head">${mac?'● ● ● &nbsp; Finder':esc(row.environment)+' <span>− □ ×</span>'}</div>
-   <div class="ed-file-body"><span>${mac?'Macintosh HD':'C:\\'}</span><div>${['file-text','boxes','calendar'].map(i=>I(i,25)).join('')}</div></div></div>
-   ${mac?`<div class="ed-shelf">${['command','globe','calendar','terminal','file-text'].map(i=>I(i,20)).join('')}</div>`:''}
-  </div>`;
-}

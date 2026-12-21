@@ -53,6 +53,7 @@ module.exports = async function checkReleases(page) {
  await click('releases:mac');
  await find('Cheetah');
  assert.match(await page.locator('#release-card-title').textContent(),/Mac OS X 10\.0/);
+ await find('Sonoma');
  assert.equal(await page.locator('#release-card a[href*="wiki/File:"]').count(),1);
  await click('releases:ios');
  await find('27.3');
@@ -60,11 +61,11 @@ module.exports = async function checkReleases(page) {
  await click('releases:android');
  await find('15');
  await openVersion('15');
- assert.equal(await page.locator('.rel-capture img').count(),1);
+ assert.equal(await page.locator('.rel-capture img,[data-rel-control="photos"],[data-rel-control="external"]').count(),0);
  await page.locator('[data-a^="museumEdition:"]').click();
  assert.match(await page.locator('.ed-meta').textContent(),/AOSP 15/);
  await click('editions:windows');
- assert.equal(await page.locator('.ed-illustration[data-os="windows"]').count(),1);
+ assert.equal(await page.locator('.ed-illustration,.ed-stage').count(),0);
  await page.locator('[data-a^="releaseEdition:"]').click();
  assert.match(await page.locator('#release-card-title').textContent(),/Windows/);
 
@@ -178,12 +179,13 @@ module.exports = async function checkReleases(page) {
  await page.locator('[data-rel-control="photos"]').click();
  await find('8.04');
  await openVersion('8.04');
- await filter('server');
- assert.match(await card.locator('img[alt*="server"]').getAttribute('alt'),/hardy-server/);
  await card.locator('.photo-zoom').click();
  await page.locator('.capture-view[open] img').waitFor();
  await page.keyboard.press('Escape');
  await page.locator('.capture-view').waitFor({state:'detached'});
+ await filter('server');
+ assert.equal(await card.locator('.rel-capture,.photo-zoom,.rel-no-photo').count(),0);
+ assert.deepEqual(await page.evaluate(()=>EDITIONS.editions.filter(e=>e.type!=='desktop'&&(e.image||e.external))),[]);
  await select('ubuntu');
  await find('16.04.1');
  await openVersion('16.04.1');

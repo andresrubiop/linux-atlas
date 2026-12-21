@@ -52,6 +52,11 @@ const editionAtlas = (() => {
  }
  function notes() {
   return {
+   basic:L('Uso local y navegación sencilla. Para servicios web exigentes se pedía al menos 1 GB.','Local apps and light browsing. Demanding web services required at least 1 GB.','Applications locales et navigation simple. Les services web exigeants nécessitaient au moins 1 Go.','Ús local i navegació senzilla. Els serveis web exigents requerien almenys 1 GB.','ローカル作業と軽い閲覧用。負荷の高いウェブサービスには 1 GB 以上必要でした。','Antanikichikpi llamkankapak, llikapi asha maskankapakpash. Llikapi ashtawan llamkankapakka 1 GB uta ashtawantami mutsurirka.'),
+   defaultInstall:L('Mínimo recomendado para la instalación predeterminada.','Recommended minimum for a default installation.','Minimum recommandé pour l’installation par défaut.','Mínim recomanat per a la instal·lació per defecte.','標準インストール時の推奨最低構成。','Kallarina allichiywan churankapak pishilla mutsurishka.'),
+   clean:L('Instalación nueva de 64 bits.','New 64-bit installation.','Nouvelle installation 64 bits.','Instal·lació nova de 64 bits.','64 ビット版の新規インストール。','64 bits mushuk churay.'),
+   upgrade:L('Espacio libre para actualizar. Depende de la versión de origen.','Free space for the upgrade depends on the starting version.','L’espace libre pour la mise à niveau dépend de la version de départ.','L’espai lliure per actualitzar depèn de la versió de partida.','アップグレードに必要な空き容量は元のバージョンによって異なります。','Mushukyachinkapak mutsurishka chushak kuskaka kallarina rikchayman shinami.'),
+   cdd:L('Teléfono FHD de 64 bits. RAM disponible para el núcleo y las aplicaciones. El espacio corresponde a /data.','64-bit FHD handset. RAM available to kernel and apps. Storage refers to /data.','Téléphone FHD 64 bits. RAM disponible pour le noyau et les applications. Stockage de /data.','Telèfon FHD de 64 bits. RAM disponible per al nucli i les aplicacions. Espai de /data.','64 ビット FHD 端末。カーネルとアプリが使える RAM と /data の容量です。','64 bits FHD karuyari. Shunku, programakunapash hapina RAM. /data wakaychina kuska.'),
    installRam:L('RAM mínima para arrancar el instalador de esta imagen. Las aplicaciones pueden necesitar más memoria.','Minimum RAM for the installer on this image. Applications may need more memory.','Mémoire minimale pour le programme d’installation de cette image. Les applications peuvent en demander davantage.','RAM mínima per a l’instal·lador d’aquesta imatge. Les aplicacions poden necessitar més memòria.','このイメージのインストーラーに必要な最小メモリです。アプリにはさらに必要な場合があります。','Kay shuyupa churana programata kallarichinkapak ashtawan pishi RAM. Shuktak programakunapak ashtawan RAM mutsurinman.'),
    revision:L('RAM revisada en 2019.','RAM revised in 2019.','RAM révisée en 2019.','RAM revisada el 2019.','RAM は2019年に改訂。','2019 watapi RAM tupukunata kutin rikurkakuna.'),
    iso:L('Instalación desde imagen ISO.','Installation from an ISO image.','Installation depuis une image ISO.','Instal·lació des d’una imatge ISO.','ISO イメージからの導入。','ISO shuyumanta churana.'),
@@ -81,7 +86,7 @@ const editionAtlas = (() => {
   product:L('Referencia general del proyecto','Project-wide guidance','Indications générales du projet','Referència general del projecte','プロジェクト共通の目安','Llamkaypa willay pukyu'),
   device:L('Según el dispositivo','Device-specific','Selon l’appareil','Segons el dispositiu','機器に依存','Hillayman shina')
  });
- function requirements(row) {
+ function requirements(row,jump=true) {
   const spec = EDITIONS.requirements[row.requirements];
   const label = L('Requisitos','Requirements','Prérequis','Requisits','動作要件','Mutsurishkakuna');
   const known = spec && [spec.minRam,spec.minDisk,spec.recRam,spec.recDisk].some(Boolean);
@@ -98,52 +103,17 @@ const editionAtlas = (() => {
   return `<section class="ed-req"><h3>${I('cpu',18)}${label}</h3>
    ${spec?`<div class="ed-scope">${scopeNames()[spec.scope]}</div>
     ${spec.cpu?`<p class="ed-cpu">${spec.cpu}</p>`:''}
-    ${deviceRam?`<p><strong>RAM · ${deviceRam}</strong></p>`:known?
+    ${spec.model?`<p>${hardwareAtlas.oldest()} · <strong>${esc(spec.model)}</strong></p>`:deviceRam?`<p><strong>RAM · ${deviceRam}</strong></p>`:known?
      `<table aria-label="${label}"><thead><tr><th scope="col">${hardwareHeading}</th><th scope="col">${memory}</th><th scope="col">${storage}</th></tr></thead>
       <tbody>${tier(min,spec.minRam,spec.minDisk)}${tier(recommended,spec.recRam,spec.recDisk)}</tbody></table>`:`<p>${unknown}</p>`}
-    ${spec.note?`<p>${notes()[spec.note]??''}</p>`:''}
-    ${link(spec.source,ref)}`:`<p>${unknown}</p>`}
+    ${spec.note?`<p>${notes()[spec.note]??''}${spec.origin?' · ≥ '+spec.origin:''}</p>`:''}
+    ${link(spec.source,ref+(spec.source.endsWith('.deb')?' · .deb §3.4':''))}
+    ${spec.ramSource?link(spec.ramSource,'RAM'):''}${spec.compat?link(spec.compat,row.system==='windows'?'Microsoft':'Apple'):''}`:`<p>${unknown}</p>`}
+   ${jump?hardwareAtlas.button(row.system,row):''}
    </section>`;
  }
- const desktopNames = {x11:'xterm',gnome:'Nautilus',kde:'Dolphin',xfce:'Thunar',cinnamon:'Nemo',mate:'Caja',lxqt:'PCManFM-Qt',lxde:'PCManFM',fluxbox:'Fluxbox',chromeos:'Files',cosmic:'COSMIC Files',pantheon:'Files',unity:'Nautilus',pi:'PCManFM'};
- const samples = {gnome:0,kde:1,xfce:2};
- const profileTone = {ubuntu:'#dc6227',kubuntu:'#2178b8',xubuntu:'#437db1',debian:'#db4669',fedora:'#567fca',mint:'#74b849',lmde:'#74b849',pi:'#d13468',pop:'#46b7bd',arch:'#2da8e7',zorin:'#43a0e9',elementary:'#62b8e2',steam:'#577abe'};
  const releaseName = name => name==='Rolling'
   ? L('Actualización continua','Rolling release','Publication continue','Actualització contínua','ローリングリリース','Katinlla mushukyachiy') : name;
- const schematic = () => L('Vista ilustrada','Illustrated view','Vue illustrée','Vista il·lustrada','構成イメージ','Shuyushka rikuy');
- function scene(row) {
-  if(row.view==='mac'||row.view==='windows')return platformScene(row);
-  const app = desktopNames[row.view];
-  const group = samples[row.view];
-  const year = row.year ?? 2026;
-  const env = envName(row);
-  const term = `<div class="ed-console"><div class="ed-window-head">${I('terminal',19)} ${env} <span>×</span></div>
-    <div class="ed-console-body"><span>atlas@linux</span> ~<br>${esc(releaseSystems[row.system].name)} ${esc(releaseName(row.release))}<br><br>atlas@linux:~$ <i></i></div></div>`;
-  if (group !== undefined) {
-   let era = year < 2010 ? 0 : year < 2020 ? 1 : 2;
-   if (row.view === 'kde' && row.environment.startsWith('KDE Plasma 5')) era = 1;
-   return atlasExhibits.scene(group,era);
-  }
-  if (row.view === 'terminal') return term;
-  if (row.view === 'web') {
-   const items = ['CPU','RAM',L('Red','Network','Réseau','Xarxa','ネットワーク','Tinkiy llika')];
-   return `<div class="ed-web"><div class="ed-window-head">${I('globe',18)} ${env}</div>
-    <div class="ed-web-body"><aside>${['server','activity','network','terminal'].map(i=>I(i,16)).join('')}</aside>
-    <div><strong>${releaseSystems[row.system].name}</strong>
-    <div class="ed-meters">${items.map((key,i)=>`<div>${key}<b style="--level:${[48,67,29][i]}%"></b></div>`).join('')}</div>
-    <div class="ed-web-log">${I('server',18)} ${row.edition} ${I('circle-check',16)}</div></div></div></div>`;
-  }
-  if (row.view === 'mobile' || row.view === 'game') {
-   const mobile = row.view === 'mobile';
-   return `<div class="ed-device ${mobile?'ed-phone':'ed-game'}"><div class="ed-device-status">10:24 ${I('network',15)}</div>
-    <strong>${env}</strong><div class="ed-apps">${(mobile?['calendar','globe','file-text','search','layout-grid','command']:['play','globe','layout-grid']).map(i=>I(i,25)).join('')}</div>
-    <span></span></div>`;
-  }
-  const launcher = `<div class="ed-shelf">${['layout-grid','file-text','globe','terminal','calendar'].map(i=>I(i,20)).join('')}</div>`;
-  return `<div class="ed-desktop ed-${row.view}"><div class="ed-panel">${I('layout-grid',17)} <strong>${env}</strong><span>10:24</span></div>
-    <div class="ed-files"><div class="ed-window-head">${I('file-text',16)}${app}<span>− □ ×</span></div>
-     <div class="ed-file-body"><span>/home/atlas</span><div>${['file-text','boxes','calendar'].map(i=>I(i,25)).join('')}</div></div></div>${launcher}</div>`;
- }
  function photoFor(row) {
   if(row.image?.startsWith('gallery:')) {
    const [url,caption,credit,src] = GALLERY[row.image.slice(8)][0];
@@ -169,16 +139,15 @@ const editionAtlas = (() => {
   document.body.append(dialog);
   dialog.showModal();
  });
+ function missing(row) {
+  return row?.external ? externalShot(row) : L('Sin captura de escritorio verificada.','No verified desktop screenshot.','Aucune capture du bureau vérifiée.','Sense captura de l’escriptori verificada.','確認済みのデスクトップ画像はありません。','Patakupa rikushka shuyuka mana tiyanchu.');
+ }
  function preview(row) {
   const photo = photoFor(row);
-  const title = photo ? L('Captura de la edición','Edition screenshot','Capture de l’édition','Captura de l’edició','この版のスクリーンショット','Layapa shuyu') : schematic();
-  const caption = photo ? `${title} · ${link(photo.url,esc(photo.credit))}` :
-   `${title} · ${envName(row)} · Linux Atlas ${externalShot(row)}`;
+  if(!photo)return '';
   return `<figure class="ed-preview">
-    <div class="ed-stage" style="--edition-accent:${profileTone[row.system]||'#507c9f'}">
-     ${photo?captureButton(photo):
-      `<div class="ed-illustration" data-os="${row.system}" role="img" aria-label="${title} · ${esc(envName(row))}">${scene(row)}</div>`}
-    </div><figcaption>${caption}</figcaption>
+    <div class="ed-stage">${captureButton(photo)}</div>
+    <figcaption>${esc(envName(row))} · ${link(photo.url,esc(photo.credit))}</figcaption>
    </figure>`;
  }
  function details(row) {
@@ -187,6 +156,7 @@ const editionAtlas = (() => {
     <h2>${esc(releaseSystems[row.system].name)} <span>${esc(['mac','ios','windows','android'].includes(row.system)?row.release:row.edition)}</span></h2>
     <p class="ed-kind">${kinds()[row.kind]} · ${envName(row)}</p>
     <div class="ed-source">${link(row.source,L('Documentación de la edición','Edition documentation','Documentation de l’édition','Documentació de l’edició','エディションの資料','Layapa killkakuna'))}</div>
+    ${row.type==="desktop"&&!row.image?`<p class="ed-missing">${missing(row)}</p>`:""}
     ${requirements(row)}
     <div class="ed-links">${screenPair.button(row)}${action('releaseEdition:'+ri(row),I('file-text',15)+L('Ficha de esta versión','This release profile','Fiche de cette version','Fitxa d’aquesta versió','このリリースの詳細','Kay rikchaypa willay'),'btn')}${action(releaseProfile(row.system),L('Ficha general del sistema','System overview','Fiche générale du système','Fitxa general del sistema','システム概要','Llikapa tukuy willay'),'btn')}</div>
    </div></article>`;
@@ -239,12 +209,12 @@ const editionAtlas = (() => {
    ${button('mode','screens',I('columns-2',17)+screenPair.label(),state.mode==='screens')}
    ${button('mode','history',I('history',17)+desktopHistory,state.mode==='history')}
    </div>
-   ${state.mode==='screens'?screenPair.render():state.mode==='editions'?platformRail(state.system,'editions')+editionPanel():atlasExhibits.museum()+hardwareHistory()}`;
+   ${state.mode==='screens'?screenPair.render():state.mode==='editions'?platformRail(state.system,'editions')+editionPanel():atlasExhibits.museum()}`;
  }
  function render() {
   const title = L('Máquina del tiempo de escritorios','Desktop Time Machine','Voyage dans le temps des bureaux','Màquina del temps dels escriptoris','デスクトップのタイムマシン','Patakukunapa pacha ñan');
   const intro = L('Explora cómo se veía cada edición y qué equipo necesitaba.','See what each edition looked like and what hardware it required.','Découvrez l’interface de chaque édition et ses besoins matériels.','Explora l’aspecte de cada edició i quin maquinari necessitava.','各エディションの画面と必要な機器を調べましょう。','Sapan laya imashina rikurishkata, ima hillayta mutsushkatapash rikuy.');
-  return heading(title,state.mode==='screens'?screenPair.intro():intro,releaseAtlas.launchLink(state.system))+`<div id="editionMuseum">${content()}</div>`;
+  return heading(title,state.mode==='screens'?screenPair.intro():intro,hardwareAtlas.button(state.system)+releaseAtlas.launchLink(state.system))+`<div id="editionMuseum">${content()}</div>`;
  }
  function update(control,value){
   const key = control.dataset.edControl;
@@ -264,6 +234,7 @@ const editionAtlas = (() => {
   root.innerHTML = content();
   const launch=$('.intro [data-a^="releases:"]');
   if(launch)launch.dataset.a='releases:'+state.system;
+  const dashboard=$(".intro .hw-link");if(dashboard)dashboard.dataset.a="hardware:"+state.system;
   revealAtlas($('.ed-meta'));
   const focus = Array.from(root.querySelectorAll('[data-ed-control]')).find(el=>el.dataset.edControl===key && (el.tagName==='SELECT' || el.dataset.edValue===value));
   focus?.focus({preventScroll:true});
@@ -281,7 +252,7 @@ const editionAtlas = (() => {
   setSystem(row.system);
   state.type=row.type;state.release=row.release;state.edition=ri(row);
  }
- return {render,launch,panelLink,openEdition,envName,requirements,photoFor,captureButton,showScreens,
+ return {render,launch,panelLink,openEdition,envName,missing,requirements,photoFor,captureButton,showScreens,
   get comparing(){return state.mode==='screens'}};
 
 })();

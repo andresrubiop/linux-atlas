@@ -66,6 +66,7 @@ async function verify() {
     await require('./screens-check.cjs')(page);
     await require('./explore-check.cjs')(page);
     await require('./releases-check.cjs')(page);
+    await require('./requirements-check.cjs')(page);
     await click('families');
     await click('family:deb');
     await click('year:2020');
@@ -156,7 +157,7 @@ async function verify() {
           kernel: [''],
           compare: ['table', 'story', 'lineage'],
           world: ['map', 'stats', 'globe'],
-          terminal: [''], museum: [''], releases: [''], anatomy: [''],
+          terminal: [''], museum: [''], releases: [''], requirements: [''], anatomy: [''],
           study: ['tour', 'quiz', 'gloss', 'finder'],
         };
         for (const [locale] of languages) {
@@ -254,7 +255,7 @@ async function verify() {
     await require('./kichwa-check.cjs')(page);
     assert.deepEqual([...new Set(errors)], []);
     if (!remote) assert.deepEqual(requests, []);
-    console.log('Verified interactive views, the release browser, six languages, 456 catalog entries, editions and their sources, seven widths and Japanese SVG/PNG exports.');
+    console.log('Verified interactive views, hardware histories, reviewed desktop captures, the release browser, six languages, 456 catalog entries, editions and their sources, seven widths and Japanese SVG/PNG exports.');
   } finally {
     await browser.close();
   }
