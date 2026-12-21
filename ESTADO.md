@@ -48,7 +48,12 @@ uv run --with fonttools --with brotli python source/idiomas/japanese.py /usr/sha
 ## Evolución de requisitos
 
 - [Panel interactivo](https://andresrubiop.github.io/linux-atlas/#requirements) en Explorar, Versiones y Escritorios. La ruta `#requirements/sistema/grupo/Ram/versión/edición` admite también `Disk` o `model`. Los componentes tras el sistema son opcionales. [Cobertura actual por sistema](COBERTURA.md#evolución-de-requisitos).
-- `hardware.py` añade las cifras y referencias históricas después de integrar las plataformas. `requirements.js` comparte los registros de las fichas, agrupa las configuraciones equivalentes y conserva las fuentes. Hay 36 sistemas con referencias de hardware, 22 con al menos una observación por versión y 14 con varias versiones comparables. El panel cuenta 259 observaciones de 194 versiones. Hay 20 series con dos o más puntos.
+- `hardware.py` y `hardware_history.py` añaden las cifras y referencias históricas después de integrar las plataformas. `requirements.js` comparte los registros de las fichas, agrupa las configuraciones equivalentes y conserva las fuentes. Hay 40 sistemas con referencias de hardware, 29 con al menos una observación por versión y 23 con varias versiones comparables. El panel cuenta 406 observaciones de 288 versiones. Hay 36 series con dos o más puntos.
+- Las flechas recorren las observaciones de la serie seleccionada. Las teclas Inicio y Fin llevan a los extremos desde las barras. Cuando varias ediciones comparten una cifra, un selector abre la ficha exacta. En una ficha sin datos, los accesos a otras configuraciones de la misma versión permiten consultar sus requisitos.
+- El 21 de diciembre de 2026 se amplió el historial de once sistemas. En [Slackware](https://andresrubiop.github.io/linux-atlas/#requirements/slack) se conservan por separado las recomendaciones de la instalación completa en x86 y x86-64. Las ramas `f26` a `f44` del [repositorio de Fedora](https://gitlab.com/fedora/docs/fedora-linux-documentation/release-notes) documentan el mínimo recomendado de instalación. A partir de Fedora 30 también publican recomendaciones para Workstation con GNOME. La página `welcome/Hardware_Overview.adoc` pasó a llamarse `hardware_overview.adoc` en Fedora 40. Se mantiene la guía general de Fedora 45 fuera de las barras.
+- [CentOS Linux](https://andresrubiop.github.io/linux-atlas/#requirements/centos) separa Anaconda, las imágenes Live y las instalaciones del sistema. Las notas de 7.7, 7.8 y 7.9 citan requisitos de la compilación 1810. No se trasladan a esas versiones. La fecha de [8.1.1911](https://wiki.centos.org/About%282f%29Building_8%282e%29x.html) se toma del lanzamiento final. También se corrigieron [RHEL 7.0](https://access.redhat.com/kb/3078) y [Proxmox VE 6.4](https://www.proxmox.com/en/about/company-details/press-releases/proxmox-virtual-environment-6-4-available).
+- Para Leap se usan los manuales de inicio archivados por versión. Para SUSE Linux Enterprise Server, las guías antiguas se descargan como ZIP y contienen el PDF de Deployment Guide. Se unificó `15 SP7` con `15.7`. El gráfico de GNOME deja la RAM vacía donde el manual solo da el espacio de instalación. La cifra de Proxmox VE corresponde al anfitrión y los servicios. Añadir la RAM de las máquinas virtuales al dimensionarlo.
+- Oracle Linux y Univention Corporate Server tienen fichas de serie. En Oracle se calcula la RAM de la configuración mínima con dos CPU lógicas a razón de 1,5 GB por CPU. Qubes OS 4.2 y 4.3 enlazan sus manuales específicos. La publicación de Zorin OS 17 compara su RAM mínima con la versión anterior.
 - Cada barra corresponde a una versión documentada. El espacio entre versiones es uniforme. Las tarjetas comparan la primera y la última cifra del nivel con más observaciones y dan prioridad al mínimo en caso de empate. La ficha calcula el cambio respecto al dato anterior disponible del mismo nivel. Se distinguen las unidades decimales y binarias. No se interpolan ausencias. Las referencias generales o por dispositivo se muestran aparte.
 - Para Debian se consultaron las tablas de la sección 3.4 de las guías amd64 publicadas en los [paquetes de instalación archivados](https://archive.debian.org/debian/pool/main/i/installation-guide/) y las guías en línea de Debian 12 y 13. Los enlaces .deb abren el paquete que contiene `en/ch03s04.html`. El perfil sin escritorio no incluye la carga de servicios adicionales.
 - La RAM de arranque de las imágenes ISO tiene una serie independiente. Windows identifica la arquitectura y distingue Server Core. En macOS la cifra de disco depende de la versión desde la que se actualiza. En Android se usa el perfil de teléfono FHD de 64 bits del CDD, apartado 7.6.1, y el almacenamiento corresponde a /data. iOS muestra la generación de iPhone compatible más antigua según [iOS Ref](https://iosref.com/ios).
@@ -56,7 +61,7 @@ uv run --with fonttools --with brotli python source/idiomas/japanese.py /usr/sha
 
 ## Desktop Time Machine
 
-Desde **Explorar → Escritorios** se accede a **Ediciones y requisitos**. La vista reúne 899 fichas de 99 sistemas con 731 de escritorio, 58 de servidor, 73 móviles y 37 de otras ediciones. Hay 357 ediciones con referencias de requisitos. **Historia de los escritorios** conserva las recreaciones históricas por décadas en su propia pestaña.
+Desde **Explorar → Escritorios** se accede a **Ediciones y requisitos**. La vista reúne 1.018 fichas de 100 sistemas con 786 de escritorio, 106 de servidor, 73 móviles y 53 de otras ediciones. Hay 512 ediciones con referencias de requisitos. **Historia de los escritorios** conserva las recreaciones históricas por décadas en su propia pestaña.
 
 El filtro **Con captura de escritorio** comprueba la edición elegida. Las 484 capturas locales se reparten entre 351 registros de 54 sistemas. Todas se abren sin conexión. Se revisaron las 566 imágenes integradas anteriormente y se retiraron de la publicación 82, entre ellas las pantallas de teléfonos, la consola de Ubuntu Server y las vistas centradas en aplicaciones. También se revisaron los 73 enlaces externos candidatos de equipos de escritorio y servidor. Se excluyeron 18 y los 20 de iOS. Los créditos y licencias de los archivos se conservan en [CREDITS.md](CREDITS.md).
 
@@ -108,17 +113,17 @@ npm --prefix source test
 
 | Familia | Fichas | Con historial | Registros |
 | --- | ---: | ---: | ---: |
-| Debian | 185 | 185 | 1.296 |
-| Red Hat | 81 | 81 | 435 |
+| Debian | 185 | 185 | 1.298 |
+| Red Hat | 81 | 81 | 437 |
 | Slackware | 36 | 36 | 110 |
-| SUSE | 13 | 13 | 73 |
+| SUSE | 13 | 13 | 72 |
 | Arch | 26 | 26 | 433 |
 | Gentoo | 23 | 23 | 188 |
 | Otras ramas | 92 | 91 | 2.000 |
 | Microsoft | 1 | 1 | 2.142 |
 | Apple | 2 | 2 | 499 |
 | Núcleo Linux | 1 | 1 | 5.269 |
-| Total | 460 | 459 | 12.445 |
+| Total | 460 | 459 | 12.448 |
 
 El [informe por sistema](COBERTURA.md) se regenera con `node source/idiomas/coverage.cjs` después de compilar. Los registros incluyen 5.269 del núcleo y una configuración de Tiny SliTaz. La cobertura de versiones históricas, parches, capturas, requisitos y notas técnicas sigue siendo parcial. Priorizar ediciones con fuentes oficiales, conservar la atribución y evitar heredar capturas o requisitos de otra edición. Sigue pendiente una revisión lingüística del kichwa por hablantes.
 

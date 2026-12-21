@@ -9,8 +9,18 @@ const hardwareAtlas=(()=>{
  const systemName=id=>releaseSystems[id].name;
  const button=(id,edition)=>action('hardware:'+(edition?'@'+EDITIONS.editions.indexOf(edition):id),I('chart-column',16)+title(),'btn hw-link');
  const specOf=e=>EDITIONS.requirements[e?.requirements];
+ function alternatives(item){
+  const row=releaseAtlas.records(item.system).find(r=>r.editions.includes(item));
+  const choices=groups(item.system).flatMap(g=>g.points.filter(p=>p.row===row));
+  if(!choices.length)return '';
+  const label=L('Otras configuraciones con datos en esta versión','Other setups with data for this release','Autres configurations documentées pour cette version','Altres configuracions amb dades per a aquesta versió','この版で要件が分かる他の構成','Kay rikchaypa shuktak allichiykuna');
+  return `<div class="hw-more"><p>${label}</p>${choices.map(p=>{
+   const e=p.editions[0];
+   return action('hardware:@'+EDITIONS.editions.indexOf(e),esc(e.edition),'');
+  }).join('')}</div>`;
+ }
  const state={id:'ubuntu',group:'',metric:'Ram',key:'',edition:null,all:false};
- const featured=['ubuntu','debian','mint','windows','mac','android','ios'];
+ const featured=['ubuntu','debian','mint','fedora','slack','windows','mac','android','ios'];
  const available=new Set(EDITIONS.editions.filter(specOf).map(e=>e.system));
  const dataCache=new Map();
  // Never combine boot memory with installed systems. Where configurations are
@@ -18,13 +28,21 @@ const hardwareAtlas=(()=>{
  function groupOf(e){
   const spec=specOf(e);
   if(spec?.note==='installRam')return 'iso';
-  if(['mint','lmde','pi','sles','garuda','asahi','fedora','zorin'].includes(e.system))return e.type+'-'+e.edition;
+  if(e.system==='fedora'){
+   if(spec?.note==='defaultInstall')return 'desktop-Default';
+   if(e.edition==='Workstation'||spec?.note==='workstation')return 'desktop-Workstation';
+  }
+  if(e.system==='centos'&&spec?.note==='liveInstall')return 'desktop-Live';
+  if(['slack','mint','lmde','pi','sles','garuda','asahi','fedora','zorin'].includes(e.system))return e.type+'-'+e.edition;
   if(e.system==='ubuntu'&&e.edition==='Server · Cloud')return 'cloud';
   if(e.system==='ubuntu'&&e.edition==='Ubuntu Unity')return 'unity';
   return e.type;
  }
  function groupName(group){
   if(group==='iso')return L('Arranque del instalador','Installer startup','Démarrage de l’installeur','Arrencada de l’instal·lador','インストーラーの起動','Churakpa kallariy')+' · ISO';
+  if(group==='desktop-Default')return L('Instalación predeterminada','Default installation','Installation par défaut','Instal·lació per defecte','標準インストール','Kallaripi akllashka churay');
+  if(group==='desktop-Workstation'&&state.id==='fedora')return 'Workstation · GNOME';
+  if(group==='desktop-Live')return 'LiveGNOME / LiveKDE';
   if(group==='cloud')return 'Server · Cloud';
   if(group==='unity')return 'Ubuntu Unity';
   const [role,...name]=group.split('-');
@@ -52,7 +70,7 @@ const hardwareAtlas=(()=>{
    }
   }
   const list=[...map.values()].sort((a,b)=>b.points.length-a.points.length);
-  const featuredGroup={ubuntu:'desktop',mint:'desktop-Cinnamon',debian:'desktop',windows:'desktop'}[id];
+  const featuredGroup={ubuntu:'desktop',mint:'desktop-Cinnamon',debian:'desktop',windows:'desktop',centos:'server'}[id];
   list.sort((a,b)=>Number(b.name===featuredGroup)-Number(a.name===featuredGroup));
   dataCache.set(id,list);
   return list;
@@ -78,20 +96,23 @@ const hardwareAtlas=(()=>{
    const group=groups(e.system).find(g=>g.name===groupOf(e));
    const row=releaseAtlas.records(e.system).find(r=>r.editions.includes(e));
    select(e.system,group?.name,'Ram',row.key,e);
-   if(!group)state.group='';
+   if(!group||!specOf(e))state.group='';
   }else if(!select(id||'ubuntu'))return;
   navigate('requirements',true);
  }
  function restore(parts){
   if(parts.length>5)return false;
-  const [id='ubuntu',group,metric,key,edition]=parts;
+  let [id='ubuntu',group,metric,key,edition]=parts;
+  // Older public dashboards used the installer label as the SLES record key.
+  if(id==='sles'&&key==='15 SP7')key='15.7';
+  if(id==='fedora'&&group==='desktop-GNOME'&&key&&Number(key)>=20&&Number(key)<=29)group='desktop-Default';
   if(metric&&!['Ram','Disk','model'].includes(metric))return false;
   if(!Object.hasOwn(releaseSystems,id))return false;
   const e=edition&&releaseAtlas.records(id).find(r=>r.key===key)?.editions.find(x=>x.edition===edition);
   if(edition&&!e)return false;
   if(e&&group&&groupOf(e)!==group)return false;
   if(!select(id,group,metric,key,e))return false;
-  if(e&&!group)state.group='';
+  if(e&&(!group||!specOf(e)))state.group='';
   return true;
  }
  function route(){
@@ -159,10 +180,25 @@ const hardwareAtlas=(()=>{
   const jump=action('releaseEdition:'+EDITIONS.editions.indexOf(item),I('file-text',15)+L('Abrir ficha','Open profile','Ouvrir la fiche','Obre la fitxa','詳細を開く','Willayta paskay'),'btn');
   return `<aside class="hw-profile" aria-live="polite">
     <div class="hw-profile-head">${logo(state.id,32)}<div><small>${year(p)} · ${esc(item.edition)}</small><h2>${esc(systemName(state.id))} ${esc(p.row.key)}</h2></div></div>
+    ${p.editions.length>1?field('edition',L('Edición','Edition','Édition','Edició','エディション','Laya'),p.editions.map(e=>option(e.edition,e.edition,item.edition)).join('')):''}
     ${editionAtlas.requirements(item,false)}
     ${points?`<div class="hw-delta">${delta(points,p)}</div>`:''}
     ${jump}
    </aside>`;
+ }
+ function stepper(points,selected){
+  const i=points.indexOf(selected);
+  if(i<0||points.length<2)return '';
+  const step=(offset,icon,label)=>{
+   const target=points[i+offset];
+   const hint=label+(target?' · '+target.row.key:'');
+   return `<button type="button" data-hw-step="${offset}" aria-label="${esc(hint)}" title="${esc(hint)}" ${target?'':'disabled'}>${I(icon,18)}</button>`;
+  };
+  return `<div class="hw-stepper">
+    ${step(-1,'chevron-left',L('Versión anterior','Previous release','Version précédente','Versió anterior','前のバージョン','Ñawpa rikchay'))}
+    <span>${i+1} / ${points.length}</span>
+    ${step(1,'chevron-right',L('Versión siguiente','Next release','Version suivante','Versió següent','次のバージョン','Shamuk rikchay'))}
+   </div>`;
  }
  function chart(points){
   const mobile=state.metric==='model';
@@ -189,7 +225,7 @@ const hardwareAtlas=(()=>{
      ${mobile?'':`<div class="hw-axis">${[1,.75,.5,.25,0].map(k=>`<span>${number(k*ceiling,3)}</span>`).join('')}</div>`}
      <div class="hw-scroll" role="group" aria-label="${heading}">${columns}</div>
     </div>
-    <div class="hw-help">${I('hand',15)}${help}</div>
+    <div class="hw-under"><div class="hw-help">${I('hand',15)}${help}</div>${stepper(points,selected)}</div>
     ${mobile?'':`<small class="hw-units">1 GB = 1 000 MB · 1 GiB = 1 024 MiB</small>`}
    </div>`;
  }
@@ -239,6 +275,13 @@ const hardwareAtlas=(()=>{
   $(focus)?.focus({preventScroll:true});
   scrollTo(0,top);
  }
+ function pickPoint(point,focus){
+  if(!point)return;
+  const name=state.edition?.edition;
+  state.key=point.row.key;
+  state.edition=point.editions.length>1?point.editions.find(e=>e.edition===name)||null:null;
+  repaint(focus);
+ }
  document.addEventListener('keydown',e=>{
   const point=e.target.closest('[data-hw-point]');
   if(!point||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
@@ -251,7 +294,8 @@ const hardwareAtlas=(()=>{
   const {id,value}=e.target;
   if(id==='hw-system')select(value);
   else if(id==='hw-group')select(state.id,value,state.metric);
-  else if(id==='hw-version'){state.key=value;state.edition=null}
+  else if(id==='hw-version')return pickPoint(active().points.find(p=>p.row.key===value),'#hw-version');
+  else if(id==='hw-edition')state.edition=active().points.find(p=>p.row.key===state.key).editions.find(e=>e.edition===value);
   else if(id==='hw-all')state.all=e.target.checked;
   else return;
   repaint('#'+id);
@@ -259,7 +303,13 @@ const hardwareAtlas=(()=>{
  document.addEventListener('click',e=>{
   const button=e.target.closest('#hardware button');
   if(!button)return;
-  const {hwPoint,hwMetric,hwId,hwRelease}=button.dataset;
+  const {hwPoint,hwMetric,hwId,hwRelease,hwStep}=button.dataset;
+  if(hwStep){
+   const points=active().points;
+   const i=points.findIndex(p=>p.row.key===state.key)+Number(hwStep);
+   const dir=points[i+Number(hwStep)]?Number(hwStep):-Number(hwStep);
+   return pickPoint(points[i],`[data-hw-step="${dir}"]`);
+  }
   if(hwRelease!==undefined){
    const p=active().points.find(o=>o.row.key===hwRelease);
    if(p)releaseAtlas.openEdition(edition(p));else releaseAtlas.open(state.id,hwRelease);
@@ -267,11 +317,7 @@ const hardwareAtlas=(()=>{
   }
   if(hwId){select(hwId);repaint('[data-hw-id][aria-pressed=true]')}
   if(hwMetric){state.metric=hwMetric;repaint('[data-hw-metric][aria-pressed=true]')}
-  if(hwPoint!==undefined){
-   state.key=active().points[Number(hwPoint)].row.key;
-   state.edition=null;
-   repaint('[data-hw-point][aria-pressed=true]');
-  }
+  if(hwPoint!==undefined)pickPoint(active().points[Number(hwPoint)],'[data-hw-point][aria-pressed=true]');
  });
- return {render,open,button,title,subtitle,oldest,align,restore,route,groups};
+ return {render,open,button,alternatives,title,subtitle,oldest,align,restore,route,groups};
 })();

@@ -23,6 +23,7 @@ const releaseAtlas = (() => {
  // Base releases and point releases are different keys. Only verified aliases share a key.
  function editionKey(system, name) {
   let key = name.replace(/ LTS$/,'');
+  if (system==='sles') return key.replace(/^(\d+) SP(\d+)$/,'$1.$2');
   if (system==='redhat' && key==='9 Shrike') return '9';
   if (system==='elementary' && key==='7.0') return '7';
   if (system==='debian') {
@@ -116,7 +117,8 @@ const releaseAtlas = (() => {
  function restore(parts){
   const [system,version,choice]=parts;
   if(!Object.hasOwn(releaseSystems,system)||parts.length>3)return false;
-  const row=records(system).find(r=>r.key===version);
+  const key=system==='sles'&&version?editionKey(system,version):version;
+  const row=records(system).find(r=>r.key===key);
   if(!row)return false;
   const item=row.editions.find(e=>e.edition===choice);
   prepare(system,version,item?EDITIONS.editions.indexOf(item):null);

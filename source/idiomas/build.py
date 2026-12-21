@@ -81,7 +81,10 @@ if stage >= 4:
             target[version] = record
     known_ids.update(integrate_platforms(releases,edition_data,photos))
     from hardware import integrate_hardware
+    from hardware_history import integrate_history
+    archive = json.loads(extra('data/release-archive.json'))
     integrate_hardware(releases, edition_data)
+    integrate_history(releases, archive, edition_data)
     keys = set()
     gallery = json.loads(extra('data/gallery.json'))
     for row in edition_data['editions']:
@@ -106,7 +109,6 @@ if stage >= 4:
             assert release['kind'] in ('release', 'series', 'snapshot', 'point'), release
             assert set(release.get('types', [])) <= {'desktop', 'server', 'mobile', 'other'}, release
     edition_script += 'const RELEASE_INDEX=' + dumps(releases).replace('<', r'\u003c') + ';\n'
-    archive = json.loads(extra('data/release-archive.json'))
     assert (set(archive['systems']) | set(archive['indexes']) | set(archive['projects'])) <= known_ids
     for versions in archive['systems'].values():
         for release in versions.values():

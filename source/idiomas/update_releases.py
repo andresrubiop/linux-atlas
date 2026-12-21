@@ -239,6 +239,8 @@ for tr in soup(rhel).select('tr'):
     cell = [td.get_text(' ',strip=True) for td in tr.select('td')]
     if len(cell)<2 or not (match:=re.search(r'\b(?:RHEL|Red Hat Enterprise Linux(?: AS| ES| WS)?)\s+(\d+(?:\.\d+)?(?: Update \d+)?)',cell[0])):
         continue
+    if re.search(r'\b(?:Beta|RC)\b', cell[0], re.I):
+        continue
     put('rhel',match[1],rhel,day=cell[1] if re.fullmatch(r'\d{4}-\d{2}-\d{2}',cell[1]) else None,types=('server',))
 
 rocky = 'https://docs.rockylinux.org/releases/'
@@ -350,6 +352,13 @@ with ThreadPoolExecutor(max_workers=7) as workers:
                 put(system,candidate,url,day=latest.get('date'),types=types,update=False)
 
 enrich(put,index,soup,get)
+
+# The CentOS build number is not a publication date. Prefer the final release
+# timeline (wiki.centos.org/About%282f%29Building_8%282e%29x.html) and the
+# Proxmox launch announcement over dates from secondary indexes.
+put('centos','8.1.1911','https://vault.centos.org/8.1.1911/',day='2020-01-15')
+put('a301','6.4','https://www.proxmox.com/en/about/company-details/press-releases/proxmox-virtual-environment-6-4-available',
+    day='2021-04-28',types=('other',))
 
 # Do not replace a usable snapshot with an empty one when an upstream is down.
 for system in ('ubuntu','debian','linux','fedora','arch','rhel','alpine'):

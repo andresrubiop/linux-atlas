@@ -53,6 +53,10 @@ const editionAtlas = (() => {
  function notes() {
   return {
    basic:L('Uso local y navegación sencilla. Para servicios web exigentes se pedía al menos 1 GB.','Local apps and light browsing. Demanding web services required at least 1 GB.','Applications locales et navigation simple. Les services web exigeants nécessitaient au moins 1 Go.','Ús local i navegació senzilla. Els serveis web exigents requerien almenys 1 GB.','ローカル作業と軽い閲覧用。負荷の高いウェブサービスには 1 GB 以上必要でした。','Antanikichikpi llamkankapak, llikapi asha maskankapakpash. Llikapi ashtawan llamkankapakka 1 GB uta ashtawantami mutsurirka.'),
+   fullInstall:L('La guía de instalación orienta sobre la RAM y el espacio para instalar todos los paquetes.','The guide gives memory and disk estimates for installing all packages.','Le guide estime la mémoire et l’espace nécessaires pour installer tous les paquets.','La guia estima la memòria i l’espai per instal·lar tots els paquets.','全パッケージをインストールする場合のメモリとディスク容量の目安です。','Tukuy yuyaykunata churankapak RAM, wakaychina kuskapash.'),
+   workstation:L('Recomendación para Fedora Workstation con GNOME en x86-64.','Recommendation for Fedora Workstation with GNOME on x86-64.','Recommandation pour Fedora Workstation avec GNOME sur x86-64.','Recomanació per a Fedora Workstation amb GNOME en x86-64.','x86-64 版 Fedora Workstation（GNOME）の推奨構成です。','Fedora Workstation, GNOME, x86-64 alli llamkankapak.'),
+   liveInstall:L('RAM recomendada para instalar desde LiveGNOME o LiveKDE.','Recommended RAM for installation from LiveGNOME or LiveKDE.','RAM recommandée pour installer depuis LiveGNOME ou LiveKDE.','RAM recomanada per instal·lar des de LiveGNOME o LiveKDE.','LiveGNOME または LiveKDE からのインストール時の推奨メモリです。','LiveGNOME uta LiveKDE manta churankapak alli RAM.'),
+   logicalCPU:L('El mínimo de 3 GB corresponde a dos procesadores lógicos. Cada uno requiere 1,5 GB.','The 3 GB minimum assumes two logical CPUs at 1.5 GB each.','Le minimum de 3 Go correspond à deux processeurs logiques de 1,5 Go chacun.','El mínim de 3 GB correspon a dos processadors lògics amb 1,5 GB cadascun.','論理 CPU 1 基あたり 1.5 GB で、最小構成の 2 基では 3 GB 必要です。','Ishkay CPU pak 3 GB mutsurin. Sapan CPU pak 1,5 GB.'),
    defaultInstall:L('Mínimo recomendado para la instalación predeterminada.','Recommended minimum for a default installation.','Minimum recommandé pour l’installation par défaut.','Mínim recomanat per a la instal·lació per defecte.','標準インストール時の推奨最低構成。','Kallarina allichiywan churankapak pishilla mutsurishka.'),
    clean:L('Instalación nueva de 64 bits.','New 64-bit installation.','Nouvelle installation 64 bits.','Instal·lació nova de 64 bits.','64 ビット版の新規インストール。','64 bits mushuk churay.'),
    upgrade:L('Espacio libre para actualizar. Depende de la versión de origen.','Free space for the upgrade depends on the starting version.','L’espace libre pour la mise à niveau dépend de la version de départ.','L’espai lliure per actualitzar depèn de la versió de partida.','アップグレードに必要な空き容量は元のバージョンによって異なります。','Mushukyachinkapak mutsurishka chushak kuskaka kallarina rikchayman shinami.'),
@@ -107,8 +111,8 @@ const editionAtlas = (() => {
      `<table aria-label="${label}"><thead><tr><th scope="col">${hardwareHeading}</th><th scope="col">${memory}</th><th scope="col">${storage}</th></tr></thead>
       <tbody>${tier(min,spec.minRam,spec.minDisk)}${tier(recommended,spec.recRam,spec.recDisk)}</tbody></table>`:`<p>${unknown}</p>`}
     ${spec.note?`<p>${notes()[spec.note]??''}${spec.origin?' · ≥ '+spec.origin:''}</p>`:''}
-    ${link(spec.source,ref+(spec.source.endsWith('.deb')?' · .deb §3.4':''))}
-    ${spec.ramSource?link(spec.ramSource,'RAM'):''}${spec.compat?link(spec.compat,row.system==='windows'?'Microsoft':'Apple'):''}`:`<p>${unknown}</p>`}
+    ${link(spec.source,ref+(spec.source.endsWith('.deb')?' · .deb §3.4':spec.source.endsWith('.zip')?' · ZIP':''))}
+    ${spec.ramSource?link(spec.ramSource,'RAM'):''}${spec.compat?link(spec.compat,row.system==='windows'?'Microsoft':'Apple'):''}`:`<p>${unknown}</p>${hardwareAtlas.alternatives(row)}`}
    ${jump?hardwareAtlas.button(row.system,row):''}
    </section>`;
  }

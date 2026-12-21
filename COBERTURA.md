@@ -4,44 +4,51 @@ Corte del índice de versiones del 2026-12-19. Los registros incluyen lanzamient
 
 | Familia | Registros | Ediciones | Versiones con captura | Capturas | Con requisitos |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Debian | 1296 | 441 | 235 | 320 | 216 |
-| Red Hat | 435 | 136 | 60 | 91 | 16 |
-| Slackware | 110 | 16 | 4 | 4 | 0 |
-| SUSE | 73 | 53 | 23 | 30 | 14 |
+| Debian | 1298 | 448 | 235 | 320 | 224 |
+| Red Hat | 437 | 196 | 60 | 91 | 100 |
+| Slackware | 110 | 40 | 4 | 4 | 24 |
+| SUSE | 72 | 81 | 23 | 30 | 53 |
 | Arch | 433 | 50 | 15 | 25 | 6 |
 | Gentoo | 188 | 8 | 1 | 1 | 1 |
 | Otras ramas | 2000 | 62 | 13 | 13 | 41 |
 | Microsoft | 2142 | 90 | 0 | 0 | 30 |
 | Apple | 499 | 43 | 0 | 0 | 33 |
 | Núcleo Linux | 5269 | 0 | 0 | 0 | 0 |
-| Total | 12445 | 899 | 351 | 484 | 357 |
+| Total | 12448 | 1018 | 351 | 484 | 512 |
 
 ## Evolución de requisitos
 
-Hay 36 sistemas con referencias de hardware. En 14 de ellos hay al menos dos versiones comparables en una misma serie. Las 259 observaciones corresponden a 194 versiones distintas. Los datos generales de un proyecto y los dispositivos de ejemplo no se proyectan sobre otras versiones. iOS muestra el modelo compatible más antiguo.
+Hay 40 sistemas con referencias de hardware. En 23 de ellos hay al menos dos versiones comparables en una misma serie. Las 406 observaciones corresponden a 288 versiones distintas. Los datos generales de un proyecto y los dispositivos de ejemplo no se proyectan sobre otras versiones. iOS muestra el modelo compatible más antiguo.
 
 | Sistema | Versiones en el panel | Observaciones | Series con dos o más versiones |
 | --- | ---: | ---: | ---: |
 | [Ubuntu](https://andresrubiop.github.io/linux-atlas/#requirements/ubuntu) | 40 | 42 | 2 |
 | [Linux Mint](https://andresrubiop.github.io/linux-atlas/#requirements/mint) | 36 | 84 | 4 |
+| [CentOS Linux](https://andresrubiop.github.io/linux-atlas/#requirements/centos) | 24 | 37 | 4 |
 | [Windows](https://andresrubiop.github.io/linux-atlas/#requirements/windows) | 24 | 24 | 2 |
+| [Fedora](https://andresrubiop.github.io/linux-atlas/#requirements/fedora) | 23 | 38 | 2 |
 | [iOS](https://andresrubiop.github.io/linux-atlas/#requirements/ios) | 20 | 20 | 1 |
+| [Slackware](https://andresrubiop.github.io/linux-atlas/#requirements/slack) | 17 | 24 | 2 |
 | [Kubuntu](https://andresrubiop.github.io/linux-atlas/#requirements/kubuntu) | 11 | 11 | 1 |
 | [macOS](https://andresrubiop.github.io/linux-atlas/#requirements/mac) | 11 | 11 | 1 |
+| [SUSE Linux Enterprise Server](https://andresrubiop.github.io/linux-atlas/#requirements/sles) | 11 | 22 | 2 |
 | [Android](https://andresrubiop.github.io/linux-atlas/#requirements/android) | 10 | 10 | 1 |
 | [Debian](https://andresrubiop.github.io/linux-atlas/#requirements/debian) | 10 | 20 | 2 |
+| [Leap](https://andresrubiop.github.io/linux-atlas/#requirements/leap) | 10 | 19 | 2 |
 | [LMDE](https://andresrubiop.github.io/linux-atlas/#requirements/lmde) | 6 | 7 | 1 |
 | [Xubuntu](https://andresrubiop.github.io/linux-atlas/#requirements/xubuntu) | 6 | 6 | 1 |
-| [Fedora](https://andresrubiop.github.io/linux-atlas/#requirements/fedora) | 4 | 4 | 1 |
 | [Lubuntu](https://andresrubiop.github.io/linux-atlas/#requirements/lubuntu) | 4 | 4 | 1 |
+| [Proxmox VE](https://andresrubiop.github.io/linux-atlas/#requirements/a301) | 4 | 4 | 1 |
+| [RHEL](https://andresrubiop.github.io/linux-atlas/#requirements/rhel) | 4 | 4 | 1 |
+| [Oracle Linux](https://andresrubiop.github.io/linux-atlas/#requirements/a474) | 3 | 3 | 1 |
 | [Edubuntu](https://andresrubiop.github.io/linux-atlas/#requirements/a165) | 2 | 2 | 1 |
-| [Leap](https://andresrubiop.github.io/linux-atlas/#requirements/leap) | 2 | 3 | 1 |
+| [Qubes OS](https://andresrubiop.github.io/linux-atlas/#requirements/a446) | 2 | 2 | 1 |
+| [Univention Corporate Server](https://andresrubiop.github.io/linux-atlas/#requirements/a336) | 2 | 2 | 1 |
+| [Zorin OS](https://andresrubiop.github.io/linux-atlas/#requirements/zorin) | 2 | 2 | 1 |
 | [Arch Linux](https://andresrubiop.github.io/linux-atlas/#requirements/arch) | 1 | 1 | 0 |
 | [Kali Linux](https://andresrubiop.github.io/linux-atlas/#requirements/kali) | 1 | 2 | 0 |
 | [Red Hat Linux](https://andresrubiop.github.io/linux-atlas/#requirements/redhat) | 1 | 2 | 0 |
-| [RHEL](https://andresrubiop.github.io/linux-atlas/#requirements/rhel) | 1 | 1 | 0 |
 | [Rocky Linux](https://andresrubiop.github.io/linux-atlas/#requirements/rocky) | 1 | 1 | 0 |
-| [SUSE Linux Enterprise Server](https://andresrubiop.github.io/linux-atlas/#requirements/sles) | 1 | 2 | 0 |
 | [Tiny SliTaz](https://andresrubiop.github.io/linux-atlas/#requirements/a672) | 1 | 1 | 0 |
 | [Void Linux](https://andresrubiop.github.io/linux-atlas/#requirements/void) | 1 | 1 | 0 |
 | [ChromeOS](https://andresrubiop.github.io/linux-atlas/#requirements/chrome) | 0 | 0 | 0 |
@@ -51,13 +58,10 @@ Hay 36 sistemas con referencias de hardware. En 14 de ellos hay al menos dos ver
 | [LineageOS](https://andresrubiop.github.io/linux-atlas/#requirements/lineage) | 0 | 0 | 0 |
 | [OpenWrt](https://andresrubiop.github.io/linux-atlas/#requirements/a625) | 0 | 0 | 0 |
 | [Pop!_OS](https://andresrubiop.github.io/linux-atlas/#requirements/pop) | 0 | 0 | 0 |
-| [Proxmox VE](https://andresrubiop.github.io/linux-atlas/#requirements/a301) | 0 | 0 | 0 |
-| [Qubes OS](https://andresrubiop.github.io/linux-atlas/#requirements/a446) | 0 | 0 | 0 |
 | [Raspberry Pi OS](https://andresrubiop.github.io/linux-atlas/#requirements/pi) | 0 | 0 | 0 |
 | [SteamOS 3](https://andresrubiop.github.io/linux-atlas/#requirements/steam) | 0 | 0 | 0 |
 | [Tails](https://andresrubiop.github.io/linux-atlas/#requirements/tails) | 0 | 0 | 0 |
 | [Tumbleweed](https://andresrubiop.github.io/linux-atlas/#requirements/tumble) | 0 | 0 | 0 |
-| [Zorin OS](https://andresrubiop.github.io/linux-atlas/#requirements/zorin) | 0 | 0 | 0 |
 
 ## Debian
 
@@ -187,7 +191,7 @@ Hay 36 sistemas con referencias de hardware. En 14 de ellos hay al menos dos ver
 | Poseidon | 1 | 0 | 0 | 0 | 0 |
 | PrimTux | 2 | 0 | 0 | 0 | 0 |
 | Progeny | 1 | 0 | 0 | 0 | 0 |
-| Proxmox VE | 29 | 1 | 0 | 0 | 1 |
+| Proxmox VE | 29 | 5 | 0 | 0 | 5 |
 | PUD | 2 | 0 | 0 | 0 | 0 |
 | PureOS | 1 | 0 | 0 | 0 | 0 |
 | Q4OS | 11 | 1 | 1 | 1 | 0 |
@@ -234,7 +238,7 @@ Hay 36 sistemas con referencias de hardware. En 14 de ellos hay al menos dos ver
 | Ubuntulite | 1 | 0 | 0 | 0 | 0 |
 | Ultimate Edition | 2 | 0 | 0 | 0 | 0 |
 | Underground Desktop | 1 | 0 | 0 | 0 | 0 |
-| Univention Corporate Server | 12 | 0 | 0 | 0 | 0 |
+| Univention Corporate Server | 14 | 2 | 0 | 0 | 2 |
 | VENENUX | 1 | 0 | 0 | 0 | 0 |
 | Vibuntu | 1 | 0 | 0 | 0 | 0 |
 | Volumio | 2 | 0 | 0 | 0 | 0 |
@@ -247,7 +251,7 @@ Hay 36 sistemas con referencias de hardware. En 14 de ellos hay al menos dos ver
 | Ylmf OS | 2 | 0 | 0 | 0 | 0 |
 | YunoHost | 2 | 0 | 0 | 0 | 0 |
 | Zebuntu | 1 | 0 | 0 | 0 | 0 |
-| Zorin OS | 16 | 13 | 10 | 10 | 3 |
+| Zorin OS | 16 | 14 | 10 | 10 | 5 |
 
 ## Red Hat
 
@@ -268,7 +272,7 @@ Hay 36 sistemas con referencias de hardware. En 14 de ellos hay al menos dos ver
 | blackPanther | 2 | 0 | 0 | 0 | 0 |
 | BLAG | 1 | 0 | 0 | 0 | 0 |
 | BlueOnyx | 1 | 0 | 0 | 0 | 0 |
-| CentOS Linux | 63 | 13 | 9 | 10 | 0 |
+| CentOS Linux | 63 | 50 | 9 | 10 | 43 |
 | CentOS Stream | 3 | 8 | 2 | 7 | 0 |
 | Chapeau | 1 | 0 | 0 | 0 | 0 |
 | ClarkConnect | 2 | 0 | 0 | 0 | 0 |
@@ -281,7 +285,7 @@ Hay 36 sistemas con referencias de hardware. En 14 de ellos hay al menos dos ver
 | Eridani | 1 | 0 | 0 | 0 | 0 |
 | EuroLinux (RHEL) | 4 | 0 | 0 | 0 | 0 |
 | EuroLinux (Scientific Linux) | 3 | 0 | 0 | 0 | 0 |
-| Fedora | 51 | 79 | 37 | 62 | 7 |
+| Fedora | 51 | 95 | 37 | 62 | 41 |
 | Fedora Asahi Remix | 1 | 3 | 0 | 0 | 3 |
 | Fermi | 2 | 0 | 0 | 0 | 0 |
 | Finnix (Red Hat) | 1 | 0 | 0 | 0 | 0 |
@@ -308,15 +312,15 @@ Hay 36 sistemas con referencias de hardware. En 14 de ellos hay al menos dos ver
 | Ojuba | 1 | 0 | 0 | 0 | 0 |
 | OpenMandriva Lx | 5 | 4 | 4 | 4 | 0 |
 | OpenSLS | 1 | 0 | 0 | 0 | 0 |
-| Oracle Linux | 14 | 1 | 1 | 1 | 0 |
+| Oracle Linux | 16 | 4 | 1 | 1 | 3 |
 | PCLinuxOS | 4 | 1 | 1 | 1 | 0 |
 | Pingo | 1 | 0 | 0 | 0 | 0 |
 | PLD | 2 | 0 | 0 | 0 | 0 |
 | PUIAS | 2 | 0 | 0 | 0 | 0 |
-| Qubes OS | 18 | 2 | 0 | 0 | 1 |
+| Qubes OS | 18 | 3 | 0 | 0 | 2 |
 | Red Flag | 1 | 0 | 0 | 0 | 0 |
 | Red Hat Linux | 21 | 3 | 1 | 1 | 2 |
-| RHEL | 87 | 2 | 0 | 0 | 2 |
+| RHEL | 87 | 5 | 0 | 0 | 5 |
 | Rockstor (CentOS) | 1 | 0 | 0 | 0 | 0 |
 | Rocky Linux | 24 | 2 | 0 | 0 | 1 |
 | ROSA | 4 | 1 | 1 | 1 | 0 |
@@ -362,7 +366,7 @@ Hay 36 sistemas con referencias de hardware. En 14 de ellos hay al menos dos ver
 | Salix | 2 | 0 | 0 | 0 | 0 |
 | Slackel | 5 | 0 | 0 | 0 | 0 |
 | Slackintosh | 1 | 0 | 0 | 0 | 0 |
-| Slackware | 35 | 3 | 1 | 1 | 0 |
+| Slackware | 35 | 27 | 1 | 1 | 24 |
 | Slamd64 | 1 | 0 | 0 | 0 | 0 |
 | Slax | 7 | 1 | 0 | 0 | 0 |
 | SLS | 3 | 1 | 0 | 0 | 0 |
@@ -383,14 +387,14 @@ Hay 36 sistemas con referencias de hardware. En 14 de ellos hay al menos dos ver
 | Caixa Mágica | 1 | 1 | 1 | 1 | 0 |
 | EasyNAS | 2 | 0 | 0 | 0 | 0 |
 | GeckoLinux | 2 | 0 | 0 | 0 | 0 |
-| Leap | 11 | 21 | 7 | 9 | 8 |
+| Leap | 11 | 29 | 7 | 9 | 27 |
 | openSUSE | 19 | 21 | 14 | 18 | 0 |
 | Rockstor (SUSE) | 2 | 0 | 0 | 0 | 0 |
 | SCO Linux | 1 | 0 | 0 | 0 | 0 |
 | Stresslinux | 2 | 0 | 0 | 0 | 0 |
 | SUSE Linux | 2 | 4 | 1 | 2 | 0 |
 | SUSE Linux Enterprise Desktop | 2 | 0 | 0 | 0 | 0 |
-| SUSE Linux Enterprise Server | 27 | 2 | 0 | 0 | 2 |
+| SUSE Linux Enterprise Server | 26 | 22 | 0 | 0 | 22 |
 | Tumbleweed | 1 | 4 | 0 | 0 | 4 |
 | United Linux | 1 | 0 | 0 | 0 | 0 |
 

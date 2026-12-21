@@ -36,14 +36,26 @@
 .hw-plot{display:flex;gap:12px;font:12px AtlasMono,monospace}
 .hw-axis{display:flex;height:var(--h);flex-direction:column;justify-content:space-between;text-align:end;color:var(--muted);line-height:0}
 .hw-scroll{display:flex;min-width:0;flex:1;position:relative;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--blue) var(--soft);background:repeating-linear-gradient(var(--line) 0 1px,transparent 1px calc(var(--h) / 4)) 0 0 / 100% calc(var(--h) + 1px) no-repeat}
-.hw-scroll button{position:relative;flex:1 0 67px;display:grid;align-content:start;gap:6px;min-width:0;background:none;border:0;padding:0 3px 9px}
+.hw-scroll button{position:relative;flex:1 0 37px;display:grid;align-content:start;gap:6px;min-width:max-content;background:none;border:0;padding:0 3px 9px}
 .hw-scroll button:is(:hover,[aria-pressed=true]){background:color-mix(in srgb,var(--blue) 10%,transparent);color:var(--blue)}
 .hw-scroll button[aria-pressed=true]{box-shadow:inset 0 -3px var(--blue)}
 .hw-scroll button:focus-visible{outline-offset:-3px}
 .hw-bars{display:flex;height:var(--h);gap:4px;justify-content:center;align-items:end;color:var(--muted)}
 .hw-bars i{flex:0 0 30%;max-width:32px;min-height:2px;height:var(--level);border-radius:4px 4px 0 0;position:relative}
 .hw-bars i:after{content:"";position:absolute;inset:3px 0 0;background:linear-gradient(0deg,var(--paper),transparent);opacity:.52}
-.hw-help{margin-top:12px;line-height:1.45;gap:6px;flex-wrap:nowrap}
+.hw-profile .ed-field{margin-top:12px}
+.hw-under,.hw-stepper{display:flex;align-items:center;gap:10px}
+.hw-under{justify-content:space-between;flex-wrap:wrap;margin-top:10px}
+.hw-stepper{font-size:13px;font-variant-numeric:tabular-nums;margin-inline-start:auto}
+.hw-stepper button{border:1px solid var(--line);background:var(--soft);color:var(--blue);border-radius:3px 10px;width:40px;height:40px;display:grid;place-items:center}
+.hw-stepper button:disabled{opacity:.4;cursor:default}
+.hw-stepper button:hover:enabled{border-color:currentColor}
+.hw-scroll b{padding:0 1px}
+.hw-scroll small{font-size:11px}
+.hw-more{margin-top:12px}
+.hw-more button{background:none;color:var(--blue);font-size:12px;padding:6px 9px;border:1px solid var(--line);border-radius:4px;margin:4px 5px 0 0}
+.hw-more button:hover{border-color:var(--blue)}
+.hw-help{line-height:1.45;gap:6px;flex-wrap:nowrap}
 .hw-help svg{flex-shrink:0}
 .hw-models .hw-scroll{background:none}
 .hw-models button{flex-basis:99px}
@@ -73,7 +85,7 @@
  .hw-stat strong{font-size:15px}
  .hw-stat span{gap:6px}
  .hw-plot{gap:7px;font-size:11px}
- .hw-scroll button{flex-basis:55px}
+ .hw-scroll button{flex-basis:max(20%,44px)}
  .hw-models button{flex-basis:85px}
  .hw-table :is(td,th){padding:8px;min-width:95px}
  .hw-table tbody th{position:sticky;left:0;background:var(--paper)}

@@ -29,9 +29,13 @@ The atlas includes references in profiles and under **Sources and methodology**.
 
 ## Requisitos · Hardware requirements
 
-Las fichas enlazan las fuentes utilizadas para cada configuración. Las referencias históricas se mantienen en [hardware.py](source/idiomas/hardware.py) y [editions.json](source/idiomas/data/editions.json). El [informe](COBERTURA.md#evolución-de-requisitos) distingue versiones documentadas y series comparables.
+Las fichas enlazan las fuentes utilizadas para cada configuración. Las referencias históricas se mantienen en [hardware.py](source/idiomas/hardware.py), [hardware_history.py](source/idiomas/hardware_history.py) y [editions.json](source/idiomas/data/editions.json). El [informe](COBERTURA.md#evolución-de-requisitos) distingue versiones documentadas y series comparables.
 
 Each hardware profile links to its sources. The [coverage report](COBERTURA.md#evolución-de-requisitos) distinguishes documented releases from series with multiple observations.
+
+- [Slackware HOWTO](https://slackware.uk/slackware/slackware-15.0/Slackware-HOWTO) · [Fedora Release Notes](https://gitlab.com/fedora/docs/fedora-linux-documentation/release-notes/-/blob/f44/modules/release-notes/pages/hardware_overview.adoc) · [CentOS Linux](https://wiki.centos.org/Manuals%282f%29ReleaseNotes%282f%29CentOS7%282e%291511.html)
+- [openSUSE Leap](https://doc.opensuse.org/documentation/leap/archive/15.6/startup/single-html/book-startup/index.html) · [SLES](https://documentation.suse.com/sles/15-SP7/html/SLES-all/cha-x86.html) · [Red Hat Enterprise Linux](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/7/html/installation_guide/sect-installation-planning-disk-space-memory-x86)
+- [Proxmox VE](https://pve.proxmox.com/pve-docs-8/pve-admin-guide.html) · [Qubes OS](https://doc.qubes-os.org/en/r4.3/user/hardware/system-requirements.html) · [Zorin OS](https://blog.zorin.com/2023/12/20/zorin-os-17-has-arrived/) · [Oracle Linux](https://docs.oracle.com/en/operating-systems/oracle-linux/10/install/install-SystemRequirements.html) · [UCS](https://docs.software-univention.de/quickstart/5.2/en/)
 
 ## Capturas · Screenshots
 
